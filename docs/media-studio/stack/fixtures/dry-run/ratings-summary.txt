@@ -1,0 +1,10 @@
+SYNTHETIC DRY RUN: test patterns, scripted sheets, no model, no finding
+sheets read: 12 (take sheets 8, pair sheets 4 valid)
+== AI-blind (AI-assessed, from sampled frames; not human preference) ==
+Q4, Q5 and CD-07 are judged from sampled frames, not playback; audio is not rated.
+Per candidate (descriptive, not tested; Wilson 90% interval; no ranking):
+  synth_a: takes rated 4; first-pass accepted 4 (rate 1.00, Wilson90 0.60 to 1.00) - not tested; takes with a critical defect 0 - not tested; mean score 4.50 - not tested
+  synth_b: takes rated 4; first-pass accepted 1 (rate 0.25, Wilson90 0.06 to 0.64) - not tested; takes with a critical defect 2 - not tested; mean score 2.50 - not tested
+Pairs (one outcome per fixture, by majority within this arm):
+  synth_a vs synth_b: fixtures 4; preferred synth_a in 1, synth_b in 3, no preference or no majority 0; non-tied 4; exact sign-test p 0.625
+    development fixtures: not a finding

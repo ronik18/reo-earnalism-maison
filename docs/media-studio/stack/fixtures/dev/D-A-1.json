@@ -1,0 +1,53 @@
+{
+  "aspect_ratio": null,
+  "audio": {
+    "kind": "narration",
+    "language": "en",
+    "text": "Ganymede, the largest moon in the solar system, is wider than the planet Mercury. It measures about five thousand, two hundred and seventy kilometres across."
+  },
+  "category": "A",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "audio",
+      "source": null,
+      "statement": "Every word of the text is spoken, with none added, dropped or repeated."
+    },
+    {
+      "id": "c2",
+      "kind": "audio",
+      "source": null,
+      "statement": "\"Ganymede\" is pronounced clearly and the same way each time."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
+      "statement": "The number is spoken as about five thousand two hundred and seventy kilometres, not changed or dropped."
+    },
+    {
+      "id": "c4",
+      "kind": "audio",
+      "source": null,
+      "statement": "The voice is calm and steady with no music, clipping or artefacts."
+    }
+  ],
+  "duration_s": 14,
+  "id": "D-A-1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "all",
+  "prompt": "Read aloud in English as calm documentary narration: steady pace, warm clear voice, no music and no sound effects. Text: Ganymede, the largest moon in the solar system, is wider than the planet Mercury. It measures about five thousand, two hundred and seventy kilometres across.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the diameter and the Mercury comparison rest on the Ganymede article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "audio",
+  "status": "draft",
+  "tasks": [
+    "audio"
+  ],
+  "version": 1,
+  "why": "Tests an English narration with an easy-to-mispronounce name and a number."
+}

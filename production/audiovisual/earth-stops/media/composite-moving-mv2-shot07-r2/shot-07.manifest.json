@@ -1,0 +1,526 @@
+{
+ "shot": 7,
+ "clip": "production/audiovisual/earth-stops/media/composite-moving-mv2-shot07-r2/shot-07.mov",
+ "clip_sha256": "67da4bb922e5dc847a3a378ae0a32d07a378204184a0ec69b6dfc8a03333a943",
+ "frames": 226,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 317.3,
+ "source": {
+  "clip": "MV-2",
+  "size": [
+   2560,
+   1440
+  ],
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "window_box_source_px": [
+   0.0,
+   0.0,
+   2560.0,
+   1440.0
+  ],
+  "resampling": "Lanczos (PIL), one pass, window box",
+  "scale_source_to_delivery": 0.75,
+  "render_shot_file": {
+   "path": "docs/media-studio/render/shots/mv-2.json",
+   "sha256": "bd3ee764e304b459fd151c8b6e10d80066fe013fa2e9e804ae93b83c6efff6a4"
+  },
+  "admission": "MV-2 frames of the second host, verified against each tar's MANIFEST.json (PNG_sha256 and RGB_sha256); the manifests record a conditional production admission, not an accepted clip",
+  "first_input": 1,
+  "last_input": 226,
+  "input_numbers_consecutive": true,
+  "inputs_distinct": true,
+  "input_frame_sha256_in": "the frame-records file (one input per output frame)"
+ },
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots-v7/shot-07-r2.json",
+  "sha256": "3b69c0847be5fb8e0171fd3215d636dfe2058458085304e67fd0d23bba811123"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v7.json",
+  "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+ },
+ "cues": [
+  {
+   "action": "stopped",
+   "t": 0.74,
+   "word_t": 0.74
+  },
+  {
+   "action": "they",
+   "t": 1.5,
+   "word_t": 1.5
+  },
+  {
+   "action": "east",
+   "t": 2.58,
+   "word_t": 2.58
+  },
+  {
+   "action": "grounds",
+   "t": 3.3,
+   "word_t": 3.3
+  },
+  {
+   "action": "kmh",
+   "t": 5.14,
+   "word_t": 5.14
+  },
+  {
+   "action": "equator",
+   "t": 8.7,
+   "word_t": 8.7
+  }
+ ],
+ "forced_moves": [],
+ "retime_log": [],
+ "credit_lines": [
+  "rendered",
+  "from satellite",
+  "data, not a live",
+  "view or a photograph"
+ ],
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph",
+  "cloud drift: time-lapse illustration, not a model"
+ ],
+ "time_lapse": {
+  "label_on_screen": true,
+  "seconds_per_turn_in_clip": 60.0,
+  "sidereal_day_s": 86164.2,
+  "factor": 1436.07,
+  "rounds_to": 1400
+ },
+ "encoder": {
+  "name": "prores-hq-bpm8000",
+  "extra": "-bits_per_mb 8000",
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "on_planet": {
+  "gnd": {
+   "min_inside_limb_px": 96.0,
+   "min_contrast": 10.05,
+   "frames": 61
+  },
+  "air": {
+   "min_inside_limb_px": 72.7,
+   "min_contrast": 9.32,
+   "frames": 86
+  },
+  "oldspeed": {
+   "min_inside_limb_px": 96.0,
+   "min_contrast": 8.65,
+   "frames": 149
+  },
+  "lapse": {
+   "min_inside_limb_px": 96.0,
+   "min_contrast": 8.52,
+   "frames": 93
+  }
+ },
+ "declared": {
+  "rule": "24 px at VISIBLE_LUMA_8BIT applies to opaque panels and text standing in the sky; an element inside the halo or on the planet's ground is measured and declared here (no pass or fail)",
+  "text_worst_distance_px_floor_6": {
+   "unit:rendered": {
+    "worst_distance_px": 58.0,
+    "frame": 225
+   },
+   "unit:from satellite": {
+    "worst_distance_px": 40.6,
+    "frame": 0
+   },
+   "unit:data, not a live": {
+    "worst_distance_px": 59.6,
+    "frame": 0
+   },
+   "unit:view or a photograph": {
+    "worst_distance_px": 28.2,
+    "frame": 225
+   },
+   "unit:cloud drift:": {
+    "worst_distance_px": 34.7,
+    "frame": 225
+   },
+   "unit:time-lapse": {
+    "worst_distance_px": 71.6,
+    "frame": 225
+   },
+   "unit:illustration,": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:not a model": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "gnd": {
+    "worst_distance_px": 0.0,
+    "frame": 15
+   },
+   "panel:gnd": {
+    "worst_distance_px": 0.0,
+    "frame": 15
+   },
+   "air": {
+    "worst_distance_px": 0.0,
+    "frame": 34
+   },
+   "panel:air": {
+    "worst_distance_px": 0.0,
+    "frame": 34
+   },
+   "old": {
+    "worst_distance_px": 0.0,
+    "frame": 77
+   },
+   "panel:oldspeed": {
+    "worst_distance_px": 0.0,
+    "frame": 77
+   },
+   "fig": {
+    "worst_distance_px": 0.0,
+    "frame": 121
+   },
+   "lapse": {
+    "worst_distance_px": 0.0,
+    "frame": 133
+   },
+   "panel:lapse": {
+    "worst_distance_px": 0.0,
+    "frame": 133
+   }
+  },
+  "shapes_nearest_px": {
+   "floor_6": {
+    "east": 0.0,
+    "equator": 0.0
+   },
+   "floor_10": {
+    "east": 0.0,
+    "equator": 0.0
+   },
+   "floor_20": {
+    "east": 0.0,
+    "equator": 0.0
+   }
+  }
+ },
+ "code": {
+  "git_head": "a36256d3b45158b4cf26ca86047905fc3c024220",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "bf6fb5209d21cc8bd3d7d5b25b3765085d13d9d864d763dd6accd1a2e1216cb1",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_clearance.py": "b54e52ce7069b19f16918de398d9cd31dd0f930c649a381e6c4463eb85f652f8",
+   "docs/media-studio/render/composite/limb_measure.py": "06c52d63391d2ea705b154fe562fcdab9a3773e83becac184877f2f76e0a41ba",
+   "docs/media-studio/render/composite/limbshots.py": "e451cd84b9a0480dc35246c7ffe530cd9a5484aebcb57c6c8cb138322bd0138d",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/moving.py": "e47202739f21f4c4fb27f056c8cd3bb337ac80539f4d831a72402ee5912f6513",
+   "docs/media-studio/render/composite/moving_measure.py": "26fa66ecc73e99794d10aad14ba1268dd10ce5973707a358d7d6ffb16f01d3d4",
+   "docs/media-studio/render/composite/openend.py": "23c52f9735fa2448fb4ccb03f974a786057c930a4339563631a1e0893f720280",
+   "docs/media-studio/render/composite/openend2.py": "21791679226fb1158b4dd8a0da39fcff312d0cfe45d12bc6c3da021f39bc2387",
+   "docs/media-studio/render/composite/photo.py": "6fcda2ee021caaca2a7bbb1a969c918b79cdf35eaa878f6faa455ad8feb6c07e",
+   "docs/media-studio/render/composite/photo_measure.py": "8b5fcd0ac77254e97d3c1b060ca8a2394f2d55d11a40f9a0de4af0e8d65e7554",
+   "docs/media-studio/render/composite/pkgb.py": "b779463c5e5383d8e567188ab0a94658dd29147f9c8a75d8ed2b8a3657400d21",
+   "docs/media-studio/render/composite/pkgb_measure.py": "b2d7b37a6d1729a4b610390fbbab1fc46371e5df9aadb7372c15f2e373ca46d0",
+   "docs/media-studio/render/composite/pkgc.py": "ffa3c702315f8bf34b244360f2ab82a6fd28b8245937de431afc10f8a29d194a",
+   "docs/media-studio/render/composite/pkgc_measure.py": "5457e2fc8bcd4fee2b80064ad441c8b5ddb3e849b76f23b64de819b57ab92a91",
+   "docs/media-studio/render/composite/pkgd.py": "1954cd68e5877a992fe07768abb67d371ba07d6585025dc165212b2d777967f4",
+   "docs/media-studio/render/composite/pkgd_measure.py": "613748bd6786764c66a8f45560d68b0fe7aa9ef43d2152457590846d263bd6fe",
+   "docs/media-studio/render/composite/pkge.py": "243c2a9ff8bd9be946b1717c99fe4c0046f3e542a175528b2a269b6bd50c1126",
+   "docs/media-studio/render/composite/pkge_measure.py": "2b6aa78766a6ff8dc37e484b88f57289ab1ec138c2b6f311c5802b2f80e72702",
+   "docs/media-studio/render/composite/rev6.py": "4053a2b39b09273503ee80082f6948478220ed7d0432cb0bec81e968ab6e9afb",
+   "docs/media-studio/render/composite/rev7.py": "ed72c61d706fedb14954f3008e2ddfb4bc80987d682220e96b756643f01d1bb1",
+   "docs/media-studio/render/composite/rules.py": "8d8c21ca320b2eaab945964305535bc64400531baf599158f84c2e0eb18738c5",
+   "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+  }
+ },
+ "code_files_read_by_the_build": {
+  "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+  "docs/media-studio/render/composite/credits.py": "bf6fb5209d21cc8bd3d7d5b25b3765085d13d9d864d763dd6accd1a2e1216cb1",
+  "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+  "docs/media-studio/render/composite/limbshots.py": "e451cd84b9a0480dc35246c7ffe530cd9a5484aebcb57c6c8cb138322bd0138d",
+  "docs/media-studio/render/composite/moving.py": "e47202739f21f4c4fb27f056c8cd3bb337ac80539f4d831a72402ee5912f6513",
+  "docs/media-studio/render/composite/photo.py": "6fcda2ee021caaca2a7bbb1a969c918b79cdf35eaa878f6faa455ad8feb6c07e",
+  "docs/media-studio/render/composite/pkgb.py": "b779463c5e5383d8e567188ab0a94658dd29147f9c8a75d8ed2b8a3657400d21",
+  "docs/media-studio/render/composite/rev7.py": "ed72c61d706fedb14954f3008e2ddfb4bc80987d682220e96b756643f01d1bb1",
+  "docs/media-studio/render/composite/rules.py": "8d8c21ca320b2eaab945964305535bc64400531baf599158f84c2e0eb18738c5",
+  "docs/media-studio/render/earth_spec.py": "a87fa668ecbddb8fddce7db8347991859056c3cd373922853aded185c1385b98",
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/limbparts.py": "2c3dd0864c44309edaae860177b3709072ef5936ffca67568209b09a9b6c56bd",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ },
+ "frame_records": {
+  "count": 226,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "rows": {
+   "rows": 5,
+   "baselines_plain": 5,
+   "words": 30,
+   "exception_b_statements": [],
+   "uses_exception_b": false
+  },
+  "densest_frame": {
+   "frame": 134,
+   "items": 5,
+   "words": 35,
+   "words_include_tag": true,
+   "baselines_plain": 5,
+   "exception_b": [],
+   "needs_real_time_viewing": false
+  },
+  "file_sha256": "5759ffb4bbd8ccde941c6b0548af38a460e983f91971b41bac60b1d54a6d14a4"
+ },
+ "revision": "shot-07-r2",
+ "revision_of": {
+  "revision": "shot-07-r1",
+  "spec": "docs/media-studio/render/composite/shots/shot-07.json",
+  "sent_back_by": "docs/media-studio/render/evidence/clip-review-shot07-r1-20261222.md",
+  "findings_answered": [
+   "C07-01",
+   "C07-02",
+   "C07-03",
+   "C07-04",
+   "C07-07"
+  ],
+  "note": "revision 1's spec, clip and records are unchanged; this is a new revision, maker's state, not accepted"
+ },
+ "contract_read": {
+  "path": "production/audiovisual/earth-stops/prove/contract-v5.json",
+  "sha256": "12b132833698353c2e6e5d0914d6a4b19c93a14ab56f36b798bca16076b2811b"
+ },
+ "whole_table": [
+  {
+   "element": "ground: stopped",
+   "id": "gnd",
+   "kind": "text",
+   "cue": "stopped",
+   "anchor": "stopped",
+   "word_s": 0.74,
+   "word_frame": 17.8,
+   "entry_s": 0.74,
+   "entry_frame": 17.8,
+   "delay_after_cue_s": 0.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 16,
+   "last_shown_frame": 74,
+   "first_whole_frame": 23,
+   "last_whole_frame": 71,
+   "frames_whole": 49,
+   "seconds_whole": 2.042,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "air: drifting east, illustrative",
+   "id": "air",
+   "kind": "text",
+   "cue": "they",
+   "anchor": "they",
+   "word_s": 1.5,
+   "word_frame": 36.0,
+   "entry_s": 1.5,
+   "entry_frame": 36.0,
+   "delay_after_cue_s": 0.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 34,
+   "last_shown_frame": 119,
+   "first_whole_frame": 41,
+   "last_whole_frame": 115,
+   "frames_whole": 75,
+   "seconds_whole": 3.125,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "east arrow on the equator",
+   "id": "east",
+   "kind": "shape",
+   "cue": "east",
+   "anchor": "east",
+   "word_s": 2.58,
+   "word_frame": 61.9,
+   "entry_s": 2.58,
+   "entry_frame": 61.9,
+   "delay_after_cue_s": 0.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 63,
+   "last_shown_frame": 205,
+   "first_whole_frame": 78,
+   "last_whole_frame": 200,
+   "frames_whole": 123,
+   "seconds_whole": 5.125,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "the ground's old speed",
+   "id": "old",
+   "kind": "text",
+   "cue": "grounds",
+   "anchor": "ground's",
+   "word_s": 3.3,
+   "word_frame": 79.2,
+   "entry_s": 3.3,
+   "entry_frame": 79.2,
+   "delay_after_cue_s": 0.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 77,
+   "last_shown_frame": 225,
+   "first_whole_frame": 85,
+   "last_whole_frame": 225,
+   "frames_whole": 141,
+   "seconds_whole": 5.875,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "1,674 km/h",
+   "id": "fig",
+   "kind": "text",
+   "cue": "kmh",
+   "anchor": "1,674",
+   "word_s": 5.14,
+   "word_frame": 123.4,
+   "entry_s": 5.14,
+   "entry_frame": 123.4,
+   "delay_after_cue_s": 0.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 122,
+   "last_shown_frame": 225,
+   "first_whole_frame": 129,
+   "last_whole_frame": 225,
+   "frames_whole": 97,
+   "seconds_whole": 4.042,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "time-lapse: about 1,400 times real speed",
+   "id": "lapse",
+   "kind": "text",
+   "cue": "kmh",
+   "anchor": "1,674",
+   "word_s": 5.14,
+   "word_frame": 123.4,
+   "entry_s": 5.64,
+   "entry_frame": 135.4,
+   "delay_after_cue_s": 0.5,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 134,
+   "last_shown_frame": 225,
+   "first_whole_frame": 141,
+   "last_whole_frame": 225,
+   "frames_whole": 85,
+   "seconds_whole": 3.542,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "equator line",
+   "id": "equator",
+   "kind": "shape",
+   "cue": "equator",
+   "anchor": "equator",
+   "word_s": 8.7,
+   "word_frame": 208.8,
+   "entry_s": 8.7,
+   "entry_frame": 208.8,
+   "delay_after_cue_s": 0.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 210,
+   "last_shown_frame": 225,
+   "first_whole_frame": 216,
+   "last_whole_frame": 225,
+   "frames_whole": 10,
+   "seconds_whole": 0.417,
+   "whole_to_the_cut": true
+  }
+ ],
+ "first_shown_frames": [
+  [
+   16,
+   [
+    "gnd"
+   ]
+  ],
+  [
+   34,
+   [
+    "air"
+   ]
+  ],
+  [
+   63,
+   [
+    "east"
+   ]
+  ],
+  [
+   77,
+   [
+    "old"
+   ]
+  ],
+  [
+   122,
+   [
+    "fig"
+   ]
+  ],
+  [
+   134,
+   [
+    "lapse"
+   ]
+  ],
+  [
+   210,
+   [
+    "equator"
+   ]
+  ]
+ ],
+ "panel_steps": {
+  "gnd": {
+   "largest_edge_move_px": 0.0,
+   "frame": 15
+  },
+  "air": {
+   "largest_edge_move_px": 0.0,
+   "frame": 34
+  },
+  "oldspeed": {
+   "largest_edge_move_px": 14.26,
+   "frame": 123
+  },
+  "lapse": {
+   "largest_edge_move_px": 0.0,
+   "frame": 133
+  }
+ }
+}

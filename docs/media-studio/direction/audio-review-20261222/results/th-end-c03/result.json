@@ -1,0 +1,95 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "766d9081a5bc6194bf82fca09dcd1ad202701d90f2bfab5995b0a3dc1fd177c6"
+ },
+ "attempts": [
+  {
+   "key": "gr.th-end-c03#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "e1eb5b8a5863b5f86c2515e4319a6909c9edf95a141fdd219ad949f05dfc4442"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.th-end-c03#1",
+ "identity": "6f9dab7bf282f51f3134980be6e7a788907d5401315405094de8e681bfe16447",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "cut",
+    "note": "All musical tones ring out and decay naturally without any abrupt cut or truncation."
+   },
+   {
+    "answer": "yes",
+    "id": "events",
+    "note": "2.5s: piano chord/note attack, sustains and decays naturally into background ambience by around 5.5s."
+   },
+   {
+    "answer": "yes",
+    "id": "word",
+    "note": "The last Bengali word heard is করিতেছিলেন, spoken completely from 0.8s to 2.3s without repetition."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/th-end-c03/packet.json",
+  "sha256": "0b23ceca7063616adb9c757ac712e4a3f75bbc313ef2f2ae526e3c881b9426a5"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "766d9081a5bc6194bf82fca09dcd1ad202701d90f2bfab5995b0a3dc1fd177c6",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "20b6781a204cc737a490127854823b8a37493bcf17869eafa5653617e3746eec",
+ "result_sha256": "9777d6afbbbf7de43c0f104860083b724d6b57d13a641bce8add63f49413e931",
+ "review_id": "th-end-c03",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "b03cf98e93a2abd7913be416a4ac752bc0d6e235800893e76912013f29dfbd75",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 175,
+   "text": 787
+  },
+  "output_tokens": 1199
+ },
+ "usage_usd": "0.005218",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:38:44Z"
+}

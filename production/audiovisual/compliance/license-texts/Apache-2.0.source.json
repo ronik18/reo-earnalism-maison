@@ -1,0 +1,33 @@
+{
+  "schema": "eav.authoritative-license-terms-snapshot/1",
+  "at": "2026-12-18T12:54:49.344410+00:00",
+  "source_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "status": "SOURCE_SNAPSHOT_READ_NOT_ASSET_CLEARANCE",
+  "redirects": false,
+  "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "bytes": 11358,
+  "headers": {
+    "Content-Type": "text/plain",
+    "Content-Length": "11358",
+    "ETag": "\"2c5e-64706305a0bd1\"",
+    "Last-Modified": "Sun, 28 Dec 2025 17:09:26 GMT",
+    "Date": "Fri, 18 Dec 2026 12:54:49 GMT"
+  },
+  "read_scope": "CompleteSections1\u20139andAppendix;ASFofficialnormativetextVersion2.0January2004",
+  "purpose": "Reusable full normative terms snapshot for the existing release-compliance evidence chain",
+  "terms_summary": [
+    "Permissionssubjecttolicensorauthorityandlicenseconditions",
+    "Redistributionrequireslicense,changedfilenotices,retainednoticesandapplicableNOTICEcontent",
+    "Trademarkpermissionslimited;noninfringementandtitlewarrantiesdisclaimed"
+  ],
+  "limits": [
+    "Notproofthatallweights/trainingdata/providerinputsareproperlylicensed",
+    "NotexclusivecopyrightownershiporAIoutput/voice/musicpublicationclearance",
+    "Bindingtoexact82cd0d7bproviderdeclaration/generationandindependentcommercialreviewstillrequired"
+  ],
+  "provider_calls": 0,
+  "financial_commitments": 0,
+  "snapshot_path": "production/audiovisual/compliance/license-texts/Apache-2.0.txt",
+  "http_status": 200,
+  "applicability": "Normative Apache-2.0 terms only. Provider/model assignment, generation date, third-party rights and independent commercial review remain separate evidence obligations."
+}

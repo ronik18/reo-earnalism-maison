@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5240,
+ "body_sha256": "a935b63c56f69083ed16048169ab30b6d67f3181a7239b74baf9a2fecb259c54",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-vc-s5#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"k1\",\n      \"answer\": \"yes\",\n      \"note\": \"No moving view freezes for four seconds or more during the narration.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"The video has clean transitions without any sudden black frames interrupting a scene.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"The video shows no digital corruption or macroblocking artifacts.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen text, durations, and labels match the narration.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 196,
+  "promptTokenCount": 4953,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 858
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4095
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 791,
+  "totalTokenCount": 5940
+ }
+}

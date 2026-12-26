@@ -1,0 +1,28 @@
+{
+ "body_bytes": 18181,
+ "body_sha256": "6ebaaf846f6c82a699b8205370db678020cd179ef901960cfe88c9291db48074",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a11#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w2\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:02\",\n      \"observation\": \"\\\"satellite\\\" is mispronounced with an extra syllable at the end as \\\"satellity\\\" (/sætəlaɪti/).\"\n    },\n    {\n      \"check_id\": \"w2\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:10\",\n      \"observation\": \"\\\"Kepler's\\\" is mispronounced with a long 'e' as \\\"Keepler's\\\" (/ˈkiːplərz/) instead of /ˈkɛplərz/.\"\n    },\n    {\n      \"check_id\": \"w2\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:16\",\n      \"observation\": \"\\\"satellite\\\" is again mispronounced as \\\"satellity\\\" (/sætəlaɪti/).\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"All words from the script are spoken in the correct order with none added or omitted, though there are pronunciation errors evaluated under w2.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"no\",\n      \"note\": \"\\\"satellite\\\" is mispronounced twice as \\\"satellity\\\", and \\\"Kepler's\\\" is mispronounced as \\\"Keepler's\\\".\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice sounds natural and free of synthetic glitches or robotic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at phrase and sentence boundaries without unnatural gaps.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is appropriately engaged, clear, and suited to the text.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without audible noise, distortion, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins before the first word and ends cleanly after the final word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 615,
+  "promptTokenCount": 1892,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1284
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3597,
+  "totalTokenCount": 6104
+ }
+}

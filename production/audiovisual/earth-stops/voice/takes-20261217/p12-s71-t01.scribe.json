@@ -1,0 +1,84 @@
+{
+ "text": "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds.",
+ "words": [
+  {
+   "text": "In",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "2015",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 0.56,
+   "end": 1.6
+  },
+  {
+   "text": "average",
+   "type": "word",
+   "start": 1.68,
+   "end": 2.0
+  },
+  {
+   "text": "day",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "text": "about",
+   "type": "word",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "1.3",
+   "type": "word",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "milliseconds",
+   "type": "word",
+   "start": 3.28,
+   "end": 4.64
+  },
+  {
+   "text": "longer",
+   "type": "word",
+   "start": 4.8,
+   "end": 5.36
+  },
+  {
+   "text": "than",
+   "type": "word",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "text": "86,400",
+   "type": "word",
+   "start": 5.76,
+   "end": 7.44
+  },
+  {
+   "text": "seconds.",
+   "type": "word",
+   "start": 7.6,
+   "end": 8.4
+  }
+ ],
+ "note": "word times from the generation's own alignment, as the run status returned them; the word stream equals the sentence"
+}

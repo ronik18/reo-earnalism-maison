@@ -1,0 +1,222 @@
+{
+  "schema": "WS-E private shot transfer inventory",
+  "bundle": "earth-v7-selected-060708",
+  "request": 7954398917,
+  "followup": 7956959547,
+  "authority": "AO 4959abb04379f5d40a0db5c421c9a8630beb0bca",
+  "contract_v5": {
+    "file_sha256": "12b132833698353c2e6e5d0914d6a4b19c93a14ab56f36b798bca16076b2811b",
+    "frozen_sha256": "0d9c78b99b0dbeaa8a8abaff7bdaa463ea2872bbd725542687d124c79dfc4dac",
+    "scene": "es03"
+  },
+  "status": "HOLD FOR INDEPENDENT REVIEW",
+  "review": "Root pulls and verifies each hash, size, decoded stream and v7 clock. Use a fresh qualified non-maker. Watch 05-09 with synchronized sound and v7 captions. Check resolution, depth, geography, lighting, eastward movement, disclosures and reading time. Retain FV-1, independent listening, rights, human and publication gates. No override. Root alone assembles.",
+  "selected_sequence_if_accepted": [
+    "shot-06-finished.mp4",
+    "shot-07-Eplus.mov",
+    "shot-08.mov"
+  ],
+  "foundation_alternate": "shot-07-E.mov",
+  "timeline": {
+    "fps": "24/1",
+    "frames": 718,
+    "start_inclusive": 900,
+    "end_exclusive": 1618,
+    "shot07": [
+      1158,
+      1384
+    ],
+    "timing_sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+    "narration_sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+    "captions_srt_sha256": "6cc6e8fe4555773feb96cefe1d1f9c1a78e7351cf18276286c6dcf5c7a22c29a",
+    "audio": "Picture-only files. Use the authorized v7 mix and one v7 caption layer in cloud. Do not use audio from an earlier comparison."
+  },
+  "files": [
+    {
+      "file": "shot-06-finished.mp4",
+      "sha256": "fffd1c9ea7d1e42dbf806ba2d828f4d09228e303e8fb8625aa7b4bda4498b51a",
+      "bytes": 97301990,
+      "frames": 258,
+      "stream": {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "duration_ts": 132096,
+        "nb_frames": "258",
+        "nb_read_packets": "258"
+      },
+      "clock_24_verified": true,
+      "prior_evidence": {
+        "accepted_by": "Independent re-review of diagram fix pass 6, section 06",
+        "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
+        "evidence_blob": "aeb535d99141b0c1820e5b1208ba321fc554a4ff",
+        "hold": "Recheck exact receiver file, authority and clip disposition. Source document supplies a shortened hash."
+      },
+      "shot": 6,
+      "start_inclusive": 900,
+      "end_exclusive": 1158,
+      "duration_exact_s": "43/4",
+      "role": "selected unchanged"
+    },
+    {
+      "file": "shot-07-Eplus.mov",
+      "sha256": "cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5",
+      "bytes": 309829298,
+      "frames": 226,
+      "stream": {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "profile": "High 4:4:4 Predictive",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv444p10le",
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "duration_ts": 115712,
+        "nb_frames": "226",
+        "nb_read_packets": "226"
+      },
+      "clock_24_verified": true,
+      "shot": 7,
+      "start_inclusive": 1158,
+      "end_exclusive": 1384,
+      "duration_exact_s": "113/12",
+      "role": "preferred candidate for review"
+    },
+    {
+      "file": "shot-08.mov",
+      "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca",
+      "bytes": 271112197,
+      "frames": 234,
+      "stream": {
+        "codec_type": "video",
+        "codec_name": "prores",
+        "profile": "HQ",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv422p10le",
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "duration_ts": 119808,
+        "nb_frames": "234",
+        "nb_read_packets": "234"
+      },
+      "clock_24_verified": true,
+      "prior_evidence": {
+        "accepted_by": "Reviewer B, package C group B round 5, shot 08",
+        "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-r5-20261219.md",
+        "evidence_blob": "4d245963b7d40b4f50f94b066a6eaca2f26f0a88",
+        "hold": "Recheck exact receiver file and the scope of the prior and delta dispositions."
+      },
+      "shot": 8,
+      "start_inclusive": 1384,
+      "end_exclusive": 1618,
+      "duration_exact_s": "39/4",
+      "role": "selected unchanged"
+    },
+    {
+      "file": "shot-07-E.mov",
+      "sha256": "84da1346621e52eea4558f53deed8e2feac2f6b895e0e5c118787b491daa117c",
+      "bytes": 313604877,
+      "frames": 226,
+      "stream": {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "profile": "High 4:4:4 Predictive",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv444p10le",
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "duration_ts": 115712,
+        "nb_frames": "226",
+        "nb_read_packets": "226"
+      },
+      "clock_24_verified": true,
+      "shot": 7,
+      "start_inclusive": 1158,
+      "end_exclusive": 1384,
+      "duration_exact_s": "113/12",
+      "role": "creative foundation for comparison"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "shot-07.frames.jsonl",
+      "sha256": "7d41a98fc026c3a7d999bacd548f08d311caa523b8bac43af4790b14a42e5576",
+      "bytes": 107918
+    },
+    {
+      "file": "shot-07.build.json",
+      "sha256": "7f932a9066ae1e9ba0776e0fe4b79b1400902ee7b3476253d95ac285e724f33d",
+      "bytes": 7731
+    },
+    {
+      "file": "shot-07.provenance.json",
+      "sha256": "485fa657240b8c71c98519505e3bd440e84585488c0a60322d855b0fda6617aa",
+      "bytes": 10665
+    },
+    {
+      "file": "shot-07.cues.json",
+      "sha256": "fd53acf7405be9e734f1e7dee90b4ff8d524bcbaec5726ae4749e943c3ad5dfb",
+      "bytes": 8809
+    },
+    {
+      "file": "shot-06.manifest.json",
+      "sha256": "27e88352c3dc741b66278da462136dad03d3148eb059ae88daa450e01dc37e22",
+      "bytes": 1335
+    },
+    {
+      "file": "shot-07-Eplus.manifest.json",
+      "sha256": "2a0ae00ab6f348cccb61c485a914fb02611d1b62dd259057f574867d59261b5b",
+      "bytes": 997
+    },
+    {
+      "file": "shot-08.manifest.json",
+      "sha256": "ecbd5132f4fdcdc7193cd6c5735c7ef653f0d8604d8abb646c4e76ac0346b3fd",
+      "bytes": 1315
+    },
+    {
+      "file": "shot-07-E.manifest.json",
+      "sha256": "0079f0ccdbc4d4ab9d4f2f67e7043a349eaab594bbfc1368a080b12b4e4e7ac0",
+      "bytes": 997
+    }
+  ],
+  "excluded": [
+    "250-frame comparisons",
+    "718-frame review carrier",
+    "prior 226-frame proxy extraction",
+    "cloud r1 and alternate r2"
+  ],
+  "independently_accepted": false,
+  "release_authorized": false
+}

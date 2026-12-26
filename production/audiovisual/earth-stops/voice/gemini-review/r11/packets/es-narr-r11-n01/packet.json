@@ -1,0 +1,30 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-narr-r11-n01",
+ "kind": "media",
+ "title": "One narration take of an English science documentary: how two surnames are spoken",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "n1",
+   "ask": "The text names two researchers by surname, 'Deguen' and 'Lasbleis'. Does the narrator say each surname fluently, as one clear word, with no hesitation, stumble, restart or spelled-out letters? In a finding for this check, write how each surname sounds as spoken (a plain respelling and IPA) and the time it is said."
+  },
+  {
+   "id": "n2",
+   "ask": "Are the two surnames spoken at the same pace and loudness as the words around them, with no audible splice, change of voice or glitch on or next to them?"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "R",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a tall wooden sailing ship with square sails."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The ship moves slowly into the harbour under its sails while the camera stays still."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Age_of_Sail",
+      "statement": "The ship has no funnel, smoke stack or engine, and moves by sail alone as in the age of sail."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The quays and boats are timber and stone, with no cranes, cars or modern buildings."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "The ship keeps a stable shape and rigging without morphing."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-R-C1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "Forgotten Worlds",
+  "prompt": "A northern European harbour in the early 1700s on a misty morning. A tall wooden three-masted sailing ship with square sails and a painted hull glides slowly into the harbour past moored rowing boats and timber quays, with wooden barrels stacked ashore. Static camera low on the quay, soft diffused light.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original and shows no person, real or identifiable, and names no real harbour or building; the period claim rests on the Age of Sail article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Tests period-correct ships and water motion in a wide shot of a harbour."
+}

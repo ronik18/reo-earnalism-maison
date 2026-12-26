@@ -33,7 +33,7 @@ from . import shotplan as _shotplan
 from .mix import measure
 
 SCHEMA = "eav.film_quality/1"
-# The go-live gate (owner, 28 Nov 2026): a film scores at least this before the owner reviews it.
+# The go-live gate (owner, 28 Nov 2026): a film scores at least this before it goes to review.
 FILM_QUALITY_MIN = 80.0
 # Category weights (sum 100): picture defects are the most visible, consistency is advisory.
 WEIGHTS = {"sync": 20, "mix": 20, "picture": 25, "pacing": 15, "consistency": 10, "delivery": 10}

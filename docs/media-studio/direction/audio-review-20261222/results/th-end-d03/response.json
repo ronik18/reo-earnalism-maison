@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7879,
+ "body_sha256": "72debeae3f716d759a175985c9f4998d699b84969c3d1f57b17c76490dc1b56d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.th-end-d03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"hear\",\n      \"answer\": \"yes\",\n      \"note\": \"แต่การกระทำมันคนละเรื่อง\"\n    },\n    {\n      \"id\": \"last\",\n      \"answer\": \"yes\",\n      \"note\": \"เรื่อง (1 syllable: เรื่อง / rueang), fully pronounced with its final velar nasal consonant, ending at approximately 3.1 seconds.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 121,
+  "promptTokenCount": 755,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 580
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 175
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1365,
+  "totalTokenCount": 2241
+ }
+}

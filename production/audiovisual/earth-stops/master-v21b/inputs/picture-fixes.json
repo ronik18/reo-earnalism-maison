@@ -1,0 +1,47 @@
+{
+ "schema": "earth-stops.master-v21b.picture-fixes/1",
+ "status": "maker's builds only (lane b); no row is accepted until an independent review says so",
+ "rows": [],
+ "pending": [
+  {
+   "shot": 23,
+   "folder": "diagram-master-v21b",
+   "file": "shot-23.mov",
+   "sha256": "f4bc4e5e1ffe0157aed8f29fcc36719dd9cce74ed14d0585b2ebf7779e84940b",
+   "bytes": 545094,
+   "frames": 75
+  },
+  {
+   "shot": 30,
+   "folder": "diagram-master-v21b",
+   "file": "shot-30-finished.mp4",
+   "sha256": "fba08aa4b25a73a1a2d6613a37a311d34bb528909f1919d84ceab13b1343bd96",
+   "bytes": 2757128,
+   "frames": 381
+  },
+  {
+   "shot": 34,
+   "folder": "diagram-master-v21b",
+   "file": "shot-34.mov",
+   "sha256": "186447d8a3fb21dfa3f5a75ad9581c7bbe08e66980e2fdf863a54ebaa31acb5b",
+   "bytes": 303688827,
+   "frames": 156
+  },
+  {
+   "shot": 35,
+   "folder": "diagram-master-v21b",
+   "file": "shot-35-finished.mp4",
+   "sha256": "480b1a58638dbdbeb76ef87536b2ead676840d40becf45f92fbf79d728f9a194",
+   "bytes": 1985085,
+   "frames": 208
+  },
+  {
+   "shot": 41,
+   "folder": "diagram-master-v21b",
+   "file": "shot-41-finished.mp4",
+   "sha256": "772b4c8060e9e8f970b2cb396c4a99d3a0205b9e0d5c4c699b13258c63768466",
+   "bytes": 1525902,
+   "frames": 295
+  }
+ ]
+}

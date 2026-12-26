@@ -1,0 +1,27 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-25T06:21:06Z",
+ "what": "Version 5: redrawn globe clips on NASA-only maps and the fixes from the version 4 review; shots 49 and 50 kept at their accepted version 4 clips.",
+ "master": {
+  "file": "master-v20/media/private-master-v20.mp4",
+  "sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
+  "bytes": 329855312,
+  "frames": 13323,
+  "duration_s": 555.125
+ },
+ "check_report": {
+  "file": "master-v20/records/check-master-v20.json",
+  "sha256": "25b6eaa534b182a6ea758e10d22e729afe197a7bc04214706d3fe9cd38795f90"
+ },
+ "inputs": {
+  "master-v20/edl/edl-v20-master.json": "4dd833092512ee6a1abc658f956365db141eab19a5910f791edb9415d5bc48bf",
+  "master-v20/inputs/build-inputs.json": "be82c0636fbc2668285b22648a583fd8ed96076d7ea6b04ee22e1470c3d10c1d",
+  "master-v20/inputs/picture-fixes.json": "da25881327ce869f29e9baa52e99da7a7e57d899719e8f2127d1839937b480cd",
+  "master-v20/inputs/fix-clips.json": "e2f9be221cceb4d20f15cdef1e8edaad9048815a4a3eda04be0e3f6c786165b8",
+  "master-v20/inputs/lane-dispositions.json": "e9c60a6195cbfcf94c7d19979249c69bdf5ea384df174e8aae6a5480a3317d9a",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+ },
+ "not_done": [
+  "independent whole-film review (running)"
+ ]
+}

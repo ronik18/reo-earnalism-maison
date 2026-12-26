@@ -1,0 +1,155 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "a948cfea69c3532e0de5240813a0e35c59897465e235b24a5f7f21269304ca2f"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r18-c01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "e9b715ca7859447d187682b3045b3e5fc26df77b3d2503501fbfc1e51ead8034"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 4,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r18-c01#1",
+ "identity": "9d4823fab868e3467fd0ad625a48cc6db4b59da2a1e5fc499f6b74ae829e2fef",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "The narrator departs substantially from the script, altering words, numbers, and an entire clause."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words spoken by the narrator are articulated clearly and correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The recording sounds like natural human speech free of synthetic artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The narration pace is measured and comfortable."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are naturally placed at phrase boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Audio is clean without audible noise, distortion, or clipping."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording begins before the first word and ends cleanly after the final word."
+   },
+   {
+    "answer": "no",
+    "id": "n1",
+    "note": "The narrator reads '2 milliseconds' instead of '1.3 milliseconds'."
+   },
+   {
+    "answer": "yes",
+    "id": "j1",
+    "note": "The take is continuous with consistent tone, room acoustics, and delivery."
+   },
+   {
+    "answer": "yes",
+    "id": "r1",
+    "note": "The background noise floor is quiet and free of artifacts during pauses."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:04-00:06",
+    "observation": "Narrator says 'By 2015' instead of 'In 2015'.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w1",
+    "locator": "00:07-00:08",
+    "observation": "Narrator says '2 milliseconds' instead of '1.3 milliseconds'.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w1",
+    "locator": "00:11-00:18",
+    "observation": "Narrator says 'and scientists estimate it has not been exactly 86,400 seconds since around 1820' instead of ', but in several years since then it has averaged slightly shorter than that.'",
+    "severity": "high"
+   },
+   {
+    "check_id": "n1",
+    "locator": "00:07-00:08",
+    "observation": "Spoken number is '2' instead of '1.3'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r18-c01/packet.json",
+  "sha256": "d47e1e64e5c436ec662d09bf003982328e3b057bf7bf398effa6a4b9b0675d36"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "a948cfea69c3532e0de5240813a0e35c59897465e235b24a5f7f21269304ca2f",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "a0c3dfa5c63b4e11ff93e71cca5c3212760eb334faa0fdcadfcb3e95470693d0",
+ "result_sha256": "0f8f50830c8f2cf303112b17349806393a18832c0002ba01d82e4a8ffb0413f0",
+ "review_id": "es-narr-r18-c01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "20ebc72e308e33c7ba6074f4126fdbf21e6a158e0209cf6ffd9ab0b48538f358",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 772,
+   "text": 1562
+  },
+  "output_tokens": 1710
+ },
+ "usage_usd": "0.008163",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T09:59:41Z"
+}

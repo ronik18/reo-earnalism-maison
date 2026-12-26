@@ -1,0 +1,111 @@
+{
+ "schema": "earth-stops.source-read/1",
+ "asset": "derived-cloud-estimate-8192",
+ "read_by": "evidence agent (model, made no picture); not a lawyer, not legal advice, not a rights review",
+ "read_at": "2026-12-25T02:31:25Z",
+ "question": "R-E2: can the terms of the Commons input be verified from NASA's own publication?",
+ "used_by_shots": "shot 07 only (composite source sha256 cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5, relabelled in master v19)",
+ "made_from": [
+  {
+   "file": "Land_ocean_ice_cloud_hires.jpg (Wikimedia Commons, page oldid 1273566804; described there as compressed to JPEG)",
+   "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+   "sha1": "2c9fc0c990c5951f2897c10789ad77822f2364eb",
+   "size": [
+    8192,
+    4096
+   ]
+  },
+  {
+   "file": "NASA land_ocean_ice_2048.tif",
+   "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88"
+  },
+  {
+   "file": "NASA cloud_combined_2048.tif",
+   "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c"
+  }
+ ],
+ "nasa_pages": [
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+   "http": 200,
+   "bytes": 333602,
+   "sha256": "599c1e8fcc46ba87c9f7727d6e5d6ec1c17d21591d00baadca954cb0a2ec228e",
+   "quoted": "These images are freely available to educators, scientists, museums, and the public. Preview images and links to full resolution versions—up to 21,600 pixels across—are located below.",
+   "credit": "NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (as the page names them)",
+   "note": "the page says the larger composite files are on Visible Earth, which this host's proxy refuses"
+  },
+  {
+   "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "http": 200,
+   "bytes": 321072,
+   "sha256": "78c6f367962dbbdb2271a4f1ed234c4073ac0423f807516a1bacde7da8ebf31f",
+   "page_last_updated": "2026-10-27",
+   "quoted": [
+    "generally are not subject to copyright in the United States",
+    "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission. NASA should be acknowledged as the source of the material."
+   ]
+  }
+ ],
+ "nasa_host_file": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_cloud_2048.tif",
+  "bytes": 3987426,
+  "sha256": "147d36c3392888b8de391222c961511e2109e68f082835668c00157d85a822dc",
+  "last_modified": "2023-12-14"
+ },
+ "comparison": {
+  "script": "rights/pages/compare-blue-marble-20261225.py COMMONS.jpg NASA_COMPOSITE.tif NASA_CLEAR.tif",
+  "result": {
+   "commons": {
+    "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+    "size": [
+     8192,
+     4096
+    ]
+   },
+   "nasa_composite": {
+    "sha256": "147d36c3392888b8de391222c961511e2109e68f082835668c00157d85a822dc",
+    "size": [
+     2048,
+     1024
+    ],
+    "mode": "RGB"
+   },
+   "nasa_clear": {
+    "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88"
+   },
+   "commons_reduced_box_vs_nasa_composite": {
+    "mean_abs": 2.221,
+    "p50": 1.0,
+    "p99": 13.0,
+    "corr": 0.999049
+   },
+   "control_commons_reduced_box_vs_nasa_clear": {
+    "mean_abs": 73.348,
+    "p50": 46.0,
+    "p99": 235.0,
+    "corr": 0.6647
+   },
+   "worst_tile_mean_abs": 6.658,
+   "tiles": 512,
+   "tiles_over_6": 1,
+   "commons_reduced_lanczos_vs_nasa_composite": {
+    "mean_abs": 1.324,
+    "p50": 1.0,
+    "p99": 7.0,
+    "corr": 0.999752
+   },
+   "commons_reduced_bicubic_vs_nasa_composite": {
+    "mean_abs": 1.017,
+    "p50": 1.0,
+    "p99": 5.0,
+    "corr": 0.999899
+   }
+  }
+ },
+ "conclusion": "Corroborated: the Commons file is the same picture as NASA's published composite. Not shown: byte or pixel identity with any NASA-host file, a NASA-host 8192 file, or terms outside the United States. R-E2 stays open; commercial_use stays unverified. The owner's NASA-named-sources rule (17 December 2026) is also not met by a Commons input.",
+ "ways_to_close": [
+  "render shot 07 with the cleared nasa-cloud-2048 layer only, no Commons input (no cost; new shot 07 plates, composite, master and a fresh independent clip review)",
+  "re-derive from the NASA 8192 file if visibleearth.nasa.gov is allowed for this host (same re-render and review)",
+  "a new independent rights reviewer accepts the content identity above in writing"
+ ]
+}

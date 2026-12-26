@@ -1,0 +1,12 @@
+{
+ "shot": 33,
+ "change": "night lights of the small globe from NASA's own 2012 file (reduced here), not the Commons copy",
+ "night": {
+  "file": "production/audiovisual/earth-stops/media/nasa-night-lights-2012/night_3840-v15.png",
+  "sha256": "542e00fb74f527fb74a8a1da33cd059b81f35536fa10b638495535793e1b754c"
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/globes_v15.py",
+  "sha256": "2ecb7ac1293f72d8125c324a410d071bc064adcb326fba8cc7480b7e8f6d8b87"
+ }
+}

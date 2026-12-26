@@ -41,6 +41,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from . import indreview
+
 APPROVAL_FILE = "narration-only-approval.json"
 APPROVAL_SCHEMA = "earnalism.narration-only-approval.v1"
 APPROVAL_SCHEMA_V2 = "earnalism.narration-only-approval.v2"
@@ -80,9 +82,10 @@ def _check_approval(cli, rec, current: dict, v2: dict = None) -> tuple:
     schema = APPROVAL_SCHEMA_V2 if v2 is not None else APPROVAL_SCHEMA
     expected = "; ".join(f"{j}: takes_set_sha256 {c['takes_set_sha256']}, score {c['score']:.1f}"
                          for j, c in current.items())
-    fix = (f"The owner approves the exact current takes first: {APPROVAL_REL} (schema {schema}, "
-           f"edition_slug {rec.data['title_slug']}, jobs {expected}), recorded in the owner's record; "
-           "never written for the owner")
+    fix = (f"The release approval of exactly these takes: {APPROVAL_REL} (schema {schema}, "
+           f"edition_slug {rec.data['title_slug']}, jobs {expected}) with the owner's release_decision (publishing is "
+           "the owner's, never written for the owner); the takes themselves are approved by an independent review "
+           f"({indreview.DIR}/*.json, narration_takes, and for v2 narration_review_mix) or the owner's record")
 
     def refuse(why):
         raise cli.Stop(f"{CMD}: {APPROVAL_REL} {why}", fix)
@@ -122,7 +125,10 @@ def _check_approval(cli, rec, current: dict, v2: dict = None) -> tuple:
     for jid, c in current.items():   # a withdrawn job is never approved, whatever the file says (owner, 30 Nov 2026)
         if cli._owner_approval(rec.root, jid, c["takes_set_sha256"])["withdrawn"]:
             refuse(f"names {jid}, which the owner's record withdraws (a `withdrawn: {jid}` line)")
-    for part in ("narration_approval", "release_decision"):
+    reviewed = _reviewed(cli, rec, current, doc, v2)
+    # releasing is publishing: release_decision stays the owner's own words; the listening approval is not asked of a
+    # person when an independent review accepts exactly these takes (and, for v2, exactly this review mix)
+    for part in (("release_decision",) if reviewed else ("narration_approval", "release_decision")):
         block = doc.get(part)
         rel = block.get("recorded_in") if isinstance(block, dict) else None
         if not isinstance(block, dict) or not block.get("quote"):
@@ -136,13 +142,23 @@ def _check_approval(cli, rec, current: dict, v2: dict = None) -> tuple:
                 refuse(f"{part}: {rel} ({owner}) has no line naming {jid} with takes "
                        f"{c['takes_set_sha256'][:12]}")
     if v2 is not None:
-        _check_v2(refuse, doc, v2)
+        _check_v2(refuse, doc, v2, reviewed)
     return doc, cli.sha256_file(path)
 
 
-def _check_v2(refuse, doc: dict, want: dict) -> None:
-    """The v2 additions: engine, voices, the score bed with every chapter's score hash, the frames' hashes, and the
-    owner's full listen of exactly this review mix."""
+def _reviewed(cli, rec, current: dict, doc: dict, v2: dict):
+    """The accepting independent reviews (eav.indreview) of every job's takes and, for v2 (which then carries
+    "review_mix_sha256" instead of an owner_listen), of that review mix; else None."""
+    language = cli._narration_language(rec.root)
+    found = [indreview.find(rec.root, "narration_takes", c["takes_set_sha256"], language)[0] for c in current.values()]
+    if v2 is not None and "owner_listen" not in doc:
+        found.append(indreview.find(rec.root, "narration_review_mix", doc.get("review_mix_sha256"), language)[0])
+    return found if found and all(found) else None
+
+
+def _check_v2(refuse, doc: dict, want: dict, reviewed=None) -> None:
+    """The v2 additions: engine, voices, the score bed with every chapter's score hash, the frames' hashes, and an
+    independent review (or the owner's full listen) of exactly this review mix."""
     if doc.get("engine") != want["engine"]:
         refuse(f"names engine {doc.get('engine')!r}, expected {want['engine']!r}")
     voices = doc.get("voices")
@@ -164,6 +180,11 @@ def _check_v2(refuse, doc: dict, want: dict) -> None:
     if doc.get("frames") != want["frames"]:
         refuse(f"approves frames {doc.get('frames')!r}, expected {want['frames']!r} (title, author, closing: the "
                "sha256 of the spoken frames in use)")
+    if reviewed and "owner_listen" not in doc:
+        if want["review_sha256"] is not None and doc["review_mix_sha256"] != want["review_sha256"]:
+            refuse(f"review_mix_sha256 {doc['review_mix_sha256']} is not this build's review mix "
+                   f"({want['review_sha256']}): other audio was reviewed than this bundle carries")
+        return
     ol = doc.get("owner_listen")
     if not isinstance(ol, dict) or ol.get("listened_in_full") is not True:
         refuse("has no owner_listen with listened_in_full true: no title is approved from a partial listen "
@@ -335,7 +356,8 @@ def _write_review(cli, rec, bundle: Path, out: Path, info: dict) -> str:
            "edition_slug": rec.data["title_slug"], "jobs": info["jobs"], "score_bed": info["score_bed"],
            "bed_throughout": info["score_bed"] is not None, "frames": info["frames"], "chapters": chapters,
            "flagged": flagged, "voicecheck_flags": vflags,
-           "listen": "the owner listens to the whole file; the v2 approval's owner_listen.file_sha256 is this hash"}
+           "listen": "an independent review accepts this file by this hash (subject narration_review_mix; the v2 "
+                     "approval names it as review_mix_sha256); no person is asked to listen"}
     cli._write_json(out / REVIEW_JSON, doc)
     return sha
 
@@ -572,19 +594,24 @@ def _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, f
         finally:
             shutil.rmtree(work, ignore_errors=True)
         print(f"Review mix {out / REVIEW_MIX} ({len(src['units'])} chapter(s), sha256 {shas[0]}) and {REVIEW_JSON}: "
-              "the owner listens to the whole file; the v2 approval's owner_listen.file_sha256 is that hash. "
+              "an independent review accepts it by that hash, and the v2 approval names it as review_mix_sha256. "
               "No bundle and no evidence draft were written.")
         return
 
-    heard = approval["owner_listen"]["file_sha256"]
+    ol = approval.get("owner_listen")
+    heard = ol["file_sha256"] if ol else approval["review_mix_sha256"]
+    listened = {"owner_listen": ol} if ol else {"independent_review": {
+        "review_mix_sha256": heard, **indreview.find(rec.root, "narration_review_mix", heard,
+                                                     cli._narration_language(rec.root))[0]}}
 
     def same_mix(b):   # the bundle's chapters must be, joined, the very file the owner heard in full
         got = _review_hash(cli, b)
         if got != heard:
-            raise cli.Stop(f"{CMD}: the bundle's audio (review mix sha256 {got}) is not the mix the owner heard in "
-                           f"full ({heard}): other takes, score, frames or mix than the review",
+            raise cli.Stop(f"{CMD}: the bundle's audio (review mix sha256 {got}) is not "
+                           + ("the mix the owner heard in full " if ol else "the reviewed mix ")
+                           + f"({heard}): other takes, score, frames or mix than the review",
                            f"Rebuild the review ({cli.PROG} bundle-audio --root {rec.root} --out <dir> --review ...) "
-                           "and have the owner listen to it in full again")
+                           + ("and have the owner listen to it in full again" if ol else "and have it reviewed again"))
         return False
     args.after_chapters = same_mix
     check_narration(cli, rec, jobs)
@@ -601,7 +628,7 @@ def _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, f
             "approval_file": APPROVAL_REL, "approval_sha256": approval_sha, "approval_schema": APPROVAL_SCHEMA_V2,
             "jobs": jobs, "films_required": False,
             "score_bed": None if bed is None else {**bed, "throughout": True},
-            "frames_sha256": want["frames"], "owner_listen": approval["owner_listen"],
+            "frames_sha256": want["frames"], **listened,
             "decision": approval["release_decision"]["quote"]}
         draft["narration"] = {
             "engine": "elevenlabs", "model": models[0] if len(models) == 1 else models,
@@ -623,7 +650,8 @@ def _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, f
         _clean(bundle, created)
         raise
     print(f"Narration-only release, before the film (owner approval {APPROVAL_REL} v2, sha256 "
-          f"{approval_sha[:12]}; the owner heard this mix in full, review {heard[:12]}): "
+          f"{approval_sha[:12]}; " + ("the owner heard this mix in full" if ol else "an independent review accepted this mix")
+          + f", review {heard[:12]}): "
           + (f"score bed {bed['route']} throughout" if bed else "no score bed")
           + f"; takes {', '.join(c['job_id'] + ' ' + c['takes_set_sha256'][:12] for c in jobs)} recorded in the "
           "evidence draft (narration_only_release, narration).")

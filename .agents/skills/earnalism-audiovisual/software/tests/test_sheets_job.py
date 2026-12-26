@@ -218,22 +218,30 @@ class SheetsBuildTests(unittest.TestCase):
         rp = runpod_run.plan(r["notebook"], r["inputs_zip"], build, rates)
         self.assertEqual((rp["gpus"][0], rp["disk_gb"]), ("A100-80GB", 150))
 
-    def test_rates_json_has_a_sheets_forecast(self):
+    def test_rates_json_has_a_measured_sheets_row(self):
+        """22 Dec 2026: the per-picture time is the slowest measured picture (83.4 s at 50 steps on an A100 80 GB), so
+        the row is no longer shown as a forecast; the load and export allowances are still the edit row's."""
         rates = json.loads((Path(__file__).resolve().parents[4] / "production" / "audiovisual" / "rates.json")
                            .read_text(encoding="utf-8"))
         row = rates["sheets"]
-        self.assertEqual(row["basis"], "unmeasured; edit rate as forecast (14 Dec 2026)")
-        for k in ("s_per_step", "units_per_hour", "decode_s", "export_s"):
+        self.assertTrue(row["source"].startswith("MEASURED"))
+        self.assertIsNone(colab_jobs.rate_basis(rates, "sheets"))
+        self.assertEqual(row["s_per_step"], 1.668)
+        for k in ("units_per_hour", "decode_s", "export_s"):
             self.assertEqual(row[k], rates["edit"][k])
         self.assertEqual(row["steps"], colab_jobs.SHEETS_STEPS)
         colab_jobs.derive_compute("sheets", {"items": [anchor()], "min_vram_gib": 70}, rates, 3)
 
 
     def test_forecast_basis_is_carried_and_shown(self):
-        """The sheets rate is unmeasured: job.json, the build manifest, the build result and the notebook print all
-        say forecast, so the figure is never shown as measured."""
+        """A sheets rate that is unmeasured: job.json, the build manifest, the build result and the notebook print all
+        say forecast, so the figure is never shown as measured. The production row was a forecast until 22 Dec 2026;
+        the row of 14 Dec stands in for it here."""
         rates = json.loads((Path(__file__).resolve().parents[4] / "production" / "audiovisual" / "rates.json")
                            .read_text(encoding="utf-8"))
+        rates["sheets"] = {**rates["edit"], "steps": colab_jobs.SHEETS_STEPS,
+                           "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied",
+                           "basis": "unmeasured; edit rate as forecast (14 Dec 2026)"}
         basis = colab_jobs.rate_basis(rates, "sheets")
         self.assertEqual(basis["basis"], "forecast")
         self.assertIn("unmeasured", basis["note"])

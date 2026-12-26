@@ -1,0 +1,119 @@
+{
+ "schema": "eav.script-clearance/1",
+ "script": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "supersedes": {
+  "path": "rights/script-clearance-v7.5-superseded.json",
+  "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
+ },
+ "note": "Script v7.7. 25 December 2026: factual verification, editorial approval of the wording, originality, ownership (owner section DG and the provider terms) and legal release for IN, US, GB, SG, PH and TH recorded PASS by an AI reviewer (not a lawyer, a person or the owner). The Esri article and some other popular pages were not compared (originality-comparison.json). The statute texts of the six countries were not opened. Earlier decisions are this file in git history. The title README is older than these records. The release gate still holds this decision: publication counts as worldwide unless a restriction is applied and verified, and the legal read covers six countries. Not legal advice; no worldwide clearance.",
+ "editorial_approval": {
+  "status": "PASS",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:33:16Z",
+  "evidence": [
+   {
+    "path": "rights/reviews-20261225b/editorial-approval.json",
+    "sha256": "6324f031145c21891ea4324c93692b4865604f22db5788adf68ee8e52de510c5"
+   }
+  ],
+  "open": [],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
+ },
+ "factual_verification": {
+  "status": "PASS",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:33:16Z",
+  "evidence": [
+   {
+    "path": "rights/reviews-20261225b/factual-verification.json",
+    "sha256": "8b5b7042927d30cb0be1bc33fa3b2c1057053f2bbbcb27c82021719ae8dea001"
+   }
+  ],
+  "open": [],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
+ },
+ "originality": {
+  "status": "PASS",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:43:09Z",
+  "evidence": [
+   {
+    "path": "rights/reviews-20261225b/originality.json",
+    "sha256": "69a3c00340a0017c9f9e3cb17bb7dd15af28d7144386e40339d4cc9c3446cb91"
+   }
+  ],
+  "open": [],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
+ },
+ "ownership": {
+  "status": "PASS",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:46:36Z",
+  "evidence": [
+   {
+    "path": "rights/reviews-20261225b/ownership.json",
+    "sha256": "3d4e1003a2248ae43bdc629fb6735e62f526640709f8da8521d7c5195fa02509"
+   }
+  ],
+  "open": [],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
+ },
+ "legal_release": {
+  "status": "PASS",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T20:01:24Z",
+  "evidence": [
+   {
+    "path": "rights/reviews-20261225b/legal-release.json",
+    "sha256": "760bb45ef777e9bdde4eeffa439ccc6dd7710a03e2d2e7db25b8b8b8a4fe7872"
+   }
+  ],
+  "open": [],
+  "scope": "script text and the source and credit lines of description v11 only; an AI judgement for IN, US, GB, SG, PH and TH, not legal advice; no worldwide clearance",
+  "regions": {
+   "IN": "PASS",
+   "US": "PASS",
+   "GB": "PASS",
+   "SG": "PASS",
+   "PH": "PASS",
+   "TH": "PASS"
+  },
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8",
+  "supporting_evidence_by_hash": [
+   {
+    "branch": "codex/release-evidence-20261219",
+    "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+    "repo_file": "production/audiovisual/compliance/regional-copyright-captures-20261219.json",
+    "git_blob": "42304cf568918d33bb2e000915eb7069cba0a7cf",
+    "sha256": "cbdc8373e0f3a43890e1f7145989d7fc7a7c6a3d3a98b850e7faab2876eee436",
+    "linked_at": "2026-12-22T15:40:03Z",
+    "role": "background record on another branch"
+   }
+  ]
+ },
+ "evidence_still_needed": [
+  "rights/wording-read.json",
+  "legal_release: a distribution restricted to the six countries, or a legal read wide enough for worldwide publication",
+  "a script rights_scope record"
+ ],
+ "decisions_v4": {
+  "editorial_approval": "PASS",
+  "legal_release": "PASS",
+  "factual_verification": "PASS",
+  "originality": "PASS",
+  "ownership": "PASS"
+ },
+ "copyright_basis": "original",
+ "original_provenance": {
+  "path": "rights/reviews-20261225b/original-script-provenance.json",
+  "sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
+ }
+}

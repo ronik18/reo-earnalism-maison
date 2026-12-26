@@ -1,0 +1,47 @@
+{
+ "shot": 52,
+ "clip": "shot-52-finished.mp4",
+ "clip_sha256": "fb35a0331080443f8bd41e946b57418e7fc6827694e103636f230c3a6593364f",
+ "bytes": 7407410,
+ "frames": 238,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "spec_frames": 238,
+ "timing_sha256_named_in_spec": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+ "grain_luma_sigma": 0.004,
+ "finish_params_sha256": "7a97359fa0e0aa524104b96d6952c4b7a4bc25e52d934f31eba2fc294f956b1e",
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "findings": [
+  "D08",
+  "V8-04",
+  "V8-07"
+ ],
+ "code": {
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/rev8.py": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+  "docs/media-studio/render/vector/rev_v10.py": "57dcf02efd1c8a7dea043dd7d95f2c92d91e0cd2e6d57ffafc60996685b1d3dd",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ },
+ "wall_seconds": 1546,
+ "state": "maker's build; not accepted",
+ "v17_driver": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_diagrams.py",
+  "sha256": "fdc065ba872f0663ab8e2fa59a3e5590029fd370f196440e4a1fba468679361e",
+  "stage_sha256": "a27b577a09d192ef99242e5c804c81a7c8463152641014faee82c868e8b473b4",
+  "sprites": {}
+ }
+}

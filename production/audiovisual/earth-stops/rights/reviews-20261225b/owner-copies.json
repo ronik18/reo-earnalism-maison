@@ -1,0 +1,10 @@
+{
+ "what": "Where the three copies in this folder come from. Each is a byte-identical run of the source file, with one closing newline.",
+ "source": "docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+ "source_sha256": "359775042b5c455e3a4edc6a6bb314a4db7a8285590cf33e4b2789aa7feb9e03",
+ "copies": {
+  "owner-section-DG.md": "the whole of section DG",
+  "owner-grant-DG-excerpt.md": "section DG, the question and the answer",
+  "owner-provenance-CJ-excerpt.md": "section CJ, item 2, first two sentences"
+ }
+}

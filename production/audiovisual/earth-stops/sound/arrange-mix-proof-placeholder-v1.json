@@ -1,0 +1,152 @@
+{
+  "schema": "earth-stops.arrange-mix-proof/1",
+  "kind": "PLACEHOLDER stems only; proves the chain, not the music",
+  "run_utc": "2026-12-17T21:07Z",
+  "command": "arrange_mix.py --bed-lufs -32 --tag placeholder- (defaults otherwise)",
+  "inputs": {
+    "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+    "plan_sha256": "04a7a6ed829e0bc7d0ba2d0610909a777fac0393c164d9daa3ca869a41f37b22",
+    "narration_sha256": "fc148398e9dc326a3e8906c82f5caa765a3ff65b7607d1cf434458ac769bae18"
+  },
+  "settings": {
+    "fx_mode": "after-duck",
+    "fx_db": -14.0,
+    "duck_db": 19.0,
+    "target_lufs": -14.0,
+    "bed_reference_rms_dbfs": -32.0
+  },
+  "narration_levelling": {
+    "rider": {
+      "reference_local_level_db": -24.55,
+      "gain_db_min": -2.48,
+      "gain_db_max": 5.76,
+      "frames_raised_over_1db": 1258,
+      "frames_lowered_over_1db": 780,
+      "frames": 5307
+    },
+    "before": {
+      "lufs": -24.7,
+      "true_peak": -1.5,
+      "lra": 4.0
+    },
+    "after": {
+      "lufs": -29.0,
+      "true_peak": -16.4,
+      "lra": 2.5
+    },
+    "passes": [
+      {
+        "pass": 0,
+        "lifts_in_use": 0,
+        "windows_below_floor": 5,
+        "lowest_window_lufs": -19.1,
+        "limiter_loudest_peak_reduced_db": 14.8,
+        "loudness_after_limiter": -29.0
+      },
+      {
+        "pass": 1,
+        "lifts_in_use": 4,
+        "windows_below_floor": 3,
+        "lowest_window_lufs": -18.3,
+        "limiter_loudest_peak_reduced_db": 14.8,
+        "loudness_after_limiter": -29.0
+      },
+      {
+        "pass": 2,
+        "lifts_in_use": 4,
+        "windows_below_floor": 0,
+        "lowest_window_lufs": -18.0,
+        "limiter_loudest_peak_reduced_db": 15.0,
+        "loudness_after_limiter": -29.0
+      }
+    ],
+    "local_lifts_db": [
+      {
+        "from_s": 32.0,
+        "to_s": 35.0,
+        "db": 1.5
+      },
+      {
+        "from_s": 170.4,
+        "to_s": 173.4,
+        "db": 1.7
+      },
+      {
+        "from_s": 281.0,
+        "to_s": 284.0,
+        "db": 0.6
+      },
+      {
+        "from_s": 436.6,
+        "to_s": 439.7,
+        "db": 3.1
+      }
+    ],
+    "limiter_loudest_peak_reduced_db": 15.0,
+    "frames_100ms_peak_reduced_over_1db": 3369,
+    "frames_100ms_peak_reduced_over_3db": 2672,
+    "frames_100ms_peak_reduced_over_6db": 1632,
+    "frames_100ms": 5307,
+    "narration_peak_to_loudness_db_before": 23.2,
+    "narration_peak_to_loudness_db_after": 12.6,
+    "leveled_sha256": "4c4f43dab3a64e2fcd72ecb3d02c6f0b6dd0bab4327e2acf7ee091911aa224e7"
+  },
+  "master_gain": {
+    "linear_gain_db": 15.0,
+    "relative_residual_rms": 7e-05,
+    "reading": "a residual near 0 means the mastering was one linear gain, so narration and bed stems at master level are exact"
+  },
+  "duck_and_master": {
+    "ok": true,
+    "lufs": -14.0,
+    "true_peak": -4.3,
+    "lra": 2.5,
+    "duck_db": 19.0,
+    "target_lufs": -14.0
+  },
+  "linear_gain_gated": {
+    "ok": true,
+    "lufs": -14.0,
+    "true_peak": -2.4,
+    "lra": 2.5
+  },
+  "audio_check": {
+    "exit_code": 1,
+    "overall": "incomplete",
+    "master_loudness": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -2.4,
+      "lra_lu": 2.5,
+      "status": "pass"
+    },
+    "narration_short_term": {
+      "min_lufs": -18.0,
+      "status": "pass",
+      "windows_total": 5278,
+      "speech_windows": 5145
+    },
+    "music_under_speech": {
+      "min_margin_lu": 13.0,
+      "status": "pass",
+      "speech_windows": 5145
+    },
+    "word_error_rate": "not_run (no script or transcript given)"
+  },
+  "scratch_audio_sha256": {
+    "narration-master-v4.wav": "fc148398e9dc326a3e8906c82f5caa765a3ff65b7607d1cf434458ac769bae18",
+    "placeholder-bed-for-ducker.wav": "710ed98c6d3228573b86cd602844a0f986d343e19137d927f48d77607d1bf5bd",
+    "placeholder-narration-leveled.wav": "4c4f43dab3a64e2fcd72ecb3d02c6f0b6dd0bab4327e2acf7ee091911aa224e7",
+    "placeholder-master.wav": "32dfceece01467090150875350863af6ac2a07619d993c8ff222f17e1f1484a4",
+    "placeholder-narration-at-master-level.wav": "99d366100f28810163fb50996c365e798e43f0a4c981173c66cbf6f686ab0af0",
+    "placeholder-bed-at-master-level.wav": "86a52fe95913e32f3e2e3000de799d5595bb86b0d20821d901f692ed3a82fb56"
+  },
+  "wall_s": {
+    "build_bed_s": 10.0,
+    "write_bed_s": 1.8,
+    "narration_levelling_s": 83.3,
+    "duck_and_master_s": 33.5,
+    "stems_at_master_level_s": 33.2,
+    "audio_check_s": 14.3,
+    "total_s": 177.1
+  }
+}

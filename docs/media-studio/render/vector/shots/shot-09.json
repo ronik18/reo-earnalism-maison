@@ -1,0 +1,103 @@
+{
+  "shot": 9,
+  "template": "T3",
+  "duration": 7.7083,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 09 (T3 Vector); table 1 duration 8.4 s (S10, 21 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 185 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "east",
+    "same starting speed"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "east": "east",
+    "same_speed": "same starting speed"
+  },
+  "params": {
+    "glyph_slide": 1.0,
+    "arrow_len": 1.1,
+    "glyph_scale": 1.25
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "ground_bar",
+      "text": "east",
+      "t_plan": 0.0
+    },
+    {
+      "t": 2.4133,
+      "anchor": "car",
+      "action": "glyph_in",
+      "args": {
+        "glyph": "car"
+      },
+      "t_plan": 2.0
+    },
+    {
+      "t": 2.9333,
+      "anchor": "boulder",
+      "action": "glyph_in",
+      "args": {
+        "glyph": "boulder"
+      },
+      "t_plan": 2.8
+    },
+    {
+      "t": 3.6533,
+      "anchor": "person",
+      "action": "glyph_in",
+      "args": {
+        "glyph": "person"
+      },
+      "t_plan": 3.6
+    },
+    {
+      "t": 4.6533,
+      "anchor": "start",
+      "action": "slide_all",
+      "dur": 2.8,
+      "t_plan": 4.4,
+      "dur_plan": 2.8
+    },
+    {
+      "t": 5.5083,
+      "anchor": "that",
+      "action": "label",
+      "text": "same_speed",
+      "t_plan": 7.6
+    }
+  ],
+  "notes": "Plan row 09: abstract car, boulder and person glyphs (no faces) slide east over the still ground with arrows of the same length. Wording of the row is followed exactly; the cosine curve the brief mentions for shot 09 is shot 08 in the plan (a plate inset) and is not built here.",
+  "duration_plan": 8.4,
+  "frames": 185,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "retime_log": [
+    "cue 5 (label) moved from 6.7733 to 5.5083: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 7.6,
+        "scale": 1.02,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

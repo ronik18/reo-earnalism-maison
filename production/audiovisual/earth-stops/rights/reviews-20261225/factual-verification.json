@@ -1,0 +1,36 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "factual_verification",
+ "verdict": "PASS",
+ "reviewer": "ai-model-reviewer-clearance-20261225",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T06:27:53Z",
+ "basis": "Reviewer: an AI model; not a lawyer, a person or the owner; it wrote none of the script and did not assemble the film. Every factual sentence of script v7.7 agrees with its source: the independent AI read of 22 December 2026 (53 factual sentences: 36 supported, 17 supported with a stated limit, none without support), the register additions of pass 14 in sources.md for S20, S64 and S74, and this reviewer's read of 25 December 2026 (facts-read.json names, row by row, who read each source and when). Stated limits: S41, S46, S50 and S51 rest on one institution each; S20 and S64 rest on a recorded single-lineage exception.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225/facts-read.json",
+   "sha256": "28dc21c1260eb58bfc5e62e531d86ff2daee2504fc28cb6b54824392491ae3e4"
+  },
+  {
+   "path": "@repo/docs/media-studio/flagship/earth-stops/independent-reads-v7.7-20261222.md",
+   "sha256": "2c65958b5fa520bb31db06533cb41473c58a0a5b3a7ed75eb0b1b096101b73d4"
+  },
+  {
+   "path": "@repo/docs/media-studio/flagship/earth-stops/sources.md",
+   "sha256": "51211fd18092a383d74146beb127d4f7d61d89687dc613be207f3ebd6c2b19de"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

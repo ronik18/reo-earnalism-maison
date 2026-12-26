@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7272,
+ "body_sha256": "e85db8a13593d55275b3b08724d3184f692bcb623066aec58f431be62cd50d3c",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg-n01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"Text read accurately with no discrepancies.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No synthetic artifacts detected.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pacing and pauses follow natural boundaries.\"\n    },\n    {\n      \"id\": \"feeling\",\n      \"answer\": \"yes\",\n      \"note\": \"Appropriate emotional tone, peak at 00:19.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 210,
+  "promptTokenCount": 5672,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 4252
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1420
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1043,
+  "totalTokenCount": 6925
+ }
+}

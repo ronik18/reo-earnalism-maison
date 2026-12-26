@@ -111,7 +111,7 @@ def validate(doc) -> None:
         if not _int(r) or r < 1:
             raise ValueError(f"take {tid}: round must be a whole number >= 1")
         if r > eleven.MAX_ROUND:
-            raise ValueError(f"take {tid}: round {r} is over eleven.MAX_ROUND ({eleven.MAX_ROUND} takes, then the owner listens)")
+            raise ValueError(f"take {tid}: round {r} is over eleven.MAX_ROUND ({eleven.MAX_ROUND} takes; one more needs the owner's own words)")
         if not _int(t.get("chars_untagged")) or t["chars_untagged"] < 0:
             raise ValueError(f"take {tid}: chars_untagged must be a whole number >= 0")
         reason = t.get("reason")

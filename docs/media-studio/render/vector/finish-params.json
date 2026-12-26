@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "note": "One set of finishing parameters for every vector shot (look spec v1 section 6), tuned once on shots 21, 14 and 11. Grounds are look spec section 2. Paths under scratch are inputs read, never written; their sha256 is checked by finish.py --check.",
+  "frame": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "shadow": {
+    "blur_px": 12,
+    "opacity": 0.35,
+    "offset_px": [
+      0,
+      7
+    ]
+  },
+  "bloom": {
+    "threshold": 0.6,
+    "blurs_px": [
+      6,
+      18
+    ],
+    "gains": [
+      0.18,
+      0.1
+    ]
+  },
+  "grain": {
+    "luma_sigma": 0.015,
+    "seed": 20261217
+  },
+  "vignette": {
+    "strength": 0.12
+  },
+  "ground_parallax": 0.4,
+  "camera_base_push": 0.006,
+  "encode": {
+    "codec": "libx264",
+    "crf": 16,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "grounds": {
+    "G-deep": {
+      "drift": [
+        0.022,
+        0.01
+      ],
+      "top": "#0C1422",
+      "bottom": "#05080E",
+      "glow": "#1B3352",
+      "light_xy": [
+        0.42,
+        0.36
+      ],
+      "light_radius": 0.55,
+      "glow_gain": 0.55,
+      "texture": 0.035,
+      "seed": 101
+    },
+    "G-horizon": {
+      "drift": [
+        0.018,
+        0.0
+      ],
+      "bands": {
+        "sea_top": 492,
+        "ground_top": 640,
+        "gap_top": 790
+      },
+      "zenith": "#08111F",
+      "horizon": "#2C4A68",
+      "haze": "#3E5F80",
+      "haze_layers": [
+        [
+          470,
+          0.2,
+          26
+        ],
+        [
+          400,
+          0.1,
+          60
+        ],
+        [
+          300,
+          0.05,
+          110
+        ]
+      ],
+      "sea_top": "#1C3F5C",
+      "sea_deep": "#0A1B2A",
+      "surface_glint": "#9CC3E0",
+      "ground_top": "#4A4036",
+      "ground_bottom": "#2B241E",
+      "ground_edge": "#9A8A74",
+      "gap": "#0D0B0B",
+      "core": "#3A1E14",
+      "seed": 202
+    },
+    "G-orbit": {
+      "drift": [
+        -0.024,
+        0.006
+      ],
+      "top": "#02040A",
+      "bottom": "#060B16",
+      "limb_still": "/tmp/claude-0/s/225564268549/scratchpad/render/final2/ref-r03_0001.png",
+      "limb_sha256": "a81f95ab9ab5dcdcc02f69d2cdb349393928d7fe9fd0139e8e4f1195e1ff8246",
+      "limb_crop": [
+        0,
+        560,
+        1920,
+        1080
+      ],
+      "limb_blur_px": 24,
+      "limb_gain": 0.95,
+      "limb_drop_px": 110,
+      "stars": 95,
+      "star_band": 0.78,
+      "star_gain": 0.55,
+      "star_tint": "#DDE6F5",
+      "texture": 0.02,
+      "seed": 303
+    },
+    "G-space": {
+      "drift": [
+        -0.012,
+        0.004
+      ],
+      "top": "#02040A",
+      "bottom": "#060B16",
+      "stars": 140,
+      "star_band": 1.0,
+      "star_gain": 0.45,
+      "star_tint": "#DDE6F5",
+      "texture": 0.02,
+      "seed": 304
+    }
+  },
+  "insets": {
+    "earth_pole": {
+      "map": "/tmp/claude-0/s/225564268549/scratchpad/render/data/land_shallow_topo_3840.jpg",
+      "map_sha256": "2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6",
+      "clouds": "/tmp/claude-0/s/225564268549/scratchpad/render/data/clouds_map.png",
+      "clouds_sha256": "1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59",
+      "cloud_gain": 0.7,
+      "ambient": 0.003,
+      "exposure": 1.15,
+      "atmosphere": "#5E9BE8",
+      "rim_gain": 0.55,
+      "halo_px": 14
+    },
+    "earth_v2": {
+      "map": "/tmp/claude-0/s/225564268549/scratchpad/render/data/land_shallow_topo_3840.jpg",
+      "map_sha256": "2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6",
+      "clouds": "/tmp/claude-0/s/225564268549/scratchpad/render/data/clouds_map.png",
+      "clouds_sha256": "1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59",
+      "cloud_gain": 0.7,
+      "ambient": 0.0003,
+      "exposure": 1.4,
+      "atmosphere": "#5E9BE8",
+      "rim_gain": 0.55,
+      "halo_px": 18,
+      "night": "/tmp/claude-0/s/225564268549/scratchpad/render/data/night_lights.jpg",
+      "night_sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb",
+      "night_gain": 0.35,
+      "night_tint": "#FFC27A",
+      "rim_floor": 0.0,
+      "halo_floor": 0.0,
+      "term_soft": 0.3,
+      "term_tint": "#E8744A",
+      "term_tint_gain": 0.0,
+      "light_pow": 1.5
+    }
+  },
+  "v2_note": "Look proof v2 (pictures.py): G-space and insets.earth_v2 (night lights from the Earth lane's own night_lights.jpg, no lit rim on the night limb).",
+  "cutaway": {
+    "map": "/tmp/claude-0/s/225564268549/scratchpad/render/data/land_shallow_topo_3840.jpg",
+    "map_sha256": "2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6",
+    "clouds": "/tmp/claude-0/s/225564268549/scratchpad/render/data/clouds_map.png",
+    "clouds_sha256": "1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59",
+    "water_mask": "/tmp/claude-0/s/225564268549/scratchpad/render/data/water_mask.png",
+    "water_mask_sha256": "0effdef30924cbe8836375b6dee5d2e401564c7cd4aa6f04c5aa0220d7aab85f",
+    "cloud_gain": 0.7,
+    "ambient": 0.05,
+    "exposure": 1.1,
+    "lon0": 0.3,
+    "ground_glint": 0.0
+  }
+}

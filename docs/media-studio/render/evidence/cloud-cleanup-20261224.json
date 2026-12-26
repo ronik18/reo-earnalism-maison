@@ -1,0 +1,378 @@
+{
+ "date": "2026-12-24",
+ "method": "section U: superseded Earth sets not named by the V14 or V13 build; index tracked and unchanged; local sha256 equal to index; stored object present with its size; restore with eav media-pull",
+ "root": "production/audiovisual/earth-stops/media",
+ "removed": [
+  {
+   "file": "composite-packageC-r5/shot-08.mov",
+   "bytes": 271112197,
+   "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca"
+  },
+  {
+   "file": "composite-packageC-r5/shot-16.mov",
+   "bytes": 374826246,
+   "sha256": "f53753170934dd5f68b0ce3479fd03b5583479f216db5a153f2c52d689757ca1"
+  },
+  {
+   "file": "composite-packageC-r5/shot-19.mov",
+   "bytes": 211988731,
+   "sha256": "b3b5b5f8f09c8be0f8386024e4efbc3f1b45fc42c990440b1b634d685868cc3e"
+  },
+  {
+   "file": "composite-packageC-r5/shot-54.mov",
+   "bytes": 417459781,
+   "sha256": "f6bbf56b998c8557f59afeda46623e0f71cf31e1861723dd605a655d6f825beb"
+  },
+  {
+   "file": "composite-master-v10/shot-36.mov",
+   "bytes": 143466226,
+   "sha256": "c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf"
+  },
+  {
+   "file": "composite-master-v10/shot-37.mov",
+   "bytes": 280801748,
+   "sha256": "0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78"
+  },
+  {
+   "file": "composite-master-v10/shot-42.mov",
+   "bytes": 137658130,
+   "sha256": "340d442ea50b8b1c5c928dd53491c2b5ced961e9aed71215855efc8c75096300"
+  },
+  {
+   "file": "composite-master-v10/shot-43.mov",
+   "bytes": 242042099,
+   "sha256": "7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb"
+  },
+  {
+   "file": "composite-master-v10/shot-57-tide.mov",
+   "bytes": 96867424,
+   "sha256": "9b67e65ba801ea609fa16a6005681f46ce8300ce3776c59add609da190a02de8"
+  },
+  {
+   "file": "composite-openend-r1/shot-01-f0000.png",
+   "bytes": 983894,
+   "sha256": "77b77f531662a093e422ccd79964d9a66bc118e4e27e337d4bb78667b69deaeb"
+  },
+  {
+   "file": "composite-openend-r1/shot-01-f0125.png",
+   "bytes": 1031825,
+   "sha256": "45054461c909c536d273e73345f3ca0dcb41fcc59090e6a3f49185a612256a97"
+  },
+  {
+   "file": "composite-openend-r1/shot-01-f0250.png",
+   "bytes": 1044835,
+   "sha256": "b705108ebd3ab66d5129bd1a893b8c35b83c07177ea73459244a6b330d24444c"
+  },
+  {
+   "file": "composite-openend-r1/shot-01.mov",
+   "bytes": 239758178,
+   "sha256": "65a0a7a38c794b896bddb676ea3a8933fad0d7d9db1c5c55c745ff6e2ce64b01"
+  },
+  {
+   "file": "composite-openend-r1/shot-02-f0000.png",
+   "bytes": 1046073,
+   "sha256": "d6f989441806f0835b3edbc183d8fce8046b74a9dceaf48c09c92907b93d54c3"
+  },
+  {
+   "file": "composite-openend-r1/shot-02-f0053.png",
+   "bytes": 1024875,
+   "sha256": "a63f31dfbbbdb0141c847a179cf49a1d4fa037fc5211123122d79565884dea9f"
+  },
+  {
+   "file": "composite-openend-r1/shot-02-f0106.png",
+   "bytes": 1029929,
+   "sha256": "5d286432193f72b5de0a2cbd011d55e500404a9dc279c9e317d15c786be3992c"
+  },
+  {
+   "file": "composite-openend-r1/shot-03-f0000.png",
+   "bytes": 958327,
+   "sha256": "f71cc0e08a8a0cd40704f0c520366823aa67430e1a2781b35b4b96a9cd6750de"
+  },
+  {
+   "file": "composite-openend-r1/shot-03-f0110.png",
+   "bytes": 1014250,
+   "sha256": "16de47d538e4845f79a59e85584c551101bcf91fd70c2859e590314761174717"
+  },
+  {
+   "file": "composite-openend-r1/shot-03-f0220.png",
+   "bytes": 1031677,
+   "sha256": "e8ebcaf20c26489c262dd03af7670a3112428cf85eeb67d3ec0f471460f8e86c"
+  },
+  {
+   "file": "composite-openend-r1/shot-03.mov",
+   "bytes": 208107860,
+   "sha256": "4ec416dd41d62a05f799c63898c606117b404fc86d54edc297a1fef36d029637"
+  },
+  {
+   "file": "composite-openend-r1/shot-04-f0000.png",
+   "bytes": 14539,
+   "sha256": "7fda5c75e55c45a565135d147c4b1bef13ac266531f16a699c3eaf9b547a95b6"
+  },
+  {
+   "file": "composite-openend-r1/shot-04-f0109.png",
+   "bytes": 775962,
+   "sha256": "13268b3cc356a02785e0fbf74f0b1104afa8d1a8598a6efe98404c7df4f57697"
+  },
+  {
+   "file": "composite-openend-r1/shot-04-f0217.png",
+   "bytes": 798858,
+   "sha256": "0be94c0bfbf9727493e502383bc91bb927a582b0c2b12dc25fc005456236761c"
+  },
+  {
+   "file": "composite-openend-r1/shot-65-f0000.png",
+   "bytes": 2253351,
+   "sha256": "a45505568ab3ab6949fa81992b42b41aa7b525017c75a94df6e3a3db6fc367fb"
+  },
+  {
+   "file": "composite-openend-r1/shot-65-f0005.png",
+   "bytes": 2879774,
+   "sha256": "83422edb93b6682bd843d31178eee89d2104288b072a680530f88cb25a566e9f"
+  },
+  {
+   "file": "composite-openend-r1/shot-65-f0011.png",
+   "bytes": 3086862,
+   "sha256": "88f791778f7f08e7889ced736aaaa4ec38a7fecd9aa5c11972241f9ad6f52426"
+  },
+  {
+   "file": "composite-openend-r1/shot-65-f0096.png",
+   "bytes": 3090230,
+   "sha256": "0b552d8ca21a4546751092dc57983ad7288a2ef08b8b221e585f0b60d5ee1ba9"
+  },
+  {
+   "file": "composite-openend-r1/shot-65-f0185.png",
+   "bytes": 2516699,
+   "sha256": "c27af624b7cf47f387bbbc1ac26bdf402d83ec278563e6d8aea25726e6160b2a"
+  },
+  {
+   "file": "composite-openend-r1/shot-65-finished.mp4",
+   "bytes": 54716502,
+   "sha256": "dd8477ee61910f1b402ebf8d4060cd71b76e84aee00ae6482536250294ddad6f"
+  },
+  {
+   "file": "composite-packageE-r2/shot-43.mov",
+   "bytes": 243102613,
+   "sha256": "04e3b24f10e4749408d1dd83f552b9113baca0e98b5cf1a1c6fb833bc317efa8"
+  },
+  {
+   "file": "composite-packageE-r2/shot-45.mov",
+   "bytes": 234020843,
+   "sha256": "324ce4a8c29d287a1fbcc10e22340174cbc804f8260f274b729f9f9271d374eb"
+  },
+  {
+   "file": "diagram-clips-fix5/shot-20-finished.mp4",
+   "bytes": 69579334,
+   "sha256": "7b4b474dde8e777a6c74d493b968e0bbf63e6ca4a7d1d2d3cf83ca956fa560dc"
+  },
+  {
+   "file": "diagram-clips-fix5/shot-38-finished.mp4",
+   "bytes": 48560393,
+   "sha256": "30f32963240119eeb86ec53eed47b67e6f35681332b17d56daf30e51bea112c4"
+  },
+  {
+   "file": "diagram-clips-fix5/shot-44-finished.mp4",
+   "bytes": 72574551,
+   "sha256": "9c4d8224fffb9fa99ff6676099ad53a3da37f8012159947e1bd369aabe822fe3"
+  },
+  {
+   "file": "diagram-clips-fix5/shot-47-finished.mp4",
+   "bytes": 58371166,
+   "sha256": "1cd157a11177eb5d8668468cbfbfd7ab83750144dc75951b416945fcdce74682"
+  },
+  {
+   "file": "diagram-clips-fix5/shot-55-finished.mp4",
+   "bytes": 77837799,
+   "sha256": "dd0a5e2b86dab30264c16f2957aa0c3b5b2e887adf1a22213431fb8dcc25f045"
+  },
+  {
+   "file": "diagram-clips-fix5/shot-65-finished.mp4",
+   "bytes": 60960433,
+   "sha256": "818ba26863eaf578027e4de225df83d22beeb4b749407965209938ff16a812bf"
+  },
+  {
+   "file": "composite-master-v10-r2/shot-45.mov",
+   "bytes": 219847166,
+   "sha256": "5ec5b5dba02e3596c24094408b7a336d1c96c0b1efa16526908da1124856c875"
+  },
+  {
+   "file": "composite-master-v10-r2/shot-46.mov",
+   "bytes": 131573749,
+   "sha256": "e5958175ff4a0289fb5786c9d6cec4c764e5852687130accc44e21851a355669"
+  },
+  {
+   "file": "diagram-master-v7-fv1/shot-33-finished.mp4",
+   "bytes": 83126421,
+   "sha256": "12c5926a1a6930da8c3854fafe89d06db1d5f9fa5945da6d7dbddde7afe38755"
+  },
+  {
+   "file": "diagram-master-v7-fv1/shot-35-finished.mp4",
+   "bytes": 74044228,
+   "sha256": "f55aa87281b85fa1557699016610edb5f23062cdc147c84ac43a1ff3d1b3e2f2"
+  },
+  {
+   "file": "diagram-master-v7-fv1/shot-39-finished.mp4",
+   "bytes": 92282376,
+   "sha256": "b7542a9206c186efa1787754fb1b87595cd141915b46a90a18443b8266732bc8"
+  },
+  {
+   "file": "diagram-master-v7-fv1/shot-41-finished.mp4",
+   "bytes": 102188515,
+   "sha256": "b505065be4f074d774fd9a70215d183d30528720a1d2d3003d58a3c71f5397cd"
+  },
+  {
+   "file": "diagram-clips-rollout2/shot-17-finished.mp4",
+   "bytes": 97502311,
+   "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950"
+  },
+  {
+   "file": "diagram-clips-rollout2/shot-28-finished.mp4",
+   "bytes": 47904697,
+   "sha256": "ad1c634f80281e127760afadf7cd0a3ec68659e10e152003367080a615e00d0a"
+  },
+  {
+   "file": "diagram-clips-rollout2/shot-35-finished.mp4",
+   "bytes": 71854841,
+   "sha256": "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544"
+  },
+  {
+   "file": "diagram-clips-rollout2/shot-41-finished.mp4",
+   "bytes": 102994794,
+   "sha256": "20bb5814cb5b83b8aa0ba6fa484bf6777f9e0cdc99ea720e86a86e94edc13177"
+  },
+  {
+   "file": "diagram-clips-rollout2/shot-58-finished.mp4",
+   "bytes": 15903040,
+   "sha256": "51e9e3c43bf90de6e39e87c264190ae77cb03ce336ba9282086b763f3d6c7179"
+  },
+  {
+   "file": "composite-proofs-fix4/shot-18.mov",
+   "bytes": 195922364,
+   "sha256": "a20e87c7e392a07d5891641c93324e15d7f710c346eeb40d0a32ac7ae7ff836e"
+  },
+  {
+   "file": "composite-proofs-fix4/shot-29.mov",
+   "bytes": 73288231,
+   "sha256": "c78dd6145dbacd576cbdf9d34266ce42c77832aa086344f55b9b68713fd1318b"
+  },
+  {
+   "file": "composite-proofs-fix4/shot-31.mov",
+   "bytes": 51159496,
+   "sha256": "eb3fa5c66afde6493560b4ca7e394364ad1b2a3479d1c379e56e4c015aaeb6ec"
+  },
+  {
+   "file": "diagram-clips-fix1/shot-09-finished.mp4",
+   "bytes": 69302821,
+   "sha256": "ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805"
+  },
+  {
+   "file": "diagram-clips-fix1/shot-25-finished.mp4",
+   "bytes": 54175380,
+   "sha256": "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a"
+  },
+  {
+   "file": "diagram-clips-fix1/shot-30-finished.mp4",
+   "bytes": 131970554,
+   "sha256": "0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355"
+  },
+  {
+   "file": "diagram-clips-fix1/shot-32-finished.mp4",
+   "bytes": 56338733,
+   "sha256": "42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868"
+  },
+  {
+   "file": "diagram-clips-fix2/shot-11-finished.mp4",
+   "bytes": 54746011,
+   "sha256": "2cafe5ea96da4877262e739fb96269f1d238c0a3fb1454dee5bd5eefa7796703"
+  },
+  {
+   "file": "diagram-clips-fix2/shot-12-finished.mp4",
+   "bytes": 56603034,
+   "sha256": "d322f9141d431a4b203863fa04c5160c554f262deafe17a7a347f3f583c52d75"
+  },
+  {
+   "file": "diagram-clips-fix2/shot-14-finished.mp4",
+   "bytes": 96396089,
+   "sha256": "495771096c8c9d09e4f6d0337cb88f105fb3248d15f5d8a9e623d012b258c81a"
+  },
+  {
+   "file": "diagram-clips-fix2/shot-21-finished.mp4",
+   "bytes": 98378740,
+   "sha256": "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246"
+  },
+  {
+   "file": "diagram-clips-fix2/shot-33-finished.mp4",
+   "bytes": 83320717,
+   "sha256": "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f"
+  },
+  {
+   "file": "diagram-clips-fix2/shot-39-finished.mp4",
+   "bytes": 91470067,
+   "sha256": "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0"
+  },
+  {
+   "file": "diagram-clips-fix2/shot-51-finished.mp4",
+   "bytes": 130692998,
+   "sha256": "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2"
+  },
+  {
+   "file": "composite-v6-shot37-r2/shot-37.mov",
+   "bytes": 280355031,
+   "sha256": "f32c4497dfc8c85ce41f3eb43ec391f283d615fb138bfd990569054764daf792"
+  },
+  {
+   "file": "composite-master-v7-row08/shot-08.mov",
+   "bytes": 271112197,
+   "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca"
+  },
+  {
+   "file": "diagram-clips-fix6/shot-06-finished.mp4",
+   "bytes": 97301990,
+   "sha256": "fffd1c9ea7d1e42dbf806ba2d828f4d09228e303e8fb8625aa7b4bda4498b51a"
+  },
+  {
+   "file": "diagram-clips-fix6/shot-52-finished.mp4",
+   "bytes": 87156915,
+   "sha256": "8615a92db68e906b93fd28fa36d63cc5bf44f36e456d731dcbbbe38e7067ff45"
+  },
+  {
+   "file": "diagram-clips-fix6/shot-63-finished.mp4",
+   "bytes": 80256669,
+   "sha256": "212aca2b3747448ce2af281af78f8ed2a9cb16ea992a85e6537dab28fd045ab3"
+  },
+  {
+   "file": "composite-moving-shot64-r2/shot-64.mov",
+   "bytes": 229294553,
+   "sha256": "cd3713eace0a65f72502cec06399c6e4ef60c58bf2d285185b90c85fefdb81f5"
+  },
+  {
+   "file": "composite-packageC-r3/shot-49.mov",
+   "bytes": 64189019,
+   "sha256": "602135fc556ab03a4d7859fc0a6ad71d776b6daf15d55257f79ff0dbfd8b6544"
+  },
+  {
+   "file": "composite-packageC-r3/shot-50.mov",
+   "bytes": 120451773,
+   "sha256": "296918a0997800e2e5dc30e3f24c89733174310e8e1de6dc7e4becb000db1c44"
+  },
+  {
+   "file": "composite-master-v8-fv1/shot-36.mov",
+   "bytes": 162667862,
+   "sha256": "1becde27cecde0833494703d73c58f0ed1f850d3b38fc6d557953fb6e9ab223a"
+  },
+  {
+   "file": "composite-packageB-rev5/shot-46.mov",
+   "bytes": 140998835,
+   "sha256": "932d31df16abe65a8445a5bcc8c9892832f051bc19bc51033da3ea1ac79ffa08"
+  },
+  {
+   "file": "diagram-clips-fix3/shot-10-finished.mp4",
+   "bytes": 78184788,
+   "sha256": "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb"
+  },
+  {
+   "file": "diagram-clips-fix3/shot-62-finished.mp4",
+   "bytes": 50722413,
+   "sha256": "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f"
+  }
+ ],
+ "bytes": 7514073632
+}

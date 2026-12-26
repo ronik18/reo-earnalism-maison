@@ -1,0 +1,47 @@
+{
+ "schema": "eav.media-manifest/1",
+ "set": "sound/mix1",
+ "note": "index of the scratch set archived on 2026-12-19; keys are content-addressed in the private media store; names are relative to the set root",
+ "files": {
+  "listen/mix1-excerpt-120s-256k.m4a": {
+   "bytes": 3990466,
+   "key": "media/sha256/fa/faf5f36686ea7fcdf8a4756c67579d2fc1aaadaa08932fd0d2590b9a6a7e52ce.m4a",
+   "sha256": "faf5f36686ea7fcdf8a4756c67579d2fc1aaadaa08932fd0d2590b9a6a7e52ce"
+  },
+  "listen/mix1-master-256k.m4a": {
+   "bytes": 17702521,
+   "key": "media/sha256/da/da78cfef40513ee0e90bc9e59114168582659a4cd3f1cdec0a71119b5629a9cf.m4a",
+   "sha256": "da78cfef40513ee0e90bc9e59114168582659a4cd3f1cdec0a71119b5629a9cf"
+  },
+  "run1/mix1-bed-at-master-level.wav": {
+   "bytes": 205664114,
+   "key": "media/sha256/84/84c7ce18f9ba923dc7b3bed2de48e24f4e8a1fbb6091d18f0c212b9701c2e849.wav",
+   "sha256": "84c7ce18f9ba923dc7b3bed2de48e24f4e8a1fbb6091d18f0c212b9701c2e849"
+  },
+  "run1/mix1-fx-at-master-level.wav": {
+   "bytes": 205664098,
+   "key": "media/sha256/ef/ef9d58eb586ad8aaf83909f2a245b7b3b2b633b4d468752e48de5e2a2026435e.wav",
+   "sha256": "ef9d58eb586ad8aaf83909f2a245b7b3b2b633b4d468752e48de5e2a2026435e"
+  },
+  "run1/mix1-master-24bit.wav": {
+   "bytes": 154248044,
+   "key": "media/sha256/36/36bf0e3854934b1a4cb0ccfd5f8a8df930e8ace416a1029c4930a3259bb4c0ea.wav",
+   "sha256": "36bf0e3854934b1a4cb0ccfd5f8a8df930e8ace416a1029c4930a3259bb4c0ea"
+  },
+  "run1/mix1-master.wav": {
+   "bytes": 102832078,
+   "key": "media/sha256/d8/d89ae08212df1a954340fff87a0d2e6dc3038a12dcefb41e0efea5046fe22ac5.wav",
+   "sha256": "d89ae08212df1a954340fff87a0d2e6dc3038a12dcefb41e0efea5046fe22ac5"
+  },
+  "run1/mix1-music-at-master-level.wav": {
+   "bytes": 205664098,
+   "key": "media/sha256/9e/9e372cd7c6236b46f43408f55aafb07c413b70eae2d949b75a028bbe91ed5c25.wav",
+   "sha256": "9e372cd7c6236b46f43408f55aafb07c413b70eae2d949b75a028bbe91ed5c25"
+  },
+  "run1/mix1-narration-at-master-level.wav": {
+   "bytes": 205664114,
+   "key": "media/sha256/59/59d37fef43f8e6711ca6c37f0dfbace5faf7e1a827e4805d5eb20a78ebb35143.wav",
+   "sha256": "59d37fef43f8e6711ca6c37f0dfbace5faf7e1a827e4805d5eb20a78ebb35143"
+  }
+ }
+}

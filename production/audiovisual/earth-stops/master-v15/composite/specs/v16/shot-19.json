@@ -1,0 +1,261 @@
+{
+ "shot": 19,
+ "kind": "pkgc",
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Case 2: a slow fade",
+ "plan_row": "19: same inset disc, caption 'faster than rock can flow (schematic, not to scale, not a prediction)': the rock bulge stays, the sea heaps at the equator with less to hold it there, then slides toward the poles inside the inset only; label 'relative to the land'; the plate has no cloud layer and does not change; the plate pushes slowly toward the equator (direction-manifest-v4.md row 19).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "cap",
+   "text": "faster than rock can flow (schematic, not to scale, not a prediction)"
+  },
+  {
+   "t": 1.2,
+   "anchor": "faster",
+   "action": "faster"
+  },
+  {
+   "t": 2.0,
+   "anchor": "rock",
+   "action": "rock"
+  },
+  {
+   "t": 4.8,
+   "anchor": "heaped",
+   "action": "heap"
+  },
+  {
+   "t": 6.8,
+   "anchor": "less",
+   "action": "less",
+   "text": "less to hold it there"
+  },
+  {
+   "t": 9.2,
+   "anchor": "then",
+   "action": "then"
+  },
+  {
+   "t": 10.4,
+   "anchor": "tend",
+   "action": "tend"
+  },
+  {
+   "t": 12.4,
+   "anchor": "poles",
+   "action": "poles"
+  },
+  {
+   "t": 14.0,
+   "anchor": "land",
+   "action": "land",
+   "text": "relative to the land"
+  }
+ ],
+ "duration": 11.625,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-5",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-05.png",
+  "sha256": "18b3604e3792d15fa102aec7ddd30420a329ba806ee4999594293163ea424ac9",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-05_0001.png",
+  "sha1080_sha256": "25e59fad12a6c9b4192b23a1da2f1fdcba2bc6f0ba6c8c07d0e5aab02e5fc502",
+  "max_zoom": 1.1,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.64,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.04,
+     "centre": [
+      0.656,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "inset": {
+  "c": [
+   525,
+   510
+  ],
+  "a": 199.88,
+  "b": 171.76,
+  "h0": 34.96,
+  "m": 0.8
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1400,
+   640
+  ],
+  "lead_k": 1.15,
+  "gap3": 0,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph",
+   "night side lightened"
+  ],
+  "gap4": 0
+ },
+ "elements": [
+  {
+   "id": "hold",
+   "type": "hold",
+   "dissolve": "faster",
+   "dur": 0.4,
+   "out": true,
+   "clip": "production/audiovisual/earth-stops/media/composite-proofs-fix4/shot-18.mov",
+   "clip_sha256": "a20e87c7e392a07d5891641c93324e15d7f710c346eeb40d0a32ac7ae7ff836e",
+   "frame": 287,
+   "c": [
+    525,
+    510
+   ],
+   "radius": 379,
+   "feather": 10
+  },
+  {
+   "id": "sea",
+   "type": "seamodel",
+   "dissolve": "faster",
+   "dur": 0.4
+  },
+  {
+   "id": "seaheap",
+   "type": "seaheap",
+   "cue": "heap",
+   "retire": "then"
+  },
+  {
+   "id": "rockb",
+   "type": "rockbulge",
+   "cue": "rock"
+  },
+  {
+   "id": "dial",
+   "type": "dial18",
+   "c": [
+    1560,
+    250
+   ],
+   "r": 48,
+   "track": [
+    {
+     "at": "faster",
+     "dt": -0.4,
+     "v": 0.18
+    },
+    {
+     "at": "faster",
+     "dt": 0.0,
+     "v": 1.0
+    },
+    {
+     "at": "faster",
+     "dt": 0.45,
+     "v": 0.15
+    }
+   ],
+   "fill": "#80F1F8"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "cue": "cap",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "faster than rock can flow",
+    "(schematic, not to scale,",
+    "not a prediction)"
+   ],
+   "xy": [
+    1560,
+    415
+   ],
+   "lead_k": 1.15,
+   "align": "centre",
+   "colour": "#AEB8C6"
+  },
+  {
+   "id": "arrows",
+   "type": "poleward",
+   "cue": "then"
+  },
+  {
+   "id": "less",
+   "type": "text",
+   "cue": "less",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "less to hold it there"
+   ],
+   "xy": [
+    565,
+    838
+   ],
+   "lead_k": 1.2,
+   "align": "centre",
+   "retire": "tend"
+  },
+  {
+   "id": "ldr",
+   "type": "leader",
+   "cue": "less",
+   "label": "less",
+   "retire": "tend",
+   "from": [
+    742,
+    519
+   ],
+   "to": [
+    649,
+    792
+   ]
+  },
+  {
+   "id": "land",
+   "type": "text",
+   "cue": "land",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "relative to the land"
+   ],
+   "xy": [
+    525,
+    838
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  }
+ ],
+ "notes": [
+  "Revision fv1 (finding M-02): the section is the main picture (scale 1.6) over the unlit half of the plate; caption, dial and credit unit in the right column.",
+  "Round 4 (review R3-01 to R3-06): the dial keeps shot 18's design and place and opens at 18's last value 0.18 with 18's glow; during the 0.4 s dissolve the needle swings up to full with the section, and at 'faster' it drops to 0.15 over 0.45 s (Case 2: low, not zero); the leader of 'less' starts on the tinted sea at x 1745; the crop radius is 245 so 18's dashed reference circle is whole; the caption stands centred under the inset (as 18's did) and the credit unit moves to the lower left (left-aligned at x 110, where the caption stood) so the lower right is not crowded; the credit's alignment is left, not right as round 3's note said.",
+  "Round 5 (R4-19-01): the dial's lit arc takes shot 18's colour (fill #80F1F8 with the film's bloom, measured on the still against 18's last frame: lit arc mean (143, 240, 247) against 18's (142, 240, 247)); nothing else changes.",
+  "Revision fv2 (retest N-1 to N-3): section and poleward arrows stand on a bordered dark panel drawn by rev9_19.py; 'relative to the land' under the section; the credit gap restored; the hold erased below y 862.",
+  "V16 (finding V15F-01, contract row R-D4): the section, its arrows and its panel are drawn at 0.76 of their size about the same centre, so the inset covers clearly less than half of the planet; the two labels under the panel stand 77 px higher and the leader follows. Words, cues, plate, dial, caption and the held hand-off from shot 18 are unchanged."
+ ]
+}

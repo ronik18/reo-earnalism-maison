@@ -1,0 +1,95 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "c4d7752325eb36fad6fb067b06ba9fef0e82149de757fe2ce0ee7468fe34bdbb"
+ },
+ "attempts": [
+  {
+   "key": "gr.th-end-c01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "6ee8d81b3945cee6325cd4c82ebbcad4f52335f8c7412a500ae5677a334911f0"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.th-end-c01#1",
+ "identity": "d7198e8d7df1e5b279509b4f94c07ec6791aed92958dbff65345a22518514934",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "cut",
+    "note": "Every musical note begins with a natural attack and decays naturally without truncation, abrupt cuts, or interruptions."
+   },
+   {
+    "answer": "yes",
+    "id": "events",
+    "note": "Musical attacks heard: 1) 1.7s (piano note/chord, decays naturally under the following notes); 2) 2.7s (mid-register piano note, rings out and decays naturally); 3) 3.7s (higher piano note, rings out and decays naturally); 4) 5.1s (low piano note/bass tone, decays naturally to silence by ~6.7s)."
+   },
+   {
+    "answer": "yes",
+    "id": "word",
+    "note": "The last Bengali word heard is করিতেছিলেন, starting at approximately 1.3s and ending at approximately 2.1s. It is pronounced completely through its final consonant with no repetition."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/th-end-c01/packet.json",
+  "sha256": "d8c2098a2c56a07f842c17dde13f86434fc6ca972548d31b7b68eff0fa3cf168"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "c4d7752325eb36fad6fb067b06ba9fef0e82149de757fe2ce0ee7468fe34bdbb",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "f5cd7798455d1cb9df08cd57674862651b1fe94051413935c20b703c3ddea646",
+ "result_sha256": "27de71a5c6ec93b6ecf69daa1fab99f2da0af87405d3fa471f380ffae587bc67",
+ "review_id": "th-end-c01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "b03cf98e93a2abd7913be416a4ac752bc0d6e235800893e76912013f29dfbd75",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 175,
+   "text": 823
+  },
+  "output_tokens": 1516
+ },
+ "usage_usd": "0.006434",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:39:35Z"
+}

@@ -1,0 +1,97 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "4648a651a6962fcbcb241f9a21514f2614483ec844789ffb998b8ba1dd0c6b58"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r13-e04#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 1,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r13-e04#1",
+ "identity": "86f97ea219eaa62f9784523f65933d02ec7a4fc8e523c3f8e24b63e9c5068b1f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "e1",
+    "note": "Pitch rises on stressed words and falls naturally at the ends of statements."
+   },
+   {
+    "answer": "yes",
+    "id": "e2",
+    "note": "Delivery sounds like an engaged human narrator who understands the text."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "e2",
+    "locator": "00:00-00:22",
+    "observation": "Engaged, clear, natural documentary narration with appropriate emphasis.",
+    "severity": "info"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r13-e04/packet.json",
+  "sha256": "e21b27d070e635a6ea080cfc98a59deadf81ae84f6ea762b2fecce24e7c3945c"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "4648a651a6962fcbcb241f9a21514f2614483ec844789ffb998b8ba1dd0c6b58",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "a621d4a184a348d1bc9e40affb479c6bbb631e289098d0a66673fde97f73408f",
+ "result_sha256": "13b2e59aa628fc2528334cd7c550fd7120f9824c4888e8b4a91017bf1bc600f0",
+ "review_id": "es-narr-r13-e04",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 679,
+   "text": 1293
+  },
+  "output_tokens": 888
+ },
+ "usage_usd": "0.009618",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T19:26:05Z"
+}

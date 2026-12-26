@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4539,
+ "body_sha256": "872e9d8c2def42b32404cf21179f668e1606c14701c4f8deff810622e57620b8",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a05#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration follows the script verbatim with no additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word, including numbers and scientific units, is pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clear and natural, free of synthetic artefacts or glitches.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration pace is measured and well-suited for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at phrase and sentence boundaries without awkward delays.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The tone is appropriately engaging and expressive with proper inflections.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without audible noise, distortion, or reverberation.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording starts cleanly at the beginning and finishes after the final word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 369,
+  "promptTokenCount": 1840,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1232
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 426,
+  "totalTokenCount": 2635
+ }
+}

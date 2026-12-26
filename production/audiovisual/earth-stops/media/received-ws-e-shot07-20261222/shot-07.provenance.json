@@ -1,0 +1,166 @@
+{
+  "record_sha256": "bc45b83a2664e646ff656dd09fcf710db9afd78d052e68c774d27750112b6ae0",
+  "source_date": "2026-12-18T08:23:33.819436+00:00",
+  "inputs": [
+    {
+      "id": "composite-jpeg",
+      "file_name": "Land_ocean_ice_cloud_hires.jpg",
+      "bytes": 10240470,
+      "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+      "dimensions": [
+        8192,
+        4096
+      ],
+      "mode": "RGB",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Land_ocean_ice_cloud_hires.jpg",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804",
+      "role": "High-resolution cloud-bearing composite used for residual-detail estimation, not a directly observed cloud mask.",
+      "source_credit": "NASA Goddard Space Flight Center; image Reto Stöckli; enhancements Robert Simmon. Additional technical/data contributors listed on both source pages.",
+      "published_identity": "BlueMarble2002 land/ocean/ice/cloud composite; Commons page declares JPEG compression at90% quality.",
+      "published_status": "Commons PD-USNASA/US-only public-domain assertion; not a worldwide public-domain grant. See pinned file-page Licensing section.",
+      "retrieved_at_utc": null
+    },
+    {
+      "id": "nasa-clear-composite",
+      "file_name": "land_ocean_ice_2048.tif",
+      "bytes": 2714554,
+      "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "RGBX",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.tif",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "role": "Upsampled clear composite, supplying the least-reflective-channel baseline.",
+      "identity": "NASA BlueMarble2002 clear land/ocean/ice reference,2048×1024.",
+      "retrieved_at_utc": null
+    },
+    {
+      "id": "nasa-cloud-base",
+      "file_name": "cloud_combined_2048.tif",
+      "bytes": 2687040,
+      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.tif",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "role": "Authoritative low-resolution cloud coverage base retained; high-resolution detail is gated onto this base.",
+      "identity": "NASA BlueMarble cloud composite,2048×1024; original serialized RGB with all three decoded channels equal, verified locally.",
+      "retrieved_at_utc": null
+    }
+  ],
+  "output": {
+    "file_name": "clouds_composite_8192.png",
+    "bytes": 16539466,
+    "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+    "dimensions": [
+      8192,
+      4096
+    ],
+    "mode": "L",
+    "identity": "Single-channel derived cloud-cover estimate; NOT the original NASA8192 cloud-only product, NOT a measured cloud-top-height map."
+  },
+  "derivation": {
+    "script": {
+      "name": "eav-r04-proof-20261218.py",
+      "sha256": "cb6d61f4fe5de25f137baa198a13e827509b59c2e3730d8daf5ed519194bffff",
+      "bytes": 5998,
+      "located_privately": true,
+      "execution_in_this_task": false,
+      "validation": "Script read and hash matched historical proof receipt; media hashes verified, derivation not independently rerun."
+    },
+    "steps": [
+      "Decode composite JPEG and NASA clear TIFF as RGB float32 values divided by255; use stored channel values, no explicit linear-light conversion.",
+      "Upsample clear2048 to8192×4096 using channel-wise bicubic interpolation with two source columns wrapped at the longitude seam and crop padding.",
+      "Choose each pixel's minimum clear-reference channel. Let s be that clear channel and c the composite value in the same channel.",
+      "alpha=clip((c-s)/max(1-s,1e-6),0,1); ghat=1-(1-alpha)^(1/2.45).",
+      "Convert cloud_combined_2048.tif toL/255 as base0; bicubic-wrap resize to8192 as base. Form low by downsampling ghat to2048 then wrapped bicubic upsampling to8192.",
+      "lat=abs(90-(row+0.5)*180/4096). weight=clip((0.30-s)/0.20,0,1)*clip((66-lat)/6,0,1)*clip((base-0.02)/0.10,0,1).",
+      "out=clip(base+weight*(ghat-low),0,1). Quantize with numpy.rint(out*255).astype(uint8), save single-channel PNG.",
+      "For the later assigned matched R04 render, use the same derived bytes under filename clouds_composite_8192.png; no second derivation or new source identity is inferred from the alias."
+    ],
+    "historical_quality_metrics": {
+      "reduced_cloud_correlation": 0.9983026856093088,
+      "reduced_cloud_MAE_levels": 2.2456107139587402,
+      "clear_sky_above_point1_fraction": 0.0
+    },
+    "metric_limit": "Correlation/MAE are historical measurements of agreement with the low-resolution base, not a validation of physical cloud retrieval, native high-frequency truth, rights or reference superiority.",
+    "repeatability_gap": "Exact principal private derivation implementation was unavailable; this second-host implementation transcribed the documented method. Existing reciprocal review/adoption remains required; no rerender requested."
+  },
+  "source_terms": {
+    "commons_file_revision": {
+      "oldid": 1273566804,
+      "revision_displayed_at_utc": "2026-09-07T14:40:00Z",
+      "locator": "Summary/credit/Licensing sections",
+      "summary": "The file page identifies NASA creation, named visualization credits and JPEG90% compression. Its PD-USNASA declaration is limited to US public-domain status; warnings distinguish NASA identifiers and third-party material. It does not establish that JPEG bytes are identical to a NASA TIFF."
+    },
+    "nasa_collection": {
+      "locator": "Main article introduction; source-product links; Credits section",
+      "summary": "Official NASA page identifies the2002 MODIS-based BlueMarble composite and separate land/ocean/ice/cloud products. It makes imagery available to public/educational users and supplies matching credits. Current page links2048 JPEG previews and product-detail pages; exact TIFF byte pins come from the existing fetch recipes, not an invented current TIFF-link claim."
+    },
+    "nasa_media_guidelines": {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "retrieved_at_utc": "2026-12-18T07:02:33Z",
+      "timestamp_source": "Existing WS-F source catalogue/root receipt, reused; not re-fetched here.",
+      "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "bytes": 319377,
+      "locator": "NASA Images and Media Usage Guidelines; informational use; commercial use; third-party and endorsement clauses",
+      "summary": "NASA permits factual informational use subject to its guidelines and acknowledgement, with no implied endorsement. US noncopyright status is not a worldwide public-domain claim. Commercial use must not imply NASA endorsement; third-party rights and protected identifiers remain distinct. These conditions support a documented NASA-only use assessment rather than an automatic demand for a new licence."
+    },
+    "assessment": "Source identity, processing provenance and applicable published NASA conditions are now evidenced. This record neither grants release clearance nor declares commercial use prohibited. Principal applies the existing gate to the exact credited, disclosed final scene and actual distribution; no unsupported extra permission prerequisite is invented.",
+    "credit_proposal": "Cloud imagery derived from NASA GSFC BlueMarble2002; Reto Stöckli and Robert Simmon. Modified cloud-cover estimate by Earnalism. No NASA endorsement.",
+    "remaining_use_checks": [
+      "Final caption/credit and context must state derived estimate; no claim of original NASA8192 cloud-only data or observed cloud-top heights.",
+      "Assess exact final editorial use and distribution against the pinned NASA conditions; NASA-only permission and US public-domain status are different propositions.",
+      "Do not extend this evidence automatically to promotional thumbnails, NASA identifiers, unrelated third-party assets or exclusivity claims."
+    ]
+  },
+  "snapshots": [
+    {
+      "file": "commons-file-oldid1273566804.html",
+      "sha256": "c18475e7a7c2841a0fa083dcc1d23c300ddc3d28bb7f21d90841ddb76ef2f8bc",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804",
+      "bytes": 106971,
+      "retrieved_at": "2026-12-18T08:21:12.653088+00:00"
+    },
+    {
+      "file": "nasa-blue-marble-official.html",
+      "sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "bytes": 332226,
+      "retrieved_at": "2026-12-18T08:21:12.653503+00:00"
+    },
+    {
+      "file": "NASA media guidelines existing WS-F snapshot",
+      "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "bytes": 319377,
+      "retrieved_at": "2026-12-18T07:02:33Z"
+    },
+    {
+      "file": "source-receipt-20261217.json",
+      "sha256": "ce81002c59e53ecf77aff34e501f0cb5c004e78822195cd3d47086766f073a9b",
+      "bytes": 8079
+    },
+    {
+      "file": "r04-proof-20261218.json",
+      "sha256": "d2a876f56dd283194fa65d86f8422e9179d1deefadc7a19f40f4a6ad66f73d53",
+      "bytes": 4896
+    },
+    {
+      "file": "r04-matched-proof-20261218.json",
+      "sha256": "81604bf7b5c679b07cd3a499d267cc862bcda7f527424b961f65462e71f6a744",
+      "bytes": 3321
+    }
+  ],
+  "open": [
+    "Exact historical retrieval timestamps for the three raw image inputs were not found; current local hash-verification timestamps and new source-page fetch timestamps are distinct.",
+    "Commercial/final-context acceptance and a truthful credited/disclosed final-shot review are principal-owned and not supplied by this provenance record.",
+    "Original NASA8192 cloud-only TIFF remains unobtained; this derived product must not be described as that original."
+  ],
+  "disposition": "Provenance for private assessment of this derived shot. Verify imagery credits and modifications in context. No worldwide commercial, exclusive, likeness, endorsement or publication clearance."
+}

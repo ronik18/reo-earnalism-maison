@@ -1,0 +1,1034 @@
+{
+ "schema": "eav.score-accents/1",
+ "film": "earth-stops",
+ "version": 1,
+ "seed": 20261224,
+ "note": "Every time is a word of timing-v7 (n counted from 1) or a second of the master. Levels are momentary-max LUFS of each accent.",
+ "silences": [
+  [
+   {
+    "word": 29
+   },
+   {
+    "word": 29,
+    "offset": 0.4
+   }
+  ],
+  [
+   {
+    "word": 249
+   },
+   {
+    "word": 267,
+    "edge": "end"
+   }
+  ],
+  [
+   {
+    "word": 594
+   },
+   {
+    "word": 608,
+    "edge": "end"
+   }
+  ],
+  [
+   {
+    "word": 862
+   },
+   {
+    "word": 877,
+    "edge": "end"
+   }
+  ],
+  [
+   {
+    "word": 1117
+   },
+   {
+    "word": 1127,
+    "edge": "end"
+   }
+  ],
+  [
+   {
+    "word": 1238
+   },
+   {
+    "word": 1243,
+    "edge": "end"
+   }
+  ],
+  [
+   {
+    "word": 1362,
+    "edge": "end"
+   },
+   999
+  ]
+ ],
+ "margin": [
+  [
+   0,
+   13.2
+  ],
+  [
+   {
+    "word": 29
+   },
+   13.2
+  ],
+  [
+   {
+    "word": 38
+   },
+   14.6
+  ],
+  [
+   {
+    "word": 58
+   },
+   14.0
+  ],
+  [
+   {
+    "word": 76
+   },
+   14.0
+  ],
+  [
+   {
+    "word": 115
+   },
+   14.6
+  ],
+  [
+   {
+    "word": 199
+   },
+   15.5
+  ],
+  [
+   {
+    "word": 250
+   },
+   15.5
+  ],
+  [
+   {
+    "word": 268
+   },
+   13.6
+  ],
+  [
+   {
+    "word": 301
+   },
+   14.0
+  ],
+  [
+   {
+    "word": 320
+   },
+   15.4
+  ],
+  [
+   {
+    "word": 362
+   },
+   14.4
+  ],
+  [
+   {
+    "word": 443
+   },
+   13.8
+  ],
+  [
+   {
+    "word": 458
+   },
+   14.6
+  ],
+  [
+   {
+    "word": 493
+   },
+   13.3
+  ],
+  [
+   {
+    "word": 541
+   },
+   14.0
+  ],
+  [
+   {
+    "word": 609
+   },
+   15.0
+  ],
+  [
+   {
+    "word": 680
+   },
+   14.8
+  ],
+  [
+   {
+    "word": 744
+   },
+   14.2
+  ],
+  [
+   {
+    "word": 790
+   },
+   15.0
+  ],
+  [
+   {
+    "word": 878
+   },
+   14.0
+  ],
+  [
+   {
+    "word": 923
+   },
+   14.8
+  ],
+  [
+   {
+    "word": 989
+   },
+   13.3
+  ],
+  [
+   {
+    "word": 1018
+   },
+   14.2
+  ],
+  [
+   {
+    "word": 1069
+   },
+   13.6
+  ],
+  [
+   {
+    "word": 1117
+   },
+   14.4
+  ],
+  [
+   {
+    "word": 1128
+   },
+   13.6
+  ],
+  [
+   {
+    "word": 1205
+   },
+   13.3
+  ],
+  [
+   {
+    "word": 1244
+   },
+   13.3
+  ],
+  [
+   {
+    "word": 1315
+   },
+   14.6
+  ],
+  [
+   {
+    "word": 1345
+   },
+   13.6
+  ]
+ ],
+ "gap_lift": {
+  "level": -21.0,
+  "min_gap_s": 0.8,
+  "ramp_s": 0.45
+ },
+ "fade": [
+  [
+   0,
+   0
+  ],
+  [
+   {
+    "word": 1315
+   },
+   0
+  ],
+  [
+   {
+    "word": 1345,
+    "offset": -0.5
+   },
+   0
+  ],
+  [
+   {
+    "word": 1362,
+    "edge": "end"
+   },
+   -5
+  ]
+ ],
+ "layers": [
+  {
+   "cue": "M01",
+   "role": "solo",
+   "db": -4,
+   "replaces_base": true,
+   "why": "the hook: the second voice clearly there"
+  },
+  {
+   "cue": "M02",
+   "role": "solo",
+   "db": -6,
+   "from": {
+    "word": 38
+   },
+   "why": "movement under the question"
+  },
+  {
+   "cue": "M03",
+   "role": "solo",
+   "db": -6,
+   "from": {
+    "word": 115
+   },
+   "why": "the air and sea keep moving"
+  },
+  {
+   "cue": "M05",
+   "role": "phrase",
+   "db": -6,
+   "from": {
+    "word": 353
+   },
+   "why": "deep time"
+  },
+  {
+   "cue": "M06",
+   "role": "solo",
+   "db": -6,
+   "from": {
+    "word": 493
+   },
+   "why": "the Sun still moves"
+  },
+  {
+   "cue": "M07",
+   "role": "solo",
+   "db": -8,
+   "from": {
+    "word": 680
+   },
+   "why": "the weather turn"
+  },
+  {
+   "cue": "M10",
+   "role": "solo",
+   "db": -6,
+   "from": {
+    "word": 1018
+   },
+   "why": "the satellites turn"
+  },
+  {
+   "cue": "M11",
+   "role": "solo",
+   "db": -7,
+   "from": {
+    "word": 1074
+   },
+   "why": "the energy figure, sober"
+  }
+ ],
+ "accents": [
+  {
+   "id": "hook-impact",
+   "type": "impact",
+   "level": -23,
+   "at": 0.0,
+   "root": "D2",
+   "tail": 2.2
+  },
+  {
+   "id": "hook-motif",
+   "type": "motif",
+   "level": -27,
+   "at": 0.05,
+   "notes": [
+    [
+     0,
+     "D4"
+    ],
+    [
+     0.42,
+     "A4"
+    ],
+    [
+     0.84,
+     "E5"
+    ],
+    [
+     1.5,
+     "D5"
+    ]
+   ]
+  },
+  {
+   "id": "hook-shimmer",
+   "type": "shimmer",
+   "level": -36,
+   "at": 0.2,
+   "length": 5.5
+  },
+  {
+   "id": "hook-pulse",
+   "type": "pulse",
+   "level": -31,
+   "from": 0.0,
+   "to": 11.76,
+   "bpm": 96,
+   "root": "D2"
+  },
+  {
+   "id": "stop-riser",
+   "type": "riser",
+   "level": -26,
+   "end": {
+    "word": 29
+   },
+   "length": 4.5,
+   "root": "D3"
+  },
+  {
+   "id": "air-sea-shimmer",
+   "type": "shimmer",
+   "level": -32,
+   "at": {
+    "word": 31,
+    "offset": -0.45
+   },
+   "length": 2.8,
+   "notes": [
+    "A5",
+    "E6",
+    "D6"
+   ]
+  },
+  {
+   "id": "cases-1",
+   "type": "motif",
+   "level": -30,
+   "at": {
+    "word": 60
+   },
+   "notes": [
+    [
+     0,
+     "D5"
+    ]
+   ],
+   "ring": 0.8
+  },
+  {
+   "id": "cases-2",
+   "type": "motif",
+   "level": -30,
+   "at": {
+    "word": 65
+   },
+   "notes": [
+    [
+     0,
+     "D5"
+    ],
+    [
+     0.26,
+     "A5"
+    ]
+   ],
+   "ring": 0.8
+  },
+  {
+   "id": "cases-3",
+   "type": "motif",
+   "level": -30,
+   "at": {
+    "word": 69
+   },
+   "notes": [
+    [
+     0,
+     "D5"
+    ],
+    [
+     0.26,
+     "A5"
+    ],
+    [
+     0.52,
+     "E5"
+    ]
+   ],
+   "ring": 0.8
+  },
+  {
+   "id": "case1-riser",
+   "type": "riser",
+   "level": -25,
+   "end": {
+    "word": 76,
+    "offset": -0.75
+   },
+   "length": 2.8,
+   "root": "D3"
+  },
+  {
+   "id": "case1-impact",
+   "type": "impact",
+   "level": -23,
+   "at": {
+    "word": 76,
+    "offset": -0.75
+   },
+   "root": "D2"
+  },
+  {
+   "id": "case1-chime",
+   "type": "motif",
+   "level": -27,
+   "at": {
+    "word": 76,
+    "offset": -0.75
+   },
+   "notes": [
+    [
+     0,
+     "D5"
+    ]
+   ],
+   "ring": 0.9
+  },
+  {
+   "id": "case2-riser",
+   "type": "riser",
+   "level": -25,
+   "end": {
+    "word": 301,
+    "offset": -0.75
+   },
+   "length": 3.0,
+   "root": "D3"
+  },
+  {
+   "id": "case2-impact",
+   "type": "impact",
+   "level": -23,
+   "at": {
+    "word": 301,
+    "offset": -0.75
+   },
+   "root": "D2"
+  },
+  {
+   "id": "case2-chime",
+   "type": "motif",
+   "level": -27,
+   "at": {
+    "word": 301,
+    "offset": -0.75
+   },
+   "notes": [
+    [
+     0,
+     "D5"
+    ],
+    [
+     0.26,
+     "A5"
+    ]
+   ],
+   "ring": 0.9
+  },
+  {
+   "id": "case3-riser",
+   "type": "riser",
+   "level": -24,
+   "end": {
+    "word": 443,
+    "offset": -0.85
+   },
+   "length": 3.4,
+   "root": "D3"
+  },
+  {
+   "id": "case3-impact",
+   "type": "impact",
+   "level": -22,
+   "at": {
+    "word": 443,
+    "offset": -0.85
+   },
+   "root": "D2"
+  },
+  {
+   "id": "case3-chime",
+   "type": "motif",
+   "level": -27,
+   "at": {
+    "word": 443,
+    "offset": -0.85
+   },
+   "notes": [
+    [
+     0,
+     "D5"
+    ],
+    [
+     0.26,
+     "A5"
+    ],
+    [
+     0.52,
+     "E5"
+    ]
+   ],
+   "ring": 0.9
+  },
+  {
+   "id": "sky-riser",
+   "type": "riser",
+   "level": -29,
+   "end": {
+    "word": 458,
+    "offset": -0.45
+   },
+   "length": 1.4,
+   "root": "D3"
+  },
+  {
+   "id": "sky-impact",
+   "type": "impact",
+   "level": -27,
+   "at": {
+    "word": 458,
+    "offset": -0.45
+   },
+   "root": "D2"
+  },
+  {
+   "id": "sky-shimmer",
+   "type": "shimmer",
+   "level": -33,
+   "at": {
+    "word": 458,
+    "offset": -0.45
+   },
+   "length": 3.5
+  },
+  {
+   "id": "weather-riser",
+   "type": "riser",
+   "level": -27,
+   "end": {
+    "word": 680,
+    "offset": -0.55
+   },
+   "length": 2.0,
+   "root": "D3"
+  },
+  {
+   "id": "weather-impact",
+   "type": "impact",
+   "level": -25,
+   "at": {
+    "word": 680,
+    "offset": -0.55
+   },
+   "root": "D2"
+  },
+  {
+   "id": "magnetic-riser",
+   "type": "riser",
+   "level": -27,
+   "end": {
+    "word": 744,
+    "offset": -0.55
+   },
+   "length": 2.2,
+   "root": "D3"
+  },
+  {
+   "id": "magnetic-impact",
+   "type": "impact",
+   "level": -25,
+   "at": {
+    "word": 744,
+    "offset": -0.55
+   },
+   "root": "A1"
+  },
+  {
+   "id": "moon-riser",
+   "type": "riser",
+   "level": -27,
+   "end": {
+    "word": 878,
+    "offset": -0.55
+   },
+   "length": 2.0,
+   "root": "D3"
+  },
+  {
+   "id": "moon-impact",
+   "type": "impact",
+   "level": -25,
+   "at": {
+    "word": 878,
+    "offset": -0.55
+   },
+   "root": "D2"
+  },
+  {
+   "id": "satellites-riser",
+   "type": "riser",
+   "level": -27,
+   "end": {
+    "word": 1018,
+    "offset": -0.55
+   },
+   "length": 2.0,
+   "root": "D3"
+  },
+  {
+   "id": "satellites-impact",
+   "type": "impact",
+   "level": -25,
+   "at": {
+    "word": 1018,
+    "offset": -0.55
+   },
+   "root": "D2"
+  },
+  {
+   "id": "could-riser",
+   "type": "riser",
+   "level": -25,
+   "end": {
+    "word": 1069,
+    "offset": -0.55
+   },
+   "length": 2.4,
+   "root": "D3"
+  },
+  {
+   "id": "could-impact",
+   "type": "impact",
+   "level": -23,
+   "at": {
+    "word": 1069,
+    "offset": -0.55
+   },
+   "root": "A1"
+  },
+  {
+   "id": "answer-riser",
+   "type": "riser",
+   "level": -25,
+   "end": {
+    "word": 1128,
+    "offset": -1.0
+   },
+   "length": 1.4,
+   "root": "D3"
+  },
+  {
+   "id": "answer-impact",
+   "type": "impact",
+   "level": -23,
+   "at": {
+    "word": 1128,
+    "offset": -1.0
+   },
+   "root": "D2"
+  },
+  {
+   "id": "answer-motif",
+   "type": "motif",
+   "level": -24,
+   "at": {
+    "word": 1128,
+    "offset": -1.15
+   },
+   "notes": [
+    [
+     0,
+     "D4"
+    ],
+    [
+     0.42,
+     "A4"
+    ],
+    [
+     0.84,
+     "E5"
+    ],
+    [
+     1.5,
+     "D5"
+    ]
+   ]
+  },
+  {
+   "id": "conserved-shimmer",
+   "type": "shimmer",
+   "level": -34,
+   "at": {
+    "word": 268
+   },
+   "length": 3.5,
+   "notes": [
+    "D6",
+    "A6"
+   ]
+  },
+  {
+   "id": "sun-riser",
+   "type": "riser",
+   "level": -31,
+   "end": {
+    "word": 493
+   },
+   "length": 2.2
+  },
+  {
+   "id": "west-impact",
+   "type": "impact",
+   "level": -27,
+   "at": {
+    "word": 520,
+    "offset": -0.2
+   }
+  },
+  {
+   "id": "west-motif",
+   "type": "motif",
+   "level": -30,
+   "at": {
+    "word": 520,
+    "offset": -0.2
+   },
+   "notes": [
+    [
+     0,
+     "D4"
+    ],
+    [
+     0.42,
+     "A4"
+    ],
+    [
+     0.84,
+     "E5"
+    ],
+    [
+     1.5,
+     "D5"
+    ]
+   ]
+  },
+  {
+   "id": "year-shimmer",
+   "type": "shimmer",
+   "level": -35,
+   "at": {
+    "word": 558
+   },
+   "length": 3.0
+  },
+  {
+   "id": "tides-shimmer",
+   "type": "shimmer",
+   "level": -35,
+   "at": {
+    "word": 923
+   },
+   "length": 3.0,
+   "notes": [
+    "A5",
+    "E6"
+   ]
+  },
+  {
+   "id": "backwards-riser",
+   "type": "riser",
+   "level": -30,
+   "end": {
+    "word": 989
+   },
+   "length": 2.4
+  },
+  {
+   "id": "backwards-impact",
+   "type": "impact",
+   "level": -27,
+   "at": {
+    "word": 989,
+    "offset": -0.1
+   },
+   "root": "A1"
+  },
+  {
+   "id": "sweeping-shimmer",
+   "type": "shimmer",
+   "level": -34,
+   "at": {
+    "word": 1059,
+    "offset": -0.3
+   },
+   "length": 2.6
+  },
+  {
+   "id": "spinback-shimmer",
+   "type": "shimmer",
+   "level": -34,
+   "at": {
+    "word": 1205
+   },
+   "length": 3.5
+  },
+  {
+   "id": "gentler-motif",
+   "type": "motif",
+   "level": -29,
+   "at": {
+    "word": 1244
+   },
+   "notes": [
+    [
+     0,
+     "D4"
+    ],
+    [
+     0.42,
+     "A4"
+    ],
+    [
+     0.84,
+     "E5"
+    ],
+    [
+     1.5,
+     "D5"
+    ]
+   ],
+   "ring": 1.4
+  },
+  {
+   "id": "ending-motif",
+   "type": "motif",
+   "level": -29,
+   "at": {
+    "word": 1345
+   },
+   "notes": [
+    [
+     0,
+     "D4"
+    ],
+    [
+     0.55,
+     "A4"
+    ],
+    [
+     1.1,
+     "E5"
+    ],
+    [
+     2.6,
+     "D5"
+    ]
+   ],
+   "ring": 1.6
+  },
+  {
+   "id": "ending-shimmer",
+   "type": "shimmer",
+   "level": -37,
+   "at": {
+    "word": 1359
+   },
+   "length": 2.5,
+   "notes": [
+    "D6",
+    "A6"
+   ]
+  },
+  {
+   "id": "p-case1",
+   "type": "pulse",
+   "level": -36,
+   "from": {
+    "word": 76
+   },
+   "to": {
+    "word": 199,
+    "edge": "end"
+   },
+   "bpm": 96
+  },
+  {
+   "id": "p-satellites",
+   "type": "pulse",
+   "level": -38,
+   "from": {
+    "word": 1021
+   },
+   "to": {
+    "word": 1068,
+    "edge": "end"
+   },
+   "bpm": 64,
+   "root": "A2"
+  },
+  {
+   "id": "p-energy",
+   "type": "pulse",
+   "level": -34,
+   "from": {
+    "word": 1074
+   },
+   "to": {
+    "word": 1117
+   },
+   "bpm": 60
+  },
+  {
+   "id": "p-answer",
+   "type": "pulse",
+   "level": -36,
+   "from": {
+    "word": 1136
+   },
+   "to": {
+    "word": 1238
+   },
+   "bpm": 84
+  }
+ ]
+}

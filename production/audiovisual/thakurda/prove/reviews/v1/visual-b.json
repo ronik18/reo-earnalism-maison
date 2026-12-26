@@ -1,0 +1,1763 @@
+{
+ "reviewer": "visual-b",
+ "span": [
+  856,
+  1708
+ ],
+ "scores": {
+  "story": null,
+  "hook": null,
+  "visual": 2,
+  "fact": 2,
+  "audio": null,
+  "animation": 3,
+  "originality": null,
+  "accessibility": 6,
+  "platform": null,
+  "ending": null
+ },
+ "inspected": {
+  "frames": 106,
+  "sheet_cells_approx": 213,
+  "motion_sample_frames": 108,
+  "audio_heard": false,
+  "full_master": false,
+  "not_inspected": [
+   "audio",
+   "story",
+   "hook",
+   "originality",
+   "platform",
+   "ending",
+   "lip-sync and audio/picture sync",
+   "flicker and frame-rate judder (motion sampled at 3 fps for 9 four-second windows only, 36 s of 852 s)",
+   "the last ~3 s after stamped 28:24",
+   "fine detail under captions (hands at several shots)",
+   "details visible only at contact-sheet size are marked 'sheet size only'"
+  ],
+  "timing_note": "Frame stamps run early: the burned-in caption in each full frame matches the VTT cue about 4 s after the stamp (sheets about 2 s). t_start/t_end for full frames are the STAMPED time as instructed; add about 4 s for media time. seq/ sample times are true media times. No caption/VTT desync was found once this offset is applied."
+ },
+ "identity": {
+  "kailas_variants": 10,
+  "narrator_variants": 12,
+  "kusum_variants": 11,
+  "notes": "Counts are minimums of visibly different people. Kailas: moustache+goatee with full hair; balding with chin beard only; full beard; bald with long beard; moustache only (blue, red, yellow or hazel eyes); clean-shaven; clean-shaven with spectacles; goatee without moustache; bald with handlebar; turbaned clean-shaven. Narrator: thin curled handlebar; thick chevron with quiff; clean-shaven teen; pencil moustache angular; moustache with goatee; slick hair green eyes; 3D wavy hair; clean-shaven red lips; googly caricature; gaunt clean-shaven; boy of twelve; gaunt thin-moustache caricature. Kusum: young woman in white sari; braided girl; glamorous adult; chibi toddler; teen with bun; child of ten; short bob; braid with red blouse; mature woman; small child with bindi; anime toddler. Also the false Lieutenant-Governor has 3 versions (black-bearded blue-eyed, brown-eyed, clean-shaven with sideburns), the servant 3, the deputy 4, the shawl 5, the gift tray 3."
+ },
+ "frames_clean": 10,
+ "frames_with_defect": 96,
+ "clean_frames": [
+  "f-0111",
+  "f-0138",
+  "f-0145",
+  "f-0158",
+  "f-0160",
+  "f-0168",
+  "f-0181",
+  "f-0183",
+  "f-0208",
+  "f-0212"
+ ],
+ "defect_counts": {
+  "by_severity": {
+   "high": 83,
+   "medium": 40,
+   "low": 7,
+   "critical": 35
+  },
+  "by_kind": {
+   "anatomy": 17,
+   "identity": 55,
+   "period": 48,
+   "caption": 3,
+   "style": 13,
+   "other": 9,
+   "lettering": 10,
+   "motion": 1,
+   "continuity": 9
+  },
+  "total": 165
+ },
+ "defects": [
+  {
+   "t_start": 856,
+   "t_end": 856,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Narrator extreme close-up: face warped and asymmetric, a cheek contour cuts across the face and the eyes sit at different levels.",
+   "evidence": "full/f-0108.jpg at 0:14:16",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 856,
+   "t_end": 856,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Narrator here has a thin curled handlebar moustache; 8 s later he has a thick chevron moustache and a quiff.",
+   "evidence": "full/f-0108.jpg at 0:14:16",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 856,
+   "t_end": 856,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Background boy in a modern white shirt with yellow sleeveless vest, rendered in a 3D look; diagonal rope/wire lines across the frame.",
+   "evidence": "full/f-0108.jpg at 0:14:16",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 864,
+   "t_end": 872,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Narrator at desk in a modern point-collar shirt beside a table lamp with a fabric shade that reads as an electric lamp.",
+   "evidence": "full/f-0109.jpg at 0:14:24, full/f-0110.jpg at 0:14:32",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 864,
+   "t_end": 872,
+   "modality": "visual",
+   "kind": "caption",
+   "severity": "low",
+   "description": "Caption sits over the narrator's hands and the scales; hands not assessable.",
+   "evidence": "full/f-0109.jpg at 0:14:24, full/f-0110.jpg at 0:14:32",
+   "root_cause_guess": "Caption placed by fixed template without checking what the picture has at that position."
+  },
+  {
+   "t_start": 888,
+   "t_end": 888,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Village sunset shows rocky mountains and a lit lighthouse-like tower; not a Bengal plain. Painterly style differs from neighbouring shots.",
+   "evidence": "full/f-0112.jpg at 0:14:48",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 896,
+   "t_end": 896,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator is a clean-shaven teenager in a dark achkan; within 1 s of the cut (seq-0905) he is a moustached adult.",
+   "evidence": "full/f-0113.jpg at 0:14:56",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 896,
+   "t_end": 896,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "low",
+   "description": "The two supplicant old men are drawn far more realistically than the narrator in the same frame.",
+   "evidence": "full/f-0113.jpg at 0:14:56",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 904,
+   "t_end": 904,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "low",
+   "description": "Narrator on pillow with garland: nose drawn oddly; wall clock behind (period doubt, not assessable at this size).",
+   "evidence": "full/f-0114.jpg at 0:15:04",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 912,
+   "t_end": 912,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Still life of fruit and teapot in a painterly/3D-shaded style unlike the flat cel look of the character shots; scribble marks on the tiles.",
+   "evidence": "full/f-0115.jpg at 0:15:12",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 920,
+   "t_end": 920,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Shrine idol is a hybrid with elephant ears and a human girl's face under a crown; not a recognisable Hindu deity.",
+   "evidence": "full/f-0116.jpg at 0:15:20",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 928,
+   "t_end": 928,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "high",
+   "description": "Low-angle narrator: visible matte/cut-out fringe along jaw, neck and shoulders.",
+   "evidence": "full/f-0117.jpg at 0:15:28",
+   "root_cause_guess": "Cut-out matte or layered image-to-video compositing left an edge fringe / halo."
+  },
+  {
+   "t_start": 928,
+   "t_end": 928,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Modern-looking shoulder strap across the narrator's chest.",
+   "evidence": "full/f-0117.jpg at 0:15:28",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 936,
+   "t_end": 936,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Kusum wears a sleeveless yellow blouse under a white sari (1890s bhadralok girl would be covered).",
+   "evidence": "full/f-0118.jpg at 0:15:36",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 944,
+   "t_end": 944,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Narrator extreme close-up now has a thin pencil moustache with a gap at the philtrum and a realistic angular face.",
+   "evidence": "full/f-0119.jpg at 0:15:44",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 952,
+   "t_end": 952,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Stray letters reading 'C U 3' above the door of the white building and a small blank signboard.",
+   "evidence": "full/f-0120.jpg at 0:15:52",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 952,
+   "t_end": 952,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator at the doorway is clean-shaven again.",
+   "evidence": "full/f-0120.jpg at 0:15:52",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 960,
+   "t_end": 960,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator has a moustache AND a pointed chin beard (goatee); no other shot shows him bearded.",
+   "evidence": "full/f-0121.jpg at 0:16:00",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 968,
+   "t_end": 968,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas Babu is balding with grey side hair, NO moustache, a small chin beard and a grey shirt with sash: a different man from the moustached, full-haired Kailas of f-0118.",
+   "evidence": "full/f-0122.jpg at 0:16:08",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 976,
+   "t_end": 976,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas has spiky white hair, grey brows, a full short beard, brown shawl and cane.",
+   "evidence": "full/f-0123.jpg at 0:16:16",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 984,
+   "t_end": 984,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Narrator has slicked hair and GREEN eyes in a heavy realistic angular style.",
+   "evidence": "full/f-0124.jpg at 0:16:24",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 992,
+   "t_end": 992,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Storm over pitched tile roofs with chimney pots: European townscape, not Calcutta.",
+   "evidence": "full/f-0125.jpg at 0:16:32",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1000,
+   "t_end": 1000,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Kailas stands in a rough stone-block archway (non-Calcutta masonry) in a kimono-like grey robe; white brows and walrus moustache differ from earlier.",
+   "evidence": "full/f-0126.jpg at 0:16:40",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1008,
+   "t_end": 1008,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Narrator writing: the writing hand is smeared/melted into the quill.",
+   "evidence": "full/f-0127.jpg at 0:16:48",
+   "root_cause_guess": "Image-to-video model deformation on fine hand and face motion."
+  },
+  {
+   "t_start": 1008,
+   "t_end": 1008,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Window behind the narrator shows a modern tower-block skyline.",
+   "evidence": "full/f-0127.jpg at 0:16:48",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1008,
+   "t_end": 1008,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "high",
+   "description": "Shot rendered in a glossy 3D-feature style (wavy sculpted hair) unlike the flat cel shots around it; narrator is another face again.",
+   "evidence": "full/f-0127.jpg at 0:16:48",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1016,
+   "t_end": 1016,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Same take: narrator's face distorted, moustache drawn as a black band sweeping up the cheek, profile nose with both eyes visible; pen malformed with an extra hook.",
+   "evidence": "full/f-0128.jpg at 0:16:56",
+   "root_cause_guess": "Image-to-video model deformation on fine hand and face motion."
+  },
+  {
+   "t_start": 1016,
+   "t_end": 1016,
+   "modality": "visual",
+   "kind": "motion",
+   "severity": "high",
+   "description": "Between two samples of the same take (8 s apart) the hand and face deform: the face is not the same shape, the pen changes form.",
+   "evidence": "full/f-0128.jpg at 0:16:56",
+   "root_cause_guess": "Image-to-video model deformation on fine hand and face motion."
+  },
+  {
+   "t_start": 1016,
+   "t_end": 1016,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Tower-block skyline still in the window.",
+   "evidence": "full/f-0128.jpg at 0:16:56",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1024,
+   "t_end": 1024,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Three old men in modern patch-pocket shirts; smudge on a crossed forearm.",
+   "evidence": "full/f-0129.jpg at 0:17:04",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1032,
+   "t_end": 1032,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "critical",
+   "description": "Pensioned deputy has THREE hands and two canes: a left fist on one cane plus two hands stacked on a second cane.",
+   "evidence": "full/f-0130.jpg at 0:17:12",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1032,
+   "t_end": 1032,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Thick black modern acetate-style round spectacles and an ear stud on the deputy.",
+   "evidence": "full/f-0130.jpg at 0:17:12",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1040,
+   "t_end": 1040,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Palace interior in photoreal 3D render; small switch-plate-like rectangles on the walls.",
+   "evidence": "full/f-0131.jpg at 0:17:20",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1048,
+   "t_end": 1048,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Kailas caricature: too many interlaced fingers with a white smear across them.",
+   "evidence": "full/f-0132.jpg at 0:17:28",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1048,
+   "t_end": 1048,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "medium",
+   "description": "Kailas drawn as a red-nosed caricature with a red choker and pendant; lit lampshade behind him.",
+   "evidence": "full/f-0132.jpg at 0:17:28",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1056,
+   "t_end": 1056,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas has a goatee WITHOUT moustache, black brows and a brown lapelled waistcoat; the deputy is now fat, black-haired and without glasses (was bald and spectacled 24 s earlier).",
+   "evidence": "full/f-0133.jpg at 0:17:36",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1056,
+   "t_end": 1056,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "high",
+   "description": "Matte fringe on the old man's outline; an unexplained hand enters at the bottom edge.",
+   "evidence": "full/f-0133.jpg at 0:17:36",
+   "root_cause_guess": "Cut-out matte or layered image-to-video compositing left an edge fringe / halo."
+  },
+  {
+   "t_start": 1056,
+   "t_end": 1056,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Overhead wires across the scene.",
+   "evidence": "full/f-0133.jpg at 0:17:36",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1064,
+   "t_end": 1064,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas has spiky hair, black brows and a full beard, in grey kurta with ochre chadar.",
+   "evidence": "full/f-0134.jpg at 0:17:44",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1064,
+   "t_end": 1064,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Background pedestrian in a modern yellow shirt and trousers.",
+   "evidence": "full/f-0134.jpg at 0:17:44",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1072,
+   "t_end": 1072,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "medium",
+   "description": "Deputy is bald with thin wire aviator-like glasses in a smooth 3D style: third version of this man.",
+   "evidence": "full/f-0135.jpg at 0:17:52",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1072,
+   "t_end": 1072,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Glowing wall sconce that reads as electric light.",
+   "evidence": "full/f-0135.jpg at 0:17:52",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1080,
+   "t_end": 1080,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Row of top hats in photoreal 3D; the row dissolves into smoke at the end.",
+   "evidence": "full/f-0136.jpg at 0:18:00",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1088,
+   "t_end": 1088,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator is clean-shaven in an olive modern-collar shirt; Kailas is bald on top with black brows, a LONG full beard and a dark brown robe.",
+   "evidence": "full/f-0137.jpg at 0:18:08",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1088,
+   "t_end": 1088,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "Compositing fringe at the narrator's chin.",
+   "evidence": "full/f-0137.jpg at 0:18:08",
+   "root_cause_guess": "Cut-out matte or layered image-to-video compositing left an edge fringe / halo."
+  },
+  {
+   "t_start": 1104,
+   "t_end": 1104,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Narrator's frontal face sits above what reads as his own back and nape collar (possible head turned 180 degrees). Doubt recorded; not resolvable at this size.",
+   "evidence": "full/f-0139.jpg at 0:18:24",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1104,
+   "t_end": 1104,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas is bald with grey brows, moustache only, yellow eyes and a manic grin; narrator clean-shaven.",
+   "evidence": "full/f-0139.jpg at 0:18:24",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1112,
+   "t_end": 1112,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "critical",
+   "description": "Carriage seen from the rear has a horse's head (cartoon eyes, facing camera) attached at its rear corner.",
+   "evidence": "full/f-0140.jpg at 0:18:32",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1112,
+   "t_end": 1112,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Faint stray letters (reads like '...KAN SS...') on the dark foreground band; small socket-like square on the wall.",
+   "evidence": "full/f-0140.jpg at 0:18:32",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1120,
+   "t_end": 1120,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas has white brows, moustache only and BLUE eyes.",
+   "evidence": "full/f-0141.jpg at 0:18:40",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1120,
+   "t_end": 1120,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Modern switch/lever box on the left wall; the street is a Rajasthani haveli lane with hills, not north Calcutta.",
+   "evidence": "full/f-0141.jpg at 0:18:40",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1128,
+   "t_end": 1128,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas is balding with dark brows, no moustache, a chin beard and a modern pocket shirt, in a 3D-ish style.",
+   "evidence": "full/f-0142.jpg at 0:18:48",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1128,
+   "t_end": 1128,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Wall switch plate at right; modern shirt with chest pocket.",
+   "evidence": "full/f-0142.jpg at 0:18:48",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1136,
+   "t_end": 1136,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Kailas's room has an X-leg folding table/rack of modern type; wobbly window bars and scribbles on the wall.",
+   "evidence": "full/f-0143.jpg at 0:18:56",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1144,
+   "t_end": 1144,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas has white brows, moustache only and RED irises.",
+   "evidence": "full/f-0144.jpg at 0:19:04",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1144,
+   "t_end": 1144,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "Thick cream outline glow around the figure; framed plaque with blocky pseudo-glyphs on the wall.",
+   "evidence": "full/f-0144.jpg at 0:19:04",
+   "root_cause_guess": "Cut-out matte or layered image-to-video compositing left an edge fringe / halo."
+  },
+  {
+   "t_start": 1144,
+   "t_end": 1144,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Blade-like shape at the top edge reads as a ceiling fan. Doubt recorded; partly cropped, not fully assessable.",
+   "evidence": "full/f-0144.jpg at 0:19:04",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1160,
+   "t_end": 1160,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas is CLEAN-SHAVEN (grey hair, black brows, green eyes, red scarf, navy vest).",
+   "evidence": "full/f-0146.jpg at 0:19:20",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1160,
+   "t_end": 1160,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Wire-like line running down the wall.",
+   "evidence": "full/f-0146.jpg at 0:19:20",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1168,
+   "t_end": 1168,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "medium",
+   "description": "Scratch marks beside the arched door resemble pseudo-writing.",
+   "evidence": "full/f-0147.jpg at 0:19:28",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1176,
+   "t_end": 1176,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Black door with a modern chrome lever handle; cables run down the wall.",
+   "evidence": "full/f-0148.jpg at 0:19:36",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1176,
+   "t_end": 1176,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Signature/stamp-like glyph at bottom right of the picture.",
+   "evidence": "full/f-0148.jpg at 0:19:36",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1184,
+   "t_end": 1184,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "low",
+   "description": "Chaprasi tunic has a modern chest pocket.",
+   "evidence": "full/f-0149.jpg at 0:19:44",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1192,
+   "t_end": 1192,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas in white turban and jama is CLEAN-SHAVEN with black brows, in a flatter, simpler style.",
+   "evidence": "full/f-0150.jpg at 0:19:52",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1200,
+   "t_end": 1200,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Modern electrical wall socket with a hanging cable behind the servant.",
+   "evidence": "full/f-0151.jpg at 0:20:00",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1200,
+   "t_end": 1200,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Faint circular emblem with letters (reads like 'SOT'/'50T') on the wall.",
+   "evidence": "full/f-0151.jpg at 0:20:00",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1208,
+   "t_end": 1208,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "high",
+   "description": "Kailas runs to the door in a white skull cap, embroidered top and NAVY BLUE trousers; 16 s earlier he wore a white turban and jama.",
+   "evidence": "full/f-0152.jpg at 0:20:08",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1208,
+   "t_end": 1208,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Handwriting-like graffiti on the walls; wall socket at right.",
+   "evidence": "full/f-0152.jpg at 0:20:08",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1216,
+   "t_end": 1216,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Wall plate behind the false Lieutenant-Governor carries legible letters 'BR'.",
+   "evidence": "full/f-0153.jpg at 0:20:16",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1224,
+   "t_end": 1224,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Shawl close-up in photoreal 3D render.",
+   "evidence": "full/f-0154.jpg at 0:20:24",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1232,
+   "t_end": 1232,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "False Lieutenant-Governor is clean-shaven with sideburns and a grey jacket; 16 s earlier and 40 s later he has a huge black beard and black overcoat.",
+   "evidence": "full/f-0155.jpg at 0:20:32",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1232,
+   "t_end": 1232,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "He wears one top hat and holds a second; one eye glows blue.",
+   "evidence": "full/f-0155.jpg at 0:20:32",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1232,
+   "t_end": 1232,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "high",
+   "description": "Shawl is now maroon (grey/orange in the previous shot) and the room is a western-saloon interior.",
+   "evidence": "full/f-0155.jpg at 0:20:32",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1240,
+   "t_end": 1240,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas close-up is balding with white brows, no moustache, a chin beard and no turban (turbaned and clean-shaven 48 s earlier in the same scene).",
+   "evidence": "full/f-0156.jpg at 0:20:40",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1240,
+   "t_end": 1240,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "medium",
+   "description": "He holds a dark plate of loose gold coins, not a gold salver with a string of mohurs; the tray is a different object in f-0164.",
+   "evidence": "full/f-0156.jpg at 0:20:40",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1248,
+   "t_end": 1248,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "critical",
+   "description": "A detached hand floats at the right edge holding the rosewater bottle; it belongs to no body.",
+   "evidence": "full/f-0157.jpg at 0:20:48",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1248,
+   "t_end": 1248,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Servant is bare-chested without spectacles; at f-0151 he was bearded, spectacled and clothed.",
+   "evidence": "full/f-0157.jpg at 0:20:48",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1264,
+   "t_end": 1264,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Fish and brass pot in photoreal 3D; pseudo-glyph engraving on the pot.",
+   "evidence": "full/f-0159.jpg at 0:21:04",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1280,
+   "t_end": 1280,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "high",
+   "description": "False Lieutenant-Governor's eyes are brown (blue in f-0153/f-0160) and the room has become a rich curtained study.",
+   "evidence": "full/f-0161.jpg at 0:21:20",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1288,
+   "t_end": 1288,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "medium",
+   "description": "Turbaned old man with white brows, handlebar moustache and goatee; whether this is Kailas or a servant cannot be told. Hat at right has turned grey-blue.",
+   "evidence": "full/f-0162.jpg at 0:21:28",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1296,
+   "t_end": 1296,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "high",
+   "description": "Coach has no shafts and no horses attached; three harnessed horses stand loose beside it (the text has a pair). Gothic pointed arch and wall plaques in the lane.",
+   "evidence": "full/f-0163.jpg at 0:21:36",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1304,
+   "t_end": 1304,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Coins on the gold tray bear Latin-like letters; a red bead mala replaces the string of mohurs.",
+   "evidence": "full/f-0164.jpg at 0:21:44",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1312,
+   "t_end": 1312,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "high",
+   "description": "Shawl is now black-and-gold paisley with red lining (third version); one chaprasi appears bare-backed.",
+   "evidence": "full/f-0165.jpg at 0:21:52",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1320,
+   "t_end": 1320,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas full figure in doorway: moustache and goatee, white lab-coat-like jacket, purple belt, barefoot, no turban.",
+   "evidence": "full/f-0166.jpg at 0:22:00",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1328,
+   "t_end": 1328,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Narrator has a thick moustache and GREEN eyes; hand under the caption not assessable.",
+   "evidence": "full/f-0167.jpg at 0:22:08",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1344,
+   "t_end": 1344,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum is drawn as a chibi toddler in a teal sari.",
+   "evidence": "full/f-0169.jpg at 0:22:24",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1344,
+   "t_end": 1344,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "high",
+   "description": "Chibi/super-deformed style; she lies face-up while the narration has her face-down sobbing.",
+   "evidence": "full/f-0169.jpg at 0:22:24",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1352,
+   "t_end": 1352,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kusum is now a teenager with a bun and teal drop earring (8 s after the toddler); hatch marks on cheeks.",
+   "evidence": "full/f-0170.jpg at 0:22:32",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1360,
+   "t_end": 1360,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum is a child of about ten in a blue sari.",
+   "evidence": "full/f-0171.jpg at 0:22:40",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1360,
+   "t_end": 1360,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Her sari is worn over a modern spaghetti-strap top.",
+   "evidence": "full/f-0171.jpg at 0:22:40",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1368,
+   "t_end": 1368,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "critical",
+   "description": "Kusum's room contains TWO women seen from behind (one in dark sari and teal headscarf, one long-haired in grey kurta) and a featureless-faced man in the doorway; the scene has only Kusum and the narrator.",
+   "evidence": "full/f-0172.jpg at 0:22:48",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1368,
+   "t_end": 1368,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "The man in the doorway wears a modern mauve T-shirt; a dark bundle merges into one woman's hip.",
+   "evidence": "full/f-0172.jpg at 0:22:48",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1376,
+   "t_end": 1376,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum is a glamorous adult with lipstick, bindi and a large gold earring.",
+   "evidence": "full/f-0173.jpg at 0:22:56",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1376,
+   "t_end": 1376,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "A detached ponytail with a pink elastic hair-tie hangs at bottom right, belonging to no head.",
+   "evidence": "full/f-0173.jpg at 0:22:56",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1384,
+   "t_end": 1384,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator is CLEAN-SHAVEN with red lips, 56 s after the moustached narrator of the same scene.",
+   "evidence": "full/f-0174.jpg at 0:23:04",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1392,
+   "t_end": 1392,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "high",
+   "description": "Horse is positioned BEHIND the carriage, walking into its back.",
+   "evidence": "full/f-0175.jpg at 0:23:12",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1392,
+   "t_end": 1392,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Numerous overhead wires across the lane and a utility box on the wall.",
+   "evidence": "full/f-0175.jpg at 0:23:12",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1400,
+   "t_end": 1400,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum has a short bob under a blue veil and lipstick.",
+   "evidence": "full/f-0176.jpg at 0:23:20",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1400,
+   "t_end": 1400,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Bare shoulder with a red bra-like strap.",
+   "evidence": "full/f-0176.jpg at 0:23:20",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1408,
+   "t_end": 1408,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Kusum on the bench is a head-with-bun resting on a rag; no body can be made out.",
+   "evidence": "full/f-0177.jpg at 0:23:28",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1408,
+   "t_end": 1408,
+   "modality": "visual",
+   "kind": "caption",
+   "severity": "high",
+   "description": "Narrator's head is cropped at the bottom edge and the caption covers his eye and face.",
+   "evidence": "full/f-0177.jpg at 0:23:28",
+   "root_cause_guess": "Caption placed by fixed template without checking what the picture has at that position."
+  },
+  {
+   "t_start": 1416,
+   "t_end": 1416,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "high",
+   "description": "Matte fringe blotches around the narrator's head and shoulders as he leaves.",
+   "evidence": "full/f-0178.jpg at 0:23:36",
+   "root_cause_guess": "Cut-out matte or layered image-to-video compositing left an edge fringe / halo."
+  },
+  {
+   "t_start": 1416,
+   "t_end": 1416,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Door has modern push-plate / switch-like hardware and a black box beside it.",
+   "evidence": "full/f-0178.jpg at 0:23:36",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1424,
+   "t_end": 1424,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas in white turban has a moustache only, hazel eyes and a white coat.",
+   "evidence": "full/f-0179.jpg at 0:23:44",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1432,
+   "t_end": 1432,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Narrator as a caricature with curled handlebar moustache and mismatched googly eyes, in a modern open shirt.",
+   "evidence": "full/f-0180.jpg at 0:23:52",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1432,
+   "t_end": 1432,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Double-shade electric wall lamp, a gabled suburban house in the window and a large brass porthole/vault-like object.",
+   "evidence": "full/f-0180.jpg at 0:23:52",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1448,
+   "t_end": 1448,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Narrator from behind in a modern short-sleeved shirt and belt; pendant lamp; second man in shirt and trousers.",
+   "evidence": "full/f-0182.jpg at 0:24:08",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1464,
+   "t_end": 1464,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "medium",
+   "description": "Kusum has a long braid and a red short-sleeved blouse; two-rectangle outlet-like mark on the wall (doubt, not assessable).",
+   "evidence": "full/f-0184.jpg at 0:24:24",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1472,
+   "t_end": 1472,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Night skyline with an antenna-like pole with crossbar and distant block towers; oversized dull moon.",
+   "evidence": "full/f-0185.jpg at 0:24:32",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1480,
+   "t_end": 1480,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Photoreal 3D balance, malformed, with dark coins and a blue shawl standing unsupported.",
+   "evidence": "full/f-0186.jpg at 0:24:40",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1488,
+   "t_end": 1488,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator on the bed is clean-shaven with a different face.",
+   "evidence": "full/f-0187.jpg at 0:24:48",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1488,
+   "t_end": 1488,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Gothic spires outside the window; lantern resting on the bedding.",
+   "evidence": "full/f-0187.jpg at 0:24:48",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1496,
+   "t_end": 1496,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator with the bundle is gaunt and clean-shaven in a modern dark button shirt.",
+   "evidence": "full/f-0188.jpg at 0:24:56",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1496,
+   "t_end": 1496,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Exposed conduit pipes with a hanging lamp, apartment balconies and an AC-unit-like box.",
+   "evidence": "full/f-0188.jpg at 0:24:56",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1504,
+   "t_end": 1504,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Narrator is a BOY of about twelve, clean-shaven, in cartoon style.",
+   "evidence": "full/f-0189.jpg at 0:25:04",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1504,
+   "t_end": 1504,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "His fingers blend into the bundle.",
+   "evidence": "full/f-0189.jpg at 0:25:04",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1504,
+   "t_end": 1504,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Large black modern doorknob.",
+   "evidence": "full/f-0189.jpg at 0:25:04",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1512,
+   "t_end": 1512,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Narrator in profile has a moustache again, 8 s after the clean-shaven boy.",
+   "evidence": "full/f-0190.jpg at 0:25:12",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1512,
+   "t_end": 1512,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "high",
+   "description": "He now holds papers, not the bundle; compositing fringe at jaw and neck.",
+   "evidence": "full/f-0190.jpg at 0:25:12",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1520,
+   "t_end": 1520,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum is a glamorous adult with lipstick and bindi under a blue veil.",
+   "evidence": "full/f-0191.jpg at 0:25:20",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1528,
+   "t_end": 1528,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum is a mature woman with lipstick in a navy sari and black blouse; Kailas has black block brows and an olive kurta.",
+   "evidence": "full/f-0192.jpg at 0:25:28",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1528,
+   "t_end": 1528,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Electrical cables and a junction box on the wall.",
+   "evidence": "full/f-0192.jpg at 0:25:28",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1536,
+   "t_end": 1536,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum is a small child with red bindi, jhumkas and bangles, 8 s after the mature woman.",
+   "evidence": "full/f-0193.jpg at 0:25:36",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1544,
+   "t_end": 1544,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Hanging cord, wall switch plate and shaded table lamp; Kailas wears a white bathrobe; Kusum wears a black bandeau/armlet and a watch-like wrist band.",
+   "evidence": "full/f-0194.jpg at 0:25:44",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1544,
+   "t_end": 1544,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas (white brows) and Kusum (braid) differ again from the previous two shots.",
+   "evidence": "full/f-0194.jpg at 0:25:44",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1552,
+   "t_end": 1552,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Blurred man in a modern suit jacket behind the narrator.",
+   "evidence": "full/f-0195.jpg at 0:25:52",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1560,
+   "t_end": 1560,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas is CLEAN-SHAVEN with round wire spectacles, green eyes and a T-shirt-like wrap, 16 s after the moustached, goateed Kailas.",
+   "evidence": "full/f-0196.jpg at 0:26:00",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1568,
+   "t_end": 1568,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kusum is a tiny anime toddler in a pink modern top under the mosquito net.",
+   "evidence": "full/f-0197.jpg at 0:26:08",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1568,
+   "t_end": 1568,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Wall telephone/intercom with a curly cord.",
+   "evidence": "full/f-0197.jpg at 0:26:08",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1576,
+   "t_end": 1576,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Narrator in a modern grey shirt with rolled sleeves and chest pocket; Kailas in flip-flop sandals; cables on a green pole (held for about 2 s in seq-1580).",
+   "evidence": "full/f-0198.jpg at 0:26:16",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1576,
+   "t_end": 1576,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas has a full white beard.",
+   "evidence": "full/f-0198.jpg at 0:26:16",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1584,
+   "t_end": 1584,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas as a caricature with a huge handlebar moustache, no beard, in a grey blazer; overhead wires.",
+   "evidence": "full/f-0199.jpg at 0:26:24",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1592,
+   "t_end": 1592,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Narrator in profile is clean-shaven, 16 s after the moustached narrator; caption covers his hands.",
+   "evidence": "full/f-0200.jpg at 0:26:32",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1600,
+   "t_end": 1600,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas is fully bald with side tufts and a handlebar moustache in a brown/white modern collared coat; seq-1580 shows the cut from the full-bearded Kailas to this one inside one second.",
+   "evidence": "full/f-0201.jpg at 0:26:40",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1600,
+   "t_end": 1600,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "Rim glow around both figures; narrator is a gaunt caricature with a thin moustache.",
+   "evidence": "full/f-0201.jpg at 0:26:40",
+   "root_cause_guess": "Cut-out matte or layered image-to-video compositing left an edge fringe / halo."
+  },
+  {
+   "t_start": 1608,
+   "t_end": 1608,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "low",
+   "description": "Oversized, cropped foreground face among the neighbours.",
+   "evidence": "full/f-0202.jpg at 0:26:48",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1616,
+   "t_end": 1616,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Three cane stools on a red carpet in a 3D-realistic grand panelled room; does not match Kailas's bare house.",
+   "evidence": "full/f-0203.jpg at 0:26:56",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1624,
+   "t_end": 1624,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Photoreal scale, malformed, with a bag floating above the pan.",
+   "evidence": "full/f-0204.jpg at 0:27:04",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1632,
+   "t_end": 1632,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "high",
+   "description": "Flat corporate-vector illustration style, unlike anything before it.",
+   "evidence": "full/f-0205.jpg at 0:27:12",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1632,
+   "t_end": 1632,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Kailas (bald with moustache) in a modern white shirt on an upholstered sofa; narrator in a modern short-sleeved shirt and trousers; the embrace of the text is not shown.",
+   "evidence": "full/f-0205.jpg at 0:27:12",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1640,
+   "t_end": 1640,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "A man in a modern suit and necktie stands in the doorway.",
+   "evidence": "full/f-0206.jpg at 0:27:20",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1640,
+   "t_end": 1640,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kailas has black brows and a full white beard; raised hand cropped, not assessable.",
+   "evidence": "full/f-0206.jpg at 0:27:20",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1648,
+   "t_end": 1648,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Signature-like scrawl on the pillar at lower right, held on screen for the whole close-up (seq-1650).",
+   "evidence": "full/f-0207.jpg at 0:27:28",
+   "root_cause_guess": "Generator hallucinated pseudo-text / signature marks; no text-removal inpaint pass."
+  },
+  {
+   "t_start": 1648,
+   "t_end": 1648,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Background pedestrian in a modern yellow jacket; Kailas wears a skull cap and navy coat.",
+   "evidence": "full/f-0207.jpg at 0:27:28",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1664,
+   "t_end": 1664,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "Photoreal scale with gold beads.",
+   "evidence": "full/f-0209.jpg at 0:27:44",
+   "root_cause_guess": "No style lock: different checkpoints or prompts per shot (flat cel, 3D render, photoreal, chibi, vector)."
+  },
+  {
+   "t_start": 1672,
+   "t_end": 1672,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Desk shows a modern retractable ballpoint pen with a clip; photoreal render.",
+   "evidence": "full/f-0210.jpg at 0:27:52",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1680,
+   "t_end": 1680,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Last story image of Kailas: receding grey hair, dark brows, NO moustache, chin stubble and a modern collared shirt.",
+   "evidence": "full/f-0211.jpg at 0:28:00",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1696,
+   "t_end": 1696,
+   "modality": "visual",
+   "kind": "caption",
+   "severity": "low",
+   "description": "End-card caption is placed at the top in a different heavy-outline style from the rest of the film.",
+   "evidence": "full/f-0213.jpg at 0:28:16",
+   "root_cause_guess": "Caption placed by fixed template without checking what the picture has at that position."
+  },
+  {
+   "t_start": 856,
+   "t_end": 1688,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "low",
+   "description": "Channel watermark (logo and flag, top right) sits on a grey translucent haze patch that is visible as a smudge in most story frames.",
+   "evidence": "all story frames, e.g. full/f-0145.jpg at 0:19:12, seq/seq-1650.jpg",
+   "root_cause_guess": "Watermark exported with a semi-opaque backing plate."
+  },
+  {
+   "t_start": 905,
+   "t_end": 909,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Hard cut from the clean-shaven narrator straight to the moustached narrator inside one second.",
+   "evidence": "seq/seq-0905.jpg (true media time 0:15:05-0:15:09)",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1120,
+   "t_end": 1123,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "critical",
+   "description": "HEADLESS FIGURE: the middle background man (white kurta, purple shawl, crossed arms) has no head in all seven consecutive frames; wires on wall and lane; the following cut swaps a full-bearded Kailas for a moustache-only, blue-eyed one.",
+   "evidence": "seq/seq-1120.jpg (true media time 0:18:40-0:18:43); sheets/sheet-024.jpg at 0:18:40",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1290,
+   "t_end": 1294,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "False Lieutenant-Governor's attendants: one wears a headscarf and a black face mask, two wear grey top hats, one with a necktie.",
+   "evidence": "seq/seq-1290.jpg (true media time 0:21:30-0:21:34); sheets cells 0:21:24, 0:21:28",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1365,
+   "t_end": 1367,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Modern boy in shirt with lanyard behind Kusum's eye close-up; in the following wide shot the headscarfed woman's head is twisted back over her shoulder.",
+   "evidence": "seq/seq-1365.jpg (true media time 0:22:45-0:22:49); sheet cell 0:22:44",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1502,
+   "t_end": 1503,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Clipped letters 'ARNALISM' / '...RNALISM' appear at the top-left frame edge in the back-view shot (a second, misplaced watermark fragment).",
+   "evidence": "seq/seq-1500.jpg (true media time 0:25:02-0:25:03)",
+   "root_cause_guess": "Source clip carried an earlier burned-in watermark that was cropped, not removed."
+  },
+  {
+   "t_start": 1344,
+   "t_end": 1344,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Narrator laughing from below with orange slash marks on forehead and cheeks and fang-like teeth, clean-shaven. Seen only at sheet size; needs full-size check.",
+   "evidence": "sheets cell 0:22:24",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1180,
+   "t_end": 1180,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Carriage 'pair' drawn with three horse heads. Sheet size only; needs full-size check.",
+   "evidence": "sheets cell 0:19:40",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1052,
+   "t_end": 1056,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Deputy with a black beard (fourth version) and a crook cane that floats free of his hand. Sheet size only.",
+   "evidence": "sheets cells 0:17:32, 0:17:36",
+   "root_cause_guess": "Unreviewed text-to-image anatomy/geometry error; no hand, limb or object QC pass before the shot was accepted."
+  },
+  {
+   "t_start": 1060,
+   "t_end": 1152,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Further clean-shaven Kailas close-ups between moustached/bearded ones.",
+   "evidence": "sheets cells 0:17:40, 0:18:12, 0:18:48, 0:19:12",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1524,
+   "t_end": 1524,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas bald and clean-shaven.",
+   "evidence": "sheets cell 0:25:24",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 976,
+   "t_end": 976,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kusum as a glamorous adult with ponytail (she was introduced as a plain young girl).",
+   "evidence": "sheets cell 0:16:16",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 1404,
+   "t_end": 1404,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "Kusum as a small child in a white sari on the bench; narrator peeks with splayed fingers.",
+   "evidence": "sheets cell 0:23:24",
+   "root_cause_guess": "Each shot generated independently from text with no locked character reference (no reference image / identity adapter / face check), so facial hair, age, eye colour and dress are re-invented per shot."
+  },
+  {
+   "t_start": 888,
+   "t_end": 888,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Woman by a lake-and-mountain landscape with shaded table lamps. Sheet size only.",
+   "evidence": "sheets cell 0:14:48",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 964,
+   "t_end": 964,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Lane with a park bench and a hanging shop signboard. Sheet size only.",
+   "evidence": "sheets cell 0:16:04",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  },
+  {
+   "t_start": 1564,
+   "t_end": 1564,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "medium",
+   "description": "Narrator carries a glass/brass cylinder; the thing he carries changes sack -> papers -> bedroll -> jar across the scene.",
+   "evidence": "sheets cell 0:26:04; full/f-0188.jpg, f-0190.jpg, f-0197.jpg",
+   "root_cause_guess": "No prop, costume or set continuity sheet carried across shots of the same scene."
+  },
+  {
+   "t_start": 1604,
+   "t_end": 1604,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Three men, one in a modern pyjama suit, one holding a card- or phone-like object. Not assessable at sheet size.",
+   "evidence": "sheets cell 0:26:44",
+   "root_cause_guess": "Image model defaults to modern interiors, streets and clothing; no period negative prompt and no per-frame inspection for sockets, wires, switches or modern dress."
+  }
+ ],
+ "requirements": {
+  "R-VIS-01": {
+   "result": "FAIL",
+   "evidence": "Open critical anatomy: headless background man 18:40-18:43 (seq-1120); three-handed deputy f-0130 17:12; floating detached hand f-0157 20:48; horse head on rear of carriage f-0140 18:32. High: melted hand and distorted face f-0127/f-0128; body-less Kusum f-0177; detached ponytail f-0173; warped face f-0108."
+  },
+  "R-VIS-02": {
+   "result": "FAIL",
+   "evidence": "Legible stray text 'C U 3' f-0120, 'BR' f-0153, clipped 'ARNALISM' seq-1500, signature scrawls f-0148/f-0207, lettered coins f-0164; wall sockets f-0151/f-0152, switch plates f-0141/f-0142/f-0194, overhead wires f-0133/f-0175/f-0199, cables and junction box f-0192, telephone f-0197, ballpoint pen f-0210; matte fringes f-0117/f-0133/f-0178; outline glow f-0144/f-0201."
+  },
+  "R-VIS-03": {
+   "result": "FAIL",
+   "evidence": "At least six rendering styles are mixed: flat cel, glossy 3D-feature (f-0127), photoreal 3D (f-0131, f-0136, f-0154, f-0159, f-0186, f-0204, f-0209, f-0210), chibi/anime (f-0169, f-0197), flat vector (f-0205), caricature (f-0132, f-0180, f-0199). About 20 of 106 sampled frames (19%) are plainly off-style, against a 5% limit."
+  },
+  "R-FACT-02": {
+   "result": "FAIL",
+   "evidence": "High period defects in about 30 sampled frames: modern suit and necktie f-0206, T-shirt f-0172, black face mask seq-1290, spaghetti/bra straps f-0171/f-0176, ballpoint f-0210, wall telephone f-0197, electric sockets and lamps, tower-block skyline f-0127, hybrid non-Hindu idol f-0116, European and Rajasthani townscapes for Calcutta."
+  },
+  "R-CONS-01": {
+   "result": "FAIL",
+   "evidence": "Kailas is at least 10 different men (clean-shaven f-0146/f-0150/f-0196; full beard f-0123/f-0137; moustache only f-0141/f-0144; chin beard only f-0122/f-0211). Narrator at least 12 (goateed f-0121, boy f-0189, clean-shaven f-0174). Kusum at least 11 (toddler f-0169/f-0197, mature woman f-0192, glamorous adult f-0173). Rejection criterion X-08 is met many times."
+  },
+  "R-CONS-02": {
+   "result": "FAIL",
+   "evidence": "Kailas's dress changes inside one scene (turban and jama f-0150 -> navy trousers f-0152 -> lab coat f-0166); the shawl has five versions (f-0154, f-0155, f-0165, f-0208, seq-1650); the tray three; the Lieutenant-Governor's room changes every shot; two extra people in Kusum's room f-0172; the narrator's bundle becomes papers, bedroll and jar."
+  },
+  "R-ANIM-01": {
+   "result": "FAIL",
+   "evidence": "Writing take f-0127 -> f-0128: hand melts into the quill and the face deforms between samples of the same take (high). Headless figure persists through a 2.3 s hold (seq-1120). Coverage is thin: 9 four-second samples at 3 fps, mostly static holds with no morphing seen in seq-0905, 1290, 1365, 1400, 1440, 1500, 1580, 1650; flicker and smear at full frame rate are not assessable."
+  }
+ },
+ "end_cards": "f-0212 (28:08): dimmed collage of stills with the author's name in Bengali between gold rules; no story title or credits seen. f-0213 (28:16): channel logo, tagline, 'A REO ENTERPRISE VENTURE', Bengali 'subscribe' line, red Subscribe button with hand cursor that turns to 'Subscribed' with a bell (sheet-036). Nothing marked draft. Caption on the last card is at the top in a different style. Last ~3 s not sampled."
+}

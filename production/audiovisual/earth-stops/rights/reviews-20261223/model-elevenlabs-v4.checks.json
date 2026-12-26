@@ -1,0 +1,14 @@
+{
+ "asset": "model-elevenlabs-v4",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "the row pins no asset hash",
+  "licence evidence file present, hash equals the row",
+  "generation record present, hash equals the row"
+ ],
+ "missing": [
+  "provider terms for generated output not read (host refused; snapshots absent here)",
+  "plan in force not recorded",
+  "commercial use and territory not established"
+ ]
+}

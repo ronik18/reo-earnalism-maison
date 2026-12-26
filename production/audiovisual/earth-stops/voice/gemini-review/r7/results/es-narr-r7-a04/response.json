@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6890,
+ "body_sha256": "be731016386330a38b420b18bc9a72298e1c8c40f569bd1966c8ff5e561281c8",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a04#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\"findings\":[{\"check_id\":\"w3\",\"severity\":\"medium\",\"locator\":\"00:00-00:22\",\"observation\":\"Metallic, robotic timbre audible across the track.\"}],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"Matches the text accurately.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"Words pronounced clearly.\"},{\"id\":\"w3\",\"answer\":\"no\",\"note\":\"Robotic and metallic timbre detected.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"Pacing is adequate.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses occur naturally.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Delivery fits context.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Recording is clean.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"Audio begins and ends completely.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 187,
+  "promptTokenCount": 1853,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 564
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1289
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 966,
+  "totalTokenCount": 3006
+ }
+}

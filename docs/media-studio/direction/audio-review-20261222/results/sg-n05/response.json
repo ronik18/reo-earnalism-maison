@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7219,
+ "body_sha256": "762fa7179505072942d7de454b7de31a88a9f07ceee617fe3cc1f0ceb7c60756",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg-n05#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the text verbatim.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words are pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"Natural human voice without audio artefacts.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at phrase and sentence boundaries.\"\n    },\n    {\n      \"id\": \"feeling\",\n      \"answer\": \"yes\",\n      \"note\": \"Effective narrative expression; strongest moment is the Giant's wistful lament at 02:08.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 223,
+  "promptTokenCount": 5015,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1349
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 3666
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 989,
+  "totalTokenCount": 6227
+ }
+}

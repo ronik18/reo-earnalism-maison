@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8772,
+ "body_sha256": "ce16d811e665ca996c0b45a2367fd50fe2c07a35240cc7c9f6183502aeb65fdc",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r3-a16#1",
+ "modelVersion": "gemini-3.5-flash-lite",
+ "text": "{\"findings\":[{\"check_id\":\"w1\",\"severity\":\"low\",\"locator\":\"00:05-00:07\",\"observation\":\"Speaker said '10 to the 29th' instead of script's 'ten to the twenty-ninth'.\"}],\"answers\":[{\"id\":\"w1\",\"answer\":\"no\",\"note\":\"Speaker substituted digits/symbols '10 to the 29th' for written words 'ten to the twenty-ninth'.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"All words are pronounced correctly and clearly.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"The voice is free of synthetic artefacts.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"The pace is comfortable for a documentary.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses are natural at sentence and clause boundaries.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Delivery is engaged and fitted to the meaning.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Recording is clean with no noise or distortion.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"Recording is complete from start to finish.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 252,
+  "promptTokenCount": 1884,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1276
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1565,
+  "totalTokenCount": 3701
+ }
+}

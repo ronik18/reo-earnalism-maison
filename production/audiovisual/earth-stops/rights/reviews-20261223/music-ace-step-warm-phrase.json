@@ -1,0 +1,41 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded); licence evidence file present, hash equals the row; generation record present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/music-ace-step-warm-phrase.checks.json",
+   "sha256": "76a9214d7770a32b69b8c138998fd7a5507619ad98331e6bb4c367fb1a4611a3"
+  }
+ ],
+ "conditions": [
+  "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+  "no Content ID or similar-recording check on either platform",
+  "no listening and similarity finding",
+  "territory not established"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

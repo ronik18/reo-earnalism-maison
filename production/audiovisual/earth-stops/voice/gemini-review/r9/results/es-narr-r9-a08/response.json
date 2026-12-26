@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4056,
+ "body_sha256": "9594ef48e9e8ce41c54c28775ba134796a8d1ed6a05d8cd0714c51efd83f5fe1",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a08#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"Script matched verbatim.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"Pronunciation is clear and accurate.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"No synthetic artifacts detected.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"Pacing is steady and appropriate.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses align naturally with phrasing.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Tone is appropriately engaged.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Audio is clean and free of noise.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"All words are fully captured.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 160,
+  "promptTokenCount": 1355,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1167
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 188
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 487,
+  "totalTokenCount": 2002
+ }
+}

@@ -1,0 +1,411 @@
+{
+  "updated": "2026-12-22T05:28Z",
+  "statuses": [
+    "PENDING",
+    "RUNNING",
+    "IMPLEMENTED",
+    "TESTED",
+    "VALIDATED",
+    "VERIFIED",
+    "DEPLOYED",
+    "ACTIVE",
+    "PARTIALLY VERIFIED",
+    "VALIDATION PENDING",
+    "NOT EXERCISED",
+    "BLOCKED",
+    "FAILED",
+    "NOT APPLICABLE"
+  ],
+  "packages": [
+    {
+      "id": "A0",
+      "status": "VERIFIED",
+      "evidence": "docs/media-studio/PREREQUISITES.md",
+      "phase": "none (done)"
+    },
+    {
+      "id": "A1",
+      "status": "VERIFIED",
+      "evidence": "regression gate recorded not satisfied (prove/gates.jsonl); both final reports committed (799da1ac); PR #136 text updated; release-step fix 26a0e2a9 passes the affected files (429)",
+      "note": "CI full run on the fix commit 26a0e2a9: 5,340 passed, 16 skipped, 0 failed (job 153308474809; second job also passed); postgres-acceptance passed twice. The Thakurda regression gate stays not satisfied only for its GPU part (package A4).",
+      "phase": "none (done)"
+    },
+    {
+      "id": "A2",
+      "status": "PARTIALLY VERIFIED",
+      "model": "haiku",
+      "evidence": "591 mandate rows after 16 Dec: the first 514, plus 77 added from a bullet-by-bullet gap analysis by a second model (A2-gap-analysis.md: 492 clauses; 9 missing rows, 68 rows restoring condensed clauses in the mandate's own words) and 5 rows whose wording was restored. Every added or corrected text was checked by script to be the mandate's own words, and two list entries were corrected by the principal (lost numbering). Still a model's analysis, not the owner's confirmation; clause boundaries are a judgement; the three unsupplied source documents remain uncovered",
+      "served_model": "Haiku 5.5 (agent's own report)",
+      "phase": "2"
+    },
+    {
+      "id": "A3",
+      "status": "VERIFIED",
+      "depends_on": [
+        "A1"
+      ],
+      "note": "Verification done and spot-checked by the principal: docs/media-studio/A3-reference-fix-verification.md. Findings: items 1, 2, 3 and 5 PARTIALLY VERIFIED, item 4 TESTED; 196 tests in 9 files pass. Open defects: visible patches not eliminated; no in-region patch detector; GPU proof of memory release and placement outstanding (A4); 109 of 376 ledger rows without a map rule.",
+      "phase": "none (done)"
+    },
+    {
+      "id": "A4",
+      "status": "VERIFIED",
+      "waiting_on": "",
+      "note": "16 Dec 10:54 UTC: card allocated (RTX PRO 6000 Blackwell 95 GiB). Placement job done, collected and imported: six plates, 0 pixels outside the mask, files identical by sha256 to the resume job's, 54.2 s per image against about 69 s before; 2.06 CU with the failed first attempt. The release-check job (built before the 16 Dec fix) failed in the release step and is closed at 1.04 CU: that is the old fault, not a test of the fix. Open: rebuild the release-check job from the fixed toolkit, stage it, and run it in a new session. An A100 80 GB never came. 16 Dec 12:10 UTC: release-check job rebuilt from the fixed toolkit as edit-thakurda-reffix-release2-20261216 and staged (links valid until 17 Dec 06:08 UTC); starting it on the owner's Mac was refused by the session's safety check and waits for the owner. 16 Dec 12:24 UTC: the owner approved the Mac step; the session's safety check again refused listing the older runner folder, so the job files went to a new private folder on the Mac through the private bucket and a new runner was started there (two passes in one session, always stops the session). Waiting for a card. 16 Dec 12:30-12:36 UTC: release2 ran and is collected (2 files, 1.47 CU estimated). Resume confirmed a second time. The release step did NOT free the stopped run's model: 38.33 GiB still held, second pass at 77.46 GiB. A stronger release (empties every tensor still on the card) is implemented and tested with a stand-in torch; a GPU check of it is the open item. 16 Dec 14:23 UTC: confirmation job release3 built from 1e187d31 and staged (links until 18:59 UTC); a runner found no card in two tries and was stopped; its restart waits for the owner. 16 Dec, 17:13 UTC: the runner for job edit-thakurda-reffix-release3-20261216 ended after 25 rounds without a card (every request refused by Colab, HTTP 503); no job ran and no unit was used by it. Resume and placement stay verified; the stopped-run release stays FAILED on a GPU for the earlier step and UNTESTED for the stronger one. Its staged job files carry signed links that expire at 18:59 UTC, so a later attempt needs the job rebuilt. 2026-12-16T18:09Z: the release check is rebuilt so it can run unattended on the existing RunPod route: an edit spec with `release_check` makes the job stop itself after N denoising steps with the pipeline's own step hook, run the unchanged release step, read memory before and after, then make every candidate in a full second pass and record its peak (eav/colab_jobs.py, templates/edit_release_check_cell.py.txt). Built by a worker; reviewed read-only by an independent reviewer (fit to run once; no blocking defect; three fixes made: a hook that is never called ends pass one before a second candidate, a card that held nothing at the stop fails the job, the manifest no longer says the second pass ran in full when it stopped early). The step hook's contract was read in the pinned diffusers 0.37.0 wheel for both pipelines. Tests: tests/test_release_check_in_job.py 24 passed; with five related edit files 306 passed, 156 subtests. Offline only, never run on a GPU. Owner, 16 Dec: \"Run RunPod check\" (one job, capped at US$3, once reviewed). Not requested yet: the route's worst-case reservation for this job is above US$3 (its fixed allowances alone reach US$3.03 at the dearest card's ceiling), so the request waits for the owner's word on the reservation figure. The route cannot limit the job to 80 GB cards; the card is recorded with the result. 2026-12-16T18:12Z: the owner allowed the reservation (\"Allow 6.50 reserve\"). Job edit-thakurda-reffix-release-injob-20261216 built from e409a0d0 (clean tree); worst case US$6.45 confirmed by the route's own planning function; RunPod balance read at 18:11 UTC and covers it; reserved in the provider ledger against the pilot envelope and pending on the title ledger; request written and pushed for the runpod-jobs workflow. Not yet run. 2026-12-16T18:55Z: RESULT, measured on a GPU. The job ran on the RunPod route on an NVIDIA A100 80GB PCIe (79.3 GiB): stopped after 10 of 40 steps with 38.326 GiB allocated; 0.009 GiB after the release step; second pass in full, peak 39.138 GiB (uninterrupted run 39.16; failed Colab checks 77.46 to 77.67); 0 pixels outside the mask; released: true by the release step's own 1 GiB rule. 520 s, recorded estimate US$0.31 against US$6.45 reserved; pod terminated, account idle afterwards. With resume and placement verified earlier, the three GPU items of A4 are now each measured. Stated limit: the release is shown for a stop made inside the job between two denoising steps, once, on one card; the Colab case (outside interrupt at an arbitrary point, kernel-held error) failed with the earlier release step and was NOT run again with this one.",
+      "blocked_by": "",
+      "evidence": "docs/media-studio/runpod/release-check-result-20261216.json; production/audiovisual/thakurda/decisions.jsonl (16 Dec rows); VALIDATION_EVIDENCE.md rows of 16 Dec 2026",
+      "phase": "none (done)"
+    },
+    {
+      "id": "B1",
+      "status": "BLOCKED",
+      "blocked_by": "no channel linked for analytics; public figures can be gathered inside C1",
+      "phase": "2"
+    },
+    {
+      "id": "B2",
+      "status": "PARTIALLY VERIFIED",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "commercial/revenue-model.md, revenue_model.py (runs from revenue-inputs.json; rerun by the principal), every input labelled; all RPM figures are third-party estimates or assumptions; channel baseline missing",
+      "phase": "2"
+    },
+    {
+      "id": "B3",
+      "status": "PARTIALLY VERIFIED",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "commercial/evidence-register.csv, 40 rows (earlier research reused and marked; fresh public figures for 10 channels read 16 Dec)",
+      "phase": "2"
+    },
+    {
+      "id": "C1",
+      "status": "PARTIALLY VERIFIED",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "editorial/backlog.csv (62 topics: 55 ranked, 5 held, 2 failing a gate), calendar-90d.md (5 long films in Q1 2027, ramped), plans.md. Source links in the backlog are leads that were NOT opened (research hosts blocked); scores are the agent's judgement",
+      "phase": "2 (feeds 3 and 4)"
+    },
+    {
+      "id": "C2",
+      "status": "PARTIALLY VERIFIED",
+      "depends_on": [
+        "C1"
+      ],
+      "note": "16 Dec: first two briefs drafted (Chicxulub: 33 fact rows, 26 opened, 6 conflicts, 1 lead; Antikythera: 28 rows, 26 opened, 2 conflicts, 11 Wikipedia only). Sources were opened on allowed hosts only. The principal fetched five of the pages again and found all 20 sampled quotations; one page answered with a browser check and its three rows were not re-read. DRAFT: not accepted as the basis of a script until primary sources replace the Wikipedia-only central figures and the class D figures are computed. Three more films of the quarter have no brief yet. 2026-12-16T17:47Z: fourth brief drafted (the Sun as a black hole of the same mass): 41 fact rows, 29 opened, 8 lead, 1 lead not opened, 3 conflicts. The principal checked it by script against the page texts the worker saved: 37 of 37 quotations found, and every derived figure recomputed and in agreement. Not a basis for a script: no opened source for how fast Earth would cool or for photosynthesis, and five central rows rest on Wikipedia alone. All four briefs of the first set now exist as drafts; the second research pass (primary sources) is next.",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "editorial/briefs/README.md, editorial/briefs/chicxulub-first-24-hours.md, editorial/briefs/antikythera-mechanism.md, editorial/briefs/how-the-tides-work.md, editorial/briefs/sun-as-black-hole.md; VALIDATION_EVIDENCE.md rows of 16 Dec 2026 (C2 briefs; C2 tides brief; C2 black-hole brief)",
+      "phase": "2 (briefs for 3)"
+    },
+    {
+      "id": "D1",
+      "status": "PARTIALLY VERIFIED",
+      "model": "sonnet",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "docs/media-studio/stack/evidence.md (105 rows: 58 confirmed, 19 unverified, 28 confirmed with one unverified sub-item), model-manifest.yaml (50 candidates), benchmark-design.md (draft). Most official hosts refused page fetches from this environment, so many rows rest on search excerpts of official pages; prices must be read first-hand before any spend",
+      "phase": "2"
+    },
+    {
+      "id": "D2",
+      "status": "BLOCKED",
+      "blocked_by": "the freeze gates of stack/benchmark-design.md section 13: fixture set written and sealed but still a draft (one reference pending on the owner's approval of the Thakurda sheets, the Bengali line unread by a Bengali speaker, rubric a draft untried on a real take); image tiers and the edit model's input limits not read (video durations are read); five candidate ids not in the ledger policy; editing and audio arms not fully specified; third-party terms unread; no owner go-ahead for a first paid stage (not requested); open-weight candidates need the Runpod adapter (key now stored, adapter not built); Gemini reviewer off by the owner",
+      "note": "16 Dec: design corrected without spend. Version 1 was reviewed by a second model (32 findings) and by the supervisor (six, C-025 to C-030); all accepted. Version 2 plans every stage at its worst case under the 85 percent line, admits a compared set only if its paired cells are funded whole, uses one rule for a clear difference (held-out fixtures, 8 non-tied pairs, exact sign test), separates the owner's ratings from AI ratings, and turns the Gemini arm off. The arithmetic is done by eav bench-plan check (eav/benchplan.py, 81 tests): plan arithmetic ok, runnable no. The Runway balance receipt exists (runway/balance-read-20261216.json). NOT RUN: no generation, no rating, no provider call. Later on 16 Dec: the supervisor's audit of 3ed86119 found that verdict() accepted an out-of-range alpha and min_pairs (C-031); fixed with domain checks in every statistics helper, 94 tests. Durations of the eight video candidates read first-hand from the API reference: hailuo3 has no 3 s clip and veo3.1_fast no 5 s clip, so paired comparisons now use 6 s; stage caps 22 + 9.90 + 13 + 5.10; plan check arithmetic ok, runnable no, 7 gate lines. Fixtures, 16 Dec, no spend: 38 records specified in stack/fixtures/ (24 development in the repository, 14 held-out outside it). A checker (eav bench-plan fixtures-check and fixtures-seal, eav/benchfixtures.py, 47 tests) enforces shape, counts, prompt rules, checklists, references, negatives and the seal, and reads no held-out file until an opening is recorded. Development records written by a worker and reviewed by the principal (four corrections; ten cited pages fetched again and found to support the statements). Held-out records written by a second worker, reviewed three times by a different model (pass 1: 4 P1 and 7 with P2; pass 2: 1 P1, 1 P2; pass 3: none open), sealed at 16:43 UTC (root ca1432fb...a5eef28e), stored in the private bucket and read back with equal hashes; the principal did not read their text. One blinding break recorded: the writer's first report named two subjects, both records were replaced before sealing. Check on the real set: no errors, gates H4, H1, H2, freezable no. Nothing was sent to any provider. Rating tools, 16 Dec, no spend: eav bench-plan order-seed, order, anonymise, ratings-check and ratings-summary (eav/benchrate.py, 36 tests) with a dry run on synthetic clips; the rubric is written (draft). 2026-12-16T17:33Z: supervisor finding BR-001 accepted and fixed: a held-out summary now needs the opened seal, the frozen plan's confirmation stage, the matching order file and the sealed records (rules P1-P4, B0-B6); 187 tests on the three benchmark files.",
+      "evidence": "stack/benchmark-design.md (version 2), stack/benchmark-plan.json, stack/benchmark-plan-check.txt, stack/benchmark-design-review.md, stack/benchmark-design-disposition.md; tests/test_benchplan.py; stack/runway-durations-firsthand.md; supervision/CODEX_FINDINGS.md C-025 to C-031; stack/fixtures/ (README.md, set.json, critical-defects.md, dev/, held-out-seal.json, fixtures-check.txt); tests/test_benchfixtures.py; eav/benchrate.py, tests/test_benchrate.py, stack/fixtures/rubric.md, stack/fixtures/dry-run/",
+      "phase": "2 (rebuilt as the qualification base)"
+    },
+    {
+      "id": "D3",
+      "status": "PENDING",
+      "depends_on": [
+        "D2"
+      ],
+      "note": "2026-12-17T04:37Z: the section-profile part (six profiles, common gates, rubric floor) is in hand by a worker as P0-01; model routing still waits for D2.",
+      "phase": "2"
+    },
+    {
+      "id": "D4",
+      "status": "TESTED",
+      "note": "2026-12-17T04:37Z: P0-05 in hand by a worker: real cloud data, night lights, graded atmosphere, ocean glint, flattening, a shot-file-driven scene and six 1080p stills framed against the pack's R01 to R06; not yet reviewed by the principal. The supervisor rates the 16 Dec contact sheet BELOW R01 and R04, which matches this record. Blender 5.3.1 and Manim 0.22.1 render on this machine without a graphics card. 16 Dec, second pass: shot A now uses a real NASA Blue Marble colour map (Commons 3840 px reduction, sha256 pinned, kept out of git), north up, west-to-east spin, a separate cloud shell that keeps moving after the ground stops; 144 frames at 1280x720 in 1,423.8 s on four CPUs; Eevee works headless (23.4 s a frame, two frames); setup snippet re-run from an empty folder. The principal fetched the map again (hash equal), sampled ten places for orientation, rendered four frames again (match within 0.006 of 255) and looked at the stills. NOT accepted for a film: the cloud shell is procedural and looks it; no real cloud data; no 1080p render; licence recorded as a United States public-domain notice plus NASA's usage text, publication clearance not given.",
+      "evidence": "render/README.md, render/assets.md, render/earth_spin.py, render/fetch_earth_map.py, render/evidence/; VALIDATION_EVIDENCE.md rows of 16 Dec 2026 (rendering lane); supervision/CODEX_FINDINGS.md C-032",
+      "open": [
+        "real cloud data under read terms, or render the film shot without the shell (decided in G2)",
+        "1080p render and a full Eevee comparison",
+        "NASA item page (host not allowed)",
+        "publication clearance: owner"
+      ],
+      "phase": "1"
+    },
+    {
+      "id": "E1",
+      "status": "PENDING",
+      "depends_on": [
+        "AD-6 validated"
+      ],
+      "phase": "2 (prerequisite of 4)"
+    },
+    {
+      "id": "E2",
+      "status": "PARTIALLY VERIFIED",
+      "note": "CORRECTED 2026-12-16T17:36Z: the repository already has an unattended RunPod route, built on 13 Dec 2026 on the owner's words \"Yes, add RunPod and build the route\": eav/runpod_run.py, runpod_boot.py, runpod_worker.py, the runpod-jobs workflow (GitHub Actions, with a scheduled sweep that removes a pod a lost runner left), references/runpod-route.md and tests/test_runpod.py. It shares the GPU route's request files, title ledger and caps (rates.json), and 71 requests are on record with backend runpod (52 done, 17 failed, 2 refused), run on 13 and 14 Dec with no Mac involved. The principal lost sight of this route and had a second adapter built on 16 Dec (eav/runpod_jobs.py, f16c40b6); an independent review found nine defects that would matter live and noted the duplication; the duplicate was withdrawn by a revert commit (a08023fb) and was never able to contact Runpod. What E2 still lacks for the programme: the pilot envelope (US$15 managed GPU) is not yet counted for these jobs in the provider ledger beside the title ledger; no job has been run under the programme since the envelope was authorised on 16 Dec; the earlier runs are recorded evidence, not re-verified by this session; the nine failure modes from the review are to be checked against the existing route before its next job. 16 Dec: the owner also stored the key as a network secret for this session; sign-in, an idle account, the GPU list and a balance below the US$15 cap were read without starting anything. 2026-12-16T17:47Z: the existing route was reviewed read-only against the nine failure modes (its 38 tests run first: all passed). Two would matter on the next job and are fixed: (1) Api.pods() took any reply without a `pods` list as an empty list and read one page only, so the sweep and the end-of-leg check could call an account empty when it was not; it now accepts only a list of pods whose paging field says there is no further page, and raises otherwise; (2) the scheduled sweep shared the job runs' concurrency group, so it could not start while a job run was active and could displace a waiting run; it is now its own workflow (runpod-sweep.yml, own group, no continue-on-error) and the schedule is removed from runpod-jobs.yml. The new workflow runs on its schedule only once it is on the default branch (a merge is the owner's); until then the default branch's older copy keeps sweeping as before. tests/test_runpod.py: 39 passed; with test_modal_guards.py and test_modal_requests.py: 146 passed, 5 subtests. Offline tests only; no job was run and nothing was sent to Runpod. Four lower-priority notes are listed in references/runpod-route.md and are not done. The stopped-run release check (A4) can run on this route with the interrupt and the second pass inside the job itself; that needs only the edit job's notebook builder changed, and the owner's word before any job. 2026-12-16T18:12Z: the pilot envelope is now counted for RunPod: a baseline row and a readiness receipt exist in docs/media-studio/spend, and the first job under the programme (the A4 release check) is reserved there at its worst case before its request was pushed. Entering the reservation is still a manual step of the principal, not yet done by modal-request itself. 2026-12-16T18:55Z: first job of the programme ran on the existing route (the A4 release check): requested, run, fetched, imported and settled with no Mac involved; 520 s, estimate US$0.31; the strict pod list answered live in its accepted shape. Still open: modal-request does not write the pilot-envelope reservation itself; the four lower-priority route notes; runpod-sweep.yml on the default branch (owner's merge); the console bill for reconciliation (owner). 2026-12-16T19:40Z: the owner merged pull request 138 (merge commit 8642491b): runpod-sweep.yml is on the default branch and the schedule is gone from runpod-jobs.yml there, read first-hand from origin/main. The first scheduled run of the sweep has not been observed yet. Owner's console bill for the first job: US$0.30 (reconciliation pending). Still open: modal-request writing the pilot-envelope reservation itself (a worker's build is in progress, unreviewed); the four lower-priority route notes. 2026-12-16T20:13Z: RunPod requests now reserve the pilot envelope in the provider ledger before the request file is written (0b0b89ab), and the review's fixes are in: ledger/policy overrides refused outside tests and named drills, the runner refuses a request without an open reservation that covers its worst case, amounts rounded up to the cent, bill messages. Independent review: fit after fixes, no P1. Principal run of twelve test files: 794 passed, 33 subtests.",
+      "evidence": "skills/earnalism-audiovisual/references/runpod-route.md; production/audiovisual/modal-requests/ (backend runpod); production/audiovisual/thakurda/decisions.jsonl (13 and 14 Dec); runpod/account-read-20261216.json",
+      "phase": "2"
+    },
+    {
+      "id": "F1",
+      "status": "BLOCKED",
+      "blocked_by": "YouTube API consent (per D1, the audit is no longer needed for public uploads at default quota; from a search excerpt, to confirm first-hand)",
+      "note": "2026-12-17T04:37Z: the offline upload and reconciliation core is assigned to the supervisor (two new files, own branch, no network; interface in supervision/F1_YOUTUBE_RELEASE_INTERFACE.md). The live adapter stays blocked on the owner's consent; the first release does not wait for it (AD-20). Design requirement from the supervisor's first-hand read of the videos.insert reference (16 Dec; to be re-read by the builder): an omitted privacy setting defaults to public, so every private-upload test sends status.privacyStatus 'private', includes status in part, and verifies the returned and the remote privacy before any claim; upload, search and general quota are separate buckets and are re-read first-hand at design time. 2026-12-17T05:21Z: supervisor's offline core at f549d34c re-reviewed: no P1, two P2 (N-1, N-2) to close before integration; PR 139 draft. 2026-12-17T05:56Z: the supervisor's offline core (adbcde9a) is accepted and integrated (eav/youtube_release.py, 44 tests); the release-record command and every live part remain.",
+      "phase": "2 (manual owner upload covers Phase 1, AD-20)"
+    },
+    {
+      "id": "F2",
+      "status": "PENDING",
+      "depends_on": [
+        "F1"
+      ],
+      "phase": "2"
+    },
+    {
+      "id": "F3",
+      "status": "PENDING",
+      "depends_on": [
+        "F1"
+      ],
+      "phase": "1 for P0-13 release package; the versioned standing authorisation is 2/4"
+    },
+    {
+      "id": "F4",
+      "status": "PENDING",
+      "depends_on": [
+        "F1"
+      ],
+      "phase": "2"
+    },
+    {
+      "id": "G1",
+      "status": "RUNNING",
+      "depends_on": [
+        "C1"
+      ],
+      "note": "2026-12-18T19:40Z (eleventh pass): current state is in P0_CRITICAL_PATH.md section 4b (eleventh pass and the 19:21Z shot board). 45 of 65 shots are READY as clips, all by independent review (none taken by ruling any more: 24, 34 and 56 were accepted as clips at 19:21:51Z, 57 at 19:14Z, 01, 37, 59, 61 at 19:01Z, 02 at 19:04Z, the tidied 03 at 18:45Z); 4 sent back (23, 26, 27, 46); 7 built and never reviewed (8, 15, 16, 19, 49, 50, 54); 9 with no clip (5, 7, 13; 36, 40, 42, 43, 45; 64 proof only); 16 shots never independently reviewed. MV-3 frames 1 to 378 and production frame 430 held here, 379 to 429 rendering on the second host (Codex's claim: about 99 s a frame, delivery planning range about 20:25 to 20:50Z); MV-2 after MV-3 and its own admission. Two P1 assembly gaps corrected at 520bc615 (89 tests). Contract v4 FROZEN. No film accepted; release gate HOLD; a clip verdict is not film acceptance; the candidate-master range (the evening of 19 December to 20 December UTC) is a planning figure. SUPERSEDED by this note, history kept below: the tenth-pass counts (41 ready, 4 taken) and 'MV-3 frames 1 to 313'. 2026-12-18T18:15Z (tenth pass): current state is in P0_CRITICAL_PATH.md section 4b (tenth pass and the 18:06Z shot board). 41 of 65 shots are READY as clips: 37 accepted as clips by independent review and 4 taken by root's ruling (23, 24, 34, 56; not an acceptance); 3 sent back (1, 2, 37); 4 with the reviewer (26, 27, 46, 57); 3 built and never reviewed (15, 16, 19); 14 with no clip; 17 shots never independently reviewed. Contract v4 FROZEN (10:29:19Z). MV-1 done (358 frames); MV-3 frames 1 to 313 and 430 held here, 314 to 429 on the second host after the owner's restart (Codex reports 75 s a frame for 314 to 324 and 325 to 378 rendering; its claims); MV-2 not dispatched. R04 movement COMPARABLE on 59 and 37, row open. No film accepted; release gate HOLD. A clip verdict is not film acceptance. Candidate-master range unchanged as a planning figure (the evening of 19 December to 20 December UTC), its late end more likely. Older: 2026-12-18T14:59Z (ninth pass): current state is in P0_CRITICAL_PATH.md section 4b (ninth pass and the 14:40Z shot board). 32 of 65 shots are READY as clips: 28 accepted as clips by independent review and 4 taken by root's ruling (23, 24, 34, 56; not an acceptance); 5 diagram clips sent back (fix pass 6 with the maker); 27 without a clip; 1 stale (53). Contract v4 FROZEN (10:29:19Z). MV-1 330 of 370; MV-3 frames 1 to 216 received from the second host (provisional); MV-2 not dispatched. No film accepted; release gate HOLD. A clip verdict is not film acceptance. Candidate-master range unchanged (the evening of 19 December to 20 December UTC, conditional). The older state text below is superseded where it differs. 2026-12-18T08:26Z: current state is in P0_CRITICAL_PATH.md section 4b (shot board). 12 of 65 shots are accepted as clips (a clip verdict is not film acceptance), 9 rebuilt and not re-reviewed, 1 reviewed NOT FIT (shot 24), 14 spec only, 29 not started; 21 shots have a current clip at 1920x1080; contract v3 FROZEN (07:58:50Z); music job done and settled, stems made and not heard; nine 4K plates received and reviewed; moving clips rendering (MV-1 208 of 370 at 08:15Z; queue restarted 08:24Z); no film accepted, release gate HOLD. The 'No shot produced' sentence below is out of date. (Earlier, 07:45Z: 14 accepted as clips, 7 rebuilt, 42 not started, music dispatch started, contract v3 a draft; superseded.) Earlier text follows. 2026-12-17T04:37Z: P0 under the owner's mandate of 17 Dec (P0_CRITICAL_PATH.md, items P0-02 to P0-13). The owner's visual references arrived as the reference pack (private, by hash). First cut is deterministic first (AD-19). Open before the contract is frozen: the Phobos spin-up sentence (register P-07; NASA supports the inward orbit only), the rock-keeps-pace sentence (F-10.3), an independent review of the sentence reworded in v6, the owner's approval of the script. The Esri item is closed as not needed (v6 uses no Esri map). No shot produced. Earlier: Script v5 (1,372 words) answers review-v4 (accept with fixes, 0 high, 2 medium, 13 low); principal check done; checker exit 0. Independent review of v5 not run. Contract stays DRAFT: Phobos comparison, the unread Esri page, the owner's visual references. 16 Dec 12:1x UTC: script v6 (review-v5: accept with fixes, 0 high, 0 medium, 8 low, all applied; checker exit 0, 1,374 words). Open before the contract is frozen: the Phobos comparison, the unread Esri page, the owner's visual references and the owner's approval of the script. 16 Dec 12:26 UTC: the primary paper behind F-23.7/F-23.8 (Stephenson, Morrison and Hohenkerk 2016) read first-hand, register row F-35; one sentence reworded to match it; checker exit 0, 1,374 words. 2026-12-18T23:00Z (records pass 12): 58 of 65 shots accepted as clips, 4 sent back, 3 no clip; MV-3 complete, MV-2 41 of 226 held; no film accepted. 2026-12-19T00:44Z (records pass 12 update, head 933ff25a): 61 of 65 shots accepted as clips, 16 sent back (round 5), 05, 07, 13 no clip; MV-2 frames 1-119 of 226 held; release gate rules 9 in the tree, re-attack 10 running; no film accepted. 2026-12-19T02:21Z (records update 2, head 06a2b25b): 63 of 65 shots accepted as clips; 07 and 13 no clip, never reviewed; MV-2 1-199 of 226 held; gate rules 11 being built; no film accepted. 2026-12-22T05:28Z (22 December): 64 of 65 shots accepted as clips; 07 not accepted; hold on 06-08 REPORTED; Earth timeline with Codex, hand-over unacknowledged; two narration corrections need a new contract version. No candidate-master date is given until Codex acknowledges the timeline hand-over and the first-viewer holds on the Earth and Thakurda excerpts are answered.",
+      "phase": "1"
+    },
+    {
+      "id": "G2",
+      "status": "PENDING",
+      "depends_on": [
+        "G1",
+        "D4"
+      ],
+      "phase": "1",
+      "note": "2026-12-18T11:01Z: D2 removed from the dependencies. Decision AD-19 lets the flagship be made without the model benchmark, and section O puts the films (Phase 1) before the strategic packages (Phase 2). D2's tooling is reused by M4."
+    },
+    {
+      "id": "G3",
+      "status": "BLOCKED",
+      "note": "2026-12-18T19:40Z (records pass 11, dated note; the lines below are history): the 'blocked on the owner for shot 4' and 'waits for a Colab A100 or a funded RunPod account' statements are superseded in part. Codex's source-bound close-reaction insert for shot 4 (PR 142 comment 7850397953, head 75b2a226) is METHOD ACCEPTED IN PRINCIPLE with the subject open (root's disposition, supervision/CODEX_FINDINGS.md last section; PR 142 comment 7851052598); a sixth paid round of the two-person shot and further deterministic composites are REJECTED; no paid generation is authorised by that disposition, the free steps come first, and if a paid leg is then needed root asks the owner once. Nothing is accepted. 2026-12-18T11:01Z: section O, Phase 1 needs two whole films; this package stays the Thakurda pilot scene (WS-B2), and the whole films are G4 and G5. 2026-12-17T04:37Z: HELD, not on the owner. The owner answered \"Retry shot 4 once\" (a fifth round for shot 4 only, outside the contract's budget; a deviation on the owner's decision, not a pass). Job edit-thakurda-v2-f01s008-round5-20261217 is built from a clean tree. Colab: six attempts 3.5 minutes apart, all without capacity, 0 units. RunPod: request refused at the read-only balance preflight (run 49975632788) before any pod; reservation released; nothing spent. Waits for a Colab A100 or a funded RunPod account. 2026-12-17T03:56Z: round 4 (the owner's \"One more shot for 4,5,7\", a fourth iteration outside the contract's budget, a deviation on the owner's decision and not a pass under the contract) is done: three candidates, one per shot because the RunPod balance check refused a six-candidate request; each independently reviewed and recorded as rated; 0 clean. Shots 5 and 7 now have a candidate without a high defect; shot 4 still carries one (the foreground neighbour's hair colour). Nine of ten shots have a candidate without a high defect; no pick, adopt, sign-off, clip or master; the scene is not accepted. Blocked on the owner for shot 4 (accept as it is, another attempt, or stop). Result: production/audiovisual/thakurda/specs/v2-f01s008/round4-results-20261217.json. Earlier: 2026-12-17T01:48Z: scene f01s008 Version 2 stills ran the contract's three iterations (RunPod, after Colab refused six answered attempts each time). 36 candidates of ten shots, each independently reviewed and recorded as rated: 0 clean; seven shots (1, 2, 3, 6, 8, 9, 10) have a candidate without a high defect, three (4, 5, 7) do not. No pick, adopt, clip or master; the scene is not accepted. Blocked on the owner's decision for shots 4, 5 and 7 (accept as they are, a further iteration outside the contract's budget, or stop). Result: production/audiovisual/thakurda/specs/v2-f01s008/round-results-20261217.json. Measured on the way: the compose wording did not hold the room (7 high place defects in iteration 1, 0 in iteration 2 after the room was named); a two-sheet shot draws the wrong man unless each is described by traits; the window is black unless the sky is named. Earlier: 2026-12-16T21:44Z: scene f01s008 chosen (ten shots after the reviewed plan; neither open subject is needed). Plan reviewed independently, fixed and approved; edit job built as two legs of ten candidates. Colab refused an A100 in six answered attempts, so leg 1 was requested on RunPod (US$9.85 reserved in the provider ledger; run 49908975155). No picture has been collected or reviewed yet; leg 2 waits for leg 1 to settle. Earlier: 2026-12-16T19:36Z: unblocked. The owner approved the proposed reference sheets (\"Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.\"); eighteen are frozen (production/audiovisual/thakurda/refs/refs.json). Open before a scene is chosen: anchor-father-default and plate-kailas-roof-day have no qualifying candidate, so the first scene must not need them, or a new round runs first. GPU jobs follow the owner's standing instruction of 16 Dec (Colab first, six attempts 3.5 minutes apart, then RunPod). Limit set earlier by the owner: one scene first, inside 60 Colab units. Nothing of Version 2 is made yet. 2026-12-18T23:00Z: the frame-size question for shot 4's two candidates is with the owner (independent read: OWNER'S DECISION); the one authorised run is unspent, nothing forecast or dispatched. 2026-12-19T00:44Z: section S register (PR 148 0bc4aadc) in the integration tree, not dispatchable (re-attack 4: integrate after fixes); ledger authority tag at 933ff25a; the shot 4 size question remains with the owner; one run unspent. 2026-12-19T02:21Z: section S integrated at 7c2a9456, not dispatchable; waiting on void-proof tightening, one combined re-check, the owner's Colab sign-in and picture-size answer; nothing forecast, reserved or dispatched. 2026-12-22T05:28Z: owner approved 1344x768 for section S; one run unspent; repair direction for Codex in work (sprint).",
+      "phase": "1"
+    },
+    {
+      "id": "H1",
+      "status": "PENDING",
+      "depends_on": [
+        "E1",
+        "F1",
+        "G2"
+      ],
+      "phase": "4"
+    },
+    {
+      "id": "I1",
+      "status": "PENDING",
+      "depends_on": [
+        "H1",
+        "F3"
+      ],
+      "phase": "4"
+    },
+    {
+      "id": "Z1",
+      "status": "PENDING",
+      "phase": "4 (final)"
+    },
+    {
+      "id": "S1",
+      "status": "VERIFIED",
+      "note": "Provider spend ledger and readiness gates built, tested by the principal (67 tests) and used for the real Gemini smoke run of 16 Dec (four reservations, four settlements). Commit a729bc74. Open: Runway and Runpod balance-read receipts; reconciling the four smoke rows with the provider's bill.",
+      "phase": "none (done)"
+    },
+    {
+      "id": "S2",
+      "status": "ACTIVE",
+      "note": "2026-12-18T11:01Z: in live use since the owner's authorisation of 17 December (section C): narration, stills, clips and claims reviews through eav gemini-review and the one shared ledger, inside the US$8 soft and US$10 hard limits with the final-master reserve. Capability validated with known-answer controls before any verdict was relied on. Earlier note: Gemini reviewer inside the canonical CLI (eav gemini-review plan|run|check; eav/gemini_review.py; references/gemini-review.md), every request through the shared provider ledger, advisory rows in the critique round only. Tested offline by the principal with a fake transport and the real CLI, ledger and policy: 97 tests in tests/test_gemini_review.py. Supervisor findings C-019 (no dispatch on a duplicate, race or crash) closed and C-020 (token bound) fixed: every reservation holds the model's whole documented input ceiling at the dearest input rate plus the output cap. NOT EXERCISED live: no review request has been sent to the provider; the structured-output request shape is unproven; review quality is unmeasured. CI green on its commit 4a355e8b (both workflows, four jobs; job logs read 16 Dec 14:38 UTC: 5,539 passed in each eav job, 2,666 PostgreSQL tests OK). Live reviewer BLOCKED by the owner (16 Dec: no additional paid calls); no go-ahead is sought. Open: reconciliation of the four smoke rows against the billed amount (owner or supervisor reads the console).",
+      "phase": "1 (in use for the flagship reviews; status stale)"
+    },
+    {
+      "id": "M1",
+      "status": "PENDING",
+      "phase": "2",
+      "goal": "Task-level model capability registry and task-packet schema",
+      "acceptance": "A checker refuses a production task routed to a model whose registry entry lacks a qualified status with evidence for that task type, and every task type the skill uses has an entry (qualified, escalate-only or unqualified).",
+      "owner": "principal specifies the task taxonomy and statuses; Codex implements and tests",
+      "depends_on": [
+        "A2"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "Entries start unqualified; only M4 evidence moves one up.",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
+    },
+    {
+      "id": "M2",
+      "status": "PENDING",
+      "phase": "2",
+      "goal": "Cost-aware task router with fail-closed fallback",
+      "acceptance": "A test shows the router picks the cheapest qualified route, falls to the next qualified route when a model is unavailable, escalates when none qualifies, and halts with HOLD rather than use an unqualified model or pass a spend cap.",
+      "owner": "principal designs the rules; Codex implements; a drill case is added to H1",
+      "depends_on": [
+        "M1",
+        "S1"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "Reads the provider ledger, never writes balances.",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
+    },
+    {
+      "id": "M3",
+      "status": "PENDING",
+      "phase": "2",
+      "goal": "Metering of tokens, compute cost, accepted-media yield and elapsed time per package and title, with premium-intervention counts",
+      "acceptance": "A report for the Earth flagship's P0 packages lists tokens (counts only), compute cost from the ledger, accepted seconds from the records and elapsed time from EXECUTION_EVENTS, each marked measured or unavailable, with no estimate counted as measured.",
+      "owner": "Codex",
+      "depends_on": [],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "Token counts only. The session's usage-cost figure and any provider balance are never stored (owner, 16 December: 'Keep figures out').",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
+    },
+    {
+      "id": "M4",
+      "status": "PENDING",
+      "phase": "2",
+      "goal": "Paired blinded qualification of production routes on representative and held-out tasks from all six profiles",
+      "acceptance": "For each profile, a sealed held-out set is rated blind on premium and cheaper routes with the hard gates, accuracy, fidelity, continuity, rights and perceptual dimensions all at least equal, else the route stays unqualified; inconclusive results are recorded INSUFFICIENT EVIDENCE.",
+      "owner": "principal owns the rubric and the equivalence rule; Codex builds the fixture tooling and runs it",
+      "depends_on": [
+        "M1",
+        "M3"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "Reuses the D2 tooling (fixtures, blind rating, plan arithmetic); D2's own video-model design stays as it is. A route is qualified only on equal mandatory quality, accuracy, fidelity, continuity, rights and perceptual results; an inconclusive result is INSUFFICIENT EVIDENCE.",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
+    },
+    {
+      "id": "K1",
+      "status": "RUNNING",
+      "phase": "2",
+      "goal": "Ledger row for the existing WS-G production-intelligence ledger",
+      "acceptance": "TASK_LEDGER.json has the package with WS-G's acceptance and the checker's result as evidence.",
+      "owner": "integration owner (WS-G)",
+      "depends_on": [],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "WS-G in WORKSTREAMS.json; first capture started 2026-12-18T11:01Z."
+    },
+    {
+      "id": "K2",
+      "status": "PENDING",
+      "phase": "2",
+      "goal": "Executable recipes and structured task packets generated from validated ledger entries",
+      "acceptance": "A task packet for one stage replaces a prose re-read: it is built only from validated, independently accepted entries and a failed or proposed entry cannot appear in it.",
+      "owner": "principal defines the recipe format; Codex implements",
+      "depends_on": [
+        "K1",
+        "M1"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
+    },
+    {
+      "id": "T1",
+      "status": "PENDING",
+      "phase": "3",
+      "goal": "Held-out protocol for Phase 3",
+      "acceptance": "A signed record states what 'held out' means for Bharat and Bicharak given their earlier work, what the capture, registry and router had not seen, and the premium-intervention limit for each.",
+      "owner": "principal",
+      "depends_on": [
+        "M3"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "Neither title is unseen: a Bicharak film was approved by the owner on 28 November and a first Bharat chapter was prepared on 8 December. The protocol states what the capture, registry and router had not seen, and the limit on premium-model interventions for each."
+    },
+    {
+      "id": "T2",
+      "status": "PENDING",
+      "phase": "3",
+      "goal": "Bharat at the Crossroads documentary series: season plan, contract, first episodes accepted",
+      "acceptance": "One episode passes a frozen PROVE contract on the decoded master; season continuity and balance checks pass; premium interventions are within T1's limit.",
+      "owner": "Codex writes; principal accepts",
+      "depends_on": [
+        "T1",
+        "G2",
+        "M2"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": ""
+    },
+    {
+      "id": "T3",
+      "status": "PENDING",
+      "phase": "3",
+      "goal": "Bicharak source-faithful Bengali adaptation under the new literary capabilities",
+      "acceptance": "Independent research record, source comparison against the edition, frozen contract, whole-film review PASS, premium interventions within T1's limit.",
+      "owner": "Codex writes; principal accepts",
+      "depends_on": [
+        "T1",
+        "G3"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": ""
+    },
+    {
+      "id": "G4",
+      "status": "PENDING",
+      "phase": "1",
+      "goal": "Thakurda Version 2 full film: contract, production, whole-film review, release decision",
+      "acceptance": "Whole master passes a frozen contract with an independent review and a release decision PASS bound to the master hash.",
+      "owner": "Codex (WS-B2); principal reviews and accepts",
+      "depends_on": [
+        "G3"
+      ],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "2026-12-18T19:40Z (records pass 11): depends on G3 and on the shot 4 ruling above (method accepted in principle, subject open); no Version 2 media is accepted; WS-B2 head 75b2a226. 2026-12-18T23:00Z: WS-B2 PR 148 head ac23c9c4; no Version 2 media accepted. 2026-12-19T00:44Z: PR 148 register delta and the opt-in allocation client owed by Codex; no Version 2 media accepted. 2026-12-22T05:28Z: Codex owns the active Thakurda timeline (owner, 22 December); no Version 2 media accepted."
+    },
+    {
+      "id": "G5",
+      "status": "PENDING",
+      "phase": "1",
+      "goal": "The Selfish Giant Version 2 full film: contract, production, whole-film review, release decision",
+      "acceptance": "As G4.",
+      "owner": "Codex (WS-B1); principal reviews and accepts",
+      "depends_on": [],
+      "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
+      "note": "2026-12-18T19:40Z (records pass 11): root's dispositions (CODEX_FINDINGS.md, last section): staged plan accepted as a plan, dispatch HOLD; 14-unit ceiling HOLD (recomputed need about 22 to 32 units); full-film contract HOLD (LC-03 open, LC-02 reopened, references not qualified; 0 clean of 18 recovered sheets); boundary candidate 26.50356 s technical only; next free steps: word alignment of the 15 takes, a person's listen, a one-candidate throughput measurement. The Frost redo3 job completed and was settled (title at 37.57 of its 60 Colab units, an estimate); it was not run again. The empty depends_on list is not a statement that the film is ready to start. 2026-12-22T05:28Z: sprint: Selfish Giant direction and a lift-shot previsualisation running (stated); proof not authorised to run; no frozen reference; preparation only. 2026-12-22T05:29:52Z: owner section AA: reference freeze and silent viewing run through Codex's FV-1 review."
+    }
+  ],
+  "completion_measures": {
+    "functional_implementation": "audiovisual engine: tasks 1-12 per the title matrix; media-studio layers (editorial, routing, runtime, publishing, analytics): not built",
+    "regression_validation": "CI full suite green on 26a0e2a9, 4a355e8b, 3ed86119, cbbaa8d7, 9fd21a57 (read first-hand); the four newest commits still running at the time of writing; a whole-suite run on the cloud machine stopped with the disk full and is not a pass",
+    "actual_gpu_execution": "edit resume VERIFIED 16 Dec; placement measured on a 95 GiB card; stopped-run release FAILED on a GPU (job release2); stronger step awaits a card (job release3)",
+    "audiovisual_acceptance": "Thakurda Version 1 REJECTED (41 reasons); flagship script at draft v6, contract not frozen, no production",
+    "infrastructure_deployment": "none",
+    "publication_integration": "none",
+    "autonomous_operation": "not active",
+    "commercial_performance": "no publication evidence"
+  },
+  "weighted_completion": "637 rows: 8 VERIFIED, 1 VALIDATED, 2 TESTED, 5 PARTIALLY VERIFIED, 17 ACTIVE (standing rules in force), 9 IMPLEMENTED, 5 RUNNING, 1 BLOCKED, 589 PENDING. By row count 1.3% verified. Recomputed whenever rows change status. Note 2026-12-18T11:01Z: this sentence was counted on 637 rows; the traceability file now has 661 rows and has not been recounted. Many U rows are PENDING while their package is further on. A recount is owed (Codex, deterministic) and no percentage here is evidence of anything.",
+  "phases": {
+    "source": "owner mandate, section O (docs/media-studio/OWNER_AMENDMENTS_20261218B.md)",
+    "1": "complete and lawfully publish the Earth flagship, Thakurda V2 and The Selfish Giant V2",
+    "2": "the existing strategic-excellence, architecture and revenue requirements and every applicable open package",
+    "3": "Bharat at the Crossroads and Bicharak as held-out generalisation tests",
+    "4": "qualify and activate unattended recurring production across the six section profiles (earth-flagship, science-of-everything, what-if, forgotten-worlds, stories-that-stay, mythology)",
+    "rule": "a package's phase field says where it sits; Phase 2 work that would take the principal or a paid resource away from Phase 1 waits",
+    "open_definition": "what 'recurring unattended' means for the earth-flagship profile (a one-off benchmark film) and for mythology (no fixtures and no share yet) is to be stated before Phase 4"
+  }
+}

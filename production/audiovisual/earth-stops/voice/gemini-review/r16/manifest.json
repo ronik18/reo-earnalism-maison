@@ -1,0 +1,31 @@
+{
+ "schema": "earth-stops.narration-listening-manifest/1",
+ "round": "r16",
+ "models": [
+  "gemini-3.8-flash"
+ ],
+ "thinking_level": "medium",
+ "rubric_version": "narration-listen/1",
+ "script": "script-v7.5-reading.md",
+ "checks": {
+  "w1": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard.",
+  "w2": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not.",
+  "w3": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?",
+  "w4": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?",
+  "w5": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?",
+  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
+  "w7": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?",
+  "w8": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?"
+ },
+ "note": "the one take recorded for script v7.5 (passage 7, S43 with the owner's word 'partly'), one request on the validated panel model gemini-3.8-flash (thinking medium, standard profile, purpose work), passed explicitly with --model, after round r15 had run by mistake on the unvalidated policy default (not relied on). Result: yes on all eight checks, no finding, US$0.004305, ledger key gr.es-narr-r16-a01.",
+ "items": [
+  {
+   "review_id": "es-narr-r16-a01",
+   "role": "take",
+   "passage": "p07",
+   "take": "p07-t03",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56"
+  }
+ ]
+}

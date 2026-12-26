@@ -1,0 +1,134 @@
+{
+ "shot": 64,
+ "kind": "moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "64: today's Earth, still turning, the camera pulls back (a reverse push, window zoom 1.08 to 1.0 over the shot); text 'braking ends' [end] then 'when a day matches a lengthened month' [matched] (together the contract's 'braking ends when a day matches a lengthened month'), then 'not at a standstill' [not], which stays through the silent closing hold; the film ends on the moving Earth (direction-manifest-v4.md row 64 and 161, contract v4 es15 must_show a, b, d). MV-3 file numbers 224-419.",
+ "cues": [
+  {
+   "t": 2.0,
+   "anchor": "end",
+   "action": "end"
+  },
+  {
+   "t": 4.0,
+   "anchor": "matched",
+   "action": "matched"
+  },
+  {
+   "t": 5.6,
+   "anchor": "not",
+   "action": "not"
+  },
+  {
+   "t": 6.8,
+   "anchor": "standstill",
+   "action": "standstill"
+  }
+ ],
+ "duration": 8.1667,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "time_lapse_label": false,
+ "source": {
+  "clip": "MV-3",
+  "file_first": 224,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-3.json",
+  "window": {
+   "zoom": 1.076,
+   "zoom_end": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "provisional: second-host conditional production admission (temporal condition checked on 11 of 24 reference frames, all within limits)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   98,
+   229
+  ],
+  "lead_k": 1.12,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "brake",
+   "type": "text",
+   "cue": "end",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "braking ends"
+   ],
+   "xy": [
+    96,
+    741
+   ],
+   "align": "left",
+   "colour": "#F3EFE6",
+   "lead_k": 1.15,
+   "out": "standstill"
+  },
+  {
+   "id": "match",
+   "type": "text",
+   "cue": "matched",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "when a day",
+    "matches a",
+    "lengthened month"
+   ],
+   "xy": [
+    96,
+    791.6
+   ],
+   "align": "left",
+   "colour": "#F3EFE6",
+   "lead_k": 1.15,
+   "out": "standstill"
+  },
+  {
+   "id": "stand",
+   "type": "text",
+   "cue": "not",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "not at a",
+    "standstill"
+   ],
+   "xy": [
+    1808,
+    791.6
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "lead_k": 1.15,
+   "attached": "panel",
+   "panel": true
+  }
+ ],
+ "plain_hyphen": true,
+ "notes": [
+  "Maker's state, not accepted.",
+  "V11: the credit to the upper left column; 'braking ends when a day matches a lengthened month', re-broken, to the lower left, flush left; 'not at a standstill' to the lower right, on the same baseline as the sentence's second line."
+ ]
+}

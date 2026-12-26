@@ -1,0 +1,22 @@
+{
+  "anchors": {
+    "anchor-boy-plain": {
+      "by": "root (integration owner), on the independent FV-1 review and the owner's sections AA and AL",
+      "check": "review/check-sheets-selfish-giant-lift-20261222.json",
+      "file": "anchor-boy-plain--c2.png",
+      "job": "sheets-selfish-giant-lift-20261222",
+      "quote": "Coordinate recording and freezing of the independently qualified boy C2 reference.",
+      "sha256": "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe",
+      "signed_off": {
+        "defects": [],
+        "machine": [
+          "unreviewed:identity"
+        ],
+        "reviewed_at": "2026-12-22T12:49:10Z",
+        "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent"
+      }
+    }
+  },
+  "plates": {},
+  "schema": "eav.refs/1"
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "earth-stops.timing-overrides/1",
+ "pauses": {
+  "P12": {
+   "ms": 2000,
+   "by": "root",
+   "at": "2026-12-17T08:14Z",
+   "reason": "the plan's 1.5 s closing hold left 'not at a standstill' on screen 2.82 s before the end card at the measured voice; the plan's rule is at least 3.0 s (decision N-9); the hold is lengthened, the audio is untouched"
+  }
+ },
+ "mv1_stop": "word",
+ "moving_cap": {
+  "s": 46.0,
+  "by": "root",
+  "at": "2026-12-17T11:44Z",
+  "reason": "the owner's replacement sentence of 17 Dec 2026 (script v7.1) lengthened the passage under MV-3 by 34 frames; the plan's 45 s figure is a render-cost budget, not an acceptance gate; 0.38 s over costs 9 more rendered frames; no shot is cut to fit"
+ }
+}

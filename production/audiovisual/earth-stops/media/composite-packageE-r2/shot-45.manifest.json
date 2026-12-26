@@ -1,0 +1,387 @@
+{
+ "shot": 45,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/packageE-r2/clips/shot-45.mov",
+ "clip_sha256": "324ce4a8c29d287a1fbcc10e22340174cbc804f8260f274b729f9f9271d374eb",
+ "frames": 267,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 384.1,
+ "plates": [
+  {
+   "from_frame": 0,
+   "last_frame": 266,
+   "id": "PL-6",
+   "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-06.png",
+   "sha256": "6e173c0c3a40cafe81c881d2d0c2a1c7abef8e616ecb67856a8ab9ca07426e9c",
+   "size": [
+    3840,
+    2160
+   ],
+   "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-06_0001.png",
+   "sha1080_sha256": "0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976",
+   "max_zoom": 1.2,
+   "offset_px": [
+    335.0,
+    0.0
+   ],
+   "move_keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.7739307535641547,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 0.7739307535641547,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "window_first": [
+    -1426.5526315789475,
+    -315.47368421052647,
+    3535.131578947369,
+    2475.4736842105267
+   ],
+   "window_last": [
+    -1426.5526315789475,
+    -315.47368421052647,
+    3535.131578947369,
+    2475.4736842105267
+   ],
+   "extension": {
+    "declared": "the window runs past the plate's edges: that part of the frame is constant black, as the plate's own sky is exactly constant along every edge (measured, every pixel equal on all four sides); no blending, no invented sky",
+    "sky_rgb": [
+     0,
+     0,
+     0
+    ],
+    "overflow_px_at_4k": {
+     "left": 1427,
+     "top": 316,
+     "right": 0,
+     "bottom": 316
+    },
+    "sides": {
+     "left": {
+      "pixels_checked": 138240,
+      "pixels_not_equal_to_sky": 0
+     },
+     "top": {
+      "pixels_checked": 245760,
+      "pixels_not_equal_to_sky": 0
+     },
+     "bottom": {
+      "pixels_checked": 245760,
+      "pixels_not_equal_to_sky": 0
+     }
+    },
+    "exactly_constant": true
+   },
+   "plate_record": {
+    "sea_ice_line": true
+   }
+  }
+ ],
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-45.json",
+  "sha256": "d3e3fd67ab8d856d885436a001fe628b7569c493c093d81595ad6cfb2bd51e8b"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "stopped",
+   "t": 0.525,
+   "word_t": 0.525,
+   "frame": 13
+  },
+  {
+   "action": "bulges",
+   "t": 1.645,
+   "word_t": 1.645,
+   "frame": 39
+  },
+  {
+   "action": "follow",
+   "t": 2.365,
+   "word_t": 2.365,
+   "frame": 57
+  },
+  {
+   "action": "coast",
+   "t": 3.805,
+   "word_t": 3.805,
+   "frame": 91
+  },
+  {
+   "action": "high",
+   "t": 7.685,
+   "word_t": 7.685,
+   "frame": 184
+  },
+  {
+   "action": "days_row",
+   "t": 9.005,
+   "word_t": 9.005,
+   "frame": 216
+  }
+ ],
+ "retime_log": [],
+ "forced_moves": [],
+ "credit_lines_by_segment": [
+  [
+   "sea ice added from",
+   "a separate composite",
+   "rendered from satellite data,",
+   "not a live view or a photograph"
+  ]
+ ],
+ "encoder": {
+  "name": "prores-hq-bpm8000",
+  "extra": "-bits_per_mb 8000",
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "declared": {
+  "rule": "24 px at VISIBLE_LUMA_8BIT applies to text standing in the sky; every drawn line is measured against every text item on every frame (worst_clearances)",
+  "text_worst_distance_px_floor_6": {
+   "unit:sea ice added from": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:a separate composite": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:rendered from satellite data,": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:not a live view or a photograph": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "sch": {
+    "worst_distance_px": 96.0,
+    "frame": 37
+   },
+   "coast": {
+    "worst_distance_px": 96.0,
+    "frame": 89
+   },
+   "r1": {
+    "worst_distance_px": 96.0,
+    "frame": 182
+   },
+   "r2": {
+    "worst_distance_px": 96.0,
+    "frame": 214
+   }
+  },
+  "worst_clearances_all_frames": {
+   "bulge~coast": {
+    "px": 586.5,
+    "frame": 197
+   },
+   "bulge~r": {
+    "px": 263.1,
+    "frame": 266
+   },
+   "bulge~sch": {
+    "px": 532.0,
+    "frame": 104
+   },
+   "bulge~unit": {
+    "px": 223.6,
+    "frame": 119
+   },
+   "moon~coast": {
+    "px": 516.9,
+    "frame": 102
+   },
+   "moon~r": {
+    "px": 366.8,
+    "frame": 266
+   },
+   "moon~sch": {
+    "px": 462.5,
+    "frame": 104
+   },
+   "moon~unit": {
+    "px": 154.1,
+    "frame": 119
+   },
+   "ring~coast": {
+    "px": 540.9,
+    "frame": 266
+   },
+   "ring~r": {
+    "px": 202.0,
+    "frame": 214
+   },
+   "ring~sch": {
+    "px": 486.4,
+    "frame": 38
+   },
+   "ring~unit": {
+    "px": 178.0,
+    "frame": 38
+   }
+  },
+  "shapes_nearest_px": {
+   "floor_6": {
+    "coastm": 0.0,
+    "moon": 49.8,
+    "ring": 82.6,
+    "bulge": 0.0
+   },
+   "floor_10": {
+    "coastm": 0.0,
+    "moon": 50.2,
+    "ring": 82.9,
+    "bulge": 0.0
+   },
+   "floor_20": {
+    "coastm": 0.0,
+    "moon": 50.3,
+    "ring": 83.2,
+    "bulge": 0.0
+   }
+  }
+ },
+ "ring_band": [
+  0,
+  1080
+ ],
+ "code": {
+  "git_head": "3ba0d694b35dfd27a211f7d0ed31c870839f868f",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "bf6fb5209d21cc8bd3d7d5b25b3765085d13d9d864d763dd6accd1a2e1216cb1",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_clearance.py": "b54e52ce7069b19f16918de398d9cd31dd0f930c649a381e6c4463eb85f652f8",
+   "docs/media-studio/render/composite/limb_measure.py": "06c52d63391d2ea705b154fe562fcdab9a3773e83becac184877f2f76e0a41ba",
+   "docs/media-studio/render/composite/limbshots.py": "7174264628aac963ca20f9e3711b7f419191e429ee9dbf8b11bc0cece1aae2e0",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/moving.py": "441aeca8cbc3661b3936e7cf9ade1929e29b08c4590c162f70ee0f849a435c3a",
+   "docs/media-studio/render/composite/moving_measure.py": "26fa66ecc73e99794d10aad14ba1268dd10ce5973707a358d7d6ffb16f01d3d4",
+   "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+   "docs/media-studio/render/composite/photo_measure.py": "8b5fcd0ac77254e97d3c1b060ca8a2394f2d55d11a40f9a0de4af0e8d65e7554",
+   "docs/media-studio/render/composite/pkgb.py": "93195919dd20c243beaa7991b6086fee6e9b3d9b7489518e0aff64e60f065aa4",
+   "docs/media-studio/render/composite/pkgb_measure.py": "b2d7b37a6d1729a4b610390fbbab1fc46371e5df9aadb7372c15f2e373ca46d0",
+   "docs/media-studio/render/composite/pkgc.py": "63feeed06cfb8efac01cc6102ff2d0558acd1f456bfce20693c42fe85f99f013",
+   "docs/media-studio/render/composite/pkgc_measure.py": "7f56c6d4cf4281eeeea3d83e431c4e373ef6f61d08645f082b4ed66903520495",
+   "docs/media-studio/render/composite/pkgd.py": "1954cd68e5877a992fe07768abb67d371ba07d6585025dc165212b2d777967f4",
+   "docs/media-studio/render/composite/pkgd_measure.py": "613748bd6786764c66a8f45560d68b0fe7aa9ef43d2152457590846d263bd6fe",
+   "docs/media-studio/render/composite/pkge.py": "243c2a9ff8bd9be946b1717c99fe4c0046f3e542a175528b2a269b6bd50c1126",
+   "docs/media-studio/render/composite/pkge_measure.py": "623890cce06316b49609aa9eeae3c7d228b7c933a75293f4f628a6c346ecfdde",
+   "docs/media-studio/render/composite/rules.py": "8d8c21ca320b2eaab945964305535bc64400531baf599158f84c2e0eb18738c5",
+   "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+  }
+ },
+ "code_files_read_by_the_build": {
+  "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+  "docs/media-studio/render/composite/credits.py": "bf6fb5209d21cc8bd3d7d5b25b3765085d13d9d864d763dd6accd1a2e1216cb1",
+  "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+  "docs/media-studio/render/composite/limbshots.py": "7174264628aac963ca20f9e3711b7f419191e429ee9dbf8b11bc0cece1aae2e0",
+  "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+  "docs/media-studio/render/composite/pkgb.py": "93195919dd20c243beaa7991b6086fee6e9b3d9b7489518e0aff64e60f065aa4",
+  "docs/media-studio/render/composite/pkge.py": "243c2a9ff8bd9be946b1717c99fe4c0046f3e542a175528b2a269b6bd50c1126",
+  "docs/media-studio/render/composite/rules.py": "8d8c21ca320b2eaab945964305535bc64400531baf599158f84c2e0eb18738c5",
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/limbparts.py": "2c3dd0864c44309edaae860177b3709072ef5936ffca67568209b09a9b6c56bd",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ },
+ "frame_records": {
+  "count": 267,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "rows": {
+   "rows": 4,
+   "baselines_plain": 7,
+   "words": 32,
+   "exception_b_statements": [
+    1,
+    2
+   ],
+   "uses_exception_b": true
+  },
+  "densest_frame": {
+   "frame": 214,
+   "words": 37,
+   "words_include_tag": true,
+   "baselines_plain": 7,
+   "items": 4
+  },
+  "file_sha256": "e09315d7feb75591f0f186d4763258b06239ad47a6f9f4e2e896453d35b772d6"
+ },
+ "tide": {
+  "rule": {
+   "R1": 491.0,
+   "ring_k": 1.23,
+   "a_k": 1.11,
+   "b_k": 1.005,
+   "fill": 0.2,
+   "min_gap": 21.0,
+   "declared": "one schematic at every scale: with R the globe's on-screen radius, the water outline has semi-axes 1.11 R and 1.005 R with a light translucent fill between the limb and the outline (the globe's disc is cut out of it), the Moon's ring is 1.23 R and the Moon marker is always outside the outline, 48 px inside every frame edge (root's ruling after the package E review)"
+  },
+  "report": {
+   "min_gap_halo_to_outline_px": {
+    "px": 21.6,
+    "frame": 266
+   },
+   "min_edge_room_px": {
+    "px": 48.6,
+    "frame": 150,
+    "moon_xy": [
+     1299.0,
+     1007.4
+    ]
+   }
+  },
+  "fill_visible_plate_percent": {
+   "min": [
+    16.71,
+    0
+   ],
+   "first": [
+    16.71,
+    0
+   ],
+   "last": [
+    16.71,
+    266
+   ]
+  }
+ }
+}

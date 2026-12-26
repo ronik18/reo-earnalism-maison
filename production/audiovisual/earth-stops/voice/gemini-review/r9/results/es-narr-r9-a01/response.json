@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5805,
+ "body_sha256": "8244617905d6307031f5664bbfe39cb698d6e66b4f14d2cafc1bb343904b12db",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the text accurately word for word with nothing added, omitted, or changed.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, numbers, and technical terms are clearly and correctly pronounced.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free of synthetic artefacts, clicks, or glitches.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is comfortable, clear, and well suited for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without awkward delays.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and expressive, matching the informative tone of the content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean and free of noise, distortion, room echo, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording starts cleanly at the first word and finishes completely after the final word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 381,
+  "promptTokenCount": 2683,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1405
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1278
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 706,
+  "totalTokenCount": 3770
+ }
+}

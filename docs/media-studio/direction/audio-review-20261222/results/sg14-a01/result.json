@@ -1,0 +1,120 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "c59d2c402fc598b44a31ef4611b32e2f9963180e4bd7ec5cc96dc46cc52023ae"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg14-a01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "124fb01b5104116c1c177f5eff1c1aae96414aa7477df49e70f4c6d31aea1772"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.sg14-a01#1",
+ "identity": "fa158e5490d811325e37ed5dd0ea1da1b95cd13f6c2cefbb597a79ffc792bce8",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The speech exactly matches the text."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Clear and accurate pronunciation throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Clean natural vocal recording with no artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pacing and pause durations follow natural syntactic breaks."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "Full reading from beginning to end without cutoff."
+   },
+   {
+    "answer": "yes",
+    "id": "sentence",
+    "note": "Spoken completely between approximately 47.8s and 60.0s."
+   },
+   {
+    "answer": "yes",
+    "id": "join",
+    "note": "Audible pause of roughly 0.9 seconds before the next sentence."
+   },
+   {
+    "answer": "yes",
+    "id": "delivery",
+    "note": "Delivered with a deeper, deliberate, and stern angry tone."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/sg14-a01/packet.json",
+  "sha256": "9d3cac56fe93eb857e73fcb51426f5fe7ece7fe12c877b5ca4805d05817dfa42"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "c59d2c402fc598b44a31ef4611b32e2f9963180e4bd7ec5cc96dc46cc52023ae",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "f62c57ac5fa3a00b8757e008fe1d24be60de9236270c78d483ed324beb5f9c30",
+ "result_sha256": "4a4a34aaa952f3d85770cec7d7dca07adde278e7159a154f20c5966d9500b44c",
+ "review_id": "sg14-a01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "20661702cc0a778cf02f3e921f8e1263c07d97315db457a3152b82041853fb76",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1796,
+   "text": 1428
+  },
+  "output_tokens": 1133
+ },
+ "usage_usd": "0.006667",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:21:18Z"
+}

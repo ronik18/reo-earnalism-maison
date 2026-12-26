@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6004,
+ "body_sha256": "a92f1bac22438a19eca7635acd45490fa72023d6a03d8577589027a111fe4689",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.th-end-c03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"cut\",\n      \"answer\": \"yes\",\n      \"note\": \"All musical tones ring out and decay naturally without any abrupt cut or truncation.\"\n    },\n    {\n      \"id\": \"events\",\n      \"answer\": \"yes\",\n      \"note\": \"2.5s: piano chord/note attack, sustains and decays naturally into background ambience by around 5.5s.\"\n    },\n    {\n      \"id\": \"word\",\n      \"answer\": \"yes\",\n      \"note\": \"The last Bengali word heard is করিতেছিলেন, spoken completely from 0.8s to 2.3s without repetition.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 178,
+  "promptTokenCount": 962,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 787
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 175
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1021,
+  "totalTokenCount": 2161
+ }
+}

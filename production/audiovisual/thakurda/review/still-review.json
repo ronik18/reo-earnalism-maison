@@ -170,6 +170,40 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "a4752dce78708268e0474ff6c73d5b8228ec2c1e3eaca88422253bf4c8411832": {
+   "key": "anchor-deputy-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "side-whiskers drawn as long grey locks sweeping down from behind both ears to the collar; they read as shoulder-length hair on a bald man, not bushy side-whiskers on the cheeks, and they hide the round jowly cheeks the canon asks for",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "the bottom of both whisker masses is cut off in a flat, blurred horizontal line just above the collar (the lower edge of the edit boxes), most visible at his left ear side (picture left)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "mouth and nose were redrawn: the smile, cheek folds and broad nose of the source are gone and he now has a flat expressionless mouth; reads as a blander, different face",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: small dark dot on the forehead that the canon does not list",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "0dc5ebb7830f1767cacd4550e2ee90cc28f9372c0f23010fff8f4663f112c455": {
    "key": "anchor-deputy-default--c2",
    "kind": "still",
@@ -218,6 +252,46 @@
    ],
    "reviewer": "root + review sub-agent l2",
    "at": "2026-12-15T02:52:47Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "92511c7518592a74879c3116b6f16c2f1388c6d94c35b5525bb60a6bac764eef": {
+   "key": "anchor-deputy-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "side-whiskers drawn as long grey hair hanging from behind both ears, spilling outside the head outline past the ear on picture left; reads as long hair, not side-whiskers",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "both whisker masses end in a dead-straight horizontal cut above the collar, and the whisker on picture left is a blurred, smudged grey patch with broken line art",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "soft darker blurred patch on the chin below the mouth where the moustache was painted out",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "mouth and nose redrawn: smile and cheek folds lost, flat mouth, face no longer reads as the same jovial man",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: small dark dot on the forehead that the canon does not list",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "67346f7c077d72662cd780502524b999422c0be7a4fac7264928eef208d77c9d": {
@@ -330,6 +404,74 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "e0474ac67549b2d983fee42cb9f2bc43da9eea522e97342a947e23fd6168a762": {
+   "key": "anchor-father-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "buttoned V-neck waistcoat with two buttons and a pointed front hem rather than a plain collarless vest with no buttons; the top is unchanged from the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "long plain tan stick rather than a reed pen: about twice the length of the old pen, running from his upper arm across the hand onto the ledger, no cut nib; reads as a dowel or chopstick",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "face redrawn younger: eye bags, cheek creases and the heavy nose of the source are gone, eyes and nose have a new shape; he reads as a younger man than the source",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: grey hair is a full swept-back head of hair rather than cropped short",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "aedb8eec22c8d710b6cd64c93c56e059a0dc0e8aeeb7037c8a027664084dfc5b": {
+   "key": "anchor-father-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "the lower face is blank: the mouth and the nose were erased together with the moustache, leaving bare skin below the eyes",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "reed pen drawn as a very long thin staff running from below the vest hem, behind the ledger, up past his shoulder; far too long for a pen and not held by either hand",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "the writing hand was redrawn as a fist gripping the ledger edge and no longer holds a pen",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: grey hair is a full swept-back head of hair rather than cropped short",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "bc18bfc52ae0542102d82464859ff7743ee8605d443ec5d3359dcd8d1b28ad1e": {
@@ -818,6 +960,46 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "e4c1f7eb5f2f5bc008d842abd995404cea6ee209fb1815a46cbbcfe86f1b096c": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "sleeves still rolled above the elbow rather than rolled down to the wrists; both forearms are still bare",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "both forearms and hands were recoloured pale cream, so his arms no longer match the brown skin of his face and neck",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "whole face redrawn: narrower jaw, different eyes, brows, nose and ear; he no longer reads as the same man as the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "white hatch lines on the hair above his ear read as grey streaks or scratches, and the parting is a skin-coloured line that stops short",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: complexion is medium brown rather than the fair face the canon asks for",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "21523bfdc024d525c040553496566a412d4f0c4ac5fc74543fe8207c42acae29": {
    "key": "anchor-narrator-default--c2",
    "kind": "still",
@@ -850,6 +1032,46 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "98db1d3b8ca0790424fd12faf800f2ea5de2a90c02b42b6c8673ee821d1fc455": {
+   "key": "anchor-narrator-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "missing moustache: the moustache was removed completely rather than made thin and short; the canon requires a thin black moustache",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "sleeves still rolled above the elbow rather than rolled down to the wrists; the rolled cuffs were repainted bright white and no longer match the cream panjabi",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "whole face redrawn as a boyish, rounder face with a different hairline; not the same man as the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "broad brown band across the top of the hair (meant as the parting) reads as a brown streak or hairband, not a parting",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: complexion is medium brown rather than the fair face the canon asks for",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "9f51ce4e5a9eec80050af20d602253af5133632219075b22401901e106bd3877": {
@@ -924,6 +1146,52 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "6200e9d04266f2bb72d0f88ce341cd407075172f042ee0723041aad8cb21683d": {
+   "key": "anchor-nayanjorbabus-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "missing moustache on the right man: his curled black moustache was removed together with the beard, and the canon requires curled moustaches",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "right man's mouth and lower face redrawn (thin smirk line, fuller cheek); he no longer reads as the same man",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "left man's chadar is cut off along a dead-straight, blurred vertical line down his chest and belly (the right edge of the edit box), with no outline on that side",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "instruction",
+     "detail": "chadar is a narrow towel-like strip folded over the shoulder that stops at the waist rather than a muslin chadar draped down his front",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "pre-existing: tan-gold borders on the middle and right men's dhotis and chadars, where the canon asks for borderless white muslin",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "pre-existing: two gold bangle pieces float in the gap between the left and middle men with no arm or hand attached",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "8a1db4d2bbf51ad28ad67433e0ff427cdcbc79e625a2480ea9d79904f129123c": {
    "key": "anchor-nayanjorbabus-default--c1",
    "kind": "still",
@@ -978,6 +1246,46 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "6235c04d29369eeb8a8b5b3293732d8a5e3578d2d4fbd380eff84386c96f16ce": {
+   "key": "anchor-nayanjorbabus-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "left man's chadar ends in a dead-straight, blurred vertical edge down his chest and belly (the right edge of the edit box) and fades into the dhoti at the bottom; an obvious patch",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "right man's gold earring was painted over and is now a skin-coloured blob on the ear",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "right man's jaw redrawn lean and angular with a soft blurred chin and mouth; he was plump-faced in the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "pre-existing: tan-gold borders on the middle and right men's dhotis and chadars, where the canon asks for borderless white muslin",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "pre-existing: two gold bangle pieces float in the gap between the left and middle men with no arm or hand attached",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "8812eb13dae0ff67e83e4fbea646e1143dd17728812d8c8384eca7a920086514": {
@@ -1120,6 +1428,40 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "c31d001533efa0ffc04f15ee8b2adafabb15913bd8a32f4eefc06b12bf503247": {
+   "key": "anchor-neighbours-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "the chadar has no lower end: its outlines stop and the cloth fades out in a soft horizontal blur at the waist (the bottom edge of the edit box)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "the chadar is drawn with heavy black outlines, clearly thicker and darker than the thin brown-grey line art of the rest of the picture",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "instruction",
+     "detail": "chadar lies on the man's right shoulder (picture left) rather than his left shoulder as the right man wears his",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing: thin cable-like lines strung across the post at top left read as wires",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "cfc320eb8ca3482707eae1cedd0b5a953dd76333e6db23f43767ea0c6de6914a": {
    "key": "anchor-neighbours-default--c1",
    "kind": "still",
@@ -1146,6 +1488,40 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "29eaa192392bef4af681eae74806b3165ff291e3a983838223adbdeee2d80852": {
+   "key": "anchor-neighbours-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "the lower end of the chadar is a soft, blurred edge at the waist with only a faint hem line, and the fold lines are softer than the surrounding line art",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "a blurred cream patch sits between the chadar and his arm at elbow height (picture left of the chadar), a leftover of the redraw",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "instruction",
+     "detail": "chadar lies on the man's right shoulder (picture left) rather than his left shoulder as the right man wears his",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing: thin cable-like lines strung across the post at top left read as wires",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "32d89a7591b5a9fb7d296845abedcd4d2a105bbe05ec61676f702c1cd6c9ea91": {
@@ -1304,6 +1680,50 @@
    "at": "2026-12-15T06:57:20Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "92c93e2560a78d54984e227a05f6fab22c3622ec1f63b7cd80bb8bea769b165d": {
+   "key": "anchor-suppliants-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "the stubble area was repainted pale peach instead of his brown skin: the whole chin and jaw is a light patch against the darker cheeks, with blurred edges beside the ear and spilling onto the neck",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: no gold ring visible on the left man; the canon gives both men thin gold rings",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "46759271e27fe34e1d1da15651b1eeece595bc86736e3daaa928d787992a6f6d": {
+   "key": "anchor-suppliants-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "the chin and jaw are a blurred smear: the jaw outline is erased so the chin runs into the neck, the lower lip line is gone, and pale smudge streaks remain under both ends of the moustache",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: no gold ring visible on the left man; the canon gives both men thin gold rings",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "7ffee2051325097c806763b02e194cad515f767be3114f29eef9461f521955eb": {
    "key": "anchor-suppliants-default--c2",
    "kind": "still",
@@ -1403,6 +1823,1630 @@
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "88e168cda67066ad8239b47fed3a1113efd86ec09c4f1f85f939483f59c17cdb": {
+   "key": "f01s008-1--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "Kailas has no moustache at all; the anchor has a full white moustache curled up at the ends, so the face is off canon.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a flat pale grey void; no wall, window, shelf, door or red floor of the plate's room is visible, so the place is not recognisable.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Light is flat grey studio tone, not recognisable bright daylight from the barred window; a dark blue patch sits in the bottom-left corner.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Face is lighter and more orange-brown and more caricatured (large bulbous nose, heavy eye bags) than the anchor; the chadar with grey stripes over the left shoulder is not visible.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Clasped hands on the right knee have overlapping fingers that are hard to count; the left hand has about four fingers visible and may be merged with the right.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "ba407fad49f337b8c32282bac7d3b25b6623bd3f92ce5f9096306d3857886e40": {
+   "key": "f01s008-1--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Kailas babu appears to stand in front of the chouki (its headboard and sheet are behind/below him) rather than sit on it as instructed.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A thin vertical black line (hanging wire or cord) runs from the top edge down the right-hand wall at about 85% across.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The chadar's end stripes are beige/tan rather than the canon's grey.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "Window is a plain square frame with thin bars and no visible plate-style shutter; wall is smudged grey streaks, only loosely matching the plate's whitewash.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "25ba7a6f36f5c22e7c7658c8ceef2a1fc07323993a1a76311caf8715bc314a9a": {
+   "key": "f01s008-1--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a blank peach-cream void; no wall, barred window, shelf, door or red floor of the plate room is shown.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lavender-blue cloth in the bottom foreground replaces the plate's white sheet on the chouki; the chouki itself is not seen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Skin is much darker and redder than the anchor, and the white chadar with grey stripes over his left shoulder is missing; the kurta collar/buttons are only loosely like the anchor.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Right hand raised to the collar is a rounded fist-like blob with fingers merged into one mass and the thumb pressed against the neck; finger count is hard to read.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "a74ed6cfe2f7cce0d1a83279ab546944dfe4cce43b3a249fdf1c637a17f0b524": {
+   "key": "f01s008-1--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Both of his hands are in clear view resting on his knees, although the instruction says hands stay out of frame.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a low slatted-top bench with plain curved legs and no carved headboard or sides, unlike the plate's chouki; the floor at bottom right is pale tan/orange-wood, not red-oxide.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Chadar end stripes are peach/orange rather than grey; kurta is cream rather than white.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "Strong hard sun patch and shadow on the left wall and floor, more theatrical than plain daylight.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "bd1f141af13510fd8761ab6835b03c09daf88e229f59970217d09a199029cdb1": {
+   "key": "f01s008-10--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "The floor is a pale grey-white surface with no red-oxide colour, so the room no longer matches the plate's red-oxide floor.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "The wall clothes rack with its folded linen and hanging kurta, present in the plate, is missing from the left wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Large hard-edged white patches of light on the wall and floor look like blown-out cut-outs and do not read as plain daylight shadows.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The sheet on the chouki lies flat and no longer drapes over the front edge as in the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The hookah's pipe tip is a small ornate curl and the floor hose has no visible end, so the coiled pipe reads as a plain loop.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "7957d84a678cbfff0a7aa0e3e98e8891862ba89adcb69272a4c3c3fe901eee36": {
+   "key": "f01s008-10--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The floor is a pale salmon-pink with drawn tile seams rather than the plate's plain red-oxide floor.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The clothes rack is shown as an empty shelf: the folded linen and the hanging kurta and cloth from the plate are gone.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The walls and window are heavily washed out to near white with a glowing halo around the window, losing the plate's wall tone and window depth.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The sheet on the chouki is thin and flat on the seat and its drape differs from the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Line weight and flat shading are cleaner and thinner than the plate's textured linework and wall grain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "dd3e72cf2c248b0a2ef62aa97e9dcb5e71815f089195f196215cbd67aed0ca74": {
+   "key": "f01s008-2--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "Room does not match the plate: chouki, shelf with clothes, left door and hookah are missing and the framing is mostly an empty wall; only the window, ceiling beam and right door remain.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The portrait hangs on the left side wall, not on the wall beside the window; it is brightly coloured, not faded, and shows a plump man in a plain white kurta with no turban or zamindar dress.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The window is a bright light-blue sky and a soft rectangular light patch falls on the floor; acceptable daylight, but the floor patch is a plain blur without window bars.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "60d8d8df758e87e24070b6e45af3b5bc870a6e410d7844db675d2ea181e48fb1": {
+   "key": "f01s008-2--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "drawing",
+     "detail": "The portrait frame straddles the wall corner: its left half is on the left wall but the corner line runs behind it, and it is drawn flat without perspective bend.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The clothes shelf is missing; chouki, door and window are present but the chouki is smaller and different in proportion to the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "subject",
+     "detail": "The portrait is crisp and fully coloured, not faded; the plump moustached man wears a black coat and a dark cap, which reads as a zamindar only loosely.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "A dim window-bar light pattern on the floor is plausible daylight, but the floor shows tile seams not in the plate.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "0e202be74821b58f09c0c22553ca9fa0c8a48e08644d2313b45e0ab0695433b6": {
+   "key": "f01s008-3--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "face",
+     "detail": "The elder neighbour's eyes are wide open and his mouth is a surprised open O, so he does not read as chuckling warmly with twinkling eyes.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The elder neighbour's skin is a pale pinkish tan, noticeably lighter than the warm brown of the approved neighbours reference.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window is a large, bright, pane-like opening with a thick end-capped crossbar, unlike the small dark-framed barred window of the room plate, and the room reads as emptier than the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Both men's hands are tucked and overlapped on the knees so the fingers are partly merged and hard to count; they sit on the knees rather than in the laps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The rendering is flatter and brighter than the plate, with little cel shading on the floor and wall.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:46:22Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "7c2ab7ae5e265d75c2b1672ad6bdcf1b0b68e5464a2b18f5191615d8aafbee99": {
+   "key": "f01s008-3--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The barred window at top right shows pure black behind the bars (night window carried over from the plate) in a supposedly bright-daylight shot.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "The young neighbour's hands are not resting in his lap but planted on the mat in front of his knees, long arms, fingers curled/merged into near-fists so five fingers cannot be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The young neighbour's skin is much darker than the anchor's mid-brown; the elder's shirt has a standing collar with a two-button placket rather than the anchor's open collar and chest pocket.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "Wall is a hard white-to-cream gradient on the left with an abrupt pale-blue wall at right, giving inconsistent light; the chouki at right edge shows only a bedpost, acceptable but different headboard from plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The elder's hands on his knees have long, elongated fingers; four fingers per hand are clear, thumbs not clearly readable.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "83c33741c17b726e6aceb2ebe1a6f6d04c3c7bcc6f0e533fe5851e081843f674": {
+   "key": "f01s008-3--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a blank white void with only a woven mat; no wall, chouki, window or red floor, so the room is not recognisable.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "The hookah is malformed: a brown lamp-like stem with a spike and curved pipe, no bowl or base, held in the two men's hands, unlike the plate's brass hookah.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Elder's two hands on the hookah do not match: one dark hand under the base and one pale pink hand with four stubby fingers at right, differing in skin tone and joining no clear arm; young man's hand is a tangle of fused fingers.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Both men face each other, not the chouki; the elder is seen from behind and the three-way story geometry is lost.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Elder neighbour wears a brown waist cloth that belongs to the young neighbour and has a smaller moustache than the large grey-white one in the anchor; collars and chest pockets of the shirts are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "limbs",
+     "detail": "Elder's lower body and legs merge into a large white shape; only one foot area is readable.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "4c96265c3c61c7fcdff81be7ad7e8b9e94a98bc31463d006daa482cde58e4808": {
+   "key": "f01s008-3--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "face",
+     "detail": "The young neighbour has a closed, serious mouth and a sidelong stare, so he does not chuckle warmly with twinkling eyes as the shot states.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The young neighbour looks sideways at the elder man rather than both men looking toward the right edge where the chouki corner shows; the elder's eyes are shut so his gaze direction is not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Both men's hands are splayed flat on their knees with stiff, stylised fingers rather than resting in their laps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The elder neighbour's skin is a pale greyish tan, lighter than the warm brown of the approved neighbours reference.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window is a large brown-framed pane with saturated cyan sky and a cream wall that do not match the whitewashed wall and dark iron-barred window of the room plate; the chouki at the right edge is only a dark cropped edge.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The picture is very flat with saturated colour and almost no cel shading, a simpler look than the plate.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:46:22Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "9a387ac0cdec00504e7e374986336b60cf2d5e71164622f735dc54bd01068462": {
+   "key": "f01s008-3--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window above them is a solid black/dark-brown panel behind the grille, with no sky: night-window carried over, not daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window grille has fat bulbous bars in a lattice and a flat grey frame, unlike the plate's slim square-barred window with open shutter; no side wall, plain cream wall.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A small brown/grey object is cut off at the bottom right edge by the mat (unidentifiable).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The elder has an odd grey tuft/ponytail behind his neck not in the anchor; the young man's brown cloth is drawn as a long hanging sash rather than a tied waist cloth.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "All four hands on knees have long splayed fingers; the elder's right hand (viewer right) has a bumpy thumb edge; finger counts look like four plus an unclear thumb.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "b912b4e24f55cc2b12d2f411471b6269386930d426163cdf8b79e4e200647c6c": {
+   "key": "f01s008-3--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a blank white void with a round woven mat; no wall, chouki, window or red floor, so the room is not recognisable.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Both men face each other, not toward the chouki, which is not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The hookah is an olive-green brass flask with a thin spire and no bowl, not the plate's gold hookah; the hose ends loose in the elder's hand.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Young neighbour has short sleeves and no chest pocket, with a small teardrop at the collar, against rolled sleeves and a pocket in the anchor; elder's moustache is smaller than the anchor's.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Young man's left hand shows one long pointing finger with the others merged; hands near the hookah have four visible fingers each and touch the hookah awkwardly.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "2c70e10b49115819e8df557dcb14ab43993353e503144b5e38dd2a230cfda37e": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the man seated on the floor in front of the chouki is a black-moustached grey-haired neighbour in a cream kurta, not the bald, white-moustached old man.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The foreground standing man has a large grey-white moustache and bald crown with cream chadar (the elder neighbour), not the specified grey-haired, curled black-moustached neighbour with beige maroon-bordered chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window shows near-black behind the bars (night window), wall is flat grey: not plain daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is drawn as a short plain bench/stool with a white sheet and no carved headboard; the seated man is on the floor, not on it.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The seated man's hands on the floor have long thin splayed fingers (about four each); not clearly five.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The foreground neighbour at left has thick jet-black hair instead of the short ash-grey hair of the black-moustached neighbour in picture 3, and reads as a man of about 30 rather than 45.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The foreground neighbour is not grinning; his mouth is only slightly parted in a neutral, attentive expression.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas babu wears close-fitting white trousers down to the ankles instead of the pleated white dhoti of his reference.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The bed is a plain modern-looking daybed with a low panel back and a pillow, not the carved low wooden chouki of the room plate.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window top centre is a small high opening with a plain white frame, not the plate's wood-framed window with shutter, so the room only loosely matches picture 1.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artifact",
+     "detail": "The window bars are malformed: one horizontal bar runs across at a slant and the bars do not join a consistent grid.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "The image is drawn in a flat, smooth vector look with no line texture or hatching, unlike the textured line art and shading of the room plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu's white side hair shows only as a tuft behind his left ear; no tuft is visible above the right ear.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu's chadar stripes are grey and pinkish-peach bands rather than the two grey stripes of his reference.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour's beige chadar shows no maroon border where it falls over his shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The daylight is flat with no cast shadows from the figures or the bed, so the room has little sense of window light.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T06:16:51Z",
+   "canon_sha256": "e9431d1712dcbbcb0ad9c724672b0a8e5487a9a07d3ba16d9f97d5b46f97e240"
+  },
+  "65999a189f68bce74ec8dbf34cc7d2645114380c1318276ab26e4a92420567ab": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu sits cross-legged on the red floor against the wall, not on the wooden chouki; the chouki is only a partial slab with a sheet behind him and he is not on it.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Kailas's crossed arms end in two blob-like fists in his lap with no countable fingers, drawn as smooth mitten shapes.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas has no striped white chadar over his shoulder, which his anchor and canon require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The barred window has no brown wooden frame or shutter, and the left wall is a different cream tone from the grey right wall; it reads as a simplified room, not the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour's top has a standing buttoned collar like a kurta, not the collared shirt with chest pocket of the anchor.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "be1f8d39574a64a18d09205ce3fefe5876c2d8c89c0ad1d5b1be45c87e461e66": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The foreground neighbour has thick black hair, but he should have short grey hair.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "face",
+     "detail": "The neighbour's expression is a mild, slightly stern open-mouthed look and does not read as the broad grin of greeting that was asked for.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is drawn as a plain low platform with a mattress and no carved headboard or turned legs, and the right-hand wall is grey, so the room does not closely match the reference room.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The neighbour's beige garment shows no maroon border, and he reads as wearing a beige vest rather than a white shirt with a beige chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Kailas babu's right hand resting on the bed is a clumsy, fist-like shape with unclear fingers.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "Kailas babu's chadar hangs over his right shoulder rather than the left, with the stripes sitting at his waist.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T03:42:29Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Scene is outdoors: blue sky, cream terrace blocks and a dome; it is not Kailas's room, and no window, chouki or red floor is visible.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing; the second man is a black-haired, black-moustached laughing neighbour in a beige chadar leaning on the wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The grey-haired neighbour has the hair tied in a low bun and wears plain white without a beige chadar with maroon border; his moustache is only loosely curled.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The grey-haired man holds a brown-paper packet, an item not in the subject that belongs to the elder neighbour.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The man's right hand grips the wall edge with three or four overlapping fingers that are hard to count.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "41c33cb12f183f0f8c4fa95dfaa679031dda6820556a244199c0199adf500716": {
+   "key": "f01s008-4--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The standing neighbour is a young man with thick black hair and no grey, not the grey-haired man of about 45 of the anchor; wrong man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Kailas holds a brown twine-tied packet in his lap at bottom right, which this shot does not call for and which belongs to the elder neighbour; the hand holding it is cropped and blobby.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas's chadar is plain cream with no grey stripes, and his kurta sleeves are rolled.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "A green tree is visible through the window beside the blue sky, and the shelf rod shows only a flat folded cloth instead of the plate's hanging shirt.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour's beige chadar has no maroon border.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "c9c0069de8cc8a103655012e9c6f5edb39cd11529ae86efff06b65c305cf81fe": {
+   "key": "f01s008-4--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Scene is outdoors: blue sky and flat white rooftop parapets; it is not Kailas's room, and no window, chouki, red floor or shelf is visible.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The man in the lower left is not Kailas: he has a full head of grey hair, grey moustache and thick grey eyebrows, unlike Kailas's bald head with white tufts and full white moustache.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas is below and looking up at the neighbour, not smiling down kindly from his chouki over the neighbour's shoulder; the staging is reversed.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The neighbour wears an all-beige shirt rather than white with a beige chadar with maroon border; the curled moustache is a thick bar with little curl.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Both men's hands on the parapet have four fingers visible with merged knuckles; right hand of the neighbour has a pointed pinky.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "d301a3acb35e7592ae7e04aacbb364dfb174036da3843d02fdfc2ec2ee883a3b": {
+   "key": "f01s008-4--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the smiling man sitting on the chouki is a dark-grey-haired, black-moustached man in plain white kurta and trousers (a third neighbour or stranger), with hair, no white side tufts, not bald, no chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window at upper right is black behind the bars (night window carried over from the plate) in a daylight shot.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The foreground neighbour's chadar is cream with no maroon border, and he is bald on the crown with a thick grey hair mass, differing from the anchor's grey short hair.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The seated man's hands are clasped between his knees, fingers interlocked and not countable.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "A small grey hair curl sticks out above the door frame behind the foreground man's head, reads as a stray mark.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "2f5553d420d8eb81a1e1d12f2339177f8d8e4ff1135f6760da3e8f14406b334d": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Faces of all five men are shown: both standing men are in profile/three-quarter with moustaches and visible features, and the seated men show their profiles, one with a moustache, although the instruction says their faces are not shown and they have backs to camera.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Kailas babu's hands rest visibly in his lap holding a yellowish folded paper/cloth item, contrary to hands out of view and an unrequested object.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "One standing man has a tan cloth hanging down his chest like a sash from the shirt placket, and the two standing men are not distinct in costume; the men are not dressed like the three neighbours of picture 3 (no chadar, no chest pocket).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu is drawn small with a plain white kurta; his chadar with grey stripes is not visible.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "limbs",
+     "detail": "Kailas's left foot and the seated men's bare feet are drawn flat and one bare foot sits under the chouki edge with unclear toes.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "All five men's heads are uniform blank white domes with no hair texture, ear detail or skin tone, so they read as featureless white caps rather than varied neighbours.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The two standing men wear white long-sleeved shirts with straight white trousers rather than white dhotis, and the shirts have no collars or chest pockets as on the neighbours' sheet.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The room is simplified versus the plate: the brass hookah and the clothes rack are absent, the window is larger and re-positioned, and the chouki is mostly hidden behind the men.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "The picture is flatter and cleaner than the plate (plain saturated red floor, no wall or wood texture, thin uniform outlines), so it does not match the plate's painted cel-shaded look.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "face",
+     "detail": "Kailas babu's face is small and low in detail, with slightly odd wide-set eyes, though his moustache, hair tufts and striped chadar are present.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The men cast no shadows on the floor or chouki and the daylight from the window is not reflected anywhere, so figures look pasted into the room.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T03:55:38Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "886924c4f699e0e93b816846d04aa24b17e1f0963258b81a7567b21767c6512c": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "The two standing men show their faces in profile and are not seen only from behind; they stand against the door jambs, not along a side wall.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The small figure on the chouki has grey hair, a grey moustache and a cream chadar and a child-like head, not the bald Kailas with white tufts and white moustache.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Back wall is a blank white void; the plate's window, shelf and carved chouki are missing; the chouki is replaced by a bed with a pillow and lavender sheet; the floor is brown tile, not red.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The seated men sit on small round cushion mats rather than one woven mat, and a pillow lies on the chouki.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "limbs",
+     "detail": "The left standing man's bare feet at the door are crude with odd toes; his hands are partly merged at the cuff.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "The seated figures are drawn in a flatter, different style from the figure on the chouki; thin outlines of the right-hand man break at the shoulder.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "f2212ef027a9aa44c795ff1b645a26a0977183f73e52c9616b2df63f8135e8fe": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "The crowd is one standing man at left and four seated men, instead of three seated on the mat and two standing at the left.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The brass hookah with an unlit candle in its top stands at right, carrying over a plate element the shots were meant to drop.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Kailas's clasped hands in his lap are a muddle of overlapping outlines whose fingers cannot be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The standing man at left wears straight white trousers, not a dhoti, and the seated men's lower garments look like pyjamas.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "extra_figure",
+     "detail": "The standing man's head is turned so that his ear and cheek show, so it is not purely a back view.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "0381f1770522f5c15808acee7081f6a45262eb583d660b1e83bb72ce1c9deed5": {
+   "key": "f01s008-5--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "All five men are seated, with none standing at the left, and only the middle ones are on the woven mat; the instruction asked for three seated and two standing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The two outer seated men turn enough to show profile cheek and eye, so Kailas's is not the only face.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The clothes shelf with hanging shirt and the hookah from the plate are absent, and the camera is closer than the plate's framing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas has no striped chadar over his shoulder.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "17d830658b05ec7eba43c5e74bb771e526e8262023ddf75cf273a36906f45ee1": {
+   "key": "f01s008-5--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Faces of the men are shown: both standing men face the camera/side with moustache and beard visible, and the three seated men are in profile with faces, beard and moustache visible, against the instruction that their backs are to camera and faces not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "One standing man wears a red-and-black checked scarf (plaid) round his neck and has a stubble beard; one seated figure has shoulder-length brown hair and a smooth face (reads as a woman or boy) and wears a pale blue-grey dhoti; the men are not the white-dressed neighbours.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Kailas babu holds a brown-paper packet tied with twine in both hands in clear view, contrary to hands out of view.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "Ceiling is a flat taupe slab with no wooden beams as in the plate, and the window frame is skewed with a tilted top edge.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu wears black shoes on the floor and his moustache is thicker, shorter than the anchor's curled moustache.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "c82208f329f6baadc417ac2a89a70283052f027333dd892478a833b675a7ae22": {
+   "key": "f01s008-5--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "The two standing men show their faces in profile and are not seen only from behind; they stand against the door jambs rather than along a side wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "Back wall is a blank cream void; the plate's window, shelf and carved chouki are missing; the chouki is a plain mattress platform with a pale box-like shadow below, and the floor is bamboo slats, not red.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Door jambs at both sides are dark green-black, giving a night or shadowed look against plain daylight; overall light is dim.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas sits cross-legged in a toga-like draped white robe without the standing collar and two buttons; his chadar stripes are not seen; he is a bit small.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Both standing men wear a brown waist cloth; the right-hand man (elder) should have none.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "subject",
+     "detail": "Seated man on the right shows an ear and cheek in three-quarter view, so he is not strictly from behind.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "87075583a0711024852fe54737992ef46d50b67082836e75d0d6a9df50cb36fa": {
+   "key": "f01s008-6--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The floor is a smooth gradient with no tile seams, wall or skirting, so nothing ties the shot to the plate's room beyond the red colour.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The lid sits tilted and loose against the box with no visible hinge, and the box has a tin-like profile, so it reads as an ambiguous two-piece object rather than a clearly open tobacco box.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The tobacco is a smooth fine powder mound rather than visibly dry shreds.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The woven mat has a very regular, mechanical weave that is more detailed than the rest of the flat cel shading.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "288a4859899f81f9d22bca08eff81e91aff92eb46567ac83ad13a0b0a2f230bc": {
+   "key": "f01s008-6--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The box stands on the edge of the woven mat instead of on the red-oxide floor beside it, and its base overlaps the mat.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The framing is a wide floor-and-wall view with the box small in the lower right, not a close-up of the box.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The box is a squat wide tin with a hinged flat lid; the open lid is a plain blank disc and the latch tab sits oddly on the rim.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The mat's weave is an irregular parquet-like pattern with broken edges that looks unlike a woven mat.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9": {
+   "key": "f01s008-7--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window has thin brown wooden-looking bars in a deep reveal and is much larger than the dark iron-barred window of the reference room.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The elder neighbour's moustache is a moderate grey-white one rather than the large drooping moustache asked for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The neighbour's shirt and dhoti are cream rather than white, so the shirt and chadar blend together.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The chouki is shown with a plain thin mattress and no white draped sheet, and the walls are blank with none of the room's other props.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "The neighbour's hanging near hand is small and simplified, and Kailas babu's feet are cropped at the bottom edge.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T03:42:29Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "86f41721f38cebce2fe4bbc494b933ded2f8a6488e485dd46568811ec8f1d295": {
+   "key": "f01s008-7--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "The room is not the plate's: the window is a plain blue rectangle with no iron bars and a loose brown beam across it, and the walls are blank slabs that float over the floor with warped perspective.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The elder neighbour has a short, small black moustache and black brows, but should have a large grey-white moustache; the wrong man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The tobacco bundle is an oversized pillow-like brown bag with a single cord line, not a thick plain wrapped bundle.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a bare low bench with no carved headboard or sides, unlike the plate's chouki.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Kailas's right hand on the sheet shows only about four fingers, with the thumb unclear.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour wears a cream-yellow kurta with a loose white chadar, not a white shirt with cream chadar.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "971940d1f4a131fd37021b546399d7ec507f5685def9bdbda4bb7d5797df7d38": {
+   "key": "f01s008-7--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the man seated on the chouki is a grey-haired, curled-black-moustached neighbour with a beige chadar over his shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window is black behind a grey frame with bars (night window) in a daylight shot.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The bundle under the elder's arm is a smooth olive-green cloth pillow-like roll, not a thick brown-paper-wrapped tobacco bundle.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a low plain table-bench with short legs and no carved headboard or sides, and the room wall has an odd recessed pale corner column; differs from the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The elder wears a cream kurta with standing collar and no cream chadar over his left shoulder; the seated man's brown chadar is a plain brown strap.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "1bb1750135ecb055f5040ad8e7c29caf3b425667f295062d9f925eeda2706e69": {
+   "key": "f01s008-7--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the man seated on the chouki is the young black-haired, thick-black-moustached neighbour, wearing a beige chadar he should not have; he is worried not smiling.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window is dark/black behind the bars with odd branching Y-shaped bars (malformed grille, night window).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The elder's bundle is a rounded tan object bound by a loop of rope, reading as a loaf, helmet or pot rather than a thick plain brown-paper-wrapped bundle of tobacco.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a low table with a white sheet, short turned legs and no headboard, unlike the plate's chouki.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The seated man's left hand (viewer right) is a flat splayed hand on the sheet with unclear finger separation; the elder's gripping hand shows thumb and four fingers curled round the bundle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "af0136943c2431540ed782da9f7b4ec29408b3bac52882b7abbb9fcd268c8013": {
+   "key": "f01s008-7--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The standing elder neighbour has no moustache at all and looks about 40, but should be about 60 with a large grey-white moustache; the wrong man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The bundle is a rounded loaf-like brown lump with folds and no paper wrapping or twine, and his hand under it has no defined fingers.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a bare low bench with no headboard, and the window has a white frame with no wooden shutter, unlike the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas's kurta collar is folded open and stocky in the shoulders, and the hair patch at his right ear is flesh-pink rather than white.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "fce25df96c8c5e4852c8aee4729390824f8c0a190bdffbbb2837640a8c9b6865": {
+   "key": "f01s008-8--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "He looks up and sideways with an open mouth, which reads as talking or wonder rather than drawing himself up with a pleased smile.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The chouki is a plain plank bench with bare legs, unlike the carved wooden chouki of the room plate, and the white sheet only trails over its edge.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The shot is a wide full-body view of the seated man and the room rather than a medium shot.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The fingers of both hands resting on the lap are slightly stubby and blurred, with the left hand's fingers crowded together.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "The room is much brighter and plainer than the plate, with no shadow modelling, and a pink step block sits at the right edge.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "4423726fff31e39f3eaef358f8301973aefd4353fbc6e3a8ae06c13326616cc2": {
+   "key": "f01s008-8--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "face",
+     "detail": "The eyes are malformed: the eye on the viewer's left is a blank white shape with no clear pupil and the other is a small distorted oval, giving a wall-eyed look.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The two hands on the knee are overlapped and tangled, with finger shapes that cannot be counted as five on each hand.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "props",
+     "detail": "He sits on a small chair-like wooden seat with a back and carved ends, not the low chouki with a white sheet; there is no white sheet at all.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "His body is twisted awkwardly on the edge of the seat, with the right leg and foot sticking out and the pose not reading as sitting upright and drawing himself up.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The kurta and dhoti are a cream-yellow rather than white and the chadar stripes are pinkish rather than grey.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The shot is a wide view of the whole room with the man small in it, not a medium shot.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The wall is blown out to flat white and the sky in the window is an unnaturally saturated cyan, with the red floor lacking any daylight shading.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744": {
+   "key": "f01s008-9--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The expression is an anxious, raised-brow, open-mouthed look upward rather than an encouraging warm coaxing smile.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The crown of his head is bare with grey hair only at the sides, whereas the reference elder neighbour has short grey hair covering the top; his eyebrows are also dark grey-brown and heavy.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artifact",
+     "detail": "A stray hair strand sticks up at the top right of the head against the window bars.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The shirt reads pale pinkish-lilac rather than white and its collar is not shown, so the costume differs from the reference.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "962401080bcf4ccfcc5f01e43dc685c541c5c276572cbf4fd4c12df61ef277e3": {
+   "key": "f01s008-9--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "His hair is dark brown-grey and flat, not grey-white, and the moustache is a curled-up handlebar rather than the large drooping grey-white moustache of the elder neighbour, so he reads as a different man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "He is in near profile looking away from the camera with a small open mouth and no visible warm coaxing smile.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "The jaw, neck and nose are oddly stretched, with a long sloping neck and a blunt chin.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The chadar is a tan-beige band across the chest, not the cream chadar over the left shoulder, and the shirt has long vertical stripes with no visible collar.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artifact",
+     "detail": "A stray hair strand sticks up near the top right of the head and a thin vertical crack line runs down the wall.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8": {
    "key": "f01s019-11",
@@ -1630,6 +3674,52 @@
    "reviewer": "owner",
    "at": "2026-12-14T05:10:14Z"
   },
+  "1cd318ba2b1e7dc19a0aa40247d405f0669ed1bf7686ab2390b643c28ba5fece": {
+   "key": "plate-inner-room-night--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "open shutters with a glazed four-pane window showing black night rather than a closed wooden shuttered window, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a wax candle in a brass candlestick on a wooden bracket shelf rather than a small brass lamp in a wall niche, right of the window",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a carved bed with turned posts, headboard, footboard, pillow and bordered blanket rather than a plain takhtaposh plank bed with a thin mat, lower centre; a patterned rug in the lower right corner is not in the brief",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "the room reads as half outdoors rather than a small inner room: stone-flag paving, exposed stone blocks and a second doorway on the left edge, a heavy door on the right edge, so the wall is not plain",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "dark cable-like lines hanging down the wall in the upper left corner read as wires",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "the almond-shaped carved motif with a red centre on the headboard reads faintly as an eye",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "550c50a3c0aa24d22f0828ee02f3d746fa72639819dcf2bce267ab36b3ad6007": {
    "key": "plate-inner-room-night--c1",
    "kind": "still",
@@ -1650,6 +3740,40 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "27d16de31d247fa1cf096838a38e88f3722fda3294efe6ae99cb9643df52c50e": {
+   "key": "plate-inner-room-night--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a man's face in a white cap looks in through the lower right of the window on the back wall, right of centre",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "half-open shutter rather than a closed wooden shuttered window (the right leaf is ajar and the opening shows the face)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a wax candle in a brass candlestick on a bracket shelf rather than a small brass lamp in a wall niche, left of centre",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a carved bed with headboard, posts, pillow and fringed bordered blanket rather than a plain takhtaposh plank bed with a thin mat",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "73d4d01fffc6f3d18f8bef86f130eaf110a064db655564290a39c093258e0e77": {
@@ -1694,6 +3818,86 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "86f1c7adce6a476e6246a220a9be19cdd93cb05d7400790f56eb67fb8ab0e92d": {
+   "key": "plate-inner-room-night--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a young man's face (dark hair, eyes, smile) sits on the bed's headboard just above the pillow, right of centre, like a head with no body",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "open shutters showing the night sky rather than a closed wooden shuttered window, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a wax candle in a brass holder on a bracket shelf rather than a small brass lamp in a wall niche, right of the window",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a carved bed with headboard, footboard, pillow and bordered blanket rather than a plain takhtaposh plank bed with a thin mat; a barred window on the left edge and stone paving make the room read as outdoors",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "0dfa6e5d57d48fed6e7acedfcaabf1391f1fc68927640e90a23981f5981a5142": {
+   "key": "plate-kailas-roof-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a small dark standing human silhouette in the street beside the pole, right edge about a quarter of the way down",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic utility pole with overhead wires, upper right corner",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "neighbouring houses have pitched tiled roofs with chimneys rather than flat lime-plastered roofs with parapets, across the whole background (reads as a European village, not Calcutta)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "two lit candles on the parapet in a DAY plate (left parapet near the first bamboo post, and lower right parapet)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a stuffed pillow lying on the roof floor rather than a pillow cover on the line, and the striped rug spread on the floor rather than airing on the line, centre",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a wooden railing in the lower right corner and the clothes line running off the right edge past the second post are not in the brief",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "cf0194eb5a977fc37160c3ef1f2efd6c577a9b27a26bcf8009c573d8167dfe8d": {
@@ -1752,6 +3956,40 @@
    "at": "2026-12-15T02:52:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "ae992eb5b9229e8bf3b9ec1130d730eadc1ea284b899a28a34c0e7b615601b5e": {
+   "key": "plate-kailas-roof-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic rooftop aerials (television-antenna shapes) on the roofs at the upper right and upper centre, and wires on the wall of the house at the left",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "neighbouring houses have pitched tiled roofs with chimneys rather than flat roofs with parapets, whole background; a pitched tiled roof also fills the lower right corner",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "two lit candles on the parapet in a DAY plate, left side of the frame",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a stuffed pillow lying on the roof floor at the left rather than a pillow cover on the line, and the striped rug spread on the floor rather than airing on the line, centre",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "1db6868741b157adecfde69353c38825759e46029bac880bb71bca69f6137a2a": {
    "key": "plate-kailas-roof-day--c3",
    "kind": "still",
@@ -1780,6 +4018,46 @@
    "at": "2026-12-15T02:52:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "5362a7c04bda04e3f9a8313b512083a732dfec1b7fbbdd63526f8406403c82a6": {
+   "key": "plate-kailas-roof-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a cartoon face (eyes, eyebrows, mouth) on the chimney of the roof at the upper left",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic utility pole with overhead wires, top centre",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "neighbouring houses have pitched shingle roofs and a dormer rather than flat roofs with parapets, whole background",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "two lit candles in a DAY plate (lower left on the parapet, and on the right parapet)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a stuffed pillow lying on the rug on the roof floor rather than a pillow cover on the line, and the striped rug spread on the floor rather than airing on the line, lower right",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d": {
    "key": "plate-kailas-room-day--c1",
    "kind": "still",
@@ -1800,6 +4078,92 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "ef7fb3186bdadc8277de516447c94dbfd6fb392727c751d87c09cfda59bbf66d": {
+   "key": "plate-kailas-room-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic modern coat hangers with shirts hanging from a wall rail rather than a wooden clothes rack with folded white clothes, right wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle burning on top of the hookah in a DAY plate rather than an unlit brass hookah, right of centre, with a warm glow on the wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "an empty wooden bracket shelf on the left wall rather than plain bare walls with nothing on them",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "the barred window shows black night rather than daylight, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "patches of broken plaster at the foot of the left and right walls rather than everything spotless; the sheet is thrown loosely over half the divan",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "the scroll carving on the divan headboard is a row of loops that reads faintly as script, left of centre",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "1f7525fa28ca32c30038efc44385388f6e0d6c3567cc57893443eb8bd9b31fd1": {
+   "key": "plate-kailas-room-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "text",
+     "detail": "the word 'chouhi' in gold letters twice on the divan (headboard and side panel), lower left",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle burning on top of the hookah in a DAY plate rather than an unlit brass hookah, right side, with a warm glow on the wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "white clothes draped over a wall-mounted rail rather than folded on a wooden clothes rack, left wall, so the wall is not bare",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "the barred window shows black night rather than daylight, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a curl stamped on the hookah bowl reads as a mark or numeral, lower right",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "574709e22b0334a8cde30963adf6626dd912666c4a4e491ffa78ad1fb66ed9c9": {
@@ -1850,6 +4214,80 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "67e7c22f9f5e2e2052668717a70971e4a56dfacfe57b2ded5b109b3e45c88740": {
+   "key": "plate-kailas-room-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "text",
+     "detail": "gold lettering 'chouili babjiii' along the front rail of the divan, lower centre",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic modern coat hangers with shirts on a wall rail rather than a wooden clothes rack with folded white clothes, left wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle burning on top of the hookah in a DAY plate rather than an unlit brass hookah, right side, with a warm glow on the wall",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "broken plaster at the foot of the left wall rather than everything spotless",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "016bbb85f9eb982367319ac7a09f9e80c1a6e866389c886e3a4f1780f9da5370": {
+   "key": "plate-lane-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "an elderly white-haired man sits inside the carriage, centre of frame, where the brief asks for an empty carriage with no driver and no passengers",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic modern street light on a pole with overhead wires, upper left",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle on a wall sconce beside the arched doorway in a midday plate, centre right",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "an open-fronted carriage rather than a closed one; pitched tiled eaves and awnings rather than flat roofs with parapets on the nearer houses",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a metal drain grate in the paving, lower left, reads as modern",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "c7c93c8a65ae13f2ac484cd03c874efca530b3e1416a033e9e2833eb4753dda7": {
@@ -1908,6 +4346,80 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "f459a6aa340a74e3e4d617e6d40e50a8846edf16c78f1d05bf89aef77335be10": {
+   "key": "plate-lane-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic utility pole with a bundle of overhead wires, upper left",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "extra_figure",
+     "detail": "a faint hazy figure-like silhouette stands behind the pole at the left edge, about two thirds of the way down; small, but it reads as a person",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "an open hooded carriage with an exposed seat rather than a closed carriage, centre",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "ribbed green roller-shutter-like fronts on the house at the centre left read as modern, and the houses have pitched tiled eaves rather than flat roofs with parapets",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a tangle of rope or dead creeper hanging on the wall above the doorway, upper right, on a wall asked to be plain",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "112995123c1b2d61858d54a0f94abd182893be131696dfac9c9c3aa651d345f8": {
+   "key": "plate-lane-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle on a wall bracket in a midday plate, left edge about a quarter of the way down",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "thin overhead wires strung between the houses, upper left (anachronistic; no pole is visible)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pitched tiled roofs and eaves rather than flat roofs with parapets on the houses at the left and centre",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "the carriage body is open at the front and shows the seat, so it is not fully closed, centre",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "15a3ebd4fb14faa8d3d3869c1dd0bab74f1ffac7d9b1f1b02be263530db9b4b3": {
    "key": "plate-lane-day--c3",
    "kind": "still",
@@ -1958,6 +4470,28 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "40fe0ec09b6803b11f4cc32606c574ad3fc4e9c7b84917c958dd32c6317e0bcf": {
+   "key": "plate-narrator-house-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "short blurred orange-brown diagonal streak left inside the sunlight patch where the frame was (about x 779-807, y 592-609 of 1280), with a small notch in the vertical sunlight edge beside it; visible on a second look at normal size on the flat lit wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing (outside the edit box, identical in the source): a lit candle with a flame and an orange halo on the desk under the window (about x 185, y 790-890 of 1280), lighting the left shutter, in a DAY plate",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a": {
    "key": "plate-narrator-house-day--c1",
    "kind": "still",
@@ -1984,6 +4518,22 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "07e483d3a55df38ce5e0fe67fa96850306b15c7efd1f28eb702f145d07e59f41": {
+   "key": "plate-narrator-house-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing (outside the edit box, identical in the source): a lit candle with a flame and an orange halo on the desk under the window (about x 185, y 790-890 of 1280), lighting the left shutter, in a DAY plate",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "5cb2cd8a655c935bafb530b77c1e302bafc8ad1d920db078a4bf02ed566e7fa3": {
@@ -2086,6 +4636,15 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "50fb0ea999433ec068b898902c3249124822a9f201408fd5f4220acd9f5b36d4": {
+   "key": "plate-nayanjor-glory-night--c1",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "b164af647f0cf5678b55e59499ad3117e8a73577dccdd3f7a9711d09b5fa0a4b": {
    "key": "plate-nayanjor-glory-night--c1",
    "kind": "still",
@@ -2168,6 +4727,15 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "9815370501b4d8b457c75cb3068a7190dbc3decdaf46d011114e079b09876704": {
+   "key": "plate-nayanjor-glory-night--c2",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "953e90d86e3468ee0ae49e64083385d11d6d245bf97e87efe3e195826f702296": {
    "key": "plate-nayanjor-glory-night--c3",
    "kind": "still",
@@ -2234,6 +4802,34 @@
    "at": "2026-12-15T06:57:07Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "c831b73628cdcdeb297963b2d81db0b83c538096bb25477c98a378d73ffb529d": {
+   "key": "plate-nayanjor-ruin-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "warm glow rather than flat grey-green daylight: the candle and lantern are gone but their orange light pool is still on the paved floor, the step, both column shafts, the door and the wall all around the two redrawn boxes, now with no source (must_not_appear: warm glow, light pool)",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "cold grey-green rectangles with hard tone steps inside warm light: wall strip right of the left column (about x 718-770, straight horizontal step at y 787), wall between the door and the right column (about x 868-950, straight horizontal step at y 772), and the front of the right column's plinth turned grey while the floor around it stays orange",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "new grey-blue smudge with a broken plaster outline on the left column where the vine crosses it (about x 715-745, y 810-850), and the column's right edge line is ragged there; a new grass tuft and a reddish stain were also added on the right plinth",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "de01e062612ed168cf87076da2ff33d37f3d4499238a77063446b3d4b8571e55": {
    "key": "plate-nayanjor-ruin-day--c1",
    "kind": "still",
@@ -2248,6 +4844,28 @@
    ],
    "reviewer": "root + review sub-agent l5",
    "at": "2026-12-15T02:52:50Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5": {
+   "key": "plate-nayanjor-ruin-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "warm glow rather than flat grey-green daylight: the candle and lantern are gone but their orange light pool is still on the paved floor, the step, both column shafts, the door and the wall all around the two redrawn boxes, now with no source (must_not_appear: warm glow, light pool)",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "cold grey-green rectangles with hard tone steps inside warm light: wall strip right of the left column (about x 718-770, step at y 787), wall between the door and the right column (about x 868-950, straight horizontal step at y 772), a grey vertical band on the step beside the left plinth (about x 757-780, y 940-1000) and a straight vertical orange-to-grey edge on the paved step at the left side of the lantern box (about x 867, y 940-1000); the right plinth front is grey inside orange floor",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6": {

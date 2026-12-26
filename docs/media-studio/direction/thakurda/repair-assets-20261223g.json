@@ -1,0 +1,417 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "g",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "not_seen": "Cut j is not in the container. Neighbours were judged from the stills on record and the plan's frame numbers. No join in the film, sound or caption was seen or heard. The pictures called shots 4, 5, 6, 8, 13 and 14 are the candidates on record, not frames of cut j.",
+ "cost": "none: no generator, GPU or paid call",
+ "ruling": {
+  "ruling": "A: follow the frozen reference",
+  "by": "the coordinating session, 23 December 2026, after the maker stopped for it",
+  "why": "The owner-approved frozen Kusum sheet shows a small black bindi, a long plait, a sleeved blouse and a faded blue sari with a pale border. Departing from a frozen sheet is not the maker's or the coordinator's decision.",
+  "frozen_sheet": "sheets/sheets-thakurda-20261214-l1of5/anchor-kusum-default--c3.png",
+  "frozen_sheet_sha256": "cc18c7cbe316b84770967a666a21e0df171696074de6b9b0d7ac4fb97a0e3b66",
+  "frozen_sheet_check": "bytes hashed here; equal to the hash in refs/refs.json",
+  "shot_8_evidence": {
+   "still": "stills/stills-ed96d9b7-c4of4/f01s023-8--c1.png",
+   "sha256": "6aedb86fc0c77ea40f0ed05caa4018c5f7aa812a70c38770128a13e6d5efe23a",
+   "seen": "no bindi, hair in a bun, bare shoulder, only specks under the eyes; this is the picture the review calls a proxy for film shot 8, and K1-v2 and K2a-v2 were made from it"
+  },
+  "consequence": "Shot 8 is the off-model shot. S9 and S10 keep the bindi; shot 8 and shot 7 get on-model replacements; tears arrive inside S9."
+ },
+ "assets": [
+  {
+   "id": "THK-F5-S7-kusum-v1",
+   "repair": "F5 Kusum on the frozen reference",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s023-stills-1872101014/f01s023-7--c1.png",
+   "source_sha256": "e08530fa6cca63c9b59c26942960ef6198aaf4a383059bad890267d963ee3e44",
+   "derived_from": "stills/f01s023-7-onmodel.png",
+   "kind": "s7",
+   "box0": [
+    19.57,
+    11.01,
+    1324.43,
+    744.99
+   ],
+   "box1": [
+    38.57,
+    19.52,
+    1305.43,
+    732.13
+   ],
+   "ease": "both",
+   "j_in": 32599,
+   "j_out": 32665,
+   "head": 12,
+   "tail": 12,
+   "words": "তৎক্ষণাৎ তক্তা ছাড়িয়া দাঁড়াইল—",
+   "clip": {
+    "file": "media/repair-assets-20261223g/THK-F5-S7-kusum-v1.mp4",
+    "sha256": "b6d32af3837d3d88fbbfa537427b32348a2a239bd706870287b1709ad1b4f5f9",
+    "bytes": 1715897,
+    "frames": 91,
+    "slot_frames": 67,
+    "raw_frames_sha256": "8fc3d384c120805eb0635fdc49530d71c2c3a6474c9c5825601ceaaedf3e73d7",
+    "decoded_frames": 91,
+    "repeated_frames": 0,
+    "max_luma_step": 0.093,
+    "enlargement_max": 1.516
+   },
+   "replaces": "scene 23 shot 7 (adopted still e08530fa: no bindi, gold hoop earrings, grey cloth with gold trim)",
+   "film_time": [
+    "22:38.292",
+    "22:41.083"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends. Same glide as the shot plan (slow drift in, slightly down).",
+   "conditions": [
+    "Take with THK-F5-S8-kusum-v1 and THK-F5-S9-kusum-tears-v2.",
+    "Grade match to the neighbouring film shots: UNTESTED until native frames of cut j arrive."
+   ],
+   "remaining_defects": [
+    "Painted, not redrawn: bindi added, both earrings painted out, a small green stud at the lobe, grey cloth turned faded blue with a pale border. Seen at 3x and 4x; no ring remnant found, but the wall and hair under the old earrings are filled-in colour.",
+    "Its room is lit warmer and brighter than the S8 to K2a pictures: mean luma 75.5 against 45.2 at the cut 32665/32666 (step of 30 of 255). The step was already in the film between these two drawings; it is not cured here.",
+    "A different drawing of her from S8 to K2a: rounder face, brown irises, lighter blue cloth. Dry eyes.",
+    "Flat glide with no parallax. The plank bed, candle stand and mud wall are the still's own; period not rechecked."
+   ],
+   "grade_match_to_film_neighbours": "UNTESTED"
+  },
+  {
+   "id": "THK-F5-S8-kusum-v1",
+   "repair": "F5 Kusum on the frozen reference",
+   "status": "PROPOSED",
+   "source": "clip-sources/f01s023-10-r2.png",
+   "source_sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366",
+   "derived_from": "stills/f01s023-9-dry.png and stills/f01s023-9-brim.png (tear layers of the source)",
+   "kind": "tears-close",
+   "box0": [
+    10.0,
+    40.0,
+    810.0,
+    490.0
+   ],
+   "box1": [
+    36.0,
+    52.0,
+    796.0,
+    479.5
+   ],
+   "ease": "both",
+   "j_in": 32666,
+   "j_out": 32762,
+   "head": 12,
+   "tail": 12,
+   "words": "এবং অশ্রুরুদ্ধ কণ্ঠে রোষের গর্জ্জন আনিয়া",
+   "clip": {
+    "file": "media/repair-assets-20261223g/THK-F5-S8-kusum-v1.mp4",
+    "sha256": "ac780c35b17e54bb693b7c945a435617f5cda386a5d99904705ca5a4dc3932f7",
+    "bytes": 1553379,
+    "frames": 121,
+    "slot_frames": 97,
+    "raw_frames_sha256": "be609df6911f681b07831ccf4bbfa4c9fec3eaba792f4a6b0f79550aa0362ac2",
+    "decoded_frames": 121,
+    "repeated_frames": 0,
+    "max_luma_step": 0.052,
+    "enlargement_max": 2.526
+   },
+   "replaces": "scene 23 shot 8 (proxy still 6aedb86f: bare forehead, hair in a bun, bare shoulder)",
+   "film_time": [
+    "22:41.083",
+    "22:45.125"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends. Do not retime: the tear state is tied to the frame number.",
+   "conditions": [
+    "Lay with THK-F5-S9-kusum-tears-v2 at 32762/32763: the tear state is the same function of the frame number in both, so the face is identical across the cut (difference 0).",
+    "Grade match to the neighbouring film shots: UNTESTED until native frames of cut j arrive."
+   ],
+   "remaining_defects": [
+    "Her eyes are not dry at any frame: the lids hold water from about a quarter full at the shot's first slot frame (level 0.28) to full 12 frames before its end. No track runs before S9.",
+    "Mouth closed and brows lifted in hurt: the plan's cry of rage is not shown, and the words speak of anger in her voice.",
+    "Enlarged 2.4 to 2.53 times from the still; line edges are soft at 1:1.",
+    "The narrator is out of frame; the cut to S9 is a pull back on the same drawing (800 to 1344 source pixels wide), not seen in motion.",
+    "Luma 45.2 out, 39.1 into S9 (the wide frame holds more dark wall)."
+   ],
+   "grade_match_to_film_neighbours": "UNTESTED"
+  },
+  {
+   "id": "THK-F5-S9-kusum-tears-v2",
+   "repair": "F5 Kusum on the frozen reference",
+   "status": "PROPOSED",
+   "source": "clip-sources/f01s023-10-r2.png",
+   "source_sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366",
+   "derived_from": "tear layers of the source",
+   "kind": "tears-wide",
+   "box0": [
+    0,
+    6,
+    1344,
+    762
+   ],
+   "box1": [
+    100,
+    30,
+    1250,
+    676.875
+   ],
+   "ease": "both",
+   "j_in": 32763,
+   "j_out": 32827,
+   "head": 12,
+   "tail": 12,
+   "words": "আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের",
+   "clip": {
+    "file": "media/repair-assets-20261223g/THK-F5-S9-kusum-tears-v2.mp4",
+    "sha256": "50e5e7f63ca5e3c1ee62bbfb3e0242dd9d09dbc7f09aeae56e66421c65a27916",
+    "bytes": 1524417,
+    "frames": 89,
+    "slot_frames": 65,
+    "raw_frames_sha256": "4a3613dd7c6ad0a37168fa87fd027dfd542984ef3ec89c49ae70ae765b75b394",
+    "decoded_frames": 89,
+    "repeated_frames": 0,
+    "max_luma_step": 0.178,
+    "enlargement_max": 1.67
+   },
+   "replaces": "THK-F5-S9-kusum-tears d26b09bb (batch 20261222c), at the same slot and with the same glide",
+   "film_time": [
+    "22:45.125",
+    "22:47.833"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends. Do not retime.",
+   "conditions": [
+    "Lay with THK-F5-S8-kusum-v1 before it and THK-F5-S10-kusum-eyes-v4 a6a31663 after it.",
+    "Grade match to the neighbouring film shots: UNTESTED until native frames of cut j arrive."
+   ],
+   "remaining_defects": [
+    "Opens on brimming lids. Tracks run in this order (cut-j frames): left inner 32769-32798, right 32774-32802, left outer 32783-32810, right thread 32788-32815, right drop 32800-32811, left drop 32806-32823. The last 5 slot frames and the tail hold the adopted picture exactly (painted still against the adopted still: difference 0; clip against the old S9 on frames 73 to 88: mean 0.6 of 255).",
+    "The tears are revealed downward with a small bead at the head of each track. Nothing else in her face moves: no blink, no breath.",
+    "At this width the tracks are a few pixels wide; on a phone the arrival may be hard to see.",
+    "Mean luma rises 39.1 to 45.0 across the shot as the frame closes on the doorway (largest step between frames 0.18)."
+   ],
+   "grade_match_to_film_neighbours": "UNTESTED"
+  },
+  {
+   "id": "THK-F5-K1-kusum-v3",
+   "repair": "F5 Kusum on the frozen reference",
+   "status": "PROPOSED",
+   "source": "clip-sources/f01s023-10-r2.png",
+   "source_sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366",
+   "derived_from": null,
+   "kind": "tears-close",
+   "box0": [
+    215.0,
+    88.0,
+    775.0,
+    403.0
+   ],
+   "box1": [
+    220.6,
+    91.15,
+    769.4,
+    399.85
+   ],
+   "ease": "hold_then",
+   "hold_frames": 24,
+   "j_in": 32918,
+   "j_out": 32994,
+   "head": 12,
+   "tail": 12,
+   "words": "“আমার দাদামশায় তোমাদের কি করেছেন—",
+   "clip": {
+    "file": "media/repair-assets-20261223g/THK-F5-K1-kusum-v3.mp4",
+    "sha256": "59808f69741f1e0a5d9f677f1b39889fad96d750be0c8d075d21040c7bd09d5f",
+    "bytes": 733840,
+    "frames": 101,
+    "slot_frames": 77,
+    "raw_frames_sha256": "7e56eaadd3625b56ae162418b863e1371ba23c96e039fcb0bf3324829f2502bb",
+    "decoded_frames": 101,
+    "repeated_frames": 0,
+    "max_luma_step": 0.051,
+    "enlargement_max": 3.499
+   },
+   "replaces": "THK-F5-K1-kusum-v2 f4562ced (batch 20261222e), which was made from the off-model shot 8 picture",
+   "film_time": [
+    "22:51.583",
+    "22:54.792"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends. Holds 24 frames, then eases in.",
+   "conditions": [
+    "Follows THK-F5-S10-kusum-eyes-v4.",
+    "Grade match to the neighbouring film shots: UNTESTED until native frames of cut j arrive."
+   ],
+   "remaining_defects": [
+    "Enlarged 3.4 to 3.5 times; soft at 1:1.",
+    "Frozen for its first 24 slot frames (one second) by its recipe, as K1-v2 was, before it eases in; nothing in the picture moves in that second.",
+    "She looks down and to her right, mouth closed, while the words are her accusation.",
+    "The lit doorway fills the right third: mean luma 39.2 out of S10-v4, 53.7 in (step of 14.5 of 255).",
+    "Tears do not move in this shot."
+   ],
+   "grade_match_to_film_neighbours": "UNTESTED"
+  },
+  {
+   "id": "THK-F5-K2a-kusum-close-v3",
+   "repair": "F5 Kusum on the frozen reference",
+   "status": "PROPOSED",
+   "source": "clip-sources/f01s023-10-r2.png",
+   "source_sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366",
+   "derived_from": null,
+   "kind": "tears-close",
+   "box0": [
+    272.0,
+    103.0,
+    692.0,
+    339.25
+   ],
+   "box1": [
+    277.0,
+    105.8,
+    687.0,
+    336.43
+   ],
+   "ease": "both",
+   "j_in": 32995,
+   "j_out": 33057,
+   "head": 12,
+   "tail": 12,
+   "words": "কেন তোমরা তাঁকে ঠকাতে এসেচ—",
+   "clip": {
+    "file": "media/repair-assets-20261223g/THK-F5-K2a-kusum-close-v3.mp4",
+    "sha256": "3188d0560021a7707de08fac1ac5c2cc6b3ff9b9fd9277657ea194e1d1591fd4",
+    "bytes": 787898,
+    "frames": 87,
+    "slot_frames": 63,
+    "raw_frames_sha256": "8592f29cb800eb1aad8079a2cee5c8e2c83d00d23921156229db9510eb61c9a1",
+    "decoded_frames": 87,
+    "repeated_frames": 0,
+    "max_luma_step": 0.053,
+    "enlargement_max": 4.683
+   },
+   "replaces": "THK-F5-K2a-kusum-close-v2 d481b359 (batch 20261222e), which was made from the off-model shot 8 picture",
+   "film_time": [
+    "22:54.792",
+    "22:57.417"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends.",
+   "conditions": [
+    "Follows THK-F5-K1-kusum-v3.",
+    "Grade match to the neighbouring film shots: UNTESTED until native frames of cut j arrive."
+   ],
+   "remaining_defects": [
+    "Enlarged 4.6 to 4.7 times, the most of the set: lines are soft and slightly rounded at 1:1.",
+    "Same drawing and expression as K1-v3, closer; mouth closed.",
+    "Tears do not move in this shot."
+   ],
+   "grade_match_to_film_neighbours": "UNTESTED"
+  }
+ ],
+ "kept": [
+  {
+   "id": "THK-F5-S10-kusum-eyes-v4",
+   "sha256": "a6a31663ff875453f8ede4a10feb7a8b2938f7d049d5d6394dc98fb45b580af5",
+   "batch": "20261222e",
+   "decision": "kept; no S10-v5 made",
+   "why": "S9-v2 ends on the same picture as the old S9, against which S10-v4 was reviewed as a cure; S10-v4 has the bindi and tracks under both eyes. Measured at 32827/32828: mean luma 45.0 out, 38.1 in.",
+   "remaining": [
+    "A different drawing from S9: thinner tracks (two fine lines an eye against broad tracks and drops), brown irises against black, an angrier brow. The state agrees; the drawing style of the tears does not.",
+    "Review finding E-05 (hair nearly solid black) is unchanged.",
+    "Grade match to the neighbouring film shots: UNTESTED until native frames of cut j arrive."
+   ]
+  }
+ ],
+ "derived_stills": [
+  {
+   "file": "stills/f01s023-7-onmodel.png",
+   "sha256": "e2e2989612df454cb768ff78a4e8c639d9246330bf836ca781514493cb65c7fe"
+  },
+  {
+   "file": "stills/f01s023-9-brim.png",
+   "sha256": "a8afb88f700a1274f43dc31a34649880e669a4cbef9ad126d80a6b4039c79b54"
+  },
+  {
+   "file": "stills/f01s023-9-dry.png",
+   "sha256": "a6fb10d1880c63b9968d3250fa6ed582a45634d8191f5961c5b7f2cdb6ac0235"
+  }
+ ],
+ "cut_measurements": {
+  "how": "last slot frame of one clip against first slot frame of the next, decoded from the clips; mean luma of 255 and the distance of the two mean Lab colours",
+  "cuts": [
+   {
+    "cut": "S7 to S8",
+    "mean_luma_out": 75.5,
+    "mean_luma_in": 45.2,
+    "delta_e76_of_means": 17.8
+   },
+   {
+    "cut": "S8 to S9",
+    "mean_luma_out": 45.2,
+    "mean_luma_in": 39.1,
+    "delta_e76_of_means": 6.8
+   },
+   {
+    "cut": "S9 to S10",
+    "mean_luma_out": 45.0,
+    "mean_luma_in": 38.1,
+    "delta_e76_of_means": 5.5
+   },
+   {
+    "cut": "S10 to K1",
+    "mean_luma_out": 39.2,
+    "mean_luma_in": 53.7,
+    "delta_e76_of_means": 15.0
+   },
+   {
+    "cut": "K1 to K2a",
+    "mean_luma_out": 53.5,
+    "mean_luma_in": 45.1,
+    "delta_e76_of_means": 6.9
+   }
+  ]
+ },
+ "naming": "The ids K1-v2 and K2a-v2 are already taken by batch 20261222e (f4562ced, d481b359), so the new clips are K1-v3 and K2a-close-v3.",
+ "method": "One drawing (cd61f22a, the adopted shot 9 still, on-model) carries S8, S9, K1 and K2a. Its tears were separated into layers (two lid pools, four tracks, two drops) over a reconstructed dry face; the layers come back as a function of the cut-j frame number and end exactly on the adopted picture. Shot 7 is the adopted shot 7 still painted toward the sheet. The sheet itself was not used as a picture source: its plait falls on the other side and its cloth is lighter. Builder: repair-assets-20261223g/make.py.",
+ "superseded_by_this_batch": [
+  "THK-F5-S9-kusum-tears d26b09bb",
+  "THK-F5-K1-kusum-v2 f4562ced",
+  "THK-F5-K2a-kusum-close-v2 d481b359"
+ ],
+ "further_shots_not_remade": [
+  {
+   "shot": 4,
+   "still": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "sha256_16": "50a77cd4b4157393",
+   "seen": "she lies on the bed with her head covered; too small to read a bindi. Not judged off-model; listed as unchecked."
+  },
+  {
+   "shot": 5,
+   "still": "stills/stills-ed96d9b7-c4of4/f01s023-5--c1.png",
+   "sha256_16": "428f3de228cf05a4",
+   "seen": "hand and plait; forehead hidden. The still the adoption names for shot 5 (d6d02242) is not in the container and was not seen."
+  },
+  {
+   "shot": 6,
+   "still": "stills/stills-ed96d9b7-c4of4/f01s023-6--c1.png",
+   "sha256_16": "42673706e1fcbdc1",
+   "seen": "OFF-MODEL: no bindi, bun, hanging earring, reddish blouse. Its plan has her tear-streaked already, before S9."
+  },
+  {
+   "shot": 13,
+   "still": "stills/stills-ed96d9b7-c4of4/f01s023-13--c1.png",
+   "sha256_16": "fadf2fcc6d23cc98",
+   "seen": "OFF-MODEL: no bindi, a different earring, grey-green cloth, an older face."
+  },
+  {
+   "shot": 14,
+   "still": "stills/stills-ed96d9b7-c4of4/f01s023-14--c1.png",
+   "sha256_16": "5c0e50e43de4f2f9",
+   "seen": "OFF-MODEL: back view with a bare back and a red strap, and a white border round the frame."
+  }
+ ],
+ "open": [
+  "Independent review of all five clips and of the run S7, S8, S9, S10, K1, K2a in motion.",
+  "Grade match to cut j's neighbours (shot 6 before S7; the shot after K2a at 33058): UNTESTED.",
+  "The brightness step from S7 to S8 (30 of 255) and from S10 to K1 (14.5).",
+  "One drawing is on screen for about 12.6 of the 16.3 seconds from 32666 to 33057; S10-v4 is the only relief.",
+  "Shots 6, 13 and 14 are off-model and not remade; shots 4 and 5 were not checked against cut j.",
+  "The plan has her tear-streaked from shot 6; this batch starts her tears in S9. If shot 6 keeps its tears, S7 and S8 contradict it."
+ ]
+}

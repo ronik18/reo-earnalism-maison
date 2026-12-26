@@ -1,0 +1,25 @@
+{
+ "shot": 23,
+ "clip": "shot-23.mov",
+ "clip_sha256": "ce35dca8e212927ca66764bf39ab9c84afc85509c20e6b1e56230c02355dee97",
+ "bytes": 744968,
+ "frames": 75,
+ "source": {
+  "file": "media/composite-master-v22b/base2356/shot-23.mov",
+  "sha256": "e9caad8362be6fc70811559aa189b2022e8f613189e6b32274aadb1ca4ddaf5e"
+ },
+ "change": {
+  "P19": "inset globe shaded as a lit sphere",
+  "P26": "first 8 frames fade up from 0.28",
+  "driver": {
+   "path": "production/audiovisual/earth-stops/master-v22b/s2356.py",
+   "sha256": "f911003352ff0d1b34dd3f8171c9c6a6e9cbbe2f3c19c98a85b50a6efb1234e3"
+  }
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "13d601c3585a1bb0fc7a4c81bd30b4bc1c42e477ff1c5d9695b318dace423a47"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}

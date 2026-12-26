@@ -1,0 +1,84 @@
+{
+ "schema": "earth-stops.timing-overrides/1",
+ "pauses": {
+  "P12": {
+   "ms": 2000,
+   "by": "root",
+   "at": "2026-12-17T08:14Z",
+   "reason": "the plan's 1.5 s closing hold left 'not at a standstill' on screen 2.82 s before the end card at the measured voice; the plan's rule is at least 3.0 s (decision N-9); the hold is lengthened, the audio is untouched"
+  }
+ },
+ "mv1_stop": "word",
+ "anchors": {
+  "39": {
+   "one": {
+    "word": "a",
+    "by": "root",
+    "at": "2026-12-17T19:45Z",
+    "reason": "script v7.4 (owner's wording, 17 December 2026, change C36) no longer speaks this word in the sentence of shot 39; the cue keeps its place in the sentence (direction-manifest-v4-amendment-4.md)"
+   },
+   "no": {
+    "word": "all",
+    "by": "root",
+    "at": "2026-12-17T19:45Z",
+    "reason": "script v7.4 (owner's wording, 17 December 2026, change C36) no longer speaks this word in the sentence of shot 39; the cue keeps its place in the sentence (direction-manifest-v4-amendment-4.md)"
+   }
+  }
+ },
+ "natural_gap": {
+  "ms": 180,
+  "by": "root",
+  "at": "2026-12-18T03:40Z",
+  "reason": "the natural sentence gap is the median of the gaps inside the takes; the new take of passage 7 moves it from 0.18 s to 0.20 s and with it every join and every shot from shot 6 on, though the owner's change is one word of sentence 43. Pinned to timing v4's 0.18 s so that every shot before the changed passage keeps its timing-v4 frames exactly (brief of 18 December 2026); the audio is untouched"
+ },
+ "shot_starts": {
+  "38": {
+   "frame": 7180,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 37 takes 191 frames and shot 38 keeps its timing-v5 length of 131; accepted clips keep their lengths, the audio is untouched"
+  },
+  "42": {
+   "frame": 8021,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 41 keeps its timing-v5 length of 295 (re-quantisation by one frame); accepted clips keep their lengths, the audio is untouched"
+  },
+  "44": {
+   "frame": 8378,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 43 keeps its timing-v5 length of 211; accepted clips keep their lengths, the audio is untouched"
+  },
+  "47": {
+   "frame": 8956,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 46 keeps its timing-v5 length of 115; accepted clips keep their lengths, the audio is untouched"
+  },
+  "50": {
+   "frame": 9652,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 49 keeps its timing-v5 length of 234; accepted clips keep their lengths, the audio is untouched"
+  },
+  "57": {
+   "frame": 11458,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 56 keeps its timing-v5 length of 159; accepted clips keep their lengths, the audio is untouched"
+  },
+  "60": {
+   "frame": 11653,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 59 keeps its timing-v5 length of 69 and shot 60 takes 206; accepted clips keep their lengths, the audio is untouched"
+  },
+  "62": {
+   "frame": 12113,
+   "by": "root",
+   "at": "2026-12-22T09:58Z",
+   "reason": "shot 61 keeps its timing-v5 length of 154 and shot 62 its 140; accepted clips keep their lengths, the audio is untouched (version 7: the longer day-length line moves this start 100 frames later)"
+  }
+ }
+}

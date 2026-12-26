@@ -1,0 +1,100 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "4b141b176022468892d1af33340393d84f5124594ed9f57019d7e0ad2b6ba338"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-mix3-b-s1#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "63b60d7a8fd809de25ef68b53b21b091c258ad5479219603aba5e213b884440c"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 4,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-mix3-b-s1#1",
+ "identity": "d9f583a641bf24f8874063438de09c408e67ddfbf00ff57880920c76d7478f86",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "m1",
+    "note": "The narration matches the text in the script exactly, with no added, omitted, repeated, or substituted words."
+   },
+   {
+    "answer": "yes",
+    "id": "m2",
+    "note": "All spoken words are clearly audible and intelligible over the background music."
+   },
+   {
+    "answer": "yes",
+    "id": "m3",
+    "note": "The recording is clean and free of audible defects such as clicks, dropouts, clipping, pumping, or hum."
+   },
+   {
+    "answer": "yes",
+    "id": "m4",
+    "note": "The background music transitions smoothly with natural dynamics across all pauses in speech."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../../../../../../../../../../tmp/claude-0/s/225564268549/scratchpad/sound/mix3/gemini/packets/es-mix3-b-s1/packet.json",
+  "sha256": "22c7fa3629bbc5912757544973b30dc0081627cb52e8e220eaad52f633d5fac6"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "4b141b176022468892d1af33340393d84f5124594ed9f57019d7e0ad2b6ba338",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "280a82f907bf3390e46280874dfdee2f0cbf4203a8b368df51d3ec6ec6195cdf",
+ "result_sha256": "bc74cb9dc425b075844b7d78128f63727c13ad4122da805d4e37f4ff9f6957f2",
+ "review_id": "es-mix3-b-s1",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "cdbfeea03408c8cb5d5659722472249ae5e23cbc029e50df9710dc23966431fb",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 817,
+   "text": 1065
+  },
+  "output_tokens": 706
+ },
+ "usage_usd": "0.004059",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-18T11:37:52Z"
+}

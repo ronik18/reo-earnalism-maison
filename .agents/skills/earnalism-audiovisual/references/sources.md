@@ -212,7 +212,9 @@ One example per basis (placeholders in angle brackets are the owner's to fill):
 The evidence binds the exact input. If the text changes after `init`, G1 reopens and `make` waits on the owner: the
 owner writes new evidence for the new `input_sha256` and passes it with `--rights`. `make` then refreshes
 `<root>/make/src.json`; **the owner runs `rebase-source`** (the command `make` prints; `make` never runs it) to move the
-edition to the corrected revision. A changed policy whitelist reopens G1 the same way. A forged `make/state.json`
+edition to the corrected revision; a revision that changes a word is taken only with `--against <saved real source
+text> --against-name "<which printing>"`, and only when every changed reading stands in that text (owner, 16 Dec 2026;
+[record](production-record.md), Correcting a published text). A changed policy whitelist reopens G1 the same way. A forged `make/state.json`
 never passes G1: the gate is re-derived from the evidence and the record.
 
 ## The series outline

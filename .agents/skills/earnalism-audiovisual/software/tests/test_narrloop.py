@@ -330,7 +330,7 @@ TABLE = {
     "unreadable order": (corrupt_order, "await", "root"),
     "recorded sha256 without its order": (sidecar_only, "await", "root"),
     "score not fresh": (lambda w: w.with_job({"fresh": False}), "score", "nobody"),
-    "scored pass": (lambda w: w.with_job(st_of("pass")), "listen", "owner"),
+    "scored pass": (lambda w: w.with_job(st_of("pass")), "listen", "reviewer"),
     "scored with redo lines within room": (lambda w: w.with_job(st_of("redo")), "redo", "nobody"),
     "redo lines over room": (seq(lambda w: w.with_job(st_of("redo")), setv(room=LEN - 1)), "accept", "owner"),
     "redo lines, room 0": (seq(lambda w: w.with_job(st_of("redo")), setv(room=0)), "accept", "owner"),
@@ -341,8 +341,8 @@ TABLE = {
     "words not due": (lambda w: w.with_job(st_of("words")), "accept", "owner"),
     "voicecheck failed within the cap": (vc_redo, "redo", "nobody"),
     "voicecheck failed at the cap": (vc_capped, "accept", "owner"),
-    "owner accepted the score": (lambda w: w.with_job(st_of("redo", accepted=True)), "listen", "owner"),
-    "passing score with redo flags": (lambda w: w.with_job(st_of("redo", score=85.0)), "listen", "owner"),
+    "owner accepted the score": (lambda w: w.with_job(st_of("redo", accepted=True)), "listen", "reviewer"),
+    "passing score with redo flags": (lambda w: w.with_job(st_of("redo", score=85.0)), "listen", "reviewer"),
     "approval in force": (seq(lambda w: w.with_job(st_of("redo")), setv(approved=True)), None, None),
     "translation language": (translation, "order", "nobody"),
     "unlabelled translation": (translation_unlabelled, "held", "root"),
@@ -513,8 +513,8 @@ def test_first_pass_over_allowance_requotes(w):
 def test_passing_score_still_waits_g3(w):
     w.with_job(st_of("pass"))
     a = w.next()
-    assert (a.kind, a.on, a.detail["gate"], a.argv, a.order) == ("listen", "owner", "G3", None, None)
-    assert JOB in a.text and cli.OWNER_RECORD in a.text
+    assert (a.kind, a.on, a.detail["gate"], a.argv, a.order) == ("listen", "reviewer", "G3", None, None)
+    assert JOB in a.text and "narration_takes" in a.text and "no person is asked" in a.text
     w.approved = True
     assert w.next() is None
 

@@ -1,0 +1,139 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "275e3d47f4a13f589c3f302361f200dd1d21645d76b13896f5c4c2f3706b66e6"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r10-a07#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 3,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r10-a07#1",
+ "identity": "df3f54f6bc2ec603b0e6d1afb1c5526e4a5036224e99d1ddf6c98d263d05b015",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "Three divergences from the script were found at 00:33, 00:57-01:00, and 01:00-01:03."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All spoken words, numbers, and technical terms are pronounced clearly and correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is natural and free of synthetic artefacts, glitches, clicks, or abrupt loudness changes."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a documentary listener."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are placed naturally at sentence and clause boundaries with no excessive silences."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged and appropriately emphasized for a science documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean with no audible noise, hiss, hum, distortion, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording starts cleanly on the first word and finishes completely after the last word."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:33",
+    "observation": "Replaced 'the' with 'NASA's': heard 'and you get NASA's 24-hour day' instead of 'and you get the 24-hour day'.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w1",
+    "locator": "00:57-01:00",
+    "observation": "Replaced 'A lunar solar day' with 'Its day' and 'Earth days' with 'of hours': heard 'Its day lasts about 29 and a half of hours' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days.'.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w1",
+    "locator": "01:00-01:03",
+    "observation": "Replaced 'The Moon's equator swings' with 'and NASA gives its equator a range': heard 'and NASA gives its equator a range from about' instead of 'The Moon's equator swings from about'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r10-a07/packet.json",
+  "sha256": "1f98c9037bca683dc5b67ef1ce1a32b838182bff9e91ebcc887eae71221e9f20"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "275e3d47f4a13f589c3f302361f200dd1d21645d76b13896f5c4c2f3706b66e6",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "9edf9172a646c1793bcf11feb65feab57ec158b5c69a000ca132693b1725a660",
+ "result_sha256": "d3e2718e338ae01ecec06c46dd21414647e915e119d7b379ded8cff2d50613fa",
+ "review_id": "es-narr-r10-a07",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 2307,
+   "text": 2088
+  },
+  "output_tokens": 2142
+ },
+ "usage_usd": "0.022658",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:45:13Z"
+}

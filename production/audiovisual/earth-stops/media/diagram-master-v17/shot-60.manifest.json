@@ -1,0 +1,51 @@
+{
+ "shot": 60,
+ "clip": "shot-60-finished.mp4",
+ "clip_sha256": "0e12f01db015dc44faec4d6ce94b74ee5545beb7d2d9cb82858d6849a0ff04cc",
+ "bytes": 9033788,
+ "frames": 306,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "spec_frames": 306,
+ "timing_sha256_named_in_spec": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+ "grain_luma_sigma": 0.004,
+ "finish_params_sha256": "7a97359fa0e0aa524104b96d6952c4b7a4bc25e52d934f31eba2fc294f956b1e",
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "findings": [
+  "D15",
+  "V8-04",
+  "V8-09"
+ ],
+ "code": {
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/rev6.py": "69c024611950455169a874d3bba061574d9959f2d594f145557c7cd9fb18cd13",
+  "docs/media-studio/render/vector/rev7.py": "58a0f073e7d5b88a04486f77350a4096df19f4030227dd03b71d3df18d136035",
+  "docs/media-studio/render/vector/rev8.py": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+  "docs/media-studio/render/vector/rev_v10.py": "57dcf02efd1c8a7dea043dd7d95f2c92d91e0cd2e6d57ffafc60996685b1d3dd",
+  "docs/media-studio/render/vector/rev_v11_vec.py": "9435cbcb6bc0115260b6342879038b5bab346b2253906c89f5c51155a7550010",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ },
+ "wall_seconds": 828,
+ "state": "maker's build; not accepted",
+ "v17_driver": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_diagrams.py",
+  "sha256": "7cf9f5a51b66789dcee71715bcd5613bf742be572c5abc48196af367411693ea",
+  "stage_sha256": "0dc035e4c62cb57e12c5651d1b1a28f6605ecf8bd2940664d67d4056a5f26d8a",
+  "sprites": {}
+ }
+}

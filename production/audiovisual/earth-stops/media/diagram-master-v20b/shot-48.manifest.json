@@ -1,0 +1,56 @@
+{
+ "shot": 48,
+ "maps": {
+  "day": {
+   "file": "input-day-3840.png",
+   "sha256": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc",
+   "from_row_sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308"
+  },
+  "cloud": {
+   "file": "input-cloud-cover-2048.png",
+   "sha256": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+   "from_row_sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c"
+  },
+  "water": {
+   "file": "input-water-mask.png",
+   "sha256": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+   "from_row_sha256": "8e7cfac92322"
+  }
+ },
+ "clip": "shot-48-finished.mp4",
+ "clip_sha256": "53b8452995e7eaeaad7548129921587b47213e5e7dc0265c1fe208e13d373265",
+ "bytes": 8016801,
+ "frames": 306,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "note_font_px": 48,
+ "note_colour": "#C8CFDA",
+ "code": {
+  "docs/media-studio/render/vector/cutaway.py": "da97612debc9f2f1da44cc6533751b2864d91569e9735ca88af08f2a02b82c71",
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/rev8.py": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+  "docs/media-studio/render/vector/rev_v10.py": "57dcf02efd1c8a7dea043dd7d95f2c92d91e0cd2e6d57ffafc60996685b1d3dd",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+  "production/audiovisual/earth-stops/master-v15/composite/rev_v17_diagrams.py": "7cf9f5a51b66789dcee71715bcd5613bf742be572c5abc48196af367411693ea",
+  "production/audiovisual/earth-stops/master-v15/composite/rev_v17_stage.py": "0dc035e4c62cb57e12c5651d1b1a28f6605ecf8bd2940664d67d4056a5f26d8a",
+  "production/audiovisual/earth-stops/master-v15/composite/rev_v18_style_bodies.py": "99dae1a6f8ecc6be2591e5866d976c8f02d8ea86af8aede89263cf5e78914abf",
+  "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_diagrams.py": "90d252e59499d11ed00f110ee76ccdc26cc8bb94f54e666e79f0f03b9f9fe649",
+  "production/audiovisual/earth-stops/master-v20b/composite/rev_v20b.py": "9ddfd6fe1ff3ca2ee2d2c332f3cac4c376de184ce766cd05f4a02e14cdcd97f8"
+ },
+ "state": "maker's build; not accepted"
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "282608580a290723655bfbe917e69ea2f93f4da068dfa96ff4a152b1c6ec36be"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. source file downloaded by this review; sha256 equals the row; licence evidence file present, hash equals the row; NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/nasa-bmng-jun-21600.checks.json",
+   "sha256": "3bcdb9c5914b15403166f609f8a4b55455f688453183c1f0a63d9f5323e04907"
+  }
+ ],
+ "conditions": [
+  "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+  "attribution: the Blue Marble Next Generation page (fetched 2026-12-23) asks users to credit 'NASA Earth Observatory'; the row and description v4 carry the 2002 Blue Marble credit for these maps instead",
+  "no non-endorsement review of the final picture and publication package"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

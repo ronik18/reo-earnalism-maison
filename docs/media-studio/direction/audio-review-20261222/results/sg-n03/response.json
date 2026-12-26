@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8216,
+ "body_sha256": "0b9c6888bba152bde4eccc7fbab6575460b389bd4016d9db6521c195d9626056",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg-n03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"All spoken words match the source text precisely.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"Pronunciation is clear and accurate throughout.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"The voice is natural and free from artifacts or glitches.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses follow sentence structure naturally.\"},{\"id\":\"feeling\",\"answer\":\"yes\",\"note\":\"Tones convey story emotion effectively, peaking at 01:26 with the Giant's realization.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 130,
+  "promptTokenCount": 6153,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 4686
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1467
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1172,
+  "totalTokenCount": 7455
+ }
+}

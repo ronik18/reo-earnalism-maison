@@ -394,22 +394,22 @@ def test_pick_waits_for_still_fix_rounds(staged, title):
     def pick_waits(steps):
         return [s for s in steps if s.state == "stills_pick"]
     steps = _scan(title)
-    assert pick_waits(steps) and all(s.waiting_on != "owner" for s in pick_waits(steps))   # a round is due
+    assert pick_waits(steps) and all(s.waiting_on != "reviewer" for s in pick_waits(steps))   # a round is due
     _fix_job(title, f"{STILLS}-r1", units=0.3)   # built, not imported: in flight
     steps = _scan(title)
-    assert all(s.waiting_on != "owner" for s in pick_waits(steps))
+    assert all(s.waiting_on != "reviewer" for s in pick_waits(steps))
     title.imported(f"{STILLS}-r1")
     _set_ledger(title, f"{STILLS}-r1", state="settled", units=0.3)
     _spec(title, rnd=2)
     passing = _scores(score(f"{title.sids[0]}-1", total=90, verdict="pass", status="pass", rnd=1))
     with mock.patch.object(orchestrate, "_read_scores", return_value=passing):
-        assert [s.waiting_on for s in _scan(title) if s.state == "stills_pick"] == ["owner"] * 2   # nothing failing
+        assert [s.waiting_on for s in _scan(title) if s.state == "stills_pick"] == ["reviewer"] * 2   # nothing failing
     failing = _scores(score(f"{title.sids[0]}-1", total=40, rnd=1))
     with mock.patch.object(orchestrate, "_read_scores", return_value=failing):
-        assert all(s.waiting_on != "owner" for s in pick_waits(_scan(title)))   # round 2 is due: the pick waits
+        assert all(s.waiting_on != "reviewer" for s in pick_waits(_scan(title)))   # round 2 is due: the pick waits
         with _forecast(9.0):   # the reserve cannot pay for it: the owner picks and sees the list
             steps = _scan(title)
-    assert [s.waiting_on for s in steps if s.state == "stills_pick"] == ["owner"] * 2
+    assert [s.waiting_on for s in steps if s.state == "stills_pick"] == ["reviewer"] * 2
     assert [s for s in steps if s.state == "cap" and "reserve used" in s.text]
 
 

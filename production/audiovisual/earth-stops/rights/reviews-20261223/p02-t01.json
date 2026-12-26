@@ -1,0 +1,40 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded); licence evidence file present, hash equals the row; generation record present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/p02-t01.checks.json",
+   "sha256": "a3ba6868c9af3c005200754ecfdfad1c5d6280745101c29f9b8e5fbfe220cf8f"
+  }
+ ],
+ "conditions": [
+  "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+  "ElevenLabs plan in force at generation is not recorded",
+  "territory and the voice owner's conditions not established"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

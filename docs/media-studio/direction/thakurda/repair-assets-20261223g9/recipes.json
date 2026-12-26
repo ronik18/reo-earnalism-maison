@@ -1,0 +1,24 @@
+{
+ "still": "production/audiovisual/thakurda/stills/stills-42efe319-c2of2/f01s023-3--c3.png",
+ "still_sha256": "372f4bbf460b8be453c4ea84227983b34acfd18b3d593070ae9f25b111f6fdea",
+ "painted": "f01s023-3-teeth-even.png",
+ "painted_sha256": "d4eacf825a1a0427d29b8b093c52bcafa9291e5001ef1755e96f4f0927f41ea7",
+ "paint": "batch g8's make.py, unchanged",
+ "pixels_changed_by_more_than_2": 2123,
+ "mouth_box_xyxy": [
+  540,
+  330,
+  745,
+  425
+ ],
+ "motion": {
+  "renderer": "skills/earnalism-audiovisual/software/eav/glide.py, flat glide",
+  "zoom": 0.03,
+  "pan_x_px": 0.05,
+  "ease": "both",
+  "ease_frames": 89,
+  "ease_starts_at": 32235,
+  "seen_in_the_cut_from": 32289
+ },
+ "level": "none applied: the still as it is"
+}

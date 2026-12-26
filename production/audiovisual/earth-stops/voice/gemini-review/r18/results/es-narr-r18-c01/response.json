@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7722,
+ "body_sha256": "260a6408482884213cb58e825c79a29bc177c78816030bccdaafa4ce8b7daa54",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r18-c01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:04-00:06\",\n      \"observation\": \"Narrator says 'By 2015' instead of 'In 2015'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:07-00:08\",\n      \"observation\": \"Narrator says '2 milliseconds' instead of '1.3 milliseconds'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:11-00:18\",\n      \"observation\": \"Narrator says 'and scientists estimate it has not been exactly 86,400 seconds since around 1820' instead of ', but in several years since then it has averaged slightly shorter than that.'\"\n    },\n    {\n      \"check_id\": \"n1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:07-00:08\",\n      \"observation\": \"Spoken number is '2' instead of '1.3'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator departs substantially from the script, altering words, numbers, and an entire clause.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words spoken by the narrator are articulated clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording sounds like natural human speech free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration pace is measured and comfortable.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are naturally placed at phrase boundaries.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio is clean without audible noise, distortion, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins before the first word and ends cleanly after the final word.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator reads '2 milliseconds' instead of '1.3 milliseconds'.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"yes\",\n      \"note\": \"The take is continuous with consistent tone, room acoustics, and delivery.\"\n    },\n    {\n      \"id\": \"r1\",\n      \"answer\": \"yes\",\n      \"note\": \"The background noise floor is quiet and free of artifacts during pauses.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 739,
+  "promptTokenCount": 2334,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1562
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 772
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 971,
+  "totalTokenCount": 4044
+ }
+}

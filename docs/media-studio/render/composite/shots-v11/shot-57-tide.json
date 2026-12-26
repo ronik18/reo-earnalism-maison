@@ -1,0 +1,243 @@
+{
+ "shot": 57,
+ "kind": "pkge",
+ "template": "T1 Plate + T6 orbit",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "57: pole-on stopped Earth, the Moon marker on the sky ring, a trailing bulge outline (exaggerated), the Earth spin arrow starts to grow, 'direction only' label; slow crop drift (direction-manifest-v4.md row 57).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "t"
+  },
+  {
+   "t": 1.2,
+   "anchor": "tides",
+   "action": "tides"
+  },
+  {
+   "t": 2.0,
+   "anchor": "begin",
+   "action": "begin"
+  }
+ ],
+ "duration": 3.4167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-6b",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-06b.png",
+  "sha256": "e67aa27d3d39886a80c42f50c49b375498ebd7b18ea674c4bee1a36f510aaf46",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-06b-1080.png",
+  "sha1080_sha256": "173d6c364ca44da668aa3a19cd90d9735efefea0f93f53c9dcc7c8116001617e",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   252.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's edges: that part of the frame is constant black, as the plate's own sky is exactly constant along every edge (measured on this plate, every pixel of its outermost 64 columns and rows equal: plates.record.json); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   640
+  ],
+  "lead_k": 1.05,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "ring",
+   "type": "ring",
+   "cue": "t",
+   "c": [
+    960,
+    540
+   ],
+   "r": 545
+  },
+  {
+   "id": "bulge",
+   "type": "bulge",
+   "cue": "t",
+   "a": 572,
+   "b": 522,
+   "lag_deg": 24.0,
+   "colour": "#5BB8F0"
+  },
+  {
+   "id": "exag",
+   "type": "text",
+   "cue": "tides",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "exaggerated"
+   ],
+   "xy": [
+    260,
+    250
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  },
+  {
+   "id": "spin",
+   "type": "spin",
+   "cue": "begin",
+   "done": "w:up",
+   "c": [
+    960,
+    540
+   ],
+   "r": 170,
+   "a0": 90.0,
+   "span": 250.0
+  },
+  {
+   "id": "dir",
+   "type": "text",
+   "cue": "begin",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "direction only"
+   ],
+   "xy": [
+    750,
+    150
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  },
+  {
+   "id": "dirleader",
+   "type": "leader",
+   "cue": "begin",
+   "from": [
+    960,
+    164
+   ],
+   "to": [
+    960,
+    368
+   ],
+   "follows_plate": true
+  },
+  {
+   "id": "exagleader",
+   "type": "leader",
+   "cue": "tides",
+   "from": [
+    480,
+    262
+   ],
+   "to_bulge": {
+    "end": "far_side"
+   }
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    110,
+    640
+   ],
+   "lead_k": 1.05,
+   "lines": [
+    {
+     "text": "sea ice added from",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "a separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "satellite data,",
+     "slot": 3,
+     "seg": null
+    },
+    {
+     "text": "not a live view",
+     "slot": 4,
+     "seg": null
+    },
+    {
+     "text": "or a photograph",
+     "slot": 5,
+     "seg": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. V10 revision of shot 57 for review findings E15, V8-08; built by rev_v10_globe.py from this file with timing v7. It starts from docs/media-studio/render/composite/shots/shot-57-tide.json (sha256 c1e595642e4919618e7008197827fb0c7b0e73a032179f866778a94afc45775b), which is not edited; the clip it would replace stands by hash until this one is reviewed.",
+  "View: PL-6b: the answer's recap of the tide block calls back the tide block's opening view (contract es13: the pole-on Earth).",
+  "Changed: the plate block (a new plate of PL-6's scene with a new camera and the mended sea-ice composite) and what is listed below; cues, texts, panels, the credit unit and the schematic's rule are the base spec's.",
+  "Declared: the Moon's ring, the water outline and the Moon marker are a schematic drawn in the plane of the screen ('schematic', 'not to scale', 'exaggerated' on screen as before).",
+  "V11: 'direction only' 60 px left.",
+  "V11: V11 sea-ice plate (V10-M2)."
+ ],
+ "ring": {
+  "c": [
+   960,
+   540
+  ],
+  "r": 545,
+  "a0": -4,
+  "a1": 8,
+  "cue": "t"
+ },
+ "variant": "tide",
+ "tide": {
+  "R1": 491.0,
+  "ring_k": 1.23,
+  "a_k": 1.11,
+  "b_k": 1.005,
+  "fill": 0.2,
+  "min_gap": 30.0,
+  "declared": "one schematic at every scale: with R the globe's on-screen radius, the water outline has semi-axes 1.11 R and 1.005 R with a light translucent fill between the limb and the outline (the globe's disc is cut out of it), the Moon's ring is 1.23 R and the Moon marker is always outside the outline, 48 px inside every frame edge (root's ruling after the package E review)"
+ }
+}

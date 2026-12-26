@@ -1,0 +1,32 @@
+{
+ "shot": 33,
+ "clip": "shot-33-finished.mp4",
+ "clip_sha256": "2961d21a0269234fb0416feac282c95692bccc2a01bdc4b4a25a1c2757d214cf",
+ "bytes": 5832223,
+ "frames": 234,
+ "fps": 24,
+ "source": {
+  "file": "media/diagram-master-v15/shot-33-finished.mp4",
+  "sha256": "12532e3dc8a30991f5e7870fce413074b029496f53c07bac41ff8fdae2534611"
+ },
+ "findings": [
+  "N10"
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_overlay.py",
+   "sha256": "c1439e80201009cf0a2ec9d98eaba665ba64d50c9f794b952cdaf706a3464abf"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_diagrams.py",
+   "sha256": "1ae34effa8ee686ea254580350bc19986000c72f7350134fdca1c392349f0e81"
+  }
+ ],
+ "state": "maker's build; not accepted"
+}

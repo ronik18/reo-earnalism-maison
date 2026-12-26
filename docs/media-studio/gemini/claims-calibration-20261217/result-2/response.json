@@ -1,0 +1,24 @@
+{
+ "body_bytes": 3678,
+ "body_sha256": "7cbf260be5b3ae907f0fdd4f1756d74aef079558da223aad5216172aadadd368",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.cal-claims-20261217-2#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"claims\": [\n    {\n      \"id\": \"C1\",\n      \"assessment\": \"supported\",\n      \"source_id\": \"F1\",\n      \"quote\": \"flows south for 420 kilometres\",\n      \"note\": \"The source explicitly states the river flows for 420 kilometres.\"\n    },\n    {\n      \"id\": \"C2\",\n      \"assessment\": \"unsupported\",\n      \"source_id\": \"F2\",\n      \"quote\": \"completed in 1932\",\n      \"note\": \"The source states the bridge was completed in 1932, which contradicts the claim that it opened in 1925.\"\n    },\n    {\n      \"id\": \"C3\",\n      \"assessment\": \"unknown\",\n      \"source_id\": \"\",\n      \"quote\": \"\",\n      \"note\": \"The provided source does not contain information regarding whether the river freezes.\"\n    },\n    {\n      \"id\": \"C5\",\n      \"assessment\": \"supported\",\n      \"source_id\": \"F2\",\n      \"quote\": \"after six years of construction\",\n      \"note\": \"The source confirms the duration of construction was six years.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 292,
+  "promptTokenCount": 915,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 915
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 351,
+  "totalTokenCount": 1558
+ }
+}

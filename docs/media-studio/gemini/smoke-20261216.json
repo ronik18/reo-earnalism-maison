@@ -1,0 +1,193 @@
+{
+  "schema": "earnalism.media-studio.gemini-smoke/1",
+  "run": "gemini-smoke-20261216",
+  "authorised_by": "owner, 16 Dec 2026",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+  "requests_sent": 4,
+  "requests_allowed": 4,
+  "retries": 0,
+  "timeout_s": 60,
+  "aggregate_reserved_usd": "0.002459",
+  "aggregate_cap_usd": "0.02",
+  "stopped": null,
+  "credential": "added by the network proxy; not read, printed or stored",
+  "results": [
+    {
+      "test": "text",
+      "key": "gemini-smoke-20261216-text#1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt": "What is 17 + 25? Reply with only the number.",
+      "fixture": null,
+      "fixture_sha256": null,
+      "expected": "42",
+      "generation_config": {
+        "maxOutputTokens": 64,
+        "thinkingConfig": {
+          "thinkingLevel": "minimal"
+        }
+      },
+      "reserved_worst_case_usd": "0.000146",
+      "sent_at": "2026-12-16T10:59:09Z",
+      "http_status": 200,
+      "finished_at": "2026-12-16T10:59:09Z",
+      "verdict": "PASS",
+      "finish_reason": "STOP",
+      "response_text": "42",
+      "model_version_reported": "gemini-3.1-flash-lite",
+      "usage_metadata": {
+        "promptTokenCount": 17,
+        "candidatesTokenCount": 2,
+        "totalTokenCount": 19,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 17
+          }
+        ]
+      },
+      "settlement": {
+        "outcome": "ok",
+        "usage_usd": "0.000008",
+        "counted_usd": "0.000008",
+        "billed_usd": null,
+        "note": "priced from reported usage; provider bill not yet read"
+      }
+    },
+    {
+      "test": "image",
+      "key": "gemini-smoke-20261216-image#1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt": "This image shows one digit on a coloured card. Reply with exactly two words: the card's colour, then the digit as a numeral.",
+      "fixture": "image.png",
+      "fixture_sha256": "a5b1646210349c60d37d1dc45d0f2e6338cebb6c893933326e0c4535dd2ab1b8",
+      "expected": "yellow 8",
+      "generation_config": {
+        "maxOutputTokens": 64,
+        "thinkingConfig": {
+          "thinkingLevel": "minimal"
+        }
+      },
+      "reserved_worst_case_usd": "0.000771",
+      "sent_at": "2026-12-16T10:59:09Z",
+      "http_status": 200,
+      "finished_at": "2026-12-16T10:59:11Z",
+      "verdict": "PASS",
+      "finish_reason": "STOP",
+      "response_text": "Yellow 8",
+      "model_version_reported": "gemini-3.1-flash-lite",
+      "usage_metadata": {
+        "promptTokenCount": 1119,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 1122,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 30
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1089
+          }
+        ]
+      },
+      "settlement": {
+        "outcome": "ok",
+        "usage_usd": "0.000285",
+        "counted_usd": "0.000285",
+        "billed_usd": null,
+        "note": "priced from reported usage; provider bill not yet read"
+      }
+    },
+    {
+      "test": "audio",
+      "key": "gemini-smoke-20261216-audio#1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt": "Transcribe the spoken words exactly. Reply with the transcript only.",
+      "fixture": "audio.wav",
+      "fixture_sha256": "de063f4534ffa8dde946d50cfe3c90bcdfb5571e50e00c01e2ef23262e8477b1",
+      "expected": "The code word is pineapple.",
+      "generation_config": {
+        "maxOutputTokens": 64,
+        "thinkingConfig": {
+          "thinkingLevel": "minimal"
+        }
+      },
+      "reserved_worst_case_usd": "0.000396",
+      "sent_at": "2026-12-16T10:59:11Z",
+      "http_status": 200,
+      "finished_at": "2026-12-16T10:59:12Z",
+      "verdict": "PASS",
+      "finish_reason": "STOP",
+      "response_text": "The code word is pineapple.",
+      "model_version_reported": "gemini-3.1-flash-lite",
+      "usage_metadata": {
+        "promptTokenCount": 68,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 74,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 14
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 54
+          }
+        ]
+      },
+      "settlement": {
+        "outcome": "ok",
+        "usage_usd": "0.000040",
+        "counted_usd": "0.000040",
+        "billed_usd": null,
+        "note": "priced from reported usage; provider bill not yet read"
+      }
+    },
+    {
+      "test": "video",
+      "key": "gemini-smoke-20261216-video#1",
+      "model": "gemini-3.1-flash-lite",
+      "prompt": "Two words appear in this video, one after the other. Reply with only the two words in the order they appear, separated by a space.",
+      "fixture": "video.mp4",
+      "fixture_sha256": "9d7e23f6f6972162826fde72bd709b6ce2b2641e7d8faa5e558b8e9b18fa050c",
+      "expected": "CAT DOG",
+      "generation_config": {
+        "maxOutputTokens": 64,
+        "thinkingConfig": {
+          "thinkingLevel": "minimal"
+        }
+      },
+      "reserved_worst_case_usd": "0.001146",
+      "sent_at": "2026-12-16T10:59:12Z",
+      "http_status": 200,
+      "finished_at": "2026-12-16T10:59:14Z",
+      "verdict": "PASS",
+      "finish_reason": "STOP",
+      "response_text": "CAT DOG",
+      "model_version_reported": "gemini-3.1-flash-lite",
+      "usage_metadata": {
+        "promptTokenCount": 282,
+        "candidatesTokenCount": 2,
+        "totalTokenCount": 284,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 252
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 30
+          }
+        ]
+      },
+      "settlement": {
+        "outcome": "ok",
+        "usage_usd": "0.000074",
+        "counted_usd": "0.000074",
+        "billed_usd": null,
+        "note": "priced from reported usage; provider bill not yet read"
+      }
+    }
+  ],
+  "ledger": "docs/media-studio/spend/provider-ledger.jsonl"
+}

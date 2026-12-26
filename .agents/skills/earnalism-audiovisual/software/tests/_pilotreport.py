@@ -31,6 +31,7 @@ ROLE_OF = [
     (r"(^|/)maison/narration-only-approval\.json$", "owner"),
     (r"(^|/)docs/OWNER_TASKS\.md$", "owner"),
     (r"(^|/)choices-[^/]*\.json$", "owner"),
+    (r"(^|/)review/(independent|listening)/|(^|/)reviewer-choices-[^/]*\.json$", "reviewer"),
     (r"(^|/)shots/[^/]*\.approved\.json$", "reviewer"),
     (r"(^|/)quality/shots/review-(?!requests?-|sheet-)", "root"),   # root's review; make writes the request and sheets
     (r"(^|/)quality/episode-review-\d+\.json$", "root"),            # root's turn review; make writes the request
@@ -193,8 +194,8 @@ GAPS = {
     "import:local-music": "a zero-spend local import `make` could run (not in `MAKE_ALLOWED`)",
     "episodes:plan": "`episodes --plan` is not in `MAKE_ALLOWED`; the episode names are root's authored phrases",
     "bundle-audio": "the operator's command (simulated record-only in the harness)",
-    "owner:pick": "an owner act outside G1–G6 (the episodic flow's pick); automating it needs an owner decision (a "
-                  "standing pick), not code",
+    "owner:pick": "a pick the owner chose to make (the episodic flow's pick); it waits on a "
+                  "reviewer",
     "rerun": "`make` stops after one orchestrate hand-over (\"nobody waits on it\"); someone must invoke it again",
     "words": "the words cell's transcripts are an operator Colab step; no `asr` rate exists (R9)",
 }
@@ -341,7 +342,7 @@ AUTOMATION = {
                               "`MAKE_ALLOWED`); the owner's G6 still follows"),
     "frames:closing": (CHECKED, "only when read from a `closing` field of the source (book production); never when "
                                 "make would invent the spoken words (author text and rights)"),
-    "owner:pick": (HUMAN, "an owner decision outside G1–G6; automating it needs a standing owner decision, not code"),
+    "owner:pick": (HUMAN, "a pick the owner chose to make; the pick waits on a reviewer"),
     "setup:title-caps": (HUMAN, "shared budget config; the default applies with no per-title action, and changing it "
                                 "is root's or the owner's authority"),
     "setup:rates": (HUMAN, "shared rates and caps; no per-title action, and changing them is root's or the owner's "
@@ -351,9 +352,10 @@ AUTOMATION = {
                      "and the operator's dispatch"),
 }
 DESIGNED_TOUCHES = {
-    "owner designed": (HUMAN, "the owner's designed gates (G1–G3, G5, G6 and the three confirms) are the owner's by "
-                              "design"),
-    "reviewer": (HUMAN, "the independent reviewer's G4 per scene and language"),
+    "owner designed": (HUMAN, "the owner's gates (G1 rights, G2 spend, G6 release): money, rights and publishing stay "
+                              "the owner's"),
+    "reviewer": (CHECKED, "the independent reviewer's creative gates (G3, G4, G5, the input confirmations, picks and "
+                          "promo drafts): a model or agent that did not make the work; no person is asked"),
     "root": (HUMAN, "root's ElevenLabs orders (spend, credentials, a root-only provider mutation) and root's adherence "
                     "reviews (a quality gate; could be an agent step, not make's)"),
     "compute": (HUMAN, "compute dispatch is Modal spend through the integration line's modal-jobs workflow only"),
@@ -425,8 +427,8 @@ def render(doc) -> str:
            "## What ran", "",
            f"One command, `eav make <source>`, for one synthetic title in {' and '.join(doc['langs'])} (en the "
            f"source, bn the derived language labelled AI translation). Leg B ran `make` {c['make_runs']} times: "
-           f"{c['rows']} runs the walk acted on, and {c['rechecks']} re-checks at the owner's waits, each of which "
-           "printed the identical wait and wrote nothing of the owner's.", "",
+           f"{c['rows']} runs the walk acted on, and {c['rechecks']} re-checks at the owner's and reviewer's "
+           "waits, each of which printed the identical wait and wrote nothing of theirs.", "",
            "| Leg | What it walks | Rows |", "|---|---|---|"]
     out += [f"| `{lg['leg']}` | {_cell(LEG_NAMES[lg['leg']])} | {lg['rows']} |" for lg in doc["legs"]]
     out += ["", "## Owner gates met", "", "In walk order (leg B); a derived language's wait carries its code.", "",

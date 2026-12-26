@@ -1,0 +1,127 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r7-a09#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 2,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r7-a09#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "The last word 'hovering' is truncated or replaced with 'hover'."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Spoken words are pronounced clearly and correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is natural and free of synthetic artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Delivery is well-inflected and appropriately engaged."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean and clear with no audible distortion or noise."
+   },
+   {
+    "answer": "no",
+    "id": "w8",
+    "note": "The recording cuts off prematurely before the final word 'hovering' finishes."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:23",
+    "observation": "Narrator says 'hover' instead of 'hovering'.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w8",
+    "locator": "00:23",
+    "observation": "The recording cuts off abruptly at the end, truncating the final word 'hovering'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r7-a09/packet.json",
+  "sha256": "9670e17b76e1b4b2477702ba30d4ea47aec30d59529ae7a787b5b0d5ce630648"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "15facb117bbfa211ab4b18e4e900040513ff1640eb319744f49b2033ff455019",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "a3aa7ab0f8c27fe19e9343d25dca6130ccfb289d15c6280981b184b1953f2ea7",
+ "result_sha256": "561a92f70417c578adf12566e17c9aec16610fbc9a2cbecfb77be9e73c4ae134",
+ "review_id": "es-narr-r7-a09",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 586,
+   "text": 1306
+  },
+  "output_tokens": 1555
+ },
+ "usage_usd": "0.007251",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T18:28:52Z"
+}

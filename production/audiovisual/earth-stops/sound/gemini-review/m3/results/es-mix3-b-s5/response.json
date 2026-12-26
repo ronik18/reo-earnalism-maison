@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4690,
+ "body_sha256": "c2513f8bbf9b32b0fc80a82fcb4366682f89fd9ddfdf44caefaff1a01377e39f",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-mix3-b-s5#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"m1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the provided script text verbatim.\"\n    },\n    {\n      \"id\": \"m2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every spoken word is clearly intelligible throughout the track.\"\n    },\n    {\n      \"id\": \"m3\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean and free of audible defects or technical artifacts.\"\n    },\n    {\n      \"id\": \"m4\",\n      \"answer\": \"yes\",\n      \"note\": \"The music levels and transitions between phrases and during pauses sound natural.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 188,
+  "promptTokenCount": 3936,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1371
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2565
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 596,
+  "totalTokenCount": 4720
+ }
+}

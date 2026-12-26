@@ -96,14 +96,14 @@ def test_decided_quote_moves_to_narration_waiting_on_root(t):
     assert st["quote"]["decided_sha256"] == QSHA
 
 
-def test_imported_unapproved_narration_waits_g3_owner(t, monkeypatch):
+def test_imported_unapproved_narration_waits_g3_review(t, monkeypatch):
     write_quote(t)
     monkeypatch.setattr(cli, "_latest_job", lambda rec, kind, tg, **k: {"job_id": "narr-1"})
     monkeypatch.setattr(cli, "_approved_voice", lambda rec, root, tg: None)
     st = derive(t)
     assert st["stage"] == "voice_listen" and st["gates"]["G3"]["status"] == "waiting"
-    assert st["waiting"]["on"] == "owner" and st["waiting"]["gate"] == "G3"
-    assert "narr-1" in make.next_text(st)
+    assert st["waiting"]["on"] == "reviewer" and st["waiting"]["gate"] == "G3"
+    assert "narr-1" in make.next_text(st) and "no person is asked" in make.next_text(st)
 
 
 def test_film_stage_takes_orchestrate_next(t, monkeypatch):
@@ -288,8 +288,8 @@ def test_fresh_run_inits_plans_and_stops_at_g2(tmp_path):
     assert [a[0] for a in out["ran"]] == ["init", "plan"] and out["ran"] == r.calls
     assert out["ran"][0][:2] == ["init", str(src)] and out["ran"][1] == ["plan", "--root", str(root)]
     assert out["exit"] == 0 and out["state"]["stage"] == "quote"
-    assert out["state"]["waiting"]["on"] == "owner" and out["state"]["waiting"]["gate"] is None
-    assert out["state"]["waiting"]["input"] == "treatment"   # P3: the owner confirms the inputs, then the quote (G2)
+    assert out["state"]["waiting"]["on"] == "reviewer" and out["state"]["waiting"]["gate"] is None
+    assert out["state"]["waiting"]["input"] == "treatment"   # P3: the inputs are confirmed (by review), then the quote (G2)
     assert (root / "make" / "quote.json").is_file() and makestate.load(root)["stage"] == "quote"
     assert out["state"]["stages"]["init"]["attempts"] == 1 and out["state"]["stages"]["init"]["status"] == "done"
     kinds = [e["result"] for e in Record.load(root).data["events"] if e["stage"] == "make"]
@@ -630,7 +630,7 @@ def test_harness_spends_nothing(h):
     before = {p: p.read_bytes() for p in watched}
     modal_before = _tree(REPO_AV / "modal-requests")
     rows = h.drive(until_gate="G3")
-    assert rows[-1]["gate"] == "G3" and rows[-1]["waiting_on"] == "owner"
+    assert rows[-1]["gate"] == "G3" and rows[-1]["waiting_on"] == "reviewer"
     assert {p: p.read_bytes() for p in watched} == before
     assert _tree(REPO_AV / "modal-requests") == modal_before
     led = json.loads(h.eleven_ledger.read_text())
@@ -652,7 +652,9 @@ def test_scripted_actors_act_only_when_the_test_scripts_them(h):
 def test_harness_walks_to_g4_with_every_owner_wait_in_order(h):
     rows = h.drive(until_gate="G4")
     owner_waits = [r["gate"] for r in rows if r["waiting_on"] == "owner" and r["gate"]]   # (the input waits have none)
-    assert owner_waits[:2] == ["G2", "G3"] and rows[-1]["gate"] == "G4" and rows[-1]["waiting_on"] == "reviewer"
+    assert owner_waits and set(owner_waits) == {"G2"}   # only the spend is the owner's; the narration is a reviewer's
+    assert [r["waiting_on"] for r in rows if r["gate"] == "G3"] == ["reviewer"]
+    assert rows[-1]["gate"] == "G4" and rows[-1]["waiting_on"] == "reviewer"
     assert all(set(r) == {"run", "stage", "gate", "waiting_on", "next"} for r in rows)
     assert makestate.load(h.root)["mode"] == "dry_run"
     events = Record.load(h.root).data["events"]

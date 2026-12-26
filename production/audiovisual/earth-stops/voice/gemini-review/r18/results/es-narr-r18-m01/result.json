@@ -1,0 +1,95 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "e9a01b668e2dde489a2f84432b977b17d03cc650dfe54ec66b939f2e443910d8"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r18-m01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "af02a7be9ce38cf3f715fce3c3660635c46f744cb1c2a52ba20bb66c7de4e2ac"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r18-m01#1",
+ "identity": "0aefdbf62478acc518988a86d00a08307d02ba827b64c29b5fbab2302f6f1eb1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narrator accurately reads the provided script word for word without additions, omissions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "All figures, decimals, years, and numerical quantities are spoken clearly and correctly throughout the recording."
+   },
+   {
+    "answer": "yes",
+    "id": "j1",
+    "note": "The narration is consistent in voice, tone, acoustic environment, pace, and recording quality from start to finish."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r18-m01/packet.json",
+  "sha256": "cc5092a899c89b4890da2f9d16119247315f41652bfb64e39dd3af940bd61bcb"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "e9a01b668e2dde489a2f84432b977b17d03cc650dfe54ec66b939f2e443910d8",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "53f7d70ce74f63b052026ae0275ecb23d8ca516f2d7f87484cca2276a466aaec",
+ "result_sha256": "ce2e979901513e0c4634b0ed8362b047fb7f84492a97846fffa93739122d7151",
+ "review_id": "es-narr-r18-m01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "6252affb150aa7b92656732593afb0081c3e5cb4a60214d23c1978903faa1346",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13416,
+   "text": 2544
+  },
+  "output_tokens": 2395
+ },
+ "usage_usd": "0.020952",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T10:02:49Z"
+}

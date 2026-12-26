@@ -1,0 +1,180 @@
+{
+ "cuts": [
+  {
+   "cut": "THK-F5-S4-kusum-wide-v2 to THK-F5-S5a-kusum-wide-v2",
+   "frames": "32388/32389",
+   "mean_luma_out": 48.1,
+   "mean_luma_in": 48.1,
+   "step": -0.0
+  },
+  {
+   "cut": "THK-F5-S5a-kusum-wide-v2 to THK-F5-S5b-kusum-detail-v2",
+   "frames": "32448/32449",
+   "mean_luma_out": 50.9,
+   "mean_luma_in": 54.4,
+   "step": 3.5
+  },
+  {
+   "cut": "THK-F5-S5b-kusum-detail-v2 to THK-F5-S6-kusum-wide-v2",
+   "frames": "32510/32511",
+   "mean_luma_out": 54.7,
+   "mean_luma_in": 53.8,
+   "step": -0.9
+  },
+  {
+   "cut": "THK-F5-S6-kusum-wide-v2 to THK-F5-S7-kusum-v5",
+   "frames": "32598/32599",
+   "mean_luma_out": 54.5,
+   "mean_luma_in": 45.7,
+   "step": -8.8
+  }
+ ],
+ "edges": [
+  {
+   "id": "THK-F5-S4-kusum-wide-v2",
+   "edge_width_px_first_slot_frame": 1.69,
+   "edge_width_px_last_slot_frame": 1.74
+  },
+  {
+   "id": "THK-F5-S5a-kusum-wide-v2",
+   "edge_width_px_first_slot_frame": 1.71,
+   "edge_width_px_last_slot_frame": 1.83
+  },
+  {
+   "id": "THK-F5-S6-kusum-wide-v2",
+   "edge_width_px_first_slot_frame": 1.84,
+   "edge_width_px_last_slot_frame": 1.95
+  }
+ ],
+ "wide_is_one_shot": {
+  "s4_last_slot/s5a_first_slot_mean_abs_diff": 1.149,
+  "s4_two_slot_frames_before": 1.04,
+  "s4_tail_handle_first_equals_s5a_slot_first": 0.468,
+  "s5a_head_handle_last_equals_s4_slot_last": 0.464
+ },
+ "s4_shoulders": {
+  "travel_px_of_1080": 21.0,
+  "travel_px_at_390_wide": 4.3,
+  "largest_step_px": 8.0,
+  "travel_with_the_rise_px": 21.0,
+  "legs_row_travel_against_camera_px": 2.2,
+  "slot_frames": 64
+ },
+ "s5a_shoulders": {
+  "travel_px_of_1080": 22.0,
+  "travel_px_at_390_wide": 4.5,
+  "largest_step_px": 8.0,
+  "travel_with_the_rise_px": 22.0,
+  "legs_row_travel_against_camera_px": 2.4,
+  "slot_frames": 60
+ },
+ "s6_shoulders": {
+  "travel_px_of_1080": 28.0,
+  "travel_px_at_390_wide": 5.7,
+  "largest_step_px": 10.0,
+  "travel_with_the_rise_px": 42.0,
+  "legs_row_travel_against_camera_px": 2.6,
+  "slot_frames": 88
+ },
+ "skin_coloured_pixels_between_shoulders_and_ankles": {
+  "THK-F5-S4-kusum-wide-v2": {
+   "v2": 84,
+   "v1": 4218
+  },
+  "THK-F5-S5a-kusum-wide-v2": {
+   "v2": 118,
+   "v1": 4431
+  },
+  "THK-F5-S6-kusum-wide-v2": {
+   "v2": 143,
+   "v1": 6715
+  }
+ },
+ "back_top_line_at_rest": {
+  "frame": 32511,
+  "still_x": [
+   700,
+   720,
+   740,
+   760,
+   780,
+   800,
+   820,
+   840,
+   860,
+   880,
+   900,
+   920,
+   940,
+   960
+  ],
+  "v2_rows": [
+   522,
+   522,
+   522,
+   524,
+   526,
+   528,
+   530,
+   534,
+   538,
+   542,
+   546,
+   552,
+   556,
+   562
+  ],
+  "v1_rows": [
+   524,
+   538,
+   554,
+   null,
+   544,
+   524,
+   506,
+   496,
+   500,
+   514,
+   528,
+   540,
+   550,
+   558
+  ],
+  "v2_highest_point_right_of_shoulders_above_shoulder_row_px": 1.0,
+  "v1_highest_point_right_of_shoulders_above_shoulder_row_px": 20.0
+ },
+ "s4_v2_against_v1_first_slot_frame": {
+  "changed_pixels_over_12": 76296,
+  "changed_box_xyxy": [
+   640,
+   160,
+   1593,
+   1071
+  ],
+  "figure_and_crease_box_in_frame_xyxy": [
+   639,
+   643,
+   1613,
+   1084
+  ],
+  "mean_abs_diff_whole_frame": 1.475,
+  "changed_pixels_over_12_outside_that_box": 1
+ },
+ "figure_length_s4_first": {
+  "px_of_1920": 852,
+  "px_on_a_390_wide_phone": 173
+ },
+ "figure_length_s6_last": {
+  "px_of_1920": 1168,
+  "px_on_a_390_wide_phone": 237
+ },
+ "creases_smoothed_in_the_room": {
+  "pixels": 4133,
+  "box_xyxy_still": [
+   575,
+   605,
+   704,
+   700
+  ]
+ }
+}

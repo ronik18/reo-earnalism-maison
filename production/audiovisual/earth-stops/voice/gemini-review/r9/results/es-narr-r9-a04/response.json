@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6234,
+ "body_sha256": "33172901c65b34de3ceb8814aa0069c9b8f8974cf4495ddfcc33014f7df8e235",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a04#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the entire passage verbatim without omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, names, numbers, and technical terms are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is natural and free of synthetic glitches, robotic timbre, or artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without excessive silence.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging, appropriately inflected, and suited to educational documentary content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean with no audible noise, distortion, clipping, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete, starting at the first word and ending cleanly after the last word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 380,
+  "promptTokenCount": 2637,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1335
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1302
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 789,
+  "totalTokenCount": 3806
+ }
+}

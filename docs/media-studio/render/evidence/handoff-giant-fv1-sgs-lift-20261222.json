@@ -1,0 +1,19 @@
+{
+ "record": "handoff-giant-fv1-sgs-lift-20261222",
+ "at": "2026-12-22T09:36:45Z",
+ "what": "The Selfish Giant reference sheets, blind FV-1 reviewer set for packet SGS-LIFT-20261222: 21 candidate pictures under neutral names, the briefs, the question sheet and the reviewer manifest; no maker's note, ranking, seed, candidate number or gate result",
+ "zip_sha256": "5843400367d7e7d8e433dc2c5011045417dc0df1cd905121d55cec4e8837421b",
+ "zip_bytes": 28644537,
+ "members": 24,
+ "reviewer_manifest_sha256": "ccd59199ce821367450b2c7e3950f3156cd8d1e412851d1904fbb26555b42fc6",
+ "route": "sealed list encrypted to a one-time key on the receiving computer; fetched there; no link, key, store name or path recorded",
+ "placed_in": "the other owner's private receipt folder on the owner's computer, subfolder giant-fv1-sgs-lift-20261222, file to-reviewer.zip (owner section AG)",
+ "read_back": {
+  "sha256_equal": true,
+  "bytes_equal": true,
+  "member_count": 24
+ },
+ "sealed_part": "the name mapping, the kit's measurements and the maker's notes stay with root, committed to by hash in the reviewer manifest, and are opened only after the answers return",
+ "status": "DELIVERED_AWAITING_RECEIVER_CONFIRMATION",
+ "acceptance": "none; a sheet is frozen only as owner section AA says"
+}

@@ -1,0 +1,302 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-reffix-bf16-20261215-l2of2",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "plate-narrator-house-day--c1",
+      "file": "plate-narrator-house-day--c1.png",
+      "sha256": "40fe0ec09b6803b11f4cc32606c574ad3fc4e9c7b84917c958dd32c6317e0bcf",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9928,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              698,
+              488,
+              854,
+              740
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 65296,
+          "sha256": "92e6ab36ef68f138d1b7055e46701e41cf34c80c04ffa9976d6f7bd37210b62e"
+        }
+      },
+      "source_sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "plate-narrator-house-day--c2",
+      "file": "plate-narrator-house-day--c2.png",
+      "sha256": "07e483d3a55df38ce5e0fe67fa96850306b15c7efd1f28eb702f145d07e59f41",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9927,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              698,
+              488,
+              854,
+              740
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 65296,
+          "sha256": "92e6ab36ef68f138d1b7055e46701e41cf34c80c04ffa9976d6f7bd37210b62e"
+        }
+      },
+      "source_sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "plate-nayanjor-glory-night--c1",
+      "file": "plate-nayanjor-glory-night--c1.png",
+      "sha256": "50fb0ea999433ec068b898902c3249124822a9f201408fd5f4220acd9f5b36d4",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9991,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              262,
+              816,
+              350,
+              990
+            ],
+            [
+              420,
+              830,
+              495,
+              988
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 61154,
+          "sha256": "79622926946ffd89763b37de1094ec02c59da79d9f1ce92c9ea88924709ec8d5"
+        }
+      },
+      "source_sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "plate-nayanjor-glory-night--c2",
+      "file": "plate-nayanjor-glory-night--c2.png",
+      "sha256": "9815370501b4d8b457c75cb3068a7190dbc3decdaf46d011114e079b09876704",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9992,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              262,
+              816,
+              350,
+              990
+            ],
+            [
+              420,
+              830,
+              495,
+              988
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 61154,
+          "sha256": "79622926946ffd89763b37de1094ec02c59da79d9f1ce92c9ea88924709ec8d5"
+        }
+      },
+      "source_sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "plate-nayanjor-ruin-day--c1",
+      "file": "plate-nayanjor-ruin-day--c1.png",
+      "sha256": "c831b73628cdcdeb297963b2d81db0b83c538096bb25477c98a378d73ffb529d",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.992,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              712,
+              830,
+              790,
+              1030
+            ],
+            [
+              900,
+              815,
+              1005,
+              1110
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 90815,
+          "sha256": "3006290bc122432e64632557fe0f5fe31a9eff47cfa95ae61c34dd30fe4ad7fc"
+        }
+      },
+      "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "plate-nayanjor-ruin-day--c2",
+      "file": "plate-nayanjor-ruin-day--c2.png",
+      "sha256": "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9913,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              712,
+              830,
+              790,
+              1030
+            ],
+            [
+              900,
+              815,
+              1005,
+              1110
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 90815,
+          "sha256": "3006290bc122432e64632557fe0f5fe31a9eff47cfa95ae61c34dd30fe4ad7fc"
+        }
+      },
+      "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

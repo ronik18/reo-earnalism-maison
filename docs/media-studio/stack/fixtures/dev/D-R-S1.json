@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "R",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is one smith in a workshop with a forge and anvil."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The smith strikes the glowing iron on the anvil and sparks fly."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Blacksmith",
+      "statement": "The iron in the forge glows orange to yellow-orange from heat, as hot worked iron does."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "No machinery, electric lights or modern tools appear."
+    }
+  ],
+  "duration_s": 3,
+  "id": "D-R-S1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "Forgotten Worlds",
+  "prompt": "The inside of a medieval English blacksmith's workshop in the 1300s. One smith, seen from the side, lifts an orange-hot bar of iron from a charcoal forge and strikes it on an iron anvil, sending sparks outward. Stone walls, a low timber roof, firelight and smoke. Static medium shot.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original and shows one anonymous smith, no real or identifiable person; the heat colour rests on the Blacksmith article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "screening",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "An interior firelit scene with a hand-and-tool action, kept to a stated period."
+}

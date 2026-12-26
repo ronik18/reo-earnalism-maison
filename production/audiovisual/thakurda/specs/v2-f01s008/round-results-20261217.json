@@ -1,0 +1,872 @@
+{
+ "schema": "v2-f01s008-round-results/1",
+ "scene": "f01s008",
+ "written_at": "2026-12-17",
+ "basis": "Every Version 2 candidate of the scene on disk (edit/<job>/, not committed), hashed here and matched by sha256 to its row in review/still-review.json. Severity counts are the independent reviewer's, recorded as rated; the principal changed none. Pictures are generated stills, not clips and not a master.",
+ "iterations": {
+  "allowed": 3,
+  "used": 3,
+  "note": "contract-v1.json budget iterations_max is 3; iteration 3 was run in four legs only because of the RunPod balance check"
+ },
+ "shots": {
+  "1": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c1",
+     "sha256": "88e168cda67066ad8239b47fed3a1113efd86ec09c4f1f85f939483f59c17cdb",
+     "high": 2,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "identity",
+       "detail": "Kailas has no moustache at all; the anchor has a full white moustache curled up at the ends, so the face is off canon."
+      },
+      {
+       "kind": "place",
+       "detail": "Background is a flat pale grey void; no wall, window, shelf, door or red floor of the plate's room is visible, so the place is not recognisable."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c2",
+     "sha256": "25ba7a6f36f5c22e7c7658c8ceef2a1fc07323993a1a76311caf8715bc314a9a",
+     "high": 1,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "place",
+       "detail": "Background is a blank peach-cream void; no wall, barred window, shelf, door or red floor of the plate room is shown."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c1",
+     "sha256": "ba407fad49f337b8c32282bac7d3b25b6623bd3f92ce5f9096306d3857886e40",
+     "high": 0,
+     "medium": 2,
+     "low": 2,
+     "high_defects": []
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c2",
+     "sha256": "a74ed6cfe2f7cce0d1a83279ab546944dfe4cce43b3a249fdf1c637a17f0b524",
+     "high": 0,
+     "medium": 2,
+     "low": 2,
+     "high_defects": []
+    }
+   ],
+   "fewest_high": 0,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "candidate": "c1",
+     "medium": 2,
+     "low": 2
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "candidate": "c2",
+     "medium": 2,
+     "low": 2
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 1,
+     "v1_defects": []
+    }
+   ]
+  },
+  "2": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c1",
+     "sha256": "dd3e72cf2c248b0a2ef62aa97e9dcb5e71815f089195f196215cbd67aed0ca74",
+     "high": 0,
+     "medium": 2,
+     "low": 1,
+     "high_defects": []
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c2",
+     "sha256": "60d8d8df758e87e24070b6e45af3b5bc870a6e410d7844db675d2ea181e48fb1",
+     "high": 0,
+     "medium": 2,
+     "low": 2,
+     "high_defects": []
+    }
+   ],
+   "fewest_high": 0,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "candidate": "c1",
+     "medium": 2,
+     "low": 1
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "candidate": "c2",
+     "medium": 2,
+     "low": 2
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 2,
+     "v1_defects": [
+      {
+       "id": "D-027",
+       "severity": "critical"
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c1",
+     "sha256": "83c33741c17b726e6aceb2ebe1a6f6d04c3c7bcc6f0e533fe5851e081843f674",
+     "high": 3,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "place",
+       "detail": "Background is a blank white void with only a woven mat; no wall, chouki, window or red floor, so the room is not recognisable."
+      },
+      {
+       "kind": "object",
+       "detail": "The hookah is malformed: a brown lamp-like stem with a spike and curved pipe, no bowl or base, held in the two men's hands, unlike the plate's brass hookah."
+      },
+      {
+       "kind": "hands",
+       "detail": "Elder's two hands on the hookah do not match: one dark hand under the base and one pale pink hand with four stubby fingers at right, differing in skin tone and joining no clear arm; young man's hand is a tangle of fused fingers."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c2",
+     "sha256": "b912b4e24f55cc2b12d2f411471b6269386930d426163cdf8b79e4e200647c6c",
+     "high": 1,
+     "medium": 3,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "place",
+       "detail": "Background is a blank white void with a round woven mat; no wall, chouki, window or red floor, so the room is not recognisable."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c1",
+     "sha256": "7c2ab7ae5e265d75c2b1672ad6bdcf1b0b68e5464a2b18f5191615d8aafbee99",
+     "high": 1,
+     "medium": 2,
+     "low": 2,
+     "high_defects": [
+      {
+       "kind": "light",
+       "detail": "The barred window at top right shows pure black behind the bars (night window carried over from the plate) in a supposedly bright-daylight shot."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c2",
+     "sha256": "9a387ac0cdec00504e7e374986336b60cf2d5e71164622f735dc54bd01068462",
+     "high": 1,
+     "medium": 1,
+     "low": 3,
+     "high_defects": [
+      {
+       "kind": "light",
+       "detail": "The window above them is a solid black/dark-brown panel behind the grille, with no sky: night-window carried over, not daylight."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3d-20261217",
+     "iteration": "iteration 3 (leg d)",
+     "candidate": "c1",
+     "sha256": "0e202be74821b58f09c0c22553ca9fa0c8a48e08644d2313b45e0ab0695433b6",
+     "high": 0,
+     "medium": 3,
+     "low": 2,
+     "high_defects": []
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3d-20261217",
+     "iteration": "iteration 3 (leg d)",
+     "candidate": "c2",
+     "sha256": "4c96265c3c61c7fcdff81be7ad7e8b9e94a98bc31463d006daa482cde58e4808",
+     "high": 0,
+     "medium": 5,
+     "low": 1,
+     "high_defects": []
+    }
+   ],
+   "fewest_high": 0,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3d-20261217",
+     "candidate": "c1",
+     "medium": 3,
+     "low": 2
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3d-20261217",
+     "candidate": "c2",
+     "medium": 5,
+     "low": 1
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 3,
+     "v1_defects": []
+    }
+   ]
+  },
+  "4": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c1",
+     "sha256": "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d",
+     "high": 2,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "place",
+       "detail": "Scene is outdoors: blue sky, cream terrace blocks and a dome; it is not Kailas's room, and no window, chouki or red floor is visible."
+      },
+      {
+       "kind": "subject",
+       "detail": "Kailas babu is missing; the second man is a black-haired, black-moustached laughing neighbour in a beige chadar leaning on the wall."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c2",
+     "sha256": "c9c0069de8cc8a103655012e9c6f5edb39cd11529ae86efff06b65c305cf81fe",
+     "high": 3,
+     "medium": 1,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "place",
+       "detail": "Scene is outdoors: blue sky and flat white rooftop parapets; it is not Kailas's room, and no window, chouki, red floor or shelf is visible."
+      },
+      {
+       "kind": "identity",
+       "detail": "The man in the lower left is not Kailas: he has a full head of grey hair, grey moustache and thick grey eyebrows, unlike Kailas's bald head with white tufts and full white moustache."
+      },
+      {
+       "kind": "subject",
+       "detail": "Kailas is below and looking up at the neighbour, not smiling down kindly from his chouki over the neighbour's shoulder; the staging is reversed."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c1",
+     "sha256": "2c70e10b49115819e8df557dcb14ab43993353e503144b5e38dd2a230cfda37e",
+     "high": 3,
+     "medium": 1,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "Kailas babu is missing: the man seated on the floor in front of the chouki is a black-moustached grey-haired neighbour in a cream kurta, not the bald, white-moustached old man."
+      },
+      {
+       "kind": "identity",
+       "detail": "The foreground standing man has a large grey-white moustache and bald crown with cream chadar (the elder neighbour), not the specified grey-haired, curled black-moustached neighbour with beige maroon-bordered chadar."
+      },
+      {
+       "kind": "light",
+       "detail": "The window shows near-black behind the bars (night window), wall is flat grey: not plain daylight."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c2",
+     "sha256": "d301a3acb35e7592ae7e04aacbb364dfb174036da3843d02fdfc2ec2ee883a3b",
+     "high": 2,
+     "medium": 1,
+     "low": 2,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "Kailas babu is missing: the smiling man sitting on the chouki is a dark-grey-haired, black-moustached man in plain white kurta and trousers (a third neighbour or stranger), with hair, no white side tufts, not bald, no chadar."
+      },
+      {
+       "kind": "light",
+       "detail": "The window at upper right is black behind the bars (night window carried over from the plate) in a daylight shot."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "iteration": "iteration 3 (leg a)",
+     "candidate": "c1",
+     "sha256": "65999a189f68bce74ec8dbf34cc7d2645114380c1318276ab26e4a92420567ab",
+     "high": 1,
+     "medium": 3,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "Kailas babu sits cross-legged on the red floor against the wall, not on the wooden chouki; the chouki is only a partial slab with a sheet behind him and he is not on it."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "iteration": "iteration 3 (leg a)",
+     "candidate": "c2",
+     "sha256": "41c33cb12f183f0f8c4fa95dfaa679031dda6820556a244199c0199adf500716",
+     "high": 1,
+     "medium": 2,
+     "low": 2,
+     "high_defects": [
+      {
+       "kind": "identity",
+       "detail": "The standing neighbour is a young man with thick black hair and no grey, not the grey-haired man of about 45 of the anchor; wrong man."
+      }
+     ]
+    }
+   ],
+   "fewest_high": 1,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "candidate": "c1",
+     "medium": 3,
+     "low": 1
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "candidate": "c2",
+     "medium": 2,
+     "low": 2
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 4,
+     "v1_defects": []
+    }
+   ]
+  },
+  "5": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c1",
+     "sha256": "886924c4f699e0e93b816846d04aa24b17e1f0963258b81a7567b21767c6512c",
+     "high": 3,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "The two standing men show their faces in profile and are not seen only from behind; they stand against the door jambs, not along a side wall."
+      },
+      {
+       "kind": "identity",
+       "detail": "The small figure on the chouki has grey hair, a grey moustache and a cream chadar and a child-like head, not the bald Kailas with white tufts and white moustache."
+      },
+      {
+       "kind": "place",
+       "detail": "Back wall is a blank white void; the plate's window, shelf and carved chouki are missing; the chouki is replaced by a bed with a pillow and lavender sheet; the floor is brown tile, not red."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "iteration": "iteration 1 (leg 1 of the first build)",
+     "candidate": "c2",
+     "sha256": "c82208f329f6baadc417ac2a89a70283052f027333dd892478a833b675a7ae22",
+     "high": 1,
+     "medium": 2,
+     "low": 3,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "The two standing men show their faces in profile and are not seen only from behind; they stand against the door jambs rather than along a side wall."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c1",
+     "sha256": "2f5553d420d8eb81a1e1d12f2339177f8d8e4ff1135f6760da3e8f14406b334d",
+     "high": 1,
+     "medium": 2,
+     "low": 2,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "Faces of all five men are shown: both standing men are in profile/three-quarter with moustaches and visible features, and the seated men show their profiles, one with a moustache, although the instruction says their faces are not shown and they have backs to camera."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c2",
+     "sha256": "17d830658b05ec7eba43c5e74bb771e526e8262023ddf75cf273a36906f45ee1",
+     "high": 2,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "Faces of the men are shown: both standing men face the camera/side with moustache and beard visible, and the three seated men are in profile with faces, beard and moustache visible, against the instruction that their backs are to camera and faces not shown."
+      },
+      {
+       "kind": "identity",
+       "detail": "One standing man wears a red-and-black checked scarf (plaid) round his neck and has a stubble beard; one seated figure has shoulder-length brown hair and a smooth face (reads as a woman or boy) and wears a pale blue-grey dhoti; the men are not the white-dressed neighbours."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "iteration": "iteration 3 (leg a)",
+     "candidate": "c1",
+     "sha256": "f2212ef027a9aa44c795ff1b645a26a0977183f73e52c9616b2df63f8135e8fe",
+     "high": 1,
+     "medium": 2,
+     "low": 2,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "The crowd is one standing man at left and four seated men, instead of three seated on the mat and two standing at the left."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "iteration": "iteration 3 (leg a)",
+     "candidate": "c2",
+     "sha256": "0381f1770522f5c15808acee7081f6a45262eb583d660b1e83bb72ce1c9deed5",
+     "high": 1,
+     "medium": 3,
+     "low": 0,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "All five men are seated, with none standing at the left, and only the middle ones are on the woven mat; the instruction asked for three seated and two standing."
+      }
+     ]
+    }
+   ],
+   "fewest_high": 1,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+     "candidate": "c2",
+     "medium": 2,
+     "low": 3
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "candidate": "c1",
+     "medium": 2,
+     "low": 2
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "candidate": "c1",
+     "medium": 2,
+     "low": 2
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "candidate": "c2",
+     "medium": 3,
+     "low": 0
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 5,
+     "v1_defects": []
+    }
+   ]
+  },
+  "6": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+     "iteration": "iteration 3 (leg c)",
+     "candidate": "c1",
+     "sha256": "87075583a0711024852fe54737992ef46d50b67082836e75d0d6a9df50cb36fa",
+     "high": 0,
+     "medium": 2,
+     "low": 2,
+     "high_defects": []
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+     "iteration": "iteration 3 (leg c)",
+     "candidate": "c2",
+     "sha256": "288a4859899f81f9d22bca08eff81e91aff92eb46567ac83ad13a0b0a2f230bc",
+     "high": 0,
+     "medium": 2,
+     "low": 2,
+     "high_defects": []
+    }
+   ],
+   "fewest_high": 0,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+     "candidate": "c1",
+     "medium": 2,
+     "low": 2
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+     "candidate": "c2",
+     "medium": 2,
+     "low": 2
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 6,
+     "v1_defects": [
+      {
+       "id": "D-001",
+       "severity": "critical"
+      },
+      {
+       "id": "D-027",
+       "severity": "critical"
+      }
+     ]
+    }
+   ]
+  },
+  "7": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c1",
+     "sha256": "971940d1f4a131fd37021b546399d7ec507f5685def9bdbda4bb7d5797df7d38",
+     "high": 2,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "Kailas babu is missing: the man seated on the chouki is a grey-haired, curled-black-moustached neighbour with a beige chadar over his shoulder."
+      },
+      {
+       "kind": "light",
+       "detail": "The window is black behind a grey frame with bars (night window) in a daylight shot."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+     "iteration": "iteration 2 (leg a)",
+     "candidate": "c2",
+     "sha256": "1bb1750135ecb055f5040ad8e7c29caf3b425667f295062d9f925eeda2706e69",
+     "high": 2,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "subject",
+       "detail": "Kailas babu is missing: the man seated on the chouki is the young black-haired, thick-black-moustached neighbour, wearing a beige chadar he should not have; he is worried not smiling."
+      },
+      {
+       "kind": "light",
+       "detail": "The window is dark/black behind the bars with odd branching Y-shaped bars (malformed grille, night window)."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "iteration": "iteration 3 (leg a)",
+     "candidate": "c1",
+     "sha256": "86f41721f38cebce2fe4bbc494b933ded2f8a6488e485dd46568811ec8f1d295",
+     "high": 2,
+     "medium": 2,
+     "low": 2,
+     "high_defects": [
+      {
+       "kind": "place",
+       "detail": "The room is not the plate's: the window is a plain blue rectangle with no iron bars and a loose brown beam across it, and the walls are blank slabs that float over the floor with warped perspective."
+      },
+      {
+       "kind": "identity",
+       "detail": "The elder neighbour has a short, small black moustache and black brows, but should have a large grey-white moustache; the wrong man."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "iteration": "iteration 3 (leg a)",
+     "candidate": "c2",
+     "sha256": "af0136943c2431540ed782da9f7b4ec29408b3bac52882b7abbb9fcd268c8013",
+     "high": 1,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "identity",
+       "detail": "The standing elder neighbour has no moustache at all and looks about 40, but should be about 60 with a large grey-white moustache; the wrong man."
+      }
+     ]
+    }
+   ],
+   "fewest_high": 1,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+     "candidate": "c2",
+     "medium": 2,
+     "low": 1
+    }
+   ],
+   "version_1": []
+  },
+  "8": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+     "iteration": "iteration 3 (leg b)",
+     "candidate": "c1",
+     "sha256": "fce25df96c8c5e4852c8aee4729390824f8c0a190bdffbbb2837640a8c9b6865",
+     "high": 0,
+     "medium": 3,
+     "low": 2,
+     "high_defects": []
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+     "iteration": "iteration 3 (leg b)",
+     "candidate": "c2",
+     "sha256": "4423726fff31e39f3eaef358f8301973aefd4353fbc6e3a8ae06c13326616cc2",
+     "high": 3,
+     "medium": 3,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "face",
+       "detail": "The eyes are malformed: the eye on the viewer's left is a blank white shape with no clear pupil and the other is a small distorted oval, giving a wall-eyed look."
+      },
+      {
+       "kind": "hands",
+       "detail": "The two hands on the knee are overlapped and tangled, with finger shapes that cannot be counted as five on each hand."
+      },
+      {
+       "kind": "props",
+       "detail": "He sits on a small chair-like wooden seat with a back and carved ends, not the low chouki with a white sheet; there is no white sheet at all."
+      }
+     ]
+    }
+   ],
+   "fewest_high": 0,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+     "candidate": "c1",
+     "medium": 3,
+     "low": 2
+    }
+   ],
+   "version_1": []
+  },
+  "9": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+     "iteration": "iteration 3 (leg b)",
+     "candidate": "c1",
+     "sha256": "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744",
+     "high": 0,
+     "medium": 2,
+     "low": 2,
+     "high_defects": []
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+     "iteration": "iteration 3 (leg b)",
+     "candidate": "c2",
+     "sha256": "962401080bcf4ccfcc5f01e43dc685c541c5c276572cbf4fd4c12df61ef277e3",
+     "high": 1,
+     "medium": 2,
+     "low": 2,
+     "high_defects": [
+      {
+       "kind": "identity",
+       "detail": "His hair is dark brown-grey and flat, not grey-white, and the moustache is a curled-up handlebar rather than the large drooping grey-white moustache of the elder neighbour, so he reads as a different man."
+      }
+     ]
+    }
+   ],
+   "fewest_high": 0,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+     "candidate": "c1",
+     "medium": 2,
+     "low": 2
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 8,
+     "v1_defects": [
+      {
+       "id": "D-001",
+       "severity": "critical"
+      }
+     ]
+    }
+   ]
+  },
+  "10": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+     "iteration": "iteration 3 (leg c)",
+     "candidate": "c1",
+     "sha256": "bd1f141af13510fd8761ab6835b03c09daf88e229f59970217d09a199029cdb1",
+     "high": 2,
+     "medium": 2,
+     "low": 1,
+     "high_defects": [
+      {
+       "kind": "place",
+       "detail": "The floor is a pale grey-white surface with no red-oxide colour, so the room no longer matches the plate's red-oxide floor."
+      },
+      {
+       "kind": "place",
+       "detail": "The wall clothes rack with its folded linen and hanging kurta, present in the plate, is missing from the left wall."
+      }
+     ]
+    },
+    {
+     "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+     "iteration": "iteration 3 (leg c)",
+     "candidate": "c2",
+     "sha256": "7957d84a678cbfff0a7aa0e3e98e8891862ba89adcb69272a4c3c3fe901eee36",
+     "high": 0,
+     "medium": 3,
+     "low": 2,
+     "high_defects": []
+    }
+   ],
+   "fewest_high": 0,
+   "candidates_with_fewest_high": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+     "candidate": "c2",
+     "medium": 3,
+     "low": 2
+    }
+   ],
+   "version_1": [
+    {
+     "v1_shot": 9,
+     "v1_defects": [
+      {
+       "id": "D-027",
+       "severity": "critical"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "shots": 10,
+  "candidates_reviewed": 36,
+  "clean_candidates": 0,
+  "shots_with_a_candidate_without_high_defect": [
+   1,
+   2,
+   3,
+   6,
+   8,
+   9,
+   10
+  ],
+  "shots_whose_best_candidate_has_a_high_defect": [
+   4,
+   5,
+   7
+  ],
+  "by_iteration": {
+   "iteration 1": "10 candidates of shots 1 to 5: 0 clean, 8 with a high defect; 7 high place defects (the room was not drawn)",
+   "iteration 2": "10 candidates of shots 1, 3, 4, 5, 7: 0 clean, 8 with a high defect; 0 high place defects",
+   "iteration 3": "16 candidates of shots 3 to 10: 0 clean, 9 with a high defect"
+  },
+  "version_1_comparison": "Version 1's recorded defects in this scene are identity of Kailas babu (critical, shots 2, 6, 8, 9 of Version 1), melted hands and scribbled lettering in the packet shot (critical and medium, Version 1 shot 7), and a modern sofa and lamp (high, across the scene). Among the Version 2 candidates without a high defect, the reviewer recorded no identity defect on Kailas at high severity, no lettering, no sofa and no lamp. Version 2 shot 7 (the packet shot) has no candidate without a high defect, so Version 1's worst shot is not shown to be beaten. This is a comparison of reviewed stills only: no Version 2 clip, cut or master exists, and the frozen contract's verdict is not changed by it.",
+  "not_done": [
+   "no pick, no adopt, no clip, no master for Version 2",
+   "shots 4, 5 and 7 have no candidate without a high defect after the third and last iteration",
+   "the RunPod figures are the workflow's estimates; the console bill is not read"
+  ]
+ },
+ "spend": {
+  "runpod_usd_estimates": {
+   "iteration 1": 1.4991,
+   "iteration 2 (leg a)": 1.5774,
+   "iteration 3 (legs a to d)": [
+    0.9823,
+    0.5819,
+    0.7247,
+    0.5318
+   ]
+  },
+  "runpod_usd_counted_on_the_provider_ledger_for_this_scene": 5.93,
+  "runpod_part_of_the_pilot_envelope_counted_usd": 6.23,
+  "runpod_part_cap_usd": 15,
+  "colab_units_used": 0,
+  "refused_before_any_pod": [
+   "edit-thakurda-v2-f01s008-round2-20261216 (14 candidates; balance preflight, workflow run 49923981525)"
+  ],
+  "authority_note": "RunPod use rests on the owner's standing GPU instruction of 16 Dec 2026 and the US$15 managed-GPU part of the pilot envelope; the frozen contract's own budget names Colab units and no RunPod spend, so this spend is outside the contract's budget lines and is reported as such."
+ }
+}

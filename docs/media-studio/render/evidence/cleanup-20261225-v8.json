@@ -1,0 +1,242 @@
+{
+ "at": "2026-12-25T20:08:51Z",
+ "what": "Local copies of superseded Earth renders removed to make room for version 8. Before removal each file matched its tracked index by sha256 and the private store listed it (media-check ok; media-push: 0 uploaded, all already stored). The index files stay.",
+ "used_by_version_7": false,
+ "files": [
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-01.mov",
+   "sha256": "0d6acd75cbdbe642f0e04a0634761e3d61330f932080b4132167481394538642",
+   "bytes": 229566781
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-02.mov",
+   "sha256": "dc0230ebdf7c3f1b7e000186ff6252f8264cf11bc4b44a9fb84555455d048f4a",
+   "bytes": 99212866
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-03.mov",
+   "sha256": "70a881eefe8a6ed9860992edd525842a270cf95ba3d7d16772ea9528d4903647",
+   "bytes": 192307232
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-04.mov",
+   "sha256": "14ef47749e82f900054877782274f76ba39b960ea5e07a8c2a5512fbba8a7d1d",
+   "bytes": 155006392
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-05.mov",
+   "sha256": "8d3c9056bf58a88f8059aeaa534de30db2199e51ff56256532430720753772c9",
+   "bytes": 134051206
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-08.mov",
+   "sha256": "0f9d59242eb35d6a149483cc423270099113ee17d2c8732fcc7f2ce8ae300520",
+   "bytes": 261092039
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-13.mov",
+   "sha256": "da96ad947a54a4dfef9b34bc4f44e07b104ce643db21510d4135da63b295a268",
+   "bytes": 200676226
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-15.mov",
+   "sha256": "5b155e6a7ac1ca1c04cf64c83c49ddc67c905bbc7768214891d63f7ebf157ea8",
+   "bytes": 143902219
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-16.mov",
+   "sha256": "af2fcf10c356674f826af0f78f1d696fb31d3410b5afa616f9ebc8466d1d5904",
+   "bytes": 340064979
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-18.mov",
+   "sha256": "95ce721e7aeda36d882a7a7dccfb00dc499c79cea487c065e765fcdb8e096fed",
+   "bytes": 49588818
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-19.mov",
+   "sha256": "17c313fb3c1ba68f4f38a061a5fc59451d0cacf2e4889766d27fd866195f78dd",
+   "bytes": 187923893
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-23.mov",
+   "sha256": "4a9040802e5e9365621f6bf134817b96747ec5ea8159fda957c2015ed207428d",
+   "bytes": 58533374
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-26.mov",
+   "sha256": "b62c83edf4eb285fe21e1feee2b419d888e48c36d1c6ec9a1ea65dc363ca6b31",
+   "bytes": 109462911
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-29.mov",
+   "sha256": "38aa6adaf4fbe5ecafb8b280a6a079255207042cf905071a0e6915900f52ec09",
+   "bytes": 72822290
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-36.mov",
+   "sha256": "8fe3accbd4bb335a0cce0e6dbe89f0459f74c7ed73dbaa51cb94efb2c714e098",
+   "bytes": 123432847
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-40.mov",
+   "sha256": "16732df2da8b9df7876c03352bab72e2a53c194c4b73669ce480cbf880cb2305",
+   "bytes": 151508437
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-42.mov",
+   "sha256": "d8728d3e7e1db4fb6b6d3b1b2202529a40bece5842ad78ba9eb759cb53dcfd6a",
+   "bytes": 119039497
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-43.mov",
+   "sha256": "4fba5f8f14ec74a2a57ce96e5a9aa19924b29d228a08b2eaf72b2b8937b0c5a8",
+   "bytes": 214010556
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-45.mov",
+   "sha256": "6b3cb5e997e1e0cf4ea60d9644993e8a0677eaa25d8db4ead54ade853b63852a",
+   "bytes": 185664523
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-46.mov",
+   "sha256": "c7fee9520e6ded2235a030b9772f728b2411b6462139ac2b0c6ab67bba603241",
+   "bytes": 116454013
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-49.mov",
+   "sha256": "1954700eb23072f1c3ce0f33a4a9389a99a5980bc4c7a0bc5db14de9247f1bbe",
+   "bytes": 47275730
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-50.mov",
+   "sha256": "4c947cc67489cd5861d6045ac0ab62b4b662d0aa6240a97d222ad111951b6259",
+   "bytes": 94428416
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-54.mov",
+   "sha256": "bfc17ff33bf8df96cd0e5c24269c083ed363459e283ea2d18c10de3cca730687",
+   "bytes": 392492748
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-56.mov",
+   "sha256": "772318cadfd605b6e912feafc4fa9892d9231c74466e54cc9f2f877efe910ef3",
+   "bytes": 133327441
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-57-tide.mov",
+   "sha256": "555631809333a6db0c3253a437d154c49c668c0a7df7a2111c31d4b2068a078b",
+   "bytes": 86172553
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-59.mov",
+   "sha256": "20e51c982425a37c9fc1735116ab95a6ce2b0f47f6b939e6605d4214eb96b659",
+   "bytes": 79452743
+  },
+  {
+   "folder": "composite-master-v15b",
+   "file": "shot-65-finished.mp4",
+   "sha256": "0c10e3aa8bbfee80f0fcc6bd1dfab2ce42beafac6548cee8c3bd1d3f8d6e67df",
+   "bytes": 206558151
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-01.mov",
+   "sha256": "f8fbee55f99d5d415b60ace3dd842c2c6de1133e2ab007cea453d5c9c5ff5627",
+   "bytes": 230616295
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-02.mov",
+   "sha256": "2a691559e5922cd3678ec5df65ef0cbc56291dce2aacc12a3d1c051ea735cc54",
+   "bytes": 99592287
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-04.mov",
+   "sha256": "fa2b079d02db477e9ba130cc875b0238c5cd7026916a3e9b274196c71fd14886",
+   "bytes": 204764331
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-13.mov",
+   "sha256": "dc87a3f0b84827cc12723c2ccb63bb0a467b022ddd78a16d00198f87aa2a982c",
+   "bytes": 200306546
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-23.mov",
+   "sha256": "d9d37574488c6050e7187b495667cf52b33cb21a0436dd05bf48ff204b040867",
+   "bytes": 49232796
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-26.mov",
+   "sha256": "d16a0b6aa45db9bd7036ff362dcf9a8205f46c628878eeb474c67ec31f0f2caf",
+   "bytes": 109436813
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-29.mov",
+   "sha256": "96d50f3211c73c771cda76f442a552a01afa5c90dc754b33b6fc338b0ed00ffd",
+   "bytes": 72872928
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-37.mov",
+   "sha256": "55e11335f75336b15553d312fa865beed1605d0597413ff56f95cc72cb7925ca",
+   "bytes": 253928859
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-43.mov",
+   "sha256": "61e94ce1f882252a1e2af932a763089036447893ec30d53a726a537c07ae683c",
+   "bytes": 215501531
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-54.mov",
+   "sha256": "e4fa9a257f8b53d0210fe03c90f2a7d7f917149c83e72c283fffd55bb742f282",
+   "bytes": 413127919
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-56.mov",
+   "sha256": "57c1c12375adb888fc4cbfa6830e55da0bd7f678e082fd413eeaf441586728d4",
+   "bytes": 113769902
+  },
+  {
+   "folder": "composite-master-v17",
+   "file": "shot-65-finished.mp4",
+   "sha256": "2440c97491b54b9bec384623d4d0b7d96ada7880f154269c6f250b84179841a2",
+   "bytes": 23968003
+  }
+ ],
+ "bytes": 6171147091
+}

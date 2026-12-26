@@ -1,0 +1,710 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+ "candidates": [
+  {
+   "key": "anchor-mini-default",
+   "file": "anchor-mini-default--c1.png",
+   "sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.82% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        438,
+        409,
+        476,
+        456
+       ],
+       [
+        245,
+        985,
+        337,
+        1070
+       ],
+       [
+        589,
+        1000,
+        690,
+        1077
+       ],
+       [
+        313,
+        706,
+        472,
+        876
+       ],
+       [
+        562,
+        740,
+        632,
+        876
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       928,
+       1664
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 124213,
+      "sha256": "efe6019b16873bc7697ecd1a1cc133517b1d986aa7419558d0369482025c0bce"
+     }
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 104110,
+      "boundary_pairs": 3070,
+      "seam_excess_p95": 0.0,
+      "core_px": 115183,
+      "source_detail_rms": 10.39028396425071,
+      "candidate_detail_rms": 10.192483166616455,
+      "detail_ratio": 0.9814101956020321
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    }
+   },
+   "flags": [
+    "blood_red",
+    "fix_patch"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "review:fix_patch",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mini-default",
+   "file": "anchor-mini-default--c2.png",
+   "sha256": "3e000bee8202b66c05a494e2e18381c6033ce37f9743a1abc9862229ffc84642",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.82% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        438,
+        409,
+        476,
+        456
+       ],
+       [
+        245,
+        985,
+        337,
+        1070
+       ],
+       [
+        589,
+        1000,
+        690,
+        1077
+       ],
+       [
+        313,
+        706,
+        472,
+        876
+       ],
+       [
+        562,
+        740,
+        632,
+        876
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       928,
+       1664
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 124213,
+      "sha256": "efe6019b16873bc7697ecd1a1cc133517b1d986aa7419558d0369482025c0bce"
+     }
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 104960,
+      "boundary_pairs": 3070,
+      "seam_excess_p95": 0.0,
+      "core_px": 115183,
+      "source_detail_rms": 10.39028396425071,
+      "candidate_detail_rms": 10.378860163085069,
+      "detail_ratio": 0.9989263631305308
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    }
+   },
+   "flags": [
+    "blood_red",
+    "fix_patch"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "review:fix_patch",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "file": "anchor-mother-default--c1.png",
+   "sha256": "eb1d9503f7c16d00fbd60747c0e86b5c5e089d27a49fc67261f68a1f4c6b688f",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare mother with the world bible's words (Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, whi); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 5.54% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        400,
+        392,
+        516,
+        472
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       928,
+       1664
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 23392,
+      "sha256": "0ec03a5cca576f5b414e4ce0d2bbb28eb1fe3502dea0a1d7262ad636d71b09e1"
+     }
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 20675,
+      "boundary_pairs": 616,
+      "seam_excess_p95": 0.0,
+      "core_px": 21580,
+      "source_detail_rms": 13.634004568300083,
+      "candidate_detail_rms": 12.553011536461606,
+      "detail_ratio": 0.9221411209913747
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red",
+    "fix_patch"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "review:fix_patch",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "file": "anchor-mother-default--c2.png",
+   "sha256": "9026b410c3b2cf4db61a4ec9f0a0123d80d269c7e11d07d1071dd82ef9c69c54",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare mother with the world bible's words (Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, whi); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 5.54% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        400,
+        392,
+        516,
+        472
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       928,
+       1664
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 23392,
+      "sha256": "0ec03a5cca576f5b414e4ce0d2bbb28eb1fe3502dea0a1d7262ad636d71b09e1"
+     }
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 20518,
+      "boundary_pairs": 616,
+      "seam_excess_p95": 0.0,
+      "core_px": 21580,
+      "source_detail_rms": 13.634004568300083,
+      "candidate_detail_rms": 12.308863758739136,
+      "detail_ratio": 0.9045562969212424
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red",
+    "fix_patch"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "review:fix_patch",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "file": "anchor-rahamat-after--c1.png",
+   "sha256": "63adb0c94f2543be99d4e2ee8e8e3ff2fe01d579e4c3f9348ee03b7588590e61",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 3.70% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        404,
+        378,
+        563,
+        504
+       ],
+       [
+        329,
+        157,
+        622,
+        305
+       ],
+       [
+        329,
+        300,
+        424,
+        392
+       ],
+       [
+        560,
+        300,
+        622,
+        356
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       928,
+       1664
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 122155,
+      "sha256": "3c8f445228140016cb4d09f2f36e8ac3e60909039477ee7ada32bf16d409a442"
+     }
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 108046,
+      "boundary_pairs": 1698,
+      "seam_excess_p95": 0.0,
+      "core_px": 117061,
+      "source_detail_rms": 12.381332309284039,
+      "candidate_detail_rms": 12.431920415986031,
+      "detail_ratio": 1.0040049699796758
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red",
+    "fix_patch"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "review:fix_patch",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "file": "anchor-rahamat-after--c2.png",
+   "sha256": "4cb4427714f3303e70d9d296c714f6610bbce4548333c1cbf3b0402d02c26801",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 3.70% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        404,
+        378,
+        563,
+        504
+       ],
+       [
+        329,
+        157,
+        622,
+        305
+       ],
+       [
+        329,
+        300,
+        424,
+        392
+       ],
+       [
+        560,
+        300,
+        622,
+        356
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       928,
+       1664
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 122155,
+      "sha256": "3c8f445228140016cb4d09f2f36e8ac3e60909039477ee7ada32bf16d409a442"
+     }
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 109878,
+      "boundary_pairs": 1698,
+      "seam_excess_p95": 0.0,
+      "core_px": 117061,
+      "source_detail_rms": 12.381332309284039,
+      "candidate_detail_rms": 11.847636596009488,
+      "detail_ratio": 0.9577482643788665
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red",
+    "fix_patch"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "review:fix_patch",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "earnalism.direction.repair-insert-record.v1",
+ "id": "THK-F3-S3-invitation-nohand",
+ "replaces": "THK-F3-S3-invitation (95d2afbfc9577c7681ab1f08b5d18f1ed62bfcb03ac93cce65c7c5e4f5b6466a, unchanged on disk)",
+ "status": "PROPOSED by the maker; not independently reviewed, not accepted",
+ "source": "production/audiovisual/thakurda/stills/stills-thakurda-identity-redo/f01s010-3--c2.png",
+ "source_sha256": "ffab5e45590724a5db08695ff3d0b5b2db80b45bbb83d275c45f1d10ec94e795",
+ "box0": [
+  245,
+  10,
+  1107,
+  494.9
+ ],
+ "box1": [
+  266.5,
+  22,
+  1085.5,
+  482.7
+ ],
+ "ease": "both",
+ "fps": 24,
+ "j_in": 13481,
+ "j_out": 13645,
+ "head": 12,
+ "tail": 12,
+ "slot_frames": 165,
+ "frames": 189,
+ "enlargement": 2.344,
+ "command": "python3 docs/media-studio/direction/thakurda/repair-tools/render_repairs.py --recipes <recipe: repair-assets-20261222.json entry THK-F3-S3-invitation with this id and box0/box1> --root production/audiovisual/thakurda --out <folder>",
+ "output": "clips/THK-F3-S3-invitation-nohand.mp4",
+ "output_sha256": "3fda50c3f578a24c6ef5f815c345ecbb4501108681c3d07e00cb10a9c59d1f34",
+ "raw_frames_sha256": "04a9e54dfa8d9a9dd0ce7724e9104ac0b83707ff9f67c2695f0ca51cad5cec46",
+ "maker_check": "all 189 frames viewed on 640x360 contact sheets, bottom strip of frames 0, 94 and 188 at full size: no hand or finger seen; face and speaker kept, the open-handed gesture is lost"
+}

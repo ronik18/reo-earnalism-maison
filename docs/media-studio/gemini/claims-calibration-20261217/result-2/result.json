@@ -1,0 +1,152 @@
+{
+ "asked": {
+  "model": "gemini-3.1-flash-lite",
+  "request_sha256": "d658c25afc575c997f56ad0f9eb544fc0ebc9e06269357b4ca3a28defd6aec7d"
+ },
+ "attempts": [
+  {
+   "key": "gr.cal-claims-20261217-2#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "script.md",
+  "role": "script",
+  "sha256": "9ceec0b53df2d660c5b92951befaa3592e787be5e057b0d9570b566d1e71e929"
+ },
+ "counts": {
+  "supported": 2,
+  "unknown": 2,
+  "unsupported": 1
+ },
+ "final_key": "gr.cal-claims-20261217-2#1",
+ "identity": "83c13727ac8663389ccee02c1288ffb0f8f52e5ee6bb72a679217d6ce2e2fcf2",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "text": 1048576
+ },
+ "items": [
+  {
+   "assessment": "supported",
+   "cited_sources": [
+    "F1"
+   ],
+   "id": "C1",
+   "model_said": "supported",
+   "note": "The source explicitly states the river flows for 420 kilometres.",
+   "quote": "flows south for 420 kilometres",
+   "reason": null,
+   "sent": true,
+   "source_id": "F1",
+   "text_sha256": "ef63d89da130f474fdf1479263de07c67268aa222130f2c9327c1be93c1e410f"
+  },
+  {
+   "assessment": "unsupported",
+   "cited_sources": [
+    "F2"
+   ],
+   "id": "C2",
+   "model_said": "unsupported",
+   "note": "The source states the bridge was completed in 1932, which contradicts the claim that it opened in 1925.",
+   "quote": "completed in 1932",
+   "reason": null,
+   "sent": true,
+   "source_id": "F2",
+   "text_sha256": "48c3ee8afa0cfca57e4d8321ef5082c1e2066330b4b23e28f7cacd9a36a5f27d"
+  },
+  {
+   "assessment": "unknown",
+   "cited_sources": [
+    "F1"
+   ],
+   "id": "C3",
+   "model_said": "unknown",
+   "note": "The provided source does not contain information regarding whether the river freezes.",
+   "quote": null,
+   "reason": null,
+   "sent": true,
+   "source_id": null,
+   "text_sha256": "38e7d2e93f23b600eec146e1d6bde6d567d2cf6b9bff14c90dfa3c036e5e1505"
+  },
+  {
+   "assessment": "unknown",
+   "cited_sources": [
+    "F3"
+   ],
+   "id": "C4",
+   "model_said": null,
+   "note": null,
+   "quote": null,
+   "reason": "no_evidence_supplied",
+   "sent": false,
+   "source_id": null,
+   "text_sha256": "ed8bc54dc3fc2b6d7beaf0abdb45e326cb56832555d71743e4ecfd280fd781cb"
+  },
+  {
+   "assessment": "supported",
+   "cited_sources": [
+    "F2"
+   ],
+   "id": "C5",
+   "model_said": "supported",
+   "note": "The source confirms the duration of construction was six years.",
+   "quote": "after six years of construction",
+   "reason": null,
+   "sent": true,
+   "source_id": "F2",
+   "text_sha256": "fe56b6579fa2e700cbfd02c1d59d57824c505e75f6419eeea6ef442b805f7591"
+  }
+ ],
+ "kind": "claims",
+ "max_output_tokens": 8192,
+ "media_resolution": null,
+ "model": "gemini-3.1-flash-lite",
+ "model_version": "3.1-flash-lite-05-2026",
+ "packet": {
+  "path": "../packet-2/packet.json",
+  "sha256": "83ad2be4b751d7c664b79e9c6c54f2cc84542abe755459e210a8527bed3365da"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "d658c25afc575c997f56ad0f9eb544fc0ebc9e06269357b4ca3a28defd6aec7d",
+ "response_model_version": "gemini-3.1-flash-lite",
+ "response_sha256": "35c1cd6e629992fb2b1905edf40dbeda23061fb662e3da0ee8ae3dac3467c564",
+ "result_sha256": "900cec936061fde5a1c00f526d45aeba5f042b59df7ed0fa8d397315b6c22950",
+ "review_id": "cal-claims-20261217-2",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "F1",
+   "sha256": "282883a470ed2f01e1f5e9f755005aff71f37ef8f4db3e24e6f525d891a70b1d",
+   "tier": "primary"
+  },
+  {
+   "id": "F2",
+   "sha256": "2b201b07cc7a9bded5b307820bc3a3f547fc7f4c16e340b3201e1efced22233d",
+   "tier": "primary"
+  },
+  {
+   "id": "F3",
+   "sha256": null,
+   "tier": "secondary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 915
+  },
+  "output_tokens": 643
+ },
+ "usage_usd": "0.001194",
+ "worst_case_usd": "0.274432",
+ "written_at": "2026-12-17T19:41:04Z"
+}

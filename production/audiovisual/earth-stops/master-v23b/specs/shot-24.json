@@ -1,0 +1,107 @@
+{
+ "shot": 24,
+ "kind": "photograph",
+ "template": "T1 Photograph + T8 Inset",
+ "case_tag": "Today",
+ "ref": "R03",
+ "plan_row": "Case 3: no spin left. NASA photograph ISS071-E-067117 (amendment 7 revision 2, item 2) in place of plate PL-8. 0.0 [set] label 'sets in the east' inside the schematic inset (revision 2: the inset holds only its heading, a text-free latitude-band glyph, 'sets in the east' and the year clock labelled 'a year'; the labelled latitude inset moved to shot 26); 2.0 [come] year clock appears inside the inset; 4.4 [year] year clock completes one lap. Slow 2D drift.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "set",
+   "action": "set"
+  },
+  {
+   "t": 2.0,
+   "anchor": "come",
+   "action": "come"
+  },
+  {
+   "t": 4.4,
+   "anchor": "year",
+   "action": "year"
+  }
+ ],
+ "duration": 4.8,
+ "plates": [],
+ "elements": [],
+ "plan_text": [],
+ "strings": {},
+ "photo": {
+  "source": "production/audiovisual/earth-stops/media/shot24-photo-proof/source-iss071e067117.jpg",
+  "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+  "size": [
+   8256,
+   5504
+  ],
+  "ops": [
+   "crop",
+   "resample"
+  ],
+  "resample": "lanczos",
+  "window": {
+   "w": 5120,
+   "x0": 1952,
+   "y0": 1524,
+   "drift_px": -384
+  }
+ },
+ "caption": {
+  "text": "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.",
+  "lines": [
+   "NASA photograph from the ISS, 8 May 2024 —",
+   "an orbital sunset on today’s rotating Earth."
+  ],
+  "role": "credit",
+  "x": 110,
+  "baselines": [
+   716,
+   784
+  ]
+ },
+ "inset": {
+  "box": [
+   110,
+   166,
+   734,
+   450
+  ],
+  "heading": "schematic: a stopped Earth",
+  "heading_baseline": 218,
+  "sets_label": "sets in the east",
+  "sets_xy": [
+   322,
+   316
+  ],
+  "clock": {
+   "size": 80,
+   "xy": [
+    322,
+    342
+   ]
+  },
+  "year_label": "a year",
+  "year_xy": [
+   422,
+   398
+  ],
+  "globe": {
+   "diameter": 150,
+   "tilt_deg": 24,
+   "xy": [
+    134,
+    238
+   ]
+  }
+ },
+ "notes": [
+  "Maker's state, not accepted. The photograph layer is crop and Lanczos resample only; everything hypothetical is inside the inset.",
+  "Revision 2 (review S24-01 to S24-10): inset stripped to four things and moved into the dark top-right; 'Today' and the caption from frame 0; 'sets in the east' fades from frame 0 and is whole at 0.4 s.",
+  "Revision 3 (re-review of revision 2, all Low): the grey band rectangle is replaced by the diagram lane's text-free globe lat_globe(150, tilt 24); the heading is set at the label's own ink; 'sets in the east' is whole from frame 0; a 3840 x 2160 still is written with the globe drawn at 2x.",
+  "Revision 4 (re-review of revision 3: R24-01, R24-02, both Low): the window moves left (x0 1952 to 1568, the same 384 source px and 1.65 output px per frame as revision 3, so the picture moves right on screen as on shot 23 before the cut; the set of windows is revision 3's, run in reverse); the encode is ProRes 422 HQ with bits_per_mb 8000; the lossless frames are kept with their hashes and the manifest names the sha256 of every code file the build read.",
+  "V11: schematic inset to the left, under the corner tag; the NASA photograph and its caption are not touched (R-E7).",
+  "V13 (owner, section BN; contract-v7.json draft): no corner tag; the caption already says \"today's rotating Earth\". Picture, caption and inset are those of v12.",
+  "V23 (V22-09): caption at cap 40 px, baselines 716 and 784. Photograph, inset and words unchanged; the inset globe shaded as in v22."
+ ],
+ "corner_tag": false
+}

@@ -1,0 +1,72 @@
+{
+ "shot": 44,
+ "clip": "shot-44-finished.mp4",
+ "clip_sha256": "f8424a5f9530881e8cb6db7b4b1e42ae25ce4b6acefeaccb777e910faeb05a72",
+ "bytes": 4140456,
+ "frames": 196,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "replaces": {
+  "lane": "vector",
+  "folder": "diagram-master-v20b",
+  "file": "shot-44-finished.mp4",
+  "form": "video",
+  "sha256": "1c4a4d8b1639bde42b82a2b07d15aeeaab8269c7ae8a667db4deb1f455eb7c5e",
+  "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-master-v20b/shot-44-finished.mp4",
+  "in_frame": 0,
+  "out_frame": 196,
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "codec": "h264",
+   "pix_fmt": "yuv420p",
+   "frames": 196,
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_primaries": "bt709",
+   "color_transfer": "bt709"
+  },
+  "colour": {
+   "range": "tv",
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "missing": [],
+   "conversion": {
+    "in_matrix": "bt709",
+    "in_range": "tv",
+    "basis": "tags"
+   },
+   "basis": "tags",
+   "missing_after_ruling": []
+  },
+  "review": "ACCEPTED",
+  "review_evidence": "docs/media-studio/direction/earth/clip-review-v20b2-20261225.md",
+  "ruled_by": {
+   "by": "root (integration owner)",
+   "at": "2026-12-22",
+   "reason": "corrected clip; independent retest docs/media-studio/direction/earth/clip-review-v20b2-20261225.md"
+  }
+ },
+ "inputs": {
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-cloud-cover-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-day-3840.png": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-water-mask.png": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+  "production/audiovisual/earth-stops/media/diagram-master-v21b/input-moon-colour-4k.tif": "918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f",
+  "production/audiovisual/earth-stops/media/diagram-master-v21b/input-moon-height-4ppd.tif": "330afa2556a86fd05ac6ba2f912f246600fdade35de2a0d90593d50d07b01b65",
+  "production/audiovisual/earth-stops/media/nasa-night-lights-2012/night_3840-v15.png": "542e00fb74f527fb74a8a1da33cd059b81f35536fa10b638495535793e1b754c",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-Medium.otf": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba"
+ },
+ "footage": null,
+ "code": {
+  "production/audiovisual/earth-stops/master-v22c/scripts/cues_v22c.py": "786df20000a85a8dedd43ca94e75afaab0bbfaef8297f4c4c359506177722235",
+  "production/audiovisual/earth-stops/master-v22c/scripts/look_v22c.py": "04b3749b656c0e435293b7c48732fbb982e1b7a4b4a8666c5d1ee3af751ae09b",
+  "production/audiovisual/earth-stops/master-v22c/scripts/rev2_v22c.py": "f0dc6a0ae355ae89ae470806d552e2142cf916ba195348b4ead5c7663658a06d",
+  "production/audiovisual/earth-stops/master-v22c/scripts/s_moon.py": "4efa54c2d3238b6957e0bfe234abb907ef1508b3fe625300303918f7b4ee6c61"
+ },
+ "state": "maker's build; not accepted"
+}

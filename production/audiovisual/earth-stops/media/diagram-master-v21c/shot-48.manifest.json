@@ -1,0 +1,28 @@
+{
+ "shot": 48,
+ "clip": "shot-48-finished.mp4",
+ "clip_sha256": "c1de7150b23685cc48f66c5533c3bfebe8b5c1de0a3abc1b617bd183ade6c76e",
+ "bytes": 4070977,
+ "frames": 306,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "maps": {
+  "day": {
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v20b/input-day-3840.png",
+   "sha256": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc",
+   "row": "derived-day-8192-jun-ice-v2 (d3438d27), 3840 px"
+  },
+  "water": {
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v20b/input-water-mask.png",
+   "sha256": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+   "row": "derived-water-mask (8e7cfac9)"
+  }
+ },
+ "code": {
+  "production/audiovisual/earth-stops/master-v21c/scripts/rev_v21c.py": "93f139ca088956aa8eb4f6a7efc3587f85faf67d9371c3f6ea138a10e50e5faf"
+ },
+ "state": "maker's build; not accepted"
+}

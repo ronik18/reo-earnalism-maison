@@ -1,0 +1,76 @@
+{
+ "record": "handoff-thakurda-f3-answer-20261222",
+ "at": "2026-12-22T10:59:52Z",
+ "status": "DELIVERED_AWAITING_RECEIVER_CONFIRMATION",
+ "what": "Thakurda F3 answer: 2 clips, 3 proof sheets, the clean parent picture, the hand-off markdown, JSON and results, and a MANIFEST.json, as one stored zip with top folder thk-f3-answer-20261222/",
+ "zip_sha256": "a9241880b2754235221110295dca17263c01acb82072a632014f2f0a10f70b2c",
+ "zip_bytes": 14448900,
+ "member_count_with_manifest": 10,
+ "members": [
+  {
+   "name": "THK-F3-S2-sandals.mp4",
+   "bytes": 1324492,
+   "sha256": "8163d5701f0fbb95ab09e55f0beea28cd51b98ba8c44afa47e08fe517135e243"
+  },
+  {
+   "name": "THK-F3-S3e-invitation-early.mp4",
+   "bytes": 4372231,
+   "sha256": "f454feb8efed5b429ac9608f7625ea558075939664cb56ba708a555c3ffff11e"
+  },
+  {
+   "name": "proof-F3-joins.png",
+   "bytes": 3630361,
+   "sha256": "e86997c048f46938ea43c1915059f2a132be8989bfc3c55e00596b1225005298"
+  },
+  {
+   "name": "proof-F3-S2-caption-and-logo.png",
+   "bytes": 1450352,
+   "sha256": "a3ef5c676406c82d05d711f661f5a1ff3d9ae678e015938dab78aaca38ba335d"
+  },
+  {
+   "name": "proof-F3-sandals-framings.png",
+   "bytes": 2801678,
+   "sha256": "8ae12b78caa951e8fb6261454644e7a25a2eb35b50f2ef8aa44c7726d78d67df"
+  },
+  {
+   "name": "f01s009-14.png",
+   "bytes": 842616,
+   "sha256": "fc642625683c09a3e195160be301ec334192faad509221c29dc7377ae8ba937e"
+  },
+  {
+   "name": "repair-f3-answer-20261222.md",
+   "bytes": 17142,
+   "sha256": "453a775634a05bd3475f1d82e04b6aef73d854e6113d1907ab03a71f44927325"
+  },
+  {
+   "name": "repair-f3-answer-20261222.json",
+   "bytes": 2874,
+   "sha256": "1beaa6d33b7a305c0d7d10c29d588b7b9283824cd817739b4fb8c5738e496257"
+  },
+  {
+   "name": "repair-f3-answer-20261222.results.json",
+   "bytes": 3943,
+   "sha256": "bcaea75a5c1f763b2f5f2861c7136b2451e3d05fe97f01262cbdf7305980a862"
+  }
+ ],
+ "route": "sealed list encrypted to a one-time certificate of the receiving computer (SHA-256 begins 2A:64:C2:53:3B:C2:E7:66); no link, key, store name or private path recorded",
+ "ciphertext_b64_sha256": "2687fefe46c7d6a57036f86382b7c1448839162a4ba35f377bc34393f53db192",
+ "ciphertext_b64_bytes": 1731,
+ "link_expires_utc": "2026-12-22T16:59:11Z",
+ "self_test": "ok",
+ "received": "not yet: counts only on the receiver sha256 confirmation",
+ "delivery": {
+  "at_utc": "2026-12-22T11:01:58Z",
+  "by": "integration owner (main session), owner section AG",
+  "placed_in": "the timeline owner's private receipt folder on the owner's computer (path not recorded)",
+  "read_back": {
+   "sha256": "a9241880b2754235221110295dca17263c01acb82072a632014f2f0a10f70b2c",
+   "bytes": 14448900,
+   "members": 10
+  },
+  "free_space_read_before_kib": 3925596,
+  "free_space_after_kib": 3910100,
+  "nothing_deleted_moved_or_overwritten": true,
+  "counts_as_received": "only on the receiver's own sha256 confirmation"
+ }
+}

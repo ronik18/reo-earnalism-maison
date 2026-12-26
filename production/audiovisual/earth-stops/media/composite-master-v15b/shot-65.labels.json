@@ -1,0 +1,21 @@
+{
+ "shot": 65,
+ "change": "credits set larger (44 px) in three groups; words unchanged",
+ "lines": [
+  "Earnalism",
+  "Maps: NASA Visible Earth and NASA Earth Observatory.",
+  "Views rendered by Earnalism.",
+  "Synthetic narration. No NASA endorsement implied.",
+  "Image courtesy of the Earth Science and Remote Sensing Unit, NASA",
+  "Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024",
+  "(eol.jsc.nasa.gov).",
+  "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi",
+  "NPP/VIIRS/Norman Kuring.",
+  "Some clouds estimated from a satellite composite (NASA Blue Marble",
+  "2002; Reto Stöckli, Robert Simmon), modified by Earnalism."
+ ],
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v15_65.py",
+  "sha256": "74d7db20051a67c5dd93e4c44a8e3741f1d8ef065fec244ec1c5361765525e5f"
+ }
+}

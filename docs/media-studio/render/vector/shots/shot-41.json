@@ -1,0 +1,156 @@
+{
+  "shot": 41,
+  "template": "T9",
+  "duration": 12.2916,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 41",
+  "plan_text": [
+    "Case 3: no spin left",
+    "Venus",
+    "turns once in",
+    "243 Earth days",
+    "no field of its own",
+    "Mercury",
+    "59 Earth days",
+    "a field",
+    "weaker than ours",
+    "Venus: turns once in 243 Earth days, no field of its own",
+    "Mercury: turns once in 59 Earth days, a field, weaker than ours"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "venus": "Venus",
+    "turnsl": "turns once in",
+    "d243": "243 Earth days",
+    "nofield": "no field of its own",
+    "mercury": "Mercury",
+    "turnsr": "turns once in",
+    "d59": "59 Earth days",
+    "afield": "a field",
+    "weaker": "weaker than ours"
+  },
+  "params": {
+    "variant": "venusmercury"
+  },
+  "cues": [
+    {
+      "t": 0.1883,
+      "anchor": "Venus",
+      "action": "venus",
+      "t_plan": 0.0,
+      "text": [
+        "venus"
+      ]
+    },
+    {
+      "t": 0.7483,
+      "anchor": "turns",
+      "action": "turnsl",
+      "t_plan": 0.4,
+      "text": [
+        "turnsl"
+      ]
+    },
+    {
+      "t": 1.7883,
+      "anchor": "243",
+      "action": "d243",
+      "t_plan": 1.6,
+      "text": [
+        "d243"
+      ]
+    },
+    {
+      "t": 4.3483,
+      "anchor": "no",
+      "action": "nofield",
+      "t_plan": 3.6,
+      "text": [
+        "nofield"
+      ]
+    },
+    {
+      "t": 6.0283,
+      "anchor": "Mercury",
+      "action": "mercury",
+      "t_plan": 5.6,
+      "text": [
+        "mercury"
+      ]
+    },
+    {
+      "t": 6.6683,
+      "anchor": "turns",
+      "action": "turnsr",
+      "t_plan": 6.0,
+      "text": [
+        "turnsr"
+      ]
+    },
+    {
+      "t": 7.5883,
+      "anchor": "59",
+      "action": "d59",
+      "t_plan": 7.2,
+      "text": [
+        "d59"
+      ]
+    },
+    {
+      "t": 9.3883,
+      "anchor": "still",
+      "action": "afield",
+      "t_plan": 8.8,
+      "text": [
+        "afield"
+      ]
+    },
+    {
+      "t": 10.0916,
+      "anchor": "weaker",
+      "action": "weaker",
+      "t_plan": 10.8,
+      "text": [
+        "weaker"
+      ]
+    }
+  ],
+  "notes": "Two-column card on the slow star ground (the ground's own drift is the slow constant motion). The plan's column text is set in pieces on the cues of the plan row; 'turns once in' is added as its own cue on the spoken 'turns' (the plan row bundles it with the column heading).",
+  "duration_plan": 12.0,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 295,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 295 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 8 (weaker) moved from 11.0683 to 10.0916: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}

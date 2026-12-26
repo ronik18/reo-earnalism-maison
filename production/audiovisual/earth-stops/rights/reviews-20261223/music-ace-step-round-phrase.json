@@ -1,0 +1,43 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. NOT verified: no file with this sha256 was found; licence evidence file present, hash equals the row; generation record present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/music-ace-step-round-phrase.checks.json",
+   "sha256": "700ec787310915f431be1445ef3e405b017b75c64be1844e716a37b93d40d174"
+  }
+ ],
+ "conditions": [
+  "asset bytes: no file with the pinned sha256 found",
+  "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+  "no Content ID or similar-recording check on either platform",
+  "no listening and similarity finding",
+  "territory not established",
+  "the file the mix reads is a notch-filtered copy (b770f5e6) with no transformation record; it differs from the hash on this row"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

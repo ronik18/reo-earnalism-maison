@@ -1,0 +1,47 @@
+{
+ "shot": 1,
+ "clip": "shot-01.mov",
+ "clip_sha256": "b8f7382dc74c65377771c8ddae2dae07d2c2ec9cc4b40fc30b241d60de3b528d",
+ "bytes": 6002998,
+ "frames": 251,
+ "source": {
+  "file": "media/composite-master-v18/shot-01.mov",
+  "sha256": "dc1177eac161d0565c0c02be41b3a3a6f79e506eed4367ea65feca3421df13c4"
+ },
+ "change": {
+  "findings": "N12/layout; V7 lane A: right credit inside title-safe; second pass L4: it fades in at frame 192",
+  "notes": [
+   {
+    "box": [
+     1490,
+     304,
+     1830,
+     524
+    ],
+    "s": 1.12,
+    "a": [
+     1.0,
+     0.5
+    ],
+    "d": [
+     5,
+     0
+    ],
+    "gain": 1.0
+   }
+  ]
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "13d601c3585a1bb0fc7a4c81bd30b4bc1c42e477ff1c5d9695b318dace423a47"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted",
+ "wrapper": {
+  "path": "production/audiovisual/earth-stops/master-v22a/shot01_p2.py",
+  "sha256": "64431b6441b9ca6ebdf2dc9b38fe53bb3329eff003ef14d7b71da08198600fd0",
+  "also": {
+   "shot01.py": "1cf2d46f619d2184fb9e3fa38a7f1f30deea1168c126802e5d5405990825725f"
+  }
+ }
+}

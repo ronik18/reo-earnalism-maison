@@ -1,0 +1,38 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded); licence evidence file present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/derived-night-soft.checks.json",
+   "sha256": "c399240e36d5fbe03bab1ac89df9bd4c43969fc831ac5dd4c8e08b64fac2779d"
+  }
+ ],
+ "conditions": [
+  "inherits night-lights-commons: commercial use, territory and source not established"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

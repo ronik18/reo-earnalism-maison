@@ -1,0 +1,111 @@
+{
+  "shot": 20,
+  "template": "T9",
+  "duration": 8.5,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 20 (T9 Title card); table 1 duration 7.0 s (S24, 15 words + 1.0 s pause)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 204 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 3: no spin left",
+    "core",
+    "sea",
+    "air",
+    "spin: none",
+    "schematic, not to scale"
+  ],
+  "strings": {
+    "card": "Case 3: no spin left",
+    "core": "core",
+    "sea": "sea",
+    "air": "air",
+    "none": "spin: none",
+    "schematic": "schematic, not to scale"
+  },
+  "params": {
+    "settle_s": 0.9
+  },
+  "cues": [
+    {
+      "t": 0.195,
+      "anchor": "case",
+      "action": "card",
+      "text": [
+        "card",
+        "schematic"
+      ],
+      "t_plan": 0.0
+    },
+    {
+      "t": 2.355,
+      "anchor": "whole",
+      "action": "pulse",
+      "t_plan": 1.6
+    },
+    {
+      "t": 3.475,
+      "anchor": "core",
+      "action": "layer",
+      "text": "core",
+      "t_plan": 2.4
+    },
+    {
+      "t": 4.195,
+      "anchor": "sea",
+      "action": "layer",
+      "text": "sea",
+      "t_plan": 2.8
+    },
+    {
+      "t": 4.915,
+      "anchor": "air",
+      "action": "layer",
+      "text": "air",
+      "t_plan": 3.6
+    },
+    {
+      "t": 6.3,
+      "anchor": "no",
+      "action": "final_label",
+      "text": "none",
+      "t_plan": 4.8
+    },
+    {
+      "t": 7.2857,
+      "anchor": "t",
+      "action": "settle",
+      "dur": 0.9,
+      "t_plan": 6.0,
+      "dur_plan": 0.9
+    }
+  ],
+  "notes": "The card text is the case tile; at 6.0 it shrinks into the corner tag position (no second copy of the string). The outline pulse at 1.6 is a highlight (does not count as a change). Fix pass 1 (V90): the shells' thicknesses stand for no figure, so the cut-away carries 'schematic, not to scale' next to it for the whole shot (amendment 1 rule 2; use listed here as rule 3 asks). Fix pass 4 (review C V89): the card sits clear of the planet's glow for the whole shot (globe moved right); the schematic note is complete at frame 0. Camera: the same eased two-key push (1.0 to 1.025) but with no look shift, because the look shift of the other rebuilt clips carries this shot's bus arrow (06) and the card (20) out of the safe box or within 40 px of the tag.",
+  "duration_plan": 7.0,
+  "frames": 204,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "retime_log": [
+    "unspoken cues scaled by 1.2143 (measured 8.5 s / plan 7.0 s)",
+    "cue 5 (final_label) moved from 6.435 to 6.3: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

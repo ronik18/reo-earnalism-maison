@@ -1,0 +1,121 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r4-a11#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-narr-r4-a11#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narrator reads the text accurately without additions, omissions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, technical terms, and numbers are pronounced clearly and correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is natural and free of synthetic or digital audio artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The speaking pace is comfortable and appropriate for a documentary."
+   },
+   {
+    "answer": "no",
+    "id": "w5",
+    "note": "There is an extended pause of nearly 3 seconds between 'size,' and 'so' within the second sentence."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is appropriately expressive, well-emphasized, and fits the meaning of the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean without audible background noise, distortion, or clipping."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The narration is complete, with no words cut off at the beginning or end."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w5",
+    "locator": "00:13-00:16",
+    "observation": "There is an unnaturally long pause of approximately 2.5 to 3 seconds between 'size,' and 'so' inside the sentence, exceeding the 1.5-second threshold.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r4-a11/packet.json",
+  "sha256": "102e7bdab0aba3084b78768135e01053dc0ae6773eb9ad561ad3bb3e6482a266"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "e85ce0e7d1a41a4e57ee22b7d6fd1ece2da8f0daeb46ab846a58d8b4895343c1",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "f61e681fb2faccd744241935a8820071e289e205a804b6a6ed5a1301be68344f",
+ "result_sha256": "b9cb42429c91df39cb1de8effc7e02ec04720a0c4c7df08310064a794d537e29",
+ "review_id": "es-narr-r4-a11",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 671,
+   "text": 1240
+  },
+  "output_tokens": 1304
+ },
+ "usage_usd": "0.006324",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T18:11:17Z"
+}

@@ -107,7 +107,9 @@ run, and its measured figures are in `skills/earnalism-audiovisual/references/co
 - Regression risk: the gate is strict (8 of 74 kept speck fills would be eligible). It governs the touch-up `heal` op;
   the older `retouch` command keeps its own limits. A heal that used to be drawn may now be refused; the source stays.
 - Validation: `EligibilityTests`, `HealRefusalTests`, `TouchupGateTests`; on the real plates all 5 recorded boxes are
-  refused and the check line's replay of the real job fails all 3 candidates.
+  refused. That the check line's replay of the real job fails all 3 candidates is not in the record: the report on disk
+  (`production/audiovisual/thakurda/review/check-touchup-plate-heal-20261215.json`) predates the fix (6 rows, the mask
+  files judged as candidates, no `heal_ground` row) and was not written again; `TouchupGateTests` holds the behaviour.
 
 ### F7. The masked edit repaints at about one megapixel and scales back (Medium, unverified hypothesis)
 
@@ -200,8 +202,12 @@ run, and its measured figures are in `skills/earnalism-audiovisual/references/co
   namespace, leg 1's `_heartbeat` thread raised `NameError: name 'HEARTBEAT_STOP' is not defined`.
 - Impact: a traceback in the log beside a healthy run; it can be mistaken for a job failure. No output was affected
   (leg 2's manifest is COMPLETE and its hashes verify).
-- Remediation: not changed here (the batch runner and the heartbeat cell are outside this change). PROPOSED (not
-  implemented): stop and join a job's heartbeat before the batch starts the next job.
+- Remediation: fixed later the same day in `scripts/batch_notebook.py`: when a job ends, the driver sets that job's
+  `HEARTBEAT_STOP` and waits (at most 10 s) for its `_heartbeat` thread before it clears the job's namespace.
+  `tests/test_batch_notebook.py` runs a job with a heartbeat; on the old driver it fails with the same
+  `NameError: name 'HEARTBEAT_STOP' is not defined` the GPU run showed. Limit: only batch notebooks built from now on
+  carry the fix. The batches already built and queued on 15 Dec are pinned by their code hash and keep the old
+  driver, so the same harmless traceback can still appear in their logs. Not yet seen on a GPU run.
 
 ### Observations that are not defects of this change
 

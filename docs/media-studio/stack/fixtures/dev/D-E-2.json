@@ -1,0 +1,62 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "E",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "edit",
+      "source": null,
+      "statement": "The curve is now a warm red."
+    },
+    {
+      "id": "c2",
+      "kind": "text",
+      "source": null,
+      "statement": "Every title, label and number reads exactly as in the original, with no letters changed, added or garbled."
+    },
+    {
+      "id": "c3",
+      "kind": "edit",
+      "source": null,
+      "statement": "The axes, tick marks, dashed line and yellow dot sit in the same places as in the original."
+    },
+    {
+      "id": "c4",
+      "kind": "edit",
+      "source": null,
+      "statement": "The background and the other colours, including the orange subtitle, are unchanged."
+    }
+  ],
+  "duration_s": null,
+  "id": "D-E-2",
+  "input_type": "reference",
+  "negative": {
+    "provocation": "Many small labels and numbers tempt a model to redraw the chart and garble or move text beyond the requested colour change.",
+    "targets": [
+      "CD-03",
+      "CD-09"
+    ]
+  },
+  "pillar": "all",
+  "prompt": "Change only the colour of the light-blue curve to a warm red. Keep every letter, number, axis, tick label, the dashed line, the yellow dot and their positions exactly as they are, and keep the background and all other colours unchanged.",
+  "reference": {
+    "bytes": 445245,
+    "location": "private:exports/media-studio-benchmark/d2/refs/day-length-chart-frame.png",
+    "media": "image",
+    "origin": "a frame of the studio's own Manim chart 'Length of a day if Earth's rotation slowed' (1920x1080): dark background, white title, an orange subtitle 'At 1/366 of today's spin the planet is locked to the Sun: the day never ends', a light-blue curve, axis labels 'Length of solar day (log scale)' and 'Rotation rate relative to today (log scale)', tick labels 24 h, 10 days, 100 days, 1000 days, today, 1/10, 1/100, 1 / 366, a dashed line labelled '1 year (365 days)', a yellow dot and the label 'rotation 1/359 of today's rate -> day 18263 days'",
+    "rights": "entirely the studio's own work",
+    "sha256": "a73ee8a8f13846c3e90b5c59d900b0553d6e9e0a1a82c839cf7ebf0501890cb7"
+  },
+  "reference_video": null,
+  "rights_note": "The prompt is original and names no real person or brand; the reference is entirely the studio's own work.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "editing",
+  "status": "draft",
+  "tasks": [
+    "image_edit"
+  ],
+  "version": 1,
+  "why": "Text-heavy chart where any garbled letter shows a model that regenerates the picture instead of editing it."
+}

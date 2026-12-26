@@ -1,0 +1,90 @@
+{
+ "schema": "earth-stops.host-frame-comparison/1",
+ "at": "2026-12-18T13:11:59Z",
+ "clip": "MV-3",
+ "frame": 150,
+ "reference_host": "container (x86-64)",
+ "candidate_host": "second host (arm64), rendered by Codex",
+ "condition": "admission review condition 1 (docs/media-studio/render/evidence/earth-mv3-host-admission-review-20261218.md)",
+ "limits": {
+  "mean_abs_lt": 0.01,
+  "max_abs_le": 4,
+  "pixels_over_2_le": 10,
+  "signed_mean_per_channel_lt": 0.002,
+  "block256_signed_lt": 0.002,
+  "space_differing": 0
+ },
+ "measured": {
+  "label": "mv3-frame150",
+  "ref_sha256": "e01d03ec763474f54655f62f74c7b519bb85abf2fb4b72070d14b98a006db809",
+  "cand_sha256": "d8f587e6ebd479c504194de1d6912d033bcd5939e44d68eabcf0eebde83e7b50",
+  "native": {
+   "mean_abs": 0.00032859519675925927,
+   "max_abs": 1,
+   "pixels_differing": 3545,
+   "pixels_over_2": 0,
+   "pixels_over_4": 0,
+   "signed_mean_per_channel": [
+    -1.0308159722222223e-05,
+    9.494357638888889e-06,
+    8.409288194444444e-06
+   ],
+   "block256_signed_abs_max": 0.0003204345703125,
+   "block256_count": 50
+  },
+  "space": {
+   "pixels": 2284569,
+   "differing": 0
+  },
+  "structure": {
+   "tile64_border_share": 0.06629055007052186,
+   "chance": 0.0615234375,
+   "busiest_row_share": 0.004513399153737658,
+   "busiest_col_share": 0.003385049365303244,
+   "bbox": [
+    650,
+    59,
+    1941,
+    1381
+   ]
+  },
+  "delivery_lanczos_1920x1080": {
+   "mean_abs": 0.0006214634773662552,
+   "max_abs": 2,
+   "pixels_differing": 3792,
+   "pixels_over_2": 0,
+   "pixels_over_4": 0,
+   "signed_mean_per_channel": [
+    2.8935185185185186e-05,
+    2.9417438271604938e-05,
+    3.134645061728395e-05
+   ],
+   "block256_signed_abs_max": 0.000396728515625,
+   "block256_count": 28
+  },
+  "crop_1920x1080_centre_native_pixels": {
+   "mean_abs": 0.0004914158950617284,
+   "max_abs": 1,
+   "pixels_differing": 2999,
+   "pixels_over_2": 0,
+   "pixels_over_4": 0,
+   "signed_mean_per_channel": [
+    -7.2337962962962966e-06,
+    3.3275462962962965e-05,
+    1.6878858024691356e-05
+   ],
+   "block256_signed_abs_max": 0.000244140625,
+   "block256_count": 28
+  },
+  "limits_met": {
+   "native": true,
+   "delivery": true,
+   "crop": true,
+   "space_zero": true
+  }
+ },
+ "structure_at_gain": "root viewed the absolute difference at 64x gain: faint scattered points on the lit disc, no tile seam, band or regional offset; border share of differing pixels on 64-px tiles 0.0663 against 0.0615 by chance",
+ "result": "WITHIN every limit at native size, at delivery size and on the crop path; the largest difference is 1 level at native size (2 after the delivery resample)",
+ "done_by": "root, by script against the independent reviewer's stated limits; the candidate file's sha256 and byte count equal the ones Codex stated (comment 7841204743); the frame came from the ongoing production range, not a separate render",
+ "not_covered": "the 24-frame temporal check (condition 2) is still owed, so condition 1 is met on both frames and the frames stay provisional; this is not acceptance of the clip or of any shot"
+}

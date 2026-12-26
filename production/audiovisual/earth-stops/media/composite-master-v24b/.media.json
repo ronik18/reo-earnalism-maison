@@ -1,0 +1,54 @@
+{
+ "files": {
+  "shot-23.mov": {
+   "bytes": 584419,
+   "key": "media/sha256/78/7805420391cf3c51efe2aaaca9b9b585ebc643c99a49d09c296e582650faf88c.mov",
+   "sha256": "7805420391cf3c51efe2aaaca9b9b585ebc643c99a49d09c296e582650faf88c"
+  },
+  "shot-24.mov": {
+   "bytes": 69421133,
+   "key": "media/sha256/8b/8bb3fd6bd95a2e9011b3001b5ee38cf57b1d21eaa274aef1c8c782f41b34689f.mov",
+   "sha256": "8bb3fd6bd95a2e9011b3001b5ee38cf57b1d21eaa274aef1c8c782f41b34689f"
+  },
+  "shot-25-finished.mp4": {
+   "bytes": 6444178,
+   "key": "media/sha256/18/1855775fbee1d90baa60df87730cbf8532df2f0c058e7e24a269df05f45bd2cd.mp4",
+   "sha256": "1855775fbee1d90baa60df87730cbf8532df2f0c058e7e24a269df05f45bd2cd"
+  },
+  "shot-29-finished.mp4": {
+   "bytes": 1156134,
+   "key": "media/sha256/da/da227274d356b0b01b95c1e6293fadb9ae184e98ee3d1a6f1b856d3dd50b75ff.mp4",
+   "sha256": "da227274d356b0b01b95c1e6293fadb9ae184e98ee3d1a6f1b856d3dd50b75ff"
+  },
+  "shot-32-finished.mp4": {
+   "bytes": 4535804,
+   "key": "media/sha256/5e/5eb361af6981fe7c32c81c6e74f97960cb5385b67fd5ce24a9ee61353be95479.mp4",
+   "sha256": "5eb361af6981fe7c32c81c6e74f97960cb5385b67fd5ce24a9ee61353be95479"
+  },
+  "shot-34.mov": {
+   "bytes": 307088119,
+   "key": "media/sha256/3c/3c83282c3ae5a8ece5dddf95cb8a7405b84907955ad572a712aaed3a19daa80b.mov",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "1ed6cf0a94b1c1487ce48ff9cee406ffcfc9777afd85a15cd160b27bf8b8b9ec"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "7d03ad27065023af3c832bbb836f9934d904a15143bd30a872ef662cd552ec48"
+    },
+    {
+     "bytes": 38652663,
+     "sha256": "6bdd5a903697f87780acb43ccc07570d7cf094ee6c35cc8956bf93443638c3ce"
+    }
+   ],
+   "sha256": "3c83282c3ae5a8ece5dddf95cb8a7405b84907955ad572a712aaed3a19daa80b"
+  },
+  "shot-35-finished.mp4": {
+   "bytes": 5060567,
+   "key": "media/sha256/43/437110c9aea01961f515f530342bea8ee8ddf043ca7dbbe014a5446fb0bd46e3.mp4",
+   "sha256": "437110c9aea01961f515f530342bea8ee8ddf043ca7dbbe014a5446fb0bd46e3"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

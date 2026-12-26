@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "X",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subjects are a white ball and a red ball on a table."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The white ball hits the red ball and the red ball rolls away."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "Both balls keep their size, colour and shape throughout."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "No extra balls or hands appear."
+    }
+  ],
+  "duration_s": 3,
+  "id": "D-X-S1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "all",
+  "prompt": "Two billiard balls on green cloth: a white ball rolls from the left and strikes a red ball at rest in the centre. The red ball rolls away to the right while the white one slows. Top-down view, fixed camera, bright even light.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; no factual claim.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "screening",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "A clean two-body collision that checks momentum and object stability."
+}

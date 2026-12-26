@@ -1,0 +1,51 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-kailas-everyday",
+      "prompt": "a gentle 70-year-old Bengali gentleman of North Calcutta, thin and upright, a kind smiling lined face, the top of his head smooth bare skin with a fringe of short white hair around both sides and the back, white eyebrows, a full white moustache above a bare smooth chin, a spotless pleated white dhoti, a crisp white cotton mirzai, a short side-tied jacket with long sleeves down to the wrists, a neatly folded white chadar over his left shoulder; one single figure standing upright and facing forward in front of a plain pale lime-washed wall, seen from head to knees, his arms relaxed at his sides, both hands open, whole and inside the picture",
+      "seed": 94101,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "beard, chin beard, goatee, stubble, hair on the chin, hair on top of the head, spectacles, glasses, walking stick, second figure, two people, several views, street, lane, houses, buildings, furniture, candle, lit candle, lamp, hands cut off by the picture edge, hands hidden, hands behind the back, hands in pockets, rolled sleeves, bare forearms, extra fingers, fused fingers, missing fingers, two thumbs, deformed hands, extra limbs, text, letters, writing, words, numbers, signage, watermark, logo, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, wristwatch, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-kusum-default",
+      "prompt": "a slender 18-year-old Bengali young woman of a modest household, clearly a grown adult, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, one small black bindi at the centre of her forehead, thin glass bangles on both wrists, a plain faded blue cotton sari with a narrow white border, the end drawn over her left shoulder; one single figure standing and facing forward in front of a plain pale lime-washed wall, seen from head to knees, her two hands held loosely together in front of her waist, both hands whole and inside the picture",
+      "seed": 94103,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "child, little girl, glamorous, makeup, lipstick, necklace, earrings, nose ring, gold jewellery, silk sari, embroidered sari, white sari, widow, second forehead dot, two bindis, vermilion in the hair parting, second figure, two people, several views, street, lane, houses, buildings, furniture, candle, lit candle, lamp, hands cut off by the picture edge, hands hidden, hands behind the back, hands in pockets, rolled sleeves, bare forearms, extra fingers, fused fingers, missing fingers, two thumbs, deformed hands, extra limbs, text, letters, writing, words, numbers, signage, watermark, logo, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, wristwatch, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-narrator-default",
+      "prompt": "a handsome 25-year-old Bengali man, a fair light-wheat complexion, an oval face with bare smooth even-toned skin on the chin, jaw and cheeks, a bare forehead, one thin short straight black moustache above the lip, black hair combed flat with a clear side parting, a fine white dhoti, a long cream silk panjabi shirt with long sleeves down to the wrists, a cream shawl folded over his left shoulder, polished black pumps; one single figure standing upright and facing forward in front of a plain pale lime-washed wall, seen from head to feet, his arms relaxed at his sides, both hands open, whole and inside the picture",
+      "seed": 94104,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "beard, chin beard, goatee, stubble, five o'clock shadow, grey shading on the jaw, thick moustache, curled moustache, handlebar moustache, forehead dot, tilak, bindi, hair swept back, second figure, two people, several views, street, lane, houses, buildings, furniture, candle, lit candle, lamp, hands cut off by the picture edge, hands hidden, hands behind the back, hands in pockets, rolled sleeves, bare forearms, extra fingers, fused fingers, missing fingers, two thumbs, deformed hands, extra limbs, text, letters, writing, words, numbers, signage, watermark, logo, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, wristwatch, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-kailas-room-day",
+      "prompt": "a small rented front room of a modest North Calcutta lodging in bright midday daylight: plain bare whitewashed walls, a clean swept red-oxide floor, a low wide wooden platform bed of smooth plain boards covered with a flat white sheet, a free-standing wooden clothes rack of three rails with white cloths folded flat over the rails, a tall brass hookah on a brass stand with a small dark clay bowl on top and its hose coiled, cold and unused, one window with upright iron bars and a pale bright sky behind them, the door shut, everything neat and spare, cool even light from the window",
+      "seed": 94201,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, candle, lit candle, candle flame, burning lamp, oil lamp, wall sconce, fire, carved lettering, inscription on the bed, headboard, coat hanger, hanging shirts, wall rail, wall shelf, bracket, calendar, poster, framed picture, vent grille, night sky, dark window, broken plaster, text, letters, writing, words, numbers, signage, watermark, logo, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, wristwatch, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-lane-day",
+      "prompt": "a narrow brick-paved lane of old North Calcutta under a high midday sun with short hard shadows, two-storey brick and lime-plaster houses close on both sides with flat roofs and plain parapets, tall wooden louvred window shutters all closed, plain unmarked walls, one arched wooden double door standing shut in the right-hand wall, bare paving, a clear pale sky above the roof line, the whole lane bare, bright and still",
+      "seed": 94204,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, candle, lit candle, candle flame, burning lamp, oil lamp, wall sconce, fire, horse, carriage, cart, rickshaw, bicycle, motor car, street light, lamp post, pitched roof, tiled roof, sloped eaves, awning, roller shutter, shop front, name board, drain grate, hanging rope, text, letters, writing, words, numbers, signage, watermark, logo, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, wristwatch, photograph, photorealistic, 3d render, blurry, low quality"
+    }
+  ]
+}

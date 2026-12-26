@@ -1,0 +1,467 @@
+{
+ "note": "Unfilled review placeholders removed from the six font rows on 2026-12-23 by the records maker. Nobody had filled them; the release gate does not require them for a non-model font. Kept here word for word. A reviewer who thinks a font needs them restores them.",
+ "rows": {
+  "font-inter-regular": {
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "licence_url": null,
+     "licence_issuer": null,
+     "licence_fetched_at": null,
+     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "result": "not_claimed"
+    }
+   },
+   "rights_scope": {
+    "id": "inter-ofl-render",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded this scope decision"
+     ]
+    }
+   }
+  },
+  "font-inter-medium": {
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "licence_url": null,
+     "licence_issuer": null,
+     "licence_fetched_at": null,
+     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "result": "not_claimed"
+    }
+   },
+   "rights_scope": {
+    "id": "inter-ofl-render",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded this scope decision"
+     ]
+    }
+   }
+  },
+  "font-inter-semibold": {
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "licence_url": null,
+     "licence_issuer": null,
+     "licence_fetched_at": null,
+     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "result": "not_claimed"
+    }
+   },
+   "rights_scope": {
+    "id": "inter-ofl-render",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded this scope decision"
+     ]
+    }
+   }
+  },
+  "font-inter-bold": {
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "licence_url": null,
+     "licence_issuer": null,
+     "licence_fetched_at": null,
+     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "result": "not_claimed"
+    }
+   },
+   "rights_scope": {
+    "id": "inter-ofl-render",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded this scope decision"
+     ]
+    }
+   }
+  },
+  "font-interdisplay-semibold": {
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "licence_url": null,
+     "licence_issuer": null,
+     "licence_fetched_at": null,
+     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "result": "not_claimed"
+    }
+   },
+   "rights_scope": {
+    "id": "inter-ofl-render",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded this scope decision"
+     ]
+    }
+   }
+  },
+  "font-interdisplay-bold": {
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "licence_url": null,
+     "licence_issuer": null,
+     "licence_fetched_at": null,
+     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
+     "result": "not_claimed"
+    }
+   },
+   "rights_scope": {
+    "id": "inter-ofl-render",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded this scope decision"
+     ]
+    }
+   }
+  }
+ }
+}

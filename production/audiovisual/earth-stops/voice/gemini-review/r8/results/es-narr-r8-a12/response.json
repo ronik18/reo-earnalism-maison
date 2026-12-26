@@ -1,0 +1,34 @@
+{
+ "body_bytes": 9393,
+ "body_sha256": "900a991b720bf68afe46ccb533f10a4e7162a3721d30a1ca385796167b044890",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r8-a12#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [{\"check_id\": \"w1\", \"severity\": \"medium\", \"locator\": \"00:13-00:16\", \"observation\": \"A cut-off partial word 's-' is heard at 00:13 before a long silence, followed by 'so' at 00:16.\"}, {\"check_id\": \"w3\", \"severity\": \"high\", \"locator\": \"00:13\", \"observation\": \"Abrupt audio cut-off/glitch on the syllable 's-' before 'so', leaving an unintended partial syllable.\"}, {\"check_id\": \"w5\", \"severity\": \"high\", \"locator\": \"00:13-00:16\", \"observation\": \"Unnatural silence of nearly three seconds inside the sentence between 'to its size, s-' and 'so over a stopped Earth'.\"}], \"answers\": [{\"id\": \"w1\", \"answer\": \"no\", \"note\": \"At 00:13 a cut-off 's-' is heard before 'so' at 00:16; all other words match the script.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All words, numbers, and technical terms are pronounced clearly and accurately.\"}, {\"id\": \"w3\", \"answer\": \"no\", \"note\": \"There is an abrupt cut-off glitch on 's-' at 00:13.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"The speaking pace is comfortable and appropriate for a science documentary.\"}, {\"id\": \"w5\", \"answer\": \"no\", \"note\": \"There is an unnatural silence of nearly three seconds from 00:13 to 00:16 inside a sentence.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"The delivery is engaged and appropriately emphasized.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"The recording is clean without background noise, hiss, hum, distortion, clipping, or echo.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"The recording starts at the first word and ends cleanly after the last word.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 500,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 500
+   }
+  ],
+  "promptTokenCount": 2632,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1825
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 807
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1486,
+  "totalTokenCount": 4618
+ }
+}

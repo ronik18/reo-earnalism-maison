@@ -774,8 +774,9 @@ def _events(rec, result, target):
 
 
 def approval_in_force(rec, target):
-    """The latest episodes/owner_approved event detail of `target` that no later approval_superseded cancelled, else None."""
-    ok = _events(rec, "owner_approved", target)
+    """The latest approval (episodes/review_approved by an independent review, or owner_approved) detail of `target` that
+    no later approval_superseded cancelled, else None."""
+    ok = sorted(_events(rec, "owner_approved", target) + _events(rec, "review_approved", target), key=lambda x: x[0])
     if not ok:
         return None
     gone = _events(rec, "approval_superseded", target)

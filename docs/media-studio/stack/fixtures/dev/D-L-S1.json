@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "L",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is one elderly man at a desk with a readable face."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "He reads a letter and his expression changes to a gentle smile."
+    },
+    {
+      "id": "c3",
+      "kind": "identity",
+      "source": null,
+      "statement": "His face, hair and clothing stay the same through the clip."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "His hands, holding the letter, show normal fingers and are not merged with the paper."
+    }
+  ],
+  "duration_s": 3,
+  "id": "D-L-S1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "Stories That Stay",
+  "prompt": "A kindly old village postmaster in Bengal in the 1890s sits at a worn wooden desk in a small post office, lit by an oil lamp. He has grey hair, a white dhoti and a shawl. He reads a folded letter and a slow gentle smile spreads across his face. Medium close shot, steady, warm light.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the character is invented in the spirit of public-domain literature.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "screening",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "A single expressive face and hands under lamplight in a short beat."
+}

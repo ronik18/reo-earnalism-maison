@@ -1,0 +1,288 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "derived_by": "paint.py (deterministic)",
+ "assets": [
+  {
+   "status": "PROPOSED",
+   "ease": "both",
+   "head": 12,
+   "tail": 12,
+   "id": "THK-F5-S10-kusum-eyes-v4",
+   "repair": "F5 (C-08)",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222e/stills/f01s023-s10-v4.png",
+   "source_sha256": "22c4cb01804f6701db7e6d54e70901e928cfdb356b6e6ccc1e44afea0cab7a0d",
+   "derived_from": "64e2de60",
+   "box0": [
+    0,
+    0,
+    1344,
+    756
+   ],
+   "box1": [
+    19.57,
+    11.01,
+    1324.43,
+    744.99
+   ],
+   "j_in": 32828,
+   "j_out": 32917,
+   "words": "sharp lightning glance, she said",
+   "note": "shaded tear tracks; lit-wall rim and patch removed"
+  },
+  {
+   "id": "THK-F5-K1-kusum-v2",
+   "repair": "F5 (B-05)",
+   "scene": "f01s023",
+   "status": "PROPOSED",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222e/stills/f01s023-8-graded.png",
+   "source_sha256": "a4e8da8171fee39126f2f8472be6d15edc379e22ae4e2d14c3f6d2fe7623166c",
+   "source_kind": "PROXY: the unedited candidate behind j shot 8; j used an edited version that is not reachable here",
+   "box0": [
+    19.57,
+    17.01,
+    1324.43,
+    750.99
+   ],
+   "box1": [
+    32.36,
+    21.75,
+    1311.64,
+    741.34
+   ],
+   "ease": "hold_then",
+   "j_in": 32918,
+   "j_out": 32994,
+   "slot": "22:51.583-22:54.792",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "“আমার দাদামশায় তোমাদের কি করেছেন—"
+   ],
+   "reason": "her face owns her first question; nothing moves for the first second",
+   "hold_frames": 24,
+   "note": "graded to the dim room, bindi and tears; still the proxy picture",
+   "derived_from": "6aedb86f"
+  },
+  {
+   "id": "THK-F5-K2a-kusum-close-v2",
+   "repair": "F5 (B-05)",
+   "scene": "f01s023",
+   "status": "PROPOSED",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222e/stills/f01s023-8-graded.png",
+   "source_sha256": "a4e8da8171fee39126f2f8472be6d15edc379e22ae4e2d14c3f6d2fe7623166c",
+   "source_kind": "PROXY: the unedited candidate behind j shot 8",
+   "box0": [
+    208.55,
+    14.0,
+    1135.45,
+    535.38
+   ],
+   "box1": [
+    217.64,
+    18.8,
+    1126.36,
+    529.96
+   ],
+   "ease": "both",
+   "j_in": 32995,
+   "j_out": 33057,
+   "slot": "22:54.792-22:57.417",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "কেন",
+    "তোমরা তাঁকে ঠকাতে এসেচ—"
+   ],
+   "reason": "a clear step in on the second question, in place of the smiling elder; the fists are below the frame",
+   "note": "same grade as K1 v2; still the proxy picture",
+   "derived_from": "6aedb86f"
+  },
+  {
+   "id": "THK-F1-W1-lane-v2",
+   "repair": "F1 (B-09)",
+   "status": "PROPOSED",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222e/stills/f01s001-15-nowire.png",
+   "source_sha256": "7a5429ee31653012d0aa90c8c43b9443ab936c38cd86828030440e1028a71ccc",
+   "box0": [
+    0.0,
+    0.0,
+    1344.0,
+    756.0
+   ],
+   "box1": [
+    25.85,
+    14.54,
+    1318.15,
+    741.46
+   ],
+   "ease": "both",
+   "j_in": 84,
+   "j_out": 174,
+   "head": 12,
+   "tail": 12,
+   "words": "cue 1-2 (greeting)",
+   "note": "overhead wires painted out",
+   "derived_from": "fcf13722"
+  },
+  {
+   "id": "THK-F1-W4-houses-v2",
+   "repair": "F1 (B-09)",
+   "status": "PROPOSED",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222e/stills/f01s003-5-nofittings.png",
+   "source_sha256": "011749ae15d5c9dc3de7797cbaebef5db65acc64e7e0dfe237dbb05735c95e4e",
+   "box0": [
+    50.0,
+    45.0,
+    1294.0,
+    744.75
+   ],
+   "box1": [
+    68.12,
+    55.19,
+    1275.88,
+    734.56
+   ],
+   "ease": "both",
+   "j_in": 432,
+   "j_out": 479,
+   "head": 12,
+   "tail": 12,
+   "words": "a Calcutta neighbour",
+   "note": "wires, wall lamp, meter box painted out",
+   "picture_rows": [
+    45,
+    744
+   ],
+   "derived_from": "ea6cdf53"
+  },
+  {
+   "id": "THK-F6-S8-canon-v2",
+   "repair": "F6 (B-10)",
+   "status": "PROPOSED",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222e/stills/f01s028-8-nodrop.png",
+   "source_sha256": "e05a6f81b591d685243597ade63da85df955b1d66987e9074fd319244bb822b0",
+   "box0": [
+    92.27,
+    41.19,
+    1300.04,
+    720.56
+   ],
+   "box1": [
+    43.96,
+    41.19,
+    1251.73,
+    720.56
+   ],
+   "ease": "both",
+   "j_in": 39638,
+   "j_out": 39764,
+   "head": 12,
+   "tail": 12,
+   "words": "as j shot 8",
+   "note": "forehead drop painted out",
+   "picture_rows": [
+    31,
+    733
+   ],
+   "derived_from": "1ed96d23"
+  },
+  {
+   "id": "THK-F6-S6-speaker-canon-v2",
+   "repair": "F6 (B-10)",
+   "scene": "f01s028",
+   "status": "PROPOSED",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222e/stills/f01s028-8-nodrop.png",
+   "source_sha256": "e05a6f81b591d685243597ade63da85df955b1d66987e9074fd319244bb822b0",
+   "source_kind": "post-j adopted still (shot 8), frozen-canon face",
+   "box0": [
+    20.29,
+    47.01,
+    1205.1,
+    713.47
+   ],
+   "box1": [
+    0,
+    37.11,
+    1226.28,
+    726.89
+   ],
+   "ease": "both",
+   "j_in": 39388,
+   "j_out": 39517,
+   "slot": "27:21.167-27:26.583",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "আমি গরীব—",
+    "আমার যে এমন সৌভাগ্য হবে তা",
+    "আমি জানতুম ভাই—"
+   ],
+   "reason": "the speaker is the man who was sitting; slow pull back, opposite to a later push on the same picture",
+   "picture_rows": [
+    31,
+    733
+   ],
+   "note": "forehead drop painted out; same still as S8",
+   "derived_from": "1ed96d23"
+  },
+  {
+   "id": "THK-NB-s028-13-v2",
+   "repair": "N-BANDS (B-12)",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s028-13--c1.png",
+   "source_sha256": "b7ccb3590e409badb2fe4371fa05ca4fe64191b02ec62917d402a15141d98907",
+   "box0": [
+    97.8,
+    55.89,
+    1269.64,
+    715.05
+   ],
+   "box1": [
+    86.0,
+    55.89,
+    1257.84,
+    715.05
+   ],
+   "ease": "both",
+   "j_in": 40158,
+   "j_out": 40196,
+   "head": 12,
+   "tail": 12,
+   "words": "as j",
+   "note": "move stopped earlier so no lattice sliver enters",
+   "picture_rows": [
+    46,
+    724
+   ]
+  },
+  {
+   "id": "THK-F6-S15-canon-v2",
+   "repair": "F6 (B-12)",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s028-stills-209f6874da/f01s028-15--c1.png",
+   "source_sha256": "4d159ad478901bcfe7a2918a4cc855c6057a434f74afdb2fcfba916d9d223787",
+   "box0": [
+    301.0,
+    50.22,
+    1006.0,
+    446.78
+   ],
+   "box1": [
+    280.0,
+    43.72,
+    1015.0,
+    457.16
+   ],
+   "ease": "both",
+   "j_in": 40314,
+   "j_out": 40448,
+   "head": 12,
+   "tail": 12,
+   "words": "as j shot 15",
+   "note": "pull-out stopped earlier so the vase stays out"
+  }
+ ]
+}

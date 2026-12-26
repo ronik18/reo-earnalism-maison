@@ -1,0 +1,117 @@
+{
+  "shot": 12,
+  "template": "T7",
+  "duration": 6.9166,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 12; table 1 duration 8.8 s (S14, 22 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 166 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "ground held still",
+    "weight at the equator",
+    "zoomed: 0 to 0.5 per cent",
+    "about a third of a percent"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "ground": "ground held still",
+    "weight": "weight at the equator",
+    "zoom": "zoomed: 0 to 0.5 per cent",
+    "third": "about a third of a percent"
+  },
+  "params": {
+    "variant": "zoom",
+    "rise_percent": 0.3333,
+    "zoom_axis_percent": 0.5
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "full_bar",
+      "t_plan": 0.0
+    },
+    {
+      "t": 1.7333,
+      "anchor": "stopped",
+      "action": "ground_label",
+      "text": "ground",
+      "t_plan": 2.4
+    },
+    {
+      "t": 2.8533,
+      "anchor": "weight",
+      "action": "weight_label",
+      "text": "weight",
+      "t_plan": 3.2
+    },
+    {
+      "t": 4.1333,
+      "anchor": "rise",
+      "action": "zoom",
+      "text": "zoom",
+      "t_plan": 5.2
+    },
+    {
+      "t": 4.7166,
+      "anchor": "third",
+      "action": "rise_label",
+      "text": "third",
+      "t_plan": 7.2
+    }
+  ],
+  "notes": "The full weight bar is drawn first with no label of its own (the plan words it 'at 100 per cent' as a description, not a label); the rise is its own bar on the zoomed axis, one third of the way to 0.5 per cent. The zoom frame on the end of the full bar is exaggerated in width so it can be seen; it is not a scale.",
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 100,
+    "orientation": "horizontal",
+    "zoomed_label": "zoom",
+    "data_row": "A2.2, F-06.2",
+    "bars": [
+      {
+        "id": "weight",
+        "value": 100
+      },
+      {
+        "id": "rise",
+        "value": 0.3333
+      }
+    ]
+  },
+  "duration_plan": 8.8,
+  "frames": 166,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "retime_log": [
+    "cue 4 (rise_label) moved from 5.5733 to 4.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.0,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.02,
+        "look": [
+          0.1,
+          -0.05
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "asset": "nasa-bmng-jan-5400",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "source file downloaded by this review; sha256 equals the row",
+  "licence evidence file present, hash equals the row",
+  "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+ ],
+ "missing": [
+  "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+  "attribution: the Blue Marble Next Generation page (fetched 2026-12-23) asks users to credit 'NASA Earth Observatory'; the row and description v4 carry the 2002 Blue Marble credit for these maps instead",
+  "no non-endorsement review of the final picture and publication package"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "shot": 56,
+ "clip": "shot-56.mov",
+ "clip_sha256": "1ff5ba3e97442e8646c9014a40ebe9c071f2748ea9c4a0619da7317bfc6c5b44",
+ "bytes": 1247636,
+ "frames": 159,
+ "source": {
+  "file": "media/composite-master-v22b/base2356/raw56/shot-56.mov",
+  "sha256": "9163a1f3c301e2b7b63e0646988708f8e6c0d154c0453e108f6fa10c1262eb3d"
+ },
+ "change": {
+  "rebuild": "viewpoint caption shortened; note size as in rev_v19; V03 dials",
+  "driver": {
+   "path": "production/audiovisual/earth-stops/master-v22b/base2356.py",
+   "sha256": "f23ee271ce51bf6095dfbda269eec8cc16c617db7beb4b8647b96828acc4989e"
+  }
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "13d601c3585a1bb0fc7a4c81bd30b4bc1c42e477ff1c5d9695b318dace423a47"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}

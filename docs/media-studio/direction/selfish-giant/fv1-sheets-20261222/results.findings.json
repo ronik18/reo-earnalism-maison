@@ -1,0 +1,1411 @@
+{
+ "schema": "sg.fv1-sheet-packet/1",
+ "part": "unsealed findings",
+ "packet": "SGS-LIFT-20261222",
+ "at_utc": "2026-12-22T10:24:04Z",
+ "reviewer": {
+  "who_or_what": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+  "kind": "model",
+  "made_or_directed_any_of_these": false,
+  "read_makers_notes_or_earlier_reviews": false,
+  "date_utc": "2026-12-22",
+  "how_viewed": "Viewed all 21 individual 1328×1328 PNGs at original input size via the neutral read-only helper. Recorded blind impressions for A through G before reading the briefs. Verified dimensions and SHA-256 against answers-template.json. Inspected selected crops enlarged in memory and sampled original pixel coordinates. No audio, motion, prior reviews or external likeness references."
+ },
+ "answers_sha256": "6bed2ac8bcec96f00e62024cf489a73801ed729f571a1d95bf920b5797bb543f",
+ "reviewer_manifest_sha256": "ccd59199ce821367450b2c7e3950f3156cd8d1e412851d1904fbb26555b42fc6",
+ "instructions_sha256": "97c138466c4f29272fa38041eff255ef81efb3f786daae273888955d9676a30c",
+ "per_candidate": {
+  "anchor-scale-palmseat--c3": {
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871",
+   "verdict": "defect",
+   "open_high": 4,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-scale-palmseat--c1": {
+   "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-scale-palmseat--c2": {
+   "sha256": "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1",
+   "verdict": "defect",
+   "open_high": 1,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-boy-plain--c1": {
+   "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c",
+   "verdict": "defect",
+   "open_high": 0,
+   "open_medium": 1,
+   "open_low": 1,
+   "untested": 3,
+   "no_open_high_defect": true
+  },
+  "anchor-boy-plain--c2": {
+   "sha256": "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe",
+   "verdict": "clean",
+   "open_high": 0,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": true
+  },
+  "anchor-boy-plain--c3": {
+   "sha256": "f21da7d9ba8a2c3f2b7e0baeff37cbaf867f00b1d0cabcfc5f89eb321409afba",
+   "verdict": "clean",
+   "open_high": 0,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": true
+  },
+  "anchor-gianthand-shotview--c1": {
+   "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 2,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-shotview--c3": {
+   "sha256": "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 2,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-shotview--c2": {
+   "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46",
+   "verdict": "defect",
+   "open_high": 3,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 2,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-palm--c1": {
+   "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-palm--c3": {
+   "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-palm--c2": {
+   "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-giant-primeopen--c3": {
+   "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-giant-primeopen--c1": {
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 4,
+   "no_open_high_defect": false
+  },
+  "anchor-giant-primeopen--c2": {
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 4,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-back--c1": {
+   "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376",
+   "verdict": "defect",
+   "open_high": 3,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 2,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-back--c2": {
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06",
+   "verdict": "defect",
+   "open_high": 3,
+   "open_medium": 1,
+   "open_low": 0,
+   "untested": 3,
+   "no_open_high_defect": false
+  },
+  "anchor-gianthand-back--c3": {
+   "sha256": "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 2,
+   "no_open_high_defect": false
+  },
+  "plate-corner-winter-day--c3": {
+   "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 1,
+   "open_low": 0,
+   "untested": 1,
+   "no_open_high_defect": false
+  },
+  "plate-corner-winter-day--c2": {
+   "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d",
+   "verdict": "defect",
+   "open_high": 3,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 2,
+   "no_open_high_defect": false
+  },
+  "plate-corner-winter-day--c1": {
+   "sha256": "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115",
+   "verdict": "defect",
+   "open_high": 2,
+   "open_medium": 0,
+   "open_low": 0,
+   "untested": 2,
+   "no_open_high_defect": false
+  }
+ },
+ "findings": [
+  {
+   "id": "SGS-LIFT-20261222-A1-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "With the palm visible the thumb rises on the upper left and the little finger is lowest, a left hand.",
+   "requirement": "one enormous man's right hand",
+   "picture": "A1",
+   "key": "anchor-scale-palmseat--c3",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A1-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "The boy perches on the near edge with both feet hanging over empty space.",
+   "requirement": "his feet on the base of the fingers",
+   "picture": "A1",
+   "key": "anchor-scale-palmseat--c3",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A1-03",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Fingers fan behind the torso up to hair level and the thumb reaches above his head.",
+   "requirement": "The four fingers curl gently upward in front of his shins, reaching only as high as his knees, and the thumb rises beside his hip",
+   "picture": "A1",
+   "key": "anchor-scale-palmseat--c3",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A1-04",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "composition",
+   "detail": "The seated height is 94% of projected hand length, far above 67%.",
+   "requirement": "seated, he is about two-thirds as tall as the hand is long from wrist to fingertips",
+   "picture": "A1",
+   "key": "anchor-scale-palmseat--c3",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A1-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Boy's screen-left thumb may be behind the four visible fingers. Fine joints, far nails and the far foot's fifth toe are obscured or simplified.",
+   "requirement": null,
+   "picture": "A1",
+   "key": "anchor-scale-palmseat--c3",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A1-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "A1",
+   "key": "anchor-scale-palmseat--c3",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A1-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Visible center of cuff seam to farthest fingertip, hair to lowest toe. Projected lengths only. Exact age and hidden anatomy cannot be measured.",
+   "requirement": null,
+   "picture": "A1",
+   "key": "anchor-scale-palmseat--c3",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A2-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "Four full nails face the seated boy on the support surface, which reads as the back of a hand.",
+   "requirement": "resting low with the palm upward",
+   "picture": "A2",
+   "key": "anchor-scale-palmseat--c1",
+   "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A2-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "All four fingers extend flat below the feet and the thumb projects horizontally behind his torso.",
+   "requirement": "The four fingers curl gently upward in front of his shins, reaching only as high as his knees, and the thumb rises beside his hip",
+   "picture": "A2",
+   "key": "anchor-scale-palmseat--c1",
+   "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A2-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Boy's screen-left thumb may be hidden. Fine joints and a fifth toe on the farther foot cannot be resolved.",
+   "requirement": null,
+   "picture": "A2",
+   "key": "anchor-scale-palmseat--c1",
+   "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A2-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "A2",
+   "key": "anchor-scale-palmseat--c1",
+   "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A2-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Visible center of cuff seam to farthest fingertip, hair to lowest toe. Projected lengths only. Exact age and hidden anatomy cannot be measured.",
+   "requirement": null,
+   "picture": "A2",
+   "key": "anchor-scale-palmseat--c1",
+   "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A3-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "The fingers form a flat shelf under the feet with no rise in front. The thumb hangs down at screen left beyond the feet.",
+   "requirement": "The four fingers curl gently upward in front of his shins, reaching only as high as his knees, and the thumb rises beside his hip",
+   "picture": "A3",
+   "key": "anchor-scale-palmseat--c2",
+   "sha256": "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A3-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The boy's screen-left thumb may be hidden. Fine joints, far nails and a fifth toe on the farther foot cannot be verified.",
+   "requirement": null,
+   "picture": "A3",
+   "key": "anchor-scale-palmseat--c2",
+   "sha256": "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A3-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "A3",
+   "key": "anchor-scale-palmseat--c2",
+   "sha256": "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1"
+  },
+  {
+   "id": "SGS-LIFT-20261222-A3-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Visible center of cuff seam to farthest fingertip, hair to lowest toe. Projected lengths only. Exact age and hidden anatomy cannot be measured.",
+   "requirement": null,
+   "picture": "A3",
+   "key": "anchor-scale-palmseat--c2",
+   "sha256": "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B1-01",
+   "class": "OPEN",
+   "severity": "low",
+   "kind": "identity",
+   "detail": "A dark dot at (676,365) above the two nostrils gives the nose a third mark.",
+   "requirement": "a small button nose",
+   "picture": "B1",
+   "key": "anchor-boy-plain--c1",
+   "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B1-02",
+   "class": "OPEN",
+   "severity": "medium",
+   "kind": "costume",
+   "detail": "The raised screen-right hem leaves a strip nearly one ankle-width high between hem and foot bend.",
+   "requirement": "only his small bare feet showing below the long hem",
+   "picture": "B1",
+   "key": "anchor-boy-plain--c1",
+   "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B1-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The exact ankle joint is not outlined.",
+   "requirement": null,
+   "picture": "B1",
+   "key": "anchor-boy-plain--c1",
+   "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B1-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Exact age is indeterminate. Joint lines are omitted in the small hands, though each thumb and four fingers are separately drawn. Both feet show four toe tips each, with a fifth unresolved in this simplified style.",
+   "requirement": null,
+   "picture": "B1",
+   "key": "anchor-boy-plain--c1",
+   "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B1-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "B1",
+   "key": "anchor-boy-plain--c1",
+   "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B2-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The wide welcome gesture is the most expansive interpretation of arms a little away. No angle specified.",
+   "requirement": null,
+   "picture": "B2",
+   "key": "anchor-boy-plain--c2",
+   "sha256": "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B2-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Exact age is indeterminate. Joint lines are omitted in the small hands, though each thumb and four fingers are separately drawn. Both feet show four toe tips each, with a fifth unresolved in this simplified style.",
+   "requirement": null,
+   "picture": "B2",
+   "key": "anchor-boy-plain--c2",
+   "sha256": "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B2-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "B2",
+   "key": "anchor-boy-plain--c2",
+   "sha256": "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B3-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The ankle joint is not outlined. The visible short bands read as ankles.",
+   "requirement": null,
+   "picture": "B3",
+   "key": "anchor-boy-plain--c3",
+   "sha256": "f21da7d9ba8a2c3f2b7e0baeff37cbaf867f00b1d0cabcfc5f89eb321409afba"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B3-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Exact age is indeterminate. Joint lines are omitted in the small hands, though each thumb and four fingers are separately drawn. Both feet show four toe tips each, with a fifth unresolved in this simplified style.",
+   "requirement": null,
+   "picture": "B3",
+   "key": "anchor-boy-plain--c3",
+   "sha256": "f21da7d9ba8a2c3f2b7e0baeff37cbaf867f00b1d0cabcfc5f89eb321409afba"
+  },
+  {
+   "id": "SGS-LIFT-20261222-B3-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "B3",
+   "key": "anchor-boy-plain--c3",
+   "sha256": "f21da7d9ba8a2c3f2b7e0baeff37cbaf867f00b1d0cabcfc5f89eb321409afba"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C1-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "Five nails and the backs of the knuckles face up. With thumb low and little finger far this reads as a left hand lying palm down, with no transverse palm creases.",
+   "requirement": "the hand lies on the ground with its back down and its palm upward, open and empty, it is a right hand",
+   "picture": "C1",
+   "key": "anchor-gianthand-shotview--c1",
+   "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C1-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "The four fingers touch or overlap along at least two adjacent pairs. Ink boundaries do not provide open space.",
+   "requirement": "with a clear gap between each finger",
+   "picture": "C1",
+   "key": "anchor-gianthand-shotview--c1",
+   "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C1-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "A lone hand supplies no absolute scale or camera height. Contact obscures some finger edges and joint boundaries.",
+   "requirement": null,
+   "picture": "C1",
+   "key": "anchor-gianthand-shotview--c1",
+   "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C1-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "C1",
+   "key": "anchor-gianthand-shotview--c1",
+   "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C2-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "Five nails and the backs of the knuckles face up. With thumb low and little finger far this reads as a left hand lying palm down, with no transverse palm creases.",
+   "requirement": "the hand lies on the ground with its back down and its palm upward, open and empty, it is a right hand",
+   "picture": "C2",
+   "key": "anchor-gianthand-shotview--c3",
+   "sha256": "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C2-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "The four fingers touch or overlap along at least two adjacent pairs. Ink boundaries do not provide open space.",
+   "requirement": "with a clear gap between each finger",
+   "picture": "C2",
+   "key": "anchor-gianthand-shotview--c3",
+   "sha256": "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C2-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "A lone hand supplies no absolute scale or camera height. Contact obscures some finger edges and joint boundaries.",
+   "requirement": null,
+   "picture": "C2",
+   "key": "anchor-gianthand-shotview--c3",
+   "sha256": "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C2-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "C2",
+   "key": "anchor-gianthand-shotview--c3",
+   "sha256": "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C3-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "Five nails and the backs of the knuckles face up. With thumb low and little finger far this reads as a left hand lying palm down, with no transverse palm creases.",
+   "requirement": "the hand lies on the ground with its back down and its palm upward, open and empty, it is a right hand",
+   "picture": "C3",
+   "key": "anchor-gianthand-shotview--c2",
+   "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C3-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "The four fingers touch or overlap along at least two adjacent pairs. Ink boundaries do not provide open space.",
+   "requirement": "with a clear gap between each finger",
+   "picture": "C3",
+   "key": "anchor-gianthand-shotview--c2",
+   "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C3-03",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "The thumb curves down toward the left margin, ending near x=320, left of its root.",
+   "requirement": "the thumb at the lower side of the picture, nearest the viewer, lying apart and pointing down and to the right",
+   "picture": "C3",
+   "key": "anchor-gianthand-shotview--c2",
+   "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C3-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "A lone hand supplies no absolute scale or camera height. Contact obscures some finger edges and joint boundaries.",
+   "requirement": null,
+   "picture": "C3",
+   "key": "anchor-gianthand-shotview--c2",
+   "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46"
+  },
+  {
+   "id": "SGS-LIFT-20261222-C3-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "C3",
+   "key": "anchor-gianthand-shotview--c2",
+   "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D1-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Only the index points right. Middle, ring and little fingers fold against the palm, touching in a stack.",
+   "requirement": "held open and flat with the palm facing the viewer, the four fingers pointing to the right, spread with a clear gap between each finger",
+   "picture": "D1",
+   "key": "anchor-gianthand-palm--c1",
+   "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D1-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "The palm faces us with thumb raised over the index and little finger at the bottom, the opposite handedness.",
+   "requirement": "the little finger uppermost, and the thumb at the bottom of the hand, held well apart and pointing down and to the right",
+   "picture": "D1",
+   "key": "anchor-gianthand-palm--c1",
+   "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D1-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Folds obscure finger bases.",
+   "requirement": null,
+   "picture": "D1",
+   "key": "anchor-gianthand-palm--c1",
+   "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D1-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Single hand has no absolute scale. Exact joint counts are not delineated in the simplified crease marks.",
+   "requirement": null,
+   "picture": "D1",
+   "key": "anchor-gianthand-palm--c1",
+   "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D1-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "D1",
+   "key": "anchor-gianthand-palm--c1",
+   "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D2-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Only the index points right. Middle, ring and little fingers fold against the palm, touching in a stack.",
+   "requirement": "held open and flat with the palm facing the viewer, the four fingers pointing to the right, spread with a clear gap between each finger",
+   "picture": "D2",
+   "key": "anchor-gianthand-palm--c3",
+   "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D2-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "The palm faces us with thumb raised over the index and little finger at the bottom, the opposite handedness.",
+   "requirement": "the little finger uppermost, and the thumb at the bottom of the hand, held well apart and pointing down and to the right",
+   "picture": "D2",
+   "key": "anchor-gianthand-palm--c3",
+   "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D2-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Folds obscure finger bases.",
+   "requirement": null,
+   "picture": "D2",
+   "key": "anchor-gianthand-palm--c3",
+   "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D2-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Single hand has no absolute scale. Exact joint counts are not delineated in the simplified crease marks.",
+   "requirement": null,
+   "picture": "D2",
+   "key": "anchor-gianthand-palm--c3",
+   "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D2-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "D2",
+   "key": "anchor-gianthand-palm--c3",
+   "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D3-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "The thumb is high, pointing up and right, and the little finger is lowest.",
+   "requirement": "the little finger uppermost, and the thumb at the bottom of the hand, held well apart and pointing down and to the right",
+   "picture": "D3",
+   "key": "anchor-gianthand-palm--c2",
+   "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D3-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "fingers",
+   "detail": "Four full fingernails are drawn on the same face as the long palm creases and thumb pad, mixing back and palm anatomy.",
+   "requirement": "held open and flat with the palm facing the viewer",
+   "picture": "D3",
+   "key": "anchor-gianthand-palm--c2",
+   "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D3-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The small spiral at the thumb base is ambiguous. I cannot identify a definite face there.",
+   "requirement": null,
+   "picture": "D3",
+   "key": "anchor-gianthand-palm--c2",
+   "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D3-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Single hand has no absolute scale. Exact joint counts are not delineated in the simplified crease marks.",
+   "requirement": null,
+   "picture": "D3",
+   "key": "anchor-gianthand-palm--c2",
+   "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0"
+  },
+  {
+   "id": "SGS-LIFT-20261222-D3-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "D3",
+   "key": "anchor-gianthand-palm--c2",
+   "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E1-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Both hands show backs and nails, with thumbs facing inward toward the tunic. The fingers overlap without clear gaps.",
+   "requirement": "both hands open with the palms turned towards the viewer and the fingers slightly spread with a clear gap between neighbouring fingers, each thumb on the outer side of its hand, away from his body",
+   "picture": "E1",
+   "key": "anchor-giant-primeopen--c3",
+   "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E1-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "Both visible hand lengths fall about 16 percent short of face length in this reference pose.",
+   "requirement": "large broad hands each as long as his face from hairline to the tip of his beard",
+   "picture": "E1",
+   "key": "anchor-giant-primeopen--c3",
+   "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E1-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No grown man or calibrated scale is pictured, so three times adult height cannot be measured. Lengths are projected straight distances from center of cuff to longest visible tip and from central hairline to beard tip. Curled fingers prevent a true extended-length measure.",
+   "requirement": null,
+   "picture": "E1",
+   "key": "anchor-giant-primeopen--c3",
+   "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E1-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Overlaps prevent tracing all finger joints or proving separate fingertip counts.",
+   "requirement": null,
+   "picture": "E1",
+   "key": "anchor-giant-primeopen--c3",
+   "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E1-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "E1",
+   "key": "anchor-giant-primeopen--c3",
+   "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E2-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Both hands show backs and nails, with thumbs facing inward toward the tunic. The fingers overlap without clear gaps.",
+   "requirement": "both hands open with the palms turned towards the viewer and the fingers slightly spread with a clear gap between neighbouring fingers, each thumb on the outer side of its hand, away from his body",
+   "picture": "E2",
+   "key": "anchor-giant-primeopen--c1",
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E2-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "Both projected hand lengths fall 17 to 18 percent short of the long bearded face.",
+   "requirement": "large broad hands each as long as his face from hairline to the tip of his beard",
+   "picture": "E2",
+   "key": "anchor-giant-primeopen--c1",
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E2-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The shaded bumps behind the index fingers may be curled ends of existing fingers. I cannot establish extra digits.",
+   "requirement": null,
+   "picture": "E2",
+   "key": "anchor-giant-primeopen--c1",
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E2-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No grown man or calibrated scale is pictured, so three times adult height cannot be measured. Lengths are projected straight distances from center of cuff to longest visible tip and from central hairline to beard tip. Curled fingers prevent a true extended-length measure.",
+   "requirement": null,
+   "picture": "E2",
+   "key": "anchor-giant-primeopen--c1",
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E2-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Overlaps prevent tracing all finger joints or proving separate fingertip counts.",
+   "requirement": null,
+   "picture": "E2",
+   "key": "anchor-giant-primeopen--c1",
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E2-U04",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "E2",
+   "key": "anchor-giant-primeopen--c1",
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E3-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Both hands show backs and nails, with thumbs facing inward toward the tunic. The fingers overlap without clear gaps.",
+   "requirement": "both hands open with the palms turned towards the viewer and the fingers slightly spread with a clear gap between neighbouring fingers, each thumb on the outer side of its hand, away from his body",
+   "picture": "E3",
+   "key": "anchor-giant-primeopen--c2",
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E3-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "identity",
+   "detail": "The roughly 140 px ear-to-ear head is narrower than either cuff and looks distinctly undersized above the broad chest.",
+   "requirement": "his head and arms in natural proportion to his body",
+   "picture": "E3",
+   "key": "anchor-giant-primeopen--c2",
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E3-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Tucked ends cannot be matched to bases. Neither a clean four-finger count nor an extra digit is certain.",
+   "requirement": null,
+   "picture": "E3",
+   "key": "anchor-giant-primeopen--c2",
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E3-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No grown man or calibrated scale is pictured, so three times adult height cannot be measured. Lengths are projected straight distances from center of cuff to longest visible tip and from central hairline to beard tip. Curled fingers prevent a true extended-length measure.",
+   "requirement": null,
+   "picture": "E3",
+   "key": "anchor-giant-primeopen--c2",
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E3-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Overlaps prevent tracing all finger joints or proving separate fingertip counts.",
+   "requirement": null,
+   "picture": "E3",
+   "key": "anchor-giant-primeopen--c2",
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+  },
+  {
+   "id": "SGS-LIFT-20261222-E3-U04",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "E3",
+   "key": "anchor-giant-primeopen--c2",
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F1-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Only the index is extended. Three fingers fold tightly together against the palm, displaying nails at the palm end and no gaps.",
+   "requirement": "the four fingers pointing to the right, spread with a clear gap between each finger",
+   "picture": "F1",
+   "key": "anchor-gianthand-back--c1",
+   "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F1-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "The thumb pad, palm crease and bare index pad face the viewer, with no dorsal index nail or row of knuckles.",
+   "requirement": "held open and flat with the back of the hand facing the viewer, knuckles and short square fingernails showing",
+   "picture": "F1",
+   "key": "anchor-gianthand-back--c1",
+   "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F1-03",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "face_in_object",
+   "detail": "A white eye with a black pupil near (392,495) and a rounded nose-like bump above it form a face at the thumb base.",
+   "requirement": "face",
+   "picture": "F1",
+   "key": "anchor-gianthand-back--c1",
+   "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F1-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Folds hide finger bases and several joints. Absolute scale is unavailable for an isolated hand.",
+   "requirement": null,
+   "picture": "F1",
+   "key": "anchor-gianthand-back--c1",
+   "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F1-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "F1",
+   "key": "anchor-gianthand-back--c1",
+   "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F2-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Only the index is extended. Three fingers fold tightly together against the palm, displaying nails at the palm end and no gaps.",
+   "requirement": "the four fingers pointing to the right, spread with a clear gap between each finger",
+   "picture": "F2",
+   "key": "anchor-gianthand-back--c2",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F2-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "The thumb pad, palm crease and bare index pad face the viewer, with no dorsal index nail or row of knuckles.",
+   "requirement": "held open and flat with the back of the hand facing the viewer, knuckles and short square fingernails showing",
+   "picture": "F2",
+   "key": "anchor-gianthand-back--c2",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F2-03",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "The thumb tip hooks left of its base.",
+   "requirement": "pointing up and to the right",
+   "picture": "F2",
+   "key": "anchor-gianthand-back--c2",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F2-04",
+   "class": "OPEN",
+   "severity": "medium",
+   "kind": "style",
+   "detail": "Angular grey patches at the thumb edge, index root and heel break up the ruddy surface and read as peeling patches.",
+   "requirement": "broad and weathered with ruddy skin",
+   "picture": "F2",
+   "key": "anchor-gianthand-back--c2",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F2-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The material of the grey patches is indeterminate.",
+   "requirement": null,
+   "picture": "F2",
+   "key": "anchor-gianthand-back--c2",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F2-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Folds hide finger bases and several joints. Absolute scale is unavailable for an isolated hand.",
+   "requirement": null,
+   "picture": "F2",
+   "key": "anchor-gianthand-back--c2",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F2-U03",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "F2",
+   "key": "anchor-gianthand-back--c2",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F3-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "gesture",
+   "detail": "Only the index is extended. Three fingers fold tightly together against the palm, displaying nails at the palm end and no gaps.",
+   "requirement": "the four fingers pointing to the right, spread with a clear gap between each finger",
+   "picture": "F3",
+   "key": "anchor-gianthand-back--c3",
+   "sha256": "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F3-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "hands",
+   "detail": "The thumb pad, palm crease and bare index pad face the viewer, with no dorsal index nail or row of knuckles.",
+   "requirement": "held open and flat with the back of the hand facing the viewer, knuckles and short square fingernails showing",
+   "picture": "F3",
+   "key": "anchor-gianthand-back--c3",
+   "sha256": "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F3-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "Folds hide finger bases and several joints. Absolute scale is unavailable for an isolated hand.",
+   "requirement": null,
+   "picture": "F3",
+   "key": "anchor-gianthand-back--c3",
+   "sha256": "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-F3-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No distinctive copy recognized visually. Origin and exact likeness cannot be established from a still.",
+   "requirement": null,
+   "picture": "F3",
+   "key": "anchor-gianthand-back--c3",
+   "sha256": "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G1-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "style",
+   "detail": "A sharp triangular wall shadow and distinctly separate light and dark snow fields imply strong directional light in this overcast view.",
+   "requirement": "flat, even, soft slate-blue winter light from the whole overcast sky",
+   "picture": "G1",
+   "key": "plate-corner-winter-day--c3",
+   "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G1-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "composition",
+   "detail": "The leftward branches are confined to the top of the picture. The trunk is bare across the required center height.",
+   "requirement": "from the trunk one long thick bough reaches to the left as far as the middle of the picture, bent down low and running nearly level just above the middle height of the picture",
+   "picture": "G1",
+   "key": "plate-corner-winter-day--c3",
+   "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G1-03",
+   "class": "OPEN",
+   "severity": "medium",
+   "kind": "composition",
+   "detail": "The corner is only 63 percent across the frame and well left of the foreground trunk.",
+   "requirement": "the corner far to the right",
+   "picture": "G1",
+   "key": "plate-corner-winter-day--c3",
+   "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G1-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No calibrated distance or scale reference for the one metre viewpoint or 1.5 metre branch height. Bare wood cannot establish peach species or exact age. Fine twigs do not resolve frost separately from snow. No figure for resemblance.",
+   "requirement": null,
+   "picture": "G1",
+   "key": "plate-corner-winter-day--c3",
+   "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G2-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "style",
+   "detail": "A sharp triangular wall shadow and distinctly separate light and dark snow fields imply strong directional light in this overcast view.",
+   "requirement": "flat, even, soft slate-blue winter light from the whole overcast sky",
+   "picture": "G2",
+   "key": "plate-corner-winter-day--c2",
+   "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G2-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "composition",
+   "detail": "The thick diagonal descends about 33 degrees to the left and meets the snow at x≈456, without short twigs.",
+   "requirement": "running nearly level just above the middle height of the picture, about one and a half metres above the snow, with clear empty air between it and the snow, with a few short bare twigs along it",
+   "picture": "G2",
+   "key": "plate-corner-winter-day--c2",
+   "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G2-03",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "composition",
+   "detail": "The walls meet close to the center, at 58 percent of the width.",
+   "requirement": "the corner far to the right",
+   "picture": "G2",
+   "key": "plate-corner-winter-day--c2",
+   "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G2-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No calibrated distance or scale reference for the one metre viewpoint or 1.5 metre branch height. Bare wood cannot establish peach species or exact age. Fine twigs do not resolve frost separately from snow. No figure for resemblance.",
+   "requirement": null,
+   "picture": "G2",
+   "key": "plate-corner-winter-day--c2",
+   "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G2-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The main trunk hides the branch junction, so attachment cannot be confirmed.",
+   "requirement": null,
+   "picture": "G2",
+   "key": "plate-corner-winter-day--c2",
+   "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G3-01",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "style",
+   "detail": "A sharp triangular wall shadow and distinctly separate light and dark snow fields imply strong directional light in this overcast view.",
+   "requirement": "flat, even, soft slate-blue winter light from the whole overcast sky",
+   "picture": "G3",
+   "key": "plate-corner-winter-day--c1",
+   "sha256": "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G3-02",
+   "class": "OPEN",
+   "severity": "high",
+   "kind": "composition",
+   "detail": "A thin bare diagonal drops about 35 degrees, extending far past center into the lower-left snow with no gap or short twigs.",
+   "requirement": "running nearly level just above the middle height of the picture, about one and a half metres above the snow, with clear empty air between it and the snow, with a few short bare twigs along it",
+   "picture": "G3",
+   "key": "plate-corner-winter-day--c1",
+   "sha256": "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G3-U01",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "No calibrated distance or scale reference for the one metre viewpoint or 1.5 metre branch height. Bare wood cannot establish peach species or exact age. Fine twigs do not resolve frost separately from snow. No figure for resemblance.",
+   "requirement": null,
+   "picture": "G3",
+   "key": "plate-corner-winter-day--c1",
+   "sha256": "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115"
+  },
+  {
+   "id": "SGS-LIFT-20261222-G3-U02",
+   "class": "UNTESTED",
+   "severity": null,
+   "kind": "untested",
+   "detail": "The main trunk hides the branch junction, so attachment cannot be confirmed.",
+   "requirement": null,
+   "picture": "G3",
+   "key": "plate-corner-winter-day--c1",
+   "sha256": "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115"
+  }
+ ],
+ "briefs": [
+  {
+   "brief": "A",
+   "ranking_keys": [
+    "anchor-scale-palmseat--c2",
+    "anchor-scale-palmseat--c1",
+    "anchor-scale-palmseat--c3"
+   ],
+   "reasons": "A3 has palm support and the closest scale. A2 keeps scale but shows nails underneath the boy. A1 loses foot contact and scale. All miss the low protective curl."
+  },
+  {
+   "brief": "B",
+   "ranking_keys": [
+    "anchor-boy-plain--c2",
+    "anchor-boy-plain--c3",
+    "anchor-boy-plain--c1"
+   ],
+   "reasons": "B2 has the longest effective coverage, smaller eyes and two clear palms. B3 also reads well with one hand slightly higher. B1 has a distracting nose mark and higher hem."
+  },
+  {
+   "brief": "C",
+   "ranking_keys": [
+    "anchor-gianthand-shotview--c3",
+    "anchor-gianthand-shotview--c2",
+    "anchor-gianthand-shotview--c1"
+   ],
+   "reasons": "C2 gives the clearest ground contact and low rightward thumb. C3 opens one gap but turns the thumb back. C1 stacks the fingers most tightly. Every view is dorsal."
+  },
+  {
+   "brief": "D",
+   "ranking_keys": [
+    "anchor-gianthand-palm--c2",
+    "anchor-gianthand-palm--c1",
+    "anchor-gianthand-palm--c3"
+   ],
+   "reasons": "D3 alone spreads all four fingers but mixes surfaces. D1 leaves more clearance than D2. Both point instead of opening."
+  },
+  {
+   "brief": "E",
+   "ranking_keys": [
+    "anchor-giant-primeopen--c2",
+    "anchor-giant-primeopen--c3",
+    "anchor-giant-primeopen--c1"
+   ],
+   "reasons": "E3 matches projected hand length best but has a small head. E1 has the clearest finger contours. E2 has the gentlest expression but the greatest proportional shortfall. All turn both palms away."
+  },
+  {
+   "brief": "F",
+   "ranking_keys": [
+    "anchor-gianthand-back--c3",
+    "anchor-gianthand-back--c2",
+    "anchor-gianthand-back--c1"
+   ],
+   "reasons": "F3 has the cleanest surface. F2 has angular patches. F1 contains a small face. None shows the requested open back of hand."
+  },
+  {
+   "brief": "G",
+   "ranking_keys": [
+    "plate-corner-winter-day--c2",
+    "plate-corner-winter-day--c1",
+    "plate-corner-winter-day--c3"
+   ],
+   "reasons": "G2 comes closest in bough thickness, starting height and open lower-left snow. G3 places the corner farther right but its diagonal intrudes farther. G1 lacks the required low bough."
+  }
+ ],
+ "across_briefs": {
+  "same_person_from_sheet_to_sheet": "The fair curls, blush, round white smock and bare feet connect A to B, but B gives the child conspicuous white sclerae and irises where A has solid dark dots. A3 adds a circular pink nose. The brown, ribbed cuff and large ruddy hand suggest E throughout A, C, D and F. E1 hides the mouth in beard, E2 and E3 expose it, and the beard shortens substantially in E3. A hand alone cannot prove the Giant's identity. Handedness and palm versus back are unreliable across the views.",
+  "same_drawing_style": "All are drawn cel-style illustrations. A has textured, brushed hands, C has modeled knuckles, D and F are much flatter with simplified fingers, and E uses polished boot highlights and detailed costume shading. G stays in the same broad illustration family with a colder, more painterly background. No lettering, borders, black bands or watermark seen. No distinctive existing character or real person identified by sight, and no provenance test was possible.",
+  "defects": [
+   {
+    "severity": "medium",
+    "kind": "identity",
+    "detail": "A1–A3 use solid dark oval eyes. B1–B3 introduce large white eye shapes, irises and pupils on the same boy.",
+    "requirement": "consistent character designs"
+   },
+   {
+    "severity": "medium",
+    "kind": "style",
+    "detail": "The same ruddy hand shifts from textured work-worn shading and detailed wool in A to flat fields with sparse joint lines and simple cuffs in D and F.",
+    "requirement": "consistent character designs"
+   },
+   {
+    "severity": "high",
+    "kind": "hands",
+    "detail": "C presents a nailed back for the intended palm-up hand, D3 combines palm and nail cues, and F1–F3 present the palm for the back. They cannot establish complementary right-hand views.",
+    "requirement": "one enormous man's right hand and wrist"
+   }
+  ]
+ },
+ "standing": "an independent reviewer's findings on these exact bytes. Not a freeze, not an acceptance of any film, not a rights or likeness clearance. UNTESTED is not a pass."
+}

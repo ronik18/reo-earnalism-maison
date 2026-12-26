@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4025,
+ "body_sha256": "b41ed7017be3dcede92e99933cf65ebab7607b48f5dd5406868a4422cc351b56",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg14-b03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"two\",\n      \"answer\": \"yes\",\n      \"note\": \"Both instances of 'Who hath dared to wound thee?' are spoken completely. The first occurs from approximately 9.3s to 12.8s, and the second occurs from approximately 26.2s to 28.9s.\"\n    },\n    {\n      \"id\": \"differ\",\n      \"answer\": \"yes\",\n      \"note\": \"The two readings differ significantly in delivery. The first reading (approx. 9.3s–12.8s) conveys low, smoldering anger and shock at a deliberate, slow pace with subdued volume and stress placed heavily on 'dared' and 'wound'. The second reading (approx. 26.2s–28.9s) conveys explosive fury and urgency, spoken at a faster pace, noticeably louder, with strong stress across 'Who', 'dared', and 'wound'.\"\n    },\n    {\n      \"id\": \"intent\",\n      \"answer\": \"yes\",\n      \"note\": \"A listener can clearly distinguish differing intent: the first sounds like incredulous horror and rising indignation upon discovering the wounds, while the second sounds like a furious, assertive demand for immediate retribution and vengeance.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 309,
+  "promptTokenCount": 1890,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1209
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 681
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 388,
+  "totalTokenCount": 2587
+ }
+}

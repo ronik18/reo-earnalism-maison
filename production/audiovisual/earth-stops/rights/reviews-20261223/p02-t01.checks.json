@@ -1,0 +1,14 @@
+{
+ "asset": "p02-t01",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+  "licence evidence file present, hash equals the row",
+  "generation record present, hash equals the row"
+ ],
+ "missing": [
+  "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+  "ElevenLabs plan in force at generation is not recorded",
+  "territory and the voice owner's conditions not established"
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "shot": 5,
+ "kind": "moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "05: Title tile 'Case 1: the ground stops' shrinks to the corner tag, finished at [stops] (one element: the tag's own panel, larger); the ground outline is drawn along the equator at 'only the ground' [only]; the cloud layer is drifting east over the stopped ground (label 'air, illustrative'); a 2D push toward the equator, a crop of at most 1.25 times (amendment 7 item 7). MV-2 file numbers 1-103 (timing v5: 103 frames), the render is 2560 x 1440 and is cut and resampled once to 1920 x 1080, no pixel enlarged.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "Case",
+   "action": "case"
+  },
+  {
+   "t": 1.6,
+   "anchor": "stops",
+   "action": "stops"
+  },
+  {
+   "t": 2.4,
+   "anchor": "only",
+   "action": "only"
+  },
+  {
+   "t": 3.2,
+   "anchor": "ground",
+   "action": "ground2"
+  }
+ ],
+ "duration": 4.2917,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-2",
+  "file_first": 1,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-2.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ],
+   "zoom_end": 1.15,
+   "origin_end": [
+    166.956522,
+    187.826087
+   ]
+  },
+  "admission": "MV-2 frames of the second host, verified against each tar's MANIFEST.json (PNG_sha256 and RGB_sha256); the manifests record a conditional production admission, not an accepted clip"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   760
+  ],
+  "lead_k": 1.1,
+  "lines": [
+   "rendered",
+   "from satellite",
+   "data, not a live",
+   "view or a photograph"
+  ]
+ },
+ "plain_hyphen": true,
+ "elements": [
+  {
+   "id": "air",
+   "type": "text",
+   "cue": "case",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "air,",
+    "illustrative"
+   ],
+   "xy": [
+    1810,
+    741
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "lead_k": 1.0
+  },
+  {
+   "id": "ground",
+   "type": "text",
+   "cue": "stops",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "ground: stopped"
+   ],
+   "xy": [
+    1810,
+    905
+   ],
+   "align": "right",
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "equator",
+   "type": "geoarrow",
+   "headless": true,
+   "cue": "only",
+   "done": "ground2",
+   "lat": 0.0,
+   "lon0": -72.0,
+   "lon1": 58.0,
+   "colour": "#F3EFE6",
+   "width": 5,
+   "keyline": 2.5
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ],
+ "tag_tile": {
+  "c0": [
+   850,
+   540
+  ],
+  "s0": 1.45,
+  "shrink_s": 0.55,
+  "end": "stops"
+ }
+}

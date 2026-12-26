@@ -1,0 +1,5196 @@
+{
+ "schema": "eav.word-times/1",
+ "created_utc": "2026-12-18T12:27:53Z",
+ "inputs": {
+  "take.mp3": {
+   "sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
+   "duration_s": 80.588,
+   "sample_rate": 44100,
+   "ffprobe_container_start_time_s": 0.025057
+  },
+  "recorded-script.txt": {
+   "sha256": "c002470d49cc334bc61499d5084c85547c3b9dea35a27e58ba0fa06f7c8bc2aa",
+   "words_after_stripping_bracketed_tags": 162
+  }
+ },
+ "tools": {
+  "sherpa-onnx": "2.0.4",
+  "numpy": "2.5.3",
+  "python": "3.13.18",
+  "ffmpeg": "6.1.1-3ubuntu5",
+  "ffprobe": "6.1.1-3ubuntu5",
+  "models": {
+   "whisper small.en (int8)": {
+    "small.en-encoder.int8.onnx": "8bdac288f369aa94ee2194059238c465ed82ea9d47ee8fa4a8c0a891873e462f",
+    "small.en-decoder.int8.onnx": "710ccf890e10f3faa15f51ec346081a2723c9f3adb6e4da81c6573a5a6f877fb",
+    "small.en-tokens.txt": "306cd27f03c1a714eca7108e03d66b7dc042abe8c258b44c199a7ed9838dd930"
+   },
+   "parakeet tdt 0.6b v2 (int8)": {
+    "encoder.int8.onnx": "92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b",
+    "decoder.int8.onnx": "4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41",
+    "joiner.int8.onnx": "77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428",
+    "tokens.txt": "ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d"
+   }
+  }
+ },
+ "commands": [
+  "ffprobe -v error -show_entries format=start_time,duration:stream=codec_name,sample_rate,start_time,start_pts,duration -of default=nw=1 take.mp3",
+  "ffmpeg -v error -y -i take.mp3 -ac 1 -ar 16000 -f f32le take16k.f32   # recogniser input; decoded sample 0 = time 0, no start padding added (1288960 samples = 80.560 s)",
+  "ffmpeg -v error -i take.mp3 -ac 1 -ar 44100 -f f32le take44k.f32      # energy and sample numbers (3552696 samples = 80.560 s)",
+  "ffmpeg -hide_banner -f f32le -ar 44100 -ac 1 -i take44k.f32 -af silencedetect=noise=-38dB:d=0.18 -f null -   # same table as silencedetect run directly on the mp3",
+  "sherpa_onnx.OfflineRecognizer.from_whisper(encoder=small.en-encoder.int8.onnx, decoder=small.en-decoder.int8.onnx, tokens=small.en-tokens.txt, num_threads=1, language=\"en\")",
+  "sherpa_onnx.OfflineRecognizer.from_transducer(encoder/decoder/joiner .int8.onnx, tokens.txt, num_threads=1, model_type=\"nemo_transducer\")",
+  "each recogniser decoded 4 chunks of take16k.f32 (nice -n 19, one thread)"
+ ],
+ "chunking": {
+  "method": "chunks of at most 25 s, each cut at the midpoint of a silencedetect silence (>=0.5 s) so that no cut falls inside speech; chunk offset added to every time",
+  "chunks_s": [
+   [
+    0.0,
+    24.182
+   ],
+   [
+    24.182,
+    46.351
+   ],
+   [
+    46.351,
+    70.585
+   ],
+   [
+    70.585,
+    80.56
+   ]
+  ]
+ },
+ "timeline": "All times are seconds of the decoded take: decoded sample 0 is time 0 (the mp3 container reports start_time 0.025057 s; ffmpeg does not pad it in, and silencedetect on the mp3 and on the decoded stream give the same numbers). Sample number = decimal seconds x 44100 on this timeline (lower edges rounded up, upper edges rounded down).",
+ "time_resolution": {
+  "parakeet": "token start frames on a 0.08 s grid (sherpa-onnx 2.0.4 also returns a per-token duration, a multiple of 0.08 s: the TDT frame skip to the next emission, not an acoustic end). end_s is therefore null; tdt_span_end_s = last token start + its TDT duration, shown for information only.",
+  "whisper": "sherpa-onnx 2.0.4 returned no token timestamps for whisper small.en (timestamps list empty). Whisper words carry only the chunk they were heard in; start_s and end_s are null. Whisper is used here for text agreement only.",
+  "energy": "RMS in 20 ms non-overlapping steps of the 44.1 kHz decode; speech = step above -38 dB, silence = at or below. Resolution 20 ms."
+ },
+ "alignment_to_script": {
+  "parakeet": {
+   "script_words": 162,
+   "heard_words": 162,
+   "matched": 162,
+   "script_words_not_recognised": [],
+   "extra_heard_words": []
+  },
+  "whisper": {
+   "script_words": 162,
+   "heard_words": 162,
+   "matched": 162,
+   "script_words_not_recognised": [],
+   "extra_heard_words": []
+  }
+ },
+ "script_normalisation": "bracketed tags such as [softly] removed; lower case; curly apostrophe to straight; words = runs of letters and digits with an inner apostrophe; difflib.SequenceMatcher(autojunk=False) on word lists",
+ "words": {
+  "parakeet-tdt-0.6b-v2": [
+   {
+    "word": "So",
+    "start_s": 0.16,
+    "end_s": null,
+    "tdt_span_end_s": 0.4,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "he",
+    "start_s": 0.4,
+    "end_s": null,
+    "tdt_span_end_s": 0.64,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "crept",
+    "start_s": 0.64,
+    "end_s": null,
+    "tdt_span_end_s": 1.44,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "downstairs",
+    "start_s": 1.44,
+    "end_s": null,
+    "tdt_span_end_s": 2.72,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 3.04,
+    "end_s": null,
+    "tdt_span_end_s": 3.36,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "opened",
+    "start_s": 3.36,
+    "end_s": null,
+    "tdt_span_end_s": 3.92,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 3.92,
+    "end_s": null,
+    "tdt_span_end_s": 4.08,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "front",
+    "start_s": 4.08,
+    "end_s": null,
+    "tdt_span_end_s": 4.56,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "door",
+    "start_s": 4.56,
+    "end_s": null,
+    "tdt_span_end_s": 5.04,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "quite",
+    "start_s": 5.04,
+    "end_s": null,
+    "tdt_span_end_s": 5.52,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "softly",
+    "start_s": 5.52,
+    "end_s": null,
+    "tdt_span_end_s": 6.64,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 6.96,
+    "end_s": null,
+    "tdt_span_end_s": 7.2,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "went",
+    "start_s": 7.2,
+    "end_s": null,
+    "tdt_span_end_s": 7.68,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "out",
+    "start_s": 7.68,
+    "end_s": null,
+    "tdt_span_end_s": 8.0,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "into",
+    "start_s": 8.0,
+    "end_s": null,
+    "tdt_span_end_s": 8.32,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 8.32,
+    "end_s": null,
+    "tdt_span_end_s": 8.56,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "garden.",
+    "start_s": 8.56,
+    "end_s": null,
+    "tdt_span_end_s": 10.08,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "But",
+    "start_s": 10.4,
+    "end_s": null,
+    "tdt_span_end_s": 10.64,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "when",
+    "start_s": 10.64,
+    "end_s": null,
+    "tdt_span_end_s": 10.96,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 10.96,
+    "end_s": null,
+    "tdt_span_end_s": 11.12,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "children",
+    "start_s": 11.12,
+    "end_s": null,
+    "tdt_span_end_s": 11.84,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "saw",
+    "start_s": 11.84,
+    "end_s": null,
+    "tdt_span_end_s": 12.24,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "him",
+    "start_s": 12.24,
+    "end_s": null,
+    "tdt_span_end_s": 12.48,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "they",
+    "start_s": 12.8,
+    "end_s": null,
+    "tdt_span_end_s": 13.12,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "were",
+    "start_s": 13.12,
+    "end_s": null,
+    "tdt_span_end_s": 13.36,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "so",
+    "start_s": 13.36,
+    "end_s": null,
+    "tdt_span_end_s": 13.6,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "frightened",
+    "start_s": 13.6,
+    "end_s": null,
+    "tdt_span_end_s": 14.56,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "that",
+    "start_s": 14.56,
+    "end_s": null,
+    "tdt_span_end_s": 14.88,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "they",
+    "start_s": 14.88,
+    "end_s": null,
+    "tdt_span_end_s": 15.2,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "all",
+    "start_s": 15.2,
+    "end_s": null,
+    "tdt_span_end_s": 15.52,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "ran",
+    "start_s": 15.52,
+    "end_s": null,
+    "tdt_span_end_s": 16.0,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "away",
+    "start_s": 16.0,
+    "end_s": null,
+    "tdt_span_end_s": 16.64,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 16.96,
+    "end_s": null,
+    "tdt_span_end_s": 17.2,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 17.2,
+    "end_s": null,
+    "tdt_span_end_s": 17.44,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "garden",
+    "start_s": 17.44,
+    "end_s": null,
+    "tdt_span_end_s": 18.08,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "became",
+    "start_s": 18.08,
+    "end_s": null,
+    "tdt_span_end_s": 18.56,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "winter",
+    "start_s": 18.56,
+    "end_s": null,
+    "tdt_span_end_s": 19.36,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "again.",
+    "start_s": 19.36,
+    "end_s": null,
+    "tdt_span_end_s": 20.72,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "Only",
+    "start_s": 21.04,
+    "end_s": null,
+    "tdt_span_end_s": 21.52,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 21.52,
+    "end_s": null,
+    "tdt_span_end_s": 21.84,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "little",
+    "start_s": 21.84,
+    "end_s": null,
+    "tdt_span_end_s": 22.16,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "boy",
+    "start_s": 22.16,
+    "end_s": null,
+    "tdt_span_end_s": 22.64,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "did",
+    "start_s": 22.88,
+    "end_s": null,
+    "tdt_span_end_s": 23.12,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "not",
+    "start_s": 23.12,
+    "end_s": null,
+    "tdt_span_end_s": 23.36,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "run.",
+    "start_s": 23.36,
+    "end_s": null,
+    "tdt_span_end_s": 23.92,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "for",
+    "start_s": 24.662,
+    "end_s": null,
+    "tdt_span_end_s": 24.902,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "his",
+    "start_s": 24.902,
+    "end_s": null,
+    "tdt_span_end_s": 25.222,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "eyes",
+    "start_s": 25.222,
+    "end_s": null,
+    "tdt_span_end_s": 26.102,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "were",
+    "start_s": 26.102,
+    "end_s": null,
+    "tdt_span_end_s": 26.422,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "so",
+    "start_s": 26.422,
+    "end_s": null,
+    "tdt_span_end_s": 26.742,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "full",
+    "start_s": 26.742,
+    "end_s": null,
+    "tdt_span_end_s": 27.062,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "of",
+    "start_s": 27.062,
+    "end_s": null,
+    "tdt_span_end_s": 27.302,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "tears",
+    "start_s": 27.302,
+    "end_s": null,
+    "tdt_span_end_s": 28.102,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "that",
+    "start_s": 28.342,
+    "end_s": null,
+    "tdt_span_end_s": 28.662,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "he",
+    "start_s": 28.662,
+    "end_s": null,
+    "tdt_span_end_s": 28.902,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "did",
+    "start_s": 28.902,
+    "end_s": null,
+    "tdt_span_end_s": 29.142,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "not",
+    "start_s": 29.142,
+    "end_s": null,
+    "tdt_span_end_s": 29.382,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "see",
+    "start_s": 29.382,
+    "end_s": null,
+    "tdt_span_end_s": 29.702,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 29.702,
+    "end_s": null,
+    "tdt_span_end_s": 29.942,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "giant",
+    "start_s": 29.942,
+    "end_s": null,
+    "tdt_span_end_s": 30.662,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "coming.",
+    "start_s": 30.662,
+    "end_s": null,
+    "tdt_span_end_s": 32.022,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "And",
+    "start_s": 32.342,
+    "end_s": null,
+    "tdt_span_end_s": 32.582,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 32.582,
+    "end_s": null,
+    "tdt_span_end_s": 32.742,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "giant",
+    "start_s": 32.742,
+    "end_s": null,
+    "tdt_span_end_s": 33.462,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "stole",
+    "start_s": 33.462,
+    "end_s": null,
+    "tdt_span_end_s": 34.182,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "up",
+    "start_s": 34.182,
+    "end_s": null,
+    "tdt_span_end_s": 34.422,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "behind",
+    "start_s": 34.422,
+    "end_s": null,
+    "tdt_span_end_s": 35.222,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "him",
+    "start_s": 35.222,
+    "end_s": null,
+    "tdt_span_end_s": 35.462,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 35.942,
+    "end_s": null,
+    "tdt_span_end_s": 36.182,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "took",
+    "start_s": 36.182,
+    "end_s": null,
+    "tdt_span_end_s": 36.662,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "him",
+    "start_s": 36.662,
+    "end_s": null,
+    "tdt_span_end_s": 36.982,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "gently",
+    "start_s": 36.982,
+    "end_s": null,
+    "tdt_span_end_s": 37.702,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "in",
+    "start_s": 37.702,
+    "end_s": null,
+    "tdt_span_end_s": 38.022,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "his",
+    "start_s": 38.022,
+    "end_s": null,
+    "tdt_span_end_s": 38.342,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "hand",
+    "start_s": 38.342,
+    "end_s": null,
+    "tdt_span_end_s": 38.902,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 39.222,
+    "end_s": null,
+    "tdt_span_end_s": 39.462,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "put",
+    "start_s": 39.462,
+    "end_s": null,
+    "tdt_span_end_s": 39.702,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "him",
+    "start_s": 39.942,
+    "end_s": null,
+    "tdt_span_end_s": 40.262,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "up",
+    "start_s": 40.262,
+    "end_s": null,
+    "tdt_span_end_s": 40.582,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "into",
+    "start_s": 40.582,
+    "end_s": null,
+    "tdt_span_end_s": 40.902,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 40.982,
+    "end_s": null,
+    "tdt_span_end_s": 41.222,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "tree",
+    "start_s": 41.222,
+    "end_s": null,
+    "tdt_span_end_s": 41.942,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 42.742,
+    "end_s": null,
+    "tdt_span_end_s": 42.902,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 42.902,
+    "end_s": null,
+    "tdt_span_end_s": 43.142,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "tree",
+    "start_s": 43.142,
+    "end_s": null,
+    "tdt_span_end_s": 43.702,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "broke",
+    "start_s": 43.702,
+    "end_s": null,
+    "tdt_span_end_s": 44.342,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "at",
+    "start_s": 44.342,
+    "end_s": null,
+    "tdt_span_end_s": 44.582,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "once",
+    "start_s": 44.582,
+    "end_s": null,
+    "tdt_span_end_s": 45.062,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "into",
+    "start_s": 45.062,
+    "end_s": null,
+    "tdt_span_end_s": 45.382,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "blossom",
+    "start_s": 45.382,
+    "end_s": null,
+    "tdt_span_end_s": 46.022,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 46.671,
+    "end_s": null,
+    "tdt_span_end_s": 46.831,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 46.831,
+    "end_s": null,
+    "tdt_span_end_s": 46.991,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "birds",
+    "start_s": 46.991,
+    "end_s": null,
+    "tdt_span_end_s": 47.551,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "came",
+    "start_s": 47.551,
+    "end_s": null,
+    "tdt_span_end_s": 47.871,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 47.871,
+    "end_s": null,
+    "tdt_span_end_s": 48.031,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "sang",
+    "start_s": 48.031,
+    "end_s": null,
+    "tdt_span_end_s": 48.431,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "on",
+    "start_s": 48.431,
+    "end_s": null,
+    "tdt_span_end_s": 48.671,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "it,",
+    "start_s": 48.831,
+    "end_s": null,
+    "tdt_span_end_s": 49.471,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 49.471,
+    "end_s": null,
+    "tdt_span_end_s": 49.631,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 49.631,
+    "end_s": null,
+    "tdt_span_end_s": 49.871,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "little",
+    "start_s": 49.871,
+    "end_s": null,
+    "tdt_span_end_s": 50.031,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "boy",
+    "start_s": 50.271,
+    "end_s": null,
+    "tdt_span_end_s": 50.751,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "stretched",
+    "start_s": 50.751,
+    "end_s": null,
+    "tdt_span_end_s": 51.551,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "out",
+    "start_s": 51.551,
+    "end_s": null,
+    "tdt_span_end_s": 51.791,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "his",
+    "start_s": 51.791,
+    "end_s": null,
+    "tdt_span_end_s": 52.111,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "two",
+    "start_s": 52.111,
+    "end_s": null,
+    "tdt_span_end_s": 52.431,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "arms",
+    "start_s": 52.511,
+    "end_s": null,
+    "tdt_span_end_s": 53.151,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 53.391,
+    "end_s": null,
+    "tdt_span_end_s": 53.711,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "flung",
+    "start_s": 53.711,
+    "end_s": null,
+    "tdt_span_end_s": 54.271,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "them",
+    "start_s": 54.271,
+    "end_s": null,
+    "tdt_span_end_s": 54.511,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "round",
+    "start_s": 54.671,
+    "end_s": null,
+    "tdt_span_end_s": 54.991,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 54.991,
+    "end_s": null,
+    "tdt_span_end_s": 55.151,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "giant's",
+    "start_s": 55.151,
+    "end_s": null,
+    "tdt_span_end_s": 55.951,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "neck",
+    "start_s": 55.951,
+    "end_s": null,
+    "tdt_span_end_s": 56.351,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 56.511,
+    "end_s": null,
+    "tdt_span_end_s": 56.751,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "kissed",
+    "start_s": 56.751,
+    "end_s": null,
+    "tdt_span_end_s": 57.471,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "him.",
+    "start_s": 57.791,
+    "end_s": null,
+    "tdt_span_end_s": 58.431,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "And",
+    "start_s": 58.751,
+    "end_s": null,
+    "tdt_span_end_s": 58.991,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 58.991,
+    "end_s": null,
+    "tdt_span_end_s": 59.151,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "other",
+    "start_s": 59.151,
+    "end_s": null,
+    "tdt_span_end_s": 59.471,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "children,",
+    "start_s": 59.471,
+    "end_s": null,
+    "tdt_span_end_s": 60.671,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "when",
+    "start_s": 60.671,
+    "end_s": null,
+    "tdt_span_end_s": 60.911,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "they",
+    "start_s": 60.911,
+    "end_s": null,
+    "tdt_span_end_s": 61.231,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "saw",
+    "start_s": 61.231,
+    "end_s": null,
+    "tdt_span_end_s": 61.551,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "that",
+    "start_s": 61.551,
+    "end_s": null,
+    "tdt_span_end_s": 61.791,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 61.791,
+    "end_s": null,
+    "tdt_span_end_s": 62.031,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "giant",
+    "start_s": 62.031,
+    "end_s": null,
+    "tdt_span_end_s": 62.591,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "was",
+    "start_s": 62.591,
+    "end_s": null,
+    "tdt_span_end_s": 62.831,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "not",
+    "start_s": 62.831,
+    "end_s": null,
+    "tdt_span_end_s": 63.071,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "wicked",
+    "start_s": 63.151,
+    "end_s": null,
+    "tdt_span_end_s": 63.711,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "any",
+    "start_s": 63.711,
+    "end_s": null,
+    "tdt_span_end_s": 63.951,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "longer,",
+    "start_s": 64.111,
+    "end_s": null,
+    "tdt_span_end_s": 64.991,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "came",
+    "start_s": 64.991,
+    "end_s": null,
+    "tdt_span_end_s": 65.391,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "running",
+    "start_s": 65.391,
+    "end_s": null,
+    "tdt_span_end_s": 65.951,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "back,",
+    "start_s": 66.191,
+    "end_s": null,
+    "tdt_span_end_s": 66.991,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 66.991,
+    "end_s": null,
+    "tdt_span_end_s": 67.151,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "with",
+    "start_s": 67.391,
+    "end_s": null,
+    "tdt_span_end_s": 67.711,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "them",
+    "start_s": 67.711,
+    "end_s": null,
+    "tdt_span_end_s": 68.031,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "came",
+    "start_s": 68.351,
+    "end_s": null,
+    "tdt_span_end_s": 68.911,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 68.911,
+    "end_s": null,
+    "tdt_span_end_s": 69.151,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "spring.",
+    "start_s": 69.151,
+    "end_s": null,
+    "tdt_span_end_s": 70.271,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "It",
+    "start_s": 71.385,
+    "end_s": null,
+    "tdt_span_end_s": 71.625,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "is",
+    "start_s": 71.625,
+    "end_s": null,
+    "tdt_span_end_s": 71.945,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "your",
+    "start_s": 71.945,
+    "end_s": null,
+    "tdt_span_end_s": 72.265,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "garden",
+    "start_s": 72.425,
+    "end_s": null,
+    "tdt_span_end_s": 73.065,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "now,",
+    "start_s": 73.065,
+    "end_s": null,
+    "tdt_span_end_s": 73.625,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "little",
+    "start_s": 73.625,
+    "end_s": null,
+    "tdt_span_end_s": 73.785,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "children,",
+    "start_s": 74.025,
+    "end_s": null,
+    "tdt_span_end_s": 74.825,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "said",
+    "start_s": 75.145,
+    "end_s": null,
+    "tdt_span_end_s": 75.305,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 75.305,
+    "end_s": null,
+    "tdt_span_end_s": 75.545,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "giant,",
+    "start_s": 75.545,
+    "end_s": null,
+    "tdt_span_end_s": 76.665,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 76.665,
+    "end_s": null,
+    "tdt_span_end_s": 76.825,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "he",
+    "start_s": 76.825,
+    "end_s": null,
+    "tdt_span_end_s": 76.985,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "took",
+    "start_s": 76.985,
+    "end_s": null,
+    "tdt_span_end_s": 77.305,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "a",
+    "start_s": 77.305,
+    "end_s": null,
+    "tdt_span_end_s": 77.625,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "great",
+    "start_s": 77.625,
+    "end_s": null,
+    "tdt_span_end_s": 77.865,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "axe",
+    "start_s": 78.105,
+    "end_s": null,
+    "tdt_span_end_s": 78.825,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "and",
+    "start_s": 78.825,
+    "end_s": null,
+    "tdt_span_end_s": 79.145,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "knocked",
+    "start_s": 79.145,
+    "end_s": null,
+    "tdt_span_end_s": 79.625,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "down",
+    "start_s": 79.625,
+    "end_s": null,
+    "tdt_span_end_s": 79.865,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "the",
+    "start_s": 79.865,
+    "end_s": null,
+    "tdt_span_end_s": 80.025,
+    "source": "parakeet-tdt-0.6b-v2"
+   },
+   {
+    "word": "wall.",
+    "start_s": 80.025,
+    "end_s": null,
+    "tdt_span_end_s": 80.505,
+    "source": "parakeet-tdt-0.6b-v2"
+   }
+  ],
+  "whisper-small.en": [
+   {
+    "word": "So",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "he",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "crept",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "downstairs",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "opened",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "front",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "door",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "quite",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "softly",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "went",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "out",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "into",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "garden.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "But",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "when",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "children",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "saw",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "him,",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "they",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "were",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "so",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "frightened",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "that",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "they",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "all",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "ran",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "away",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "garden",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "became",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "winter",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "again.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "Only",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "little",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "boy",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "did",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "not",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "run.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     0.0,
+     24.182
+    ]
+   },
+   {
+    "word": "For",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "his",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "eyes",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "were",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "so",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "full",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "of",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "tears",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "that",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "he",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "did",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "not",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "see",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "giant",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "coming.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "And",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "giant",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "stole",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "up",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "behind",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "him",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "took",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "him",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "gently",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "in",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "his",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "hand",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "put",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "him",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "up",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "into",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "tree.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "And",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "tree",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "broke",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "at",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "once",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "into",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "blossom.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     24.182,
+     46.351
+    ]
+   },
+   {
+    "word": "And",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "birds",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "came",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "sang",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "on",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "it,",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "little",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "boy",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "stretched",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "out",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "his",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "two",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "arms",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "flung",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "them",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "round",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "giant's",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "neck",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "kissed",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "him.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "And",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "other",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "children,",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "when",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "they",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "saw",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "that",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "giant",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "was",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "not",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "wicked",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "any",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "longer,",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "came",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "running",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "back,",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "with",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "them",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "came",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "spring.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     46.351,
+     70.585
+    ]
+   },
+   {
+    "word": "\"It",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "is",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "your",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "garden",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "now,",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "little",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "children,\"",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "said",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "giant,",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "he",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "took",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "a",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "great",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "axe",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "and",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "knocked",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "down",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "the",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   },
+   {
+    "word": "wall.",
+    "start_s": null,
+    "end_s": null,
+    "source": "whisper-small.en",
+    "chunk": [
+     70.585,
+     80.56
+    ]
+   }
+  ]
+ },
+ "silencedetect_table": [
+  {
+   "start_s": 2.43766,
+   "end_s": 3.08896,
+   "duration_s": 0.651
+  },
+  {
+   "start_s": 6.20617,
+   "end_s": 7.07136,
+   "duration_s": 0.865
+  },
+  {
+   "start_s": 8.92544,
+   "end_s": 10.5756,
+   "duration_s": 1.65
+  },
+  {
+   "start_s": 16.3339,
+   "end_s": 17.0966,
+   "duration_s": 0.763
+  },
+  {
+   "start_s": 19.4734,
+   "end_s": 21.109,
+   "duration_s": 1.636
+  },
+  {
+   "start_s": 23.5535,
+   "end_s": 24.7797,
+   "duration_s": 1.226
+  },
+  {
+   "start_s": 25.7998,
+   "end_s": 26.1668,
+   "duration_s": 0.367
+  },
+  {
+   "start_s": 27.9758,
+   "end_s": 28.574,
+   "duration_s": 0.598
+  },
+  {
+   "start_s": 30.8673,
+   "end_s": 32.4682,
+   "duration_s": 1.601
+  },
+  {
+   "start_s": 35.2353,
+   "end_s": 36.0437,
+   "duration_s": 0.808
+  },
+  {
+   "start_s": 38.6301,
+   "end_s": 39.3974,
+   "duration_s": 0.767
+  },
+  {
+   "start_s": 41.5361,
+   "end_s": 42.7987,
+   "duration_s": 1.263
+  },
+  {
+   "start_s": 46.0059,
+   "end_s": 46.6951,
+   "duration_s": 0.689
+  },
+  {
+   "start_s": 48.8309,
+   "end_s": 49.5396,
+   "duration_s": 0.709
+  },
+  {
+   "start_s": 56.3392,
+   "end_s": 56.6063,
+   "duration_s": 0.267
+  },
+  {
+   "start_s": 57.4771,
+   "end_s": 58.8653,
+   "duration_s": 1.388
+  },
+  {
+   "start_s": 60.1502,
+   "end_s": 60.7104,
+   "duration_s": 0.56
+  },
+  {
+   "start_s": 64.4397,
+   "end_s": 64.9995,
+   "duration_s": 0.56
+  },
+  {
+   "start_s": 66.4208,
+   "end_s": 67.0658,
+   "duration_s": 0.645
+  },
+  {
+   "start_s": 67.9307,
+   "end_s": 68.5255,
+   "duration_s": 0.595
+  },
+  {
+   "start_s": 69.7072,
+   "end_s": 71.4624,
+   "duration_s": 1.755
+  },
+  {
+   "start_s": 74.5429,
+   "end_s": 75.1295,
+   "duration_s": 0.587
+  },
+  {
+   "start_s": 76.0052,
+   "end_s": 76.7398,
+   "duration_s": 0.735
+  },
+  {
+   "start_s": 78.4106,
+   "end_s": 78.5913,
+   "duration_s": 0.181
+  }
+ ],
+ "energy_runs_20ms_minus38dB_whole_take": [
+  [
+   "silence",
+   0.0,
+   0.12
+  ],
+  [
+   "speech",
+   0.12,
+   0.64
+  ],
+  [
+   "silence",
+   0.64,
+   0.72
+  ],
+  [
+   "speech",
+   0.72,
+   1.04
+  ],
+  [
+   "silence",
+   1.04,
+   1.22
+  ],
+  [
+   "speech",
+   1.22,
+   1.26
+  ],
+  [
+   "silence",
+   1.26,
+   1.28
+  ],
+  [
+   "speech",
+   1.28,
+   1.3
+  ],
+  [
+   "silence",
+   1.3,
+   1.38
+  ],
+  [
+   "speech",
+   1.38,
+   1.84
+  ],
+  [
+   "silence",
+   1.84,
+   1.88
+  ],
+  [
+   "speech",
+   1.88,
+   2.2
+  ],
+  [
+   "silence",
+   2.2,
+   2.34
+  ],
+  [
+   "speech",
+   2.34,
+   2.4
+  ],
+  [
+   "silence",
+   2.4,
+   3.08
+  ],
+  [
+   "speech",
+   3.08,
+   3.18
+  ],
+  [
+   "silence",
+   3.18,
+   3.36
+  ],
+  [
+   "speech",
+   3.36,
+   3.58
+  ],
+  [
+   "silence",
+   3.58,
+   3.7
+  ],
+  [
+   "speech",
+   3.7,
+   3.72
+  ],
+  [
+   "silence",
+   3.72,
+   3.74
+  ],
+  [
+   "speech",
+   3.74,
+   3.94
+  ],
+  [
+   "silence",
+   3.94,
+   3.96
+  ],
+  [
+   "speech",
+   3.96,
+   4.38
+  ],
+  [
+   "silence",
+   4.38,
+   4.4
+  ],
+  [
+   "speech",
+   4.4,
+   4.42
+  ],
+  [
+   "silence",
+   4.42,
+   4.54
+  ],
+  [
+   "speech",
+   4.54,
+   4.92
+  ],
+  [
+   "silence",
+   4.92,
+   5.04
+  ],
+  [
+   "speech",
+   5.04,
+   5.18
+  ],
+  [
+   "silence",
+   5.18,
+   5.2
+  ],
+  [
+   "speech",
+   5.2,
+   5.44
+  ],
+  [
+   "silence",
+   5.44,
+   5.54
+  ],
+  [
+   "speech",
+   5.54,
+   5.92
+  ],
+  [
+   "silence",
+   5.92,
+   5.98
+  ],
+  [
+   "speech",
+   5.98,
+   6.18
+  ],
+  [
+   "silence",
+   6.18,
+   7.06
+  ],
+  [
+   "speech",
+   7.06,
+   7.42
+  ],
+  [
+   "silence",
+   7.42,
+   7.44
+  ],
+  [
+   "speech",
+   7.44,
+   7.76
+  ],
+  [
+   "silence",
+   7.76,
+   7.96
+  ],
+  [
+   "speech",
+   7.96,
+   7.98
+  ],
+  [
+   "silence",
+   7.98,
+   8.0
+  ],
+  [
+   "speech",
+   8.0,
+   8.18
+  ],
+  [
+   "silence",
+   8.18,
+   8.22
+  ],
+  [
+   "speech",
+   8.22,
+   8.26
+  ],
+  [
+   "silence",
+   8.26,
+   8.28
+  ],
+  [
+   "speech",
+   8.28,
+   8.42
+  ],
+  [
+   "silence",
+   8.42,
+   8.46
+  ],
+  [
+   "speech",
+   8.46,
+   8.72
+  ],
+  [
+   "silence",
+   8.72,
+   8.82
+  ],
+  [
+   "speech",
+   8.82,
+   8.92
+  ],
+  [
+   "silence",
+   8.92,
+   10.58
+  ],
+  [
+   "speech",
+   10.58,
+   11.08
+  ],
+  [
+   "silence",
+   11.08,
+   11.12
+  ],
+  [
+   "speech",
+   11.12,
+   12.46
+  ],
+  [
+   "silence",
+   12.46,
+   12.8
+  ],
+  [
+   "speech",
+   12.8,
+   14.06
+  ],
+  [
+   "silence",
+   14.06,
+   14.08
+  ],
+  [
+   "speech",
+   14.08,
+   14.16
+  ],
+  [
+   "silence",
+   14.16,
+   14.18
+  ],
+  [
+   "speech",
+   14.18,
+   14.44
+  ],
+  [
+   "silence",
+   14.44,
+   14.76
+  ],
+  [
+   "speech",
+   14.76,
+   14.86
+  ],
+  [
+   "silence",
+   14.86,
+   14.92
+  ],
+  [
+   "speech",
+   14.92,
+   16.32
+  ],
+  [
+   "silence",
+   16.32,
+   17.1
+  ],
+  [
+   "speech",
+   17.1,
+   17.34
+  ],
+  [
+   "silence",
+   17.34,
+   17.36
+  ],
+  [
+   "speech",
+   17.36,
+   17.68
+  ],
+  [
+   "silence",
+   17.68,
+   17.76
+  ],
+  [
+   "speech",
+   17.76,
+   18.06
+  ],
+  [
+   "silence",
+   18.06,
+   18.14
+  ],
+  [
+   "speech",
+   18.14,
+   18.84
+  ],
+  [
+   "silence",
+   18.84,
+   18.88
+  ],
+  [
+   "speech",
+   18.88,
+   18.94
+  ],
+  [
+   "silence",
+   18.94,
+   18.98
+  ],
+  [
+   "speech",
+   18.98,
+   19.18
+  ],
+  [
+   "silence",
+   19.18,
+   19.2
+  ],
+  [
+   "speech",
+   19.2,
+   19.46
+  ],
+  [
+   "silence",
+   19.46,
+   21.1
+  ],
+  [
+   "speech",
+   21.1,
+   21.96
+  ],
+  [
+   "silence",
+   21.96,
+   22.0
+  ],
+  [
+   "speech",
+   22.0,
+   22.1
+  ],
+  [
+   "silence",
+   22.1,
+   22.14
+  ],
+  [
+   "speech",
+   22.14,
+   22.64
+  ],
+  [
+   "silence",
+   22.64,
+   22.86
+  ],
+  [
+   "speech",
+   22.86,
+   22.88
+  ],
+  [
+   "silence",
+   22.88,
+   22.9
+  ],
+  [
+   "speech",
+   22.9,
+   22.96
+  ],
+  [
+   "silence",
+   22.96,
+   22.98
+  ],
+  [
+   "speech",
+   22.98,
+   23.16
+  ],
+  [
+   "silence",
+   23.16,
+   23.24
+  ],
+  [
+   "speech",
+   23.24,
+   23.54
+  ],
+  [
+   "silence",
+   23.54,
+   24.8
+  ],
+  [
+   "speech",
+   24.8,
+   25.8
+  ],
+  [
+   "silence",
+   25.8,
+   26.16
+  ],
+  [
+   "speech",
+   26.16,
+   27.16
+  ],
+  [
+   "silence",
+   27.16,
+   27.26
+  ],
+  [
+   "speech",
+   27.26,
+   27.8
+  ],
+  [
+   "silence",
+   27.8,
+   28.56
+  ],
+  [
+   "speech",
+   28.56,
+   28.78
+  ],
+  [
+   "silence",
+   28.78,
+   28.82
+  ],
+  [
+   "speech",
+   28.82,
+   28.96
+  ],
+  [
+   "silence",
+   28.96,
+   28.98
+  ],
+  [
+   "speech",
+   28.98,
+   29.24
+  ],
+  [
+   "silence",
+   29.24,
+   29.28
+  ],
+  [
+   "speech",
+   29.28,
+   29.88
+  ],
+  [
+   "silence",
+   29.88,
+   29.94
+  ],
+  [
+   "speech",
+   29.94,
+   30.34
+  ],
+  [
+   "silence",
+   30.34,
+   30.4
+  ],
+  [
+   "speech",
+   30.4,
+   30.44
+  ],
+  [
+   "silence",
+   30.44,
+   30.5
+  ],
+  [
+   "speech",
+   30.5,
+   30.86
+  ],
+  [
+   "silence",
+   30.86,
+   32.48
+  ],
+  [
+   "speech",
+   32.48,
+   32.7
+  ],
+  [
+   "silence",
+   32.7,
+   32.74
+  ],
+  [
+   "speech",
+   32.74,
+   33.3
+  ],
+  [
+   "silence",
+   33.3,
+   33.4
+  ],
+  [
+   "speech",
+   33.4,
+   33.62
+  ],
+  [
+   "silence",
+   33.62,
+   33.7
+  ],
+  [
+   "speech",
+   33.7,
+   34.26
+  ],
+  [
+   "silence",
+   34.26,
+   34.42
+  ],
+  [
+   "speech",
+   34.42,
+   34.96
+  ],
+  [
+   "silence",
+   34.96,
+   34.98
+  ],
+  [
+   "speech",
+   34.98,
+   35.22
+  ],
+  [
+   "silence",
+   35.22,
+   36.04
+  ],
+  [
+   "speech",
+   36.04,
+   36.16
+  ],
+  [
+   "silence",
+   36.16,
+   36.18
+  ],
+  [
+   "speech",
+   36.18,
+   36.44
+  ],
+  [
+   "silence",
+   36.44,
+   36.5
+  ],
+  [
+   "speech",
+   36.5,
+   36.52
+  ],
+  [
+   "silence",
+   36.52,
+   36.56
+  ],
+  [
+   "speech",
+   36.56,
+   36.94
+  ],
+  [
+   "silence",
+   36.94,
+   37.04
+  ],
+  [
+   "speech",
+   37.04,
+   37.3
+  ],
+  [
+   "silence",
+   37.3,
+   37.44
+  ],
+  [
+   "speech",
+   37.44,
+   38.54
+  ],
+  [
+   "silence",
+   38.54,
+   39.38
+  ],
+  [
+   "speech",
+   39.38,
+   39.74
+  ],
+  [
+   "silence",
+   39.74,
+   39.76
+  ],
+  [
+   "speech",
+   39.76,
+   39.82
+  ],
+  [
+   "silence",
+   39.82,
+   39.84
+  ],
+  [
+   "speech",
+   39.84,
+   40.06
+  ],
+  [
+   "silence",
+   40.06,
+   40.18
+  ],
+  [
+   "speech",
+   40.18,
+   40.4
+  ],
+  [
+   "silence",
+   40.4,
+   40.58
+  ],
+  [
+   "speech",
+   40.58,
+   40.82
+  ],
+  [
+   "silence",
+   40.82,
+   40.84
+  ],
+  [
+   "speech",
+   40.84,
+   40.9
+  ],
+  [
+   "silence",
+   40.9,
+   40.92
+  ],
+  [
+   "speech",
+   40.92,
+   41.08
+  ],
+  [
+   "silence",
+   41.08,
+   41.14
+  ],
+  [
+   "speech",
+   41.14,
+   41.52
+  ],
+  [
+   "silence",
+   41.52,
+   42.8
+  ],
+  [
+   "speech",
+   42.8,
+   43.04
+  ],
+  [
+   "silence",
+   43.04,
+   43.12
+  ],
+  [
+   "speech",
+   43.12,
+   43.72
+  ],
+  [
+   "silence",
+   43.72,
+   43.8
+  ],
+  [
+   "speech",
+   43.8,
+   44.18
+  ],
+  [
+   "silence",
+   44.18,
+   44.22
+  ],
+  [
+   "speech",
+   44.22,
+   44.4
+  ],
+  [
+   "silence",
+   44.4,
+   44.42
+  ],
+  [
+   "speech",
+   44.42,
+   44.92
+  ],
+  [
+   "silence",
+   44.92,
+   45.02
+  ],
+  [
+   "speech",
+   45.02,
+   45.1
+  ],
+  [
+   "silence",
+   45.1,
+   45.12
+  ],
+  [
+   "speech",
+   45.12,
+   45.26
+  ],
+  [
+   "silence",
+   45.26,
+   45.28
+  ],
+  [
+   "speech",
+   45.28,
+   45.42
+  ],
+  [
+   "silence",
+   45.42,
+   45.46
+  ],
+  [
+   "speech",
+   45.46,
+   46.0
+  ],
+  [
+   "silence",
+   46.0,
+   46.7
+  ],
+  [
+   "speech",
+   46.7,
+   46.92
+  ],
+  [
+   "silence",
+   46.92,
+   46.94
+  ],
+  [
+   "speech",
+   46.94,
+   47.38
+  ],
+  [
+   "silence",
+   47.38,
+   47.42
+  ],
+  [
+   "speech",
+   47.42,
+   47.52
+  ],
+  [
+   "silence",
+   47.52,
+   47.56
+  ],
+  [
+   "speech",
+   47.56,
+   48.72
+  ],
+  [
+   "silence",
+   48.72,
+   49.54
+  ],
+  [
+   "speech",
+   49.54,
+   50.02
+  ],
+  [
+   "silence",
+   50.02,
+   50.04
+  ],
+  [
+   "speech",
+   50.04,
+   50.82
+  ],
+  [
+   "silence",
+   50.82,
+   50.9
+  ],
+  [
+   "speech",
+   50.9,
+   51.14
+  ],
+  [
+   "silence",
+   51.14,
+   51.24
+  ],
+  [
+   "speech",
+   51.24,
+   51.38
+  ],
+  [
+   "silence",
+   51.38,
+   51.4
+  ],
+  [
+   "speech",
+   51.4,
+   51.74
+  ],
+  [
+   "silence",
+   51.74,
+   51.8
+  ],
+  [
+   "speech",
+   51.8,
+   51.86
+  ],
+  [
+   "silence",
+   51.86,
+   51.88
+  ],
+  [
+   "speech",
+   51.88,
+   52.04
+  ],
+  [
+   "silence",
+   52.04,
+   52.16
+  ],
+  [
+   "speech",
+   52.16,
+   53.04
+  ],
+  [
+   "silence",
+   53.04,
+   53.2
+  ],
+  [
+   "speech",
+   53.2,
+   53.36
+  ],
+  [
+   "silence",
+   53.36,
+   53.46
+  ],
+  [
+   "speech",
+   53.46,
+   53.86
+  ],
+  [
+   "silence",
+   53.86,
+   53.88
+  ],
+  [
+   "speech",
+   53.88,
+   55.14
+  ],
+  [
+   "silence",
+   55.14,
+   55.2
+  ],
+  [
+   "speech",
+   55.2,
+   55.76
+  ],
+  [
+   "silence",
+   55.76,
+   55.78
+  ],
+  [
+   "speech",
+   55.78,
+   56.1
+  ],
+  [
+   "silence",
+   56.1,
+   56.28
+  ],
+  [
+   "speech",
+   56.28,
+   56.3
+  ],
+  [
+   "silence",
+   56.3,
+   56.6
+  ],
+  [
+   "speech",
+   56.6,
+   56.78
+  ],
+  [
+   "silence",
+   56.78,
+   56.82
+  ],
+  [
+   "speech",
+   56.82,
+   56.88
+  ],
+  [
+   "silence",
+   56.88,
+   56.9
+  ],
+  [
+   "speech",
+   56.9,
+   57.16
+  ],
+  [
+   "silence",
+   57.16,
+   57.2
+  ],
+  [
+   "speech",
+   57.2,
+   57.24
+  ],
+  [
+   "silence",
+   57.24,
+   57.26
+  ],
+  [
+   "speech",
+   57.26,
+   57.46
+  ],
+  [
+   "silence",
+   57.46,
+   58.86
+  ],
+  [
+   "speech",
+   58.86,
+   59.42
+  ],
+  [
+   "silence",
+   59.42,
+   59.46
+  ],
+  [
+   "speech",
+   59.46,
+   59.76
+  ],
+  [
+   "silence",
+   59.76,
+   59.8
+  ],
+  [
+   "speech",
+   59.8,
+   60.14
+  ],
+  [
+   "silence",
+   60.14,
+   60.7
+  ],
+  [
+   "speech",
+   60.7,
+   61.82
+  ],
+  [
+   "silence",
+   61.82,
+   61.84
+  ],
+  [
+   "speech",
+   61.84,
+   61.86
+  ],
+  [
+   "silence",
+   61.86,
+   61.88
+  ],
+  [
+   "speech",
+   61.88,
+   61.98
+  ],
+  [
+   "silence",
+   61.98,
+   62.04
+  ],
+  [
+   "speech",
+   62.04,
+   62.48
+  ],
+  [
+   "silence",
+   62.48,
+   62.52
+  ],
+  [
+   "speech",
+   62.52,
+   62.56
+  ],
+  [
+   "silence",
+   62.56,
+   62.62
+  ],
+  [
+   "speech",
+   62.62,
+   63.06
+  ],
+  [
+   "silence",
+   63.06,
+   63.18
+  ],
+  [
+   "speech",
+   63.18,
+   63.42
+  ],
+  [
+   "silence",
+   63.42,
+   63.44
+  ],
+  [
+   "speech",
+   63.44,
+   63.48
+  ],
+  [
+   "silence",
+   63.48,
+   63.52
+  ],
+  [
+   "speech",
+   63.52,
+   64.42
+  ],
+  [
+   "silence",
+   64.42,
+   65.0
+  ],
+  [
+   "speech",
+   65.0,
+   65.94
+  ],
+  [
+   "silence",
+   65.94,
+   65.96
+  ],
+  [
+   "speech",
+   65.96,
+   66.22
+  ],
+  [
+   "silence",
+   66.22,
+   67.06
+  ],
+  [
+   "speech",
+   67.06,
+   67.42
+  ],
+  [
+   "silence",
+   67.42,
+   67.58
+  ],
+  [
+   "speech",
+   67.58,
+   67.92
+  ],
+  [
+   "silence",
+   67.92,
+   68.52
+  ],
+  [
+   "speech",
+   68.52,
+   69.22
+  ],
+  [
+   "silence",
+   69.22,
+   69.32
+  ],
+  [
+   "speech",
+   69.32,
+   69.68
+  ],
+  [
+   "silence",
+   69.68,
+   71.46
+  ],
+  [
+   "speech",
+   71.46,
+   72.38
+  ],
+  [
+   "silence",
+   72.38,
+   72.42
+  ],
+  [
+   "speech",
+   72.42,
+   72.74
+  ],
+  [
+   "silence",
+   72.74,
+   72.8
+  ],
+  [
+   "speech",
+   72.8,
+   73.48
+  ],
+  [
+   "silence",
+   73.48,
+   73.64
+  ],
+  [
+   "speech",
+   73.64,
+   73.94
+  ],
+  [
+   "silence",
+   73.94,
+   73.98
+  ],
+  [
+   "speech",
+   73.98,
+   74.54
+  ],
+  [
+   "silence",
+   74.54,
+   75.14
+  ],
+  [
+   "speech",
+   75.14,
+   75.22
+  ],
+  [
+   "silence",
+   75.22,
+   75.24
+  ],
+  [
+   "speech",
+   75.24,
+   75.32
+  ],
+  [
+   "silence",
+   75.32,
+   75.36
+  ],
+  [
+   "speech",
+   75.36,
+   75.38
+  ],
+  [
+   "silence",
+   75.38,
+   75.4
+  ],
+  [
+   "speech",
+   75.4,
+   75.44
+  ],
+  [
+   "silence",
+   75.44,
+   75.5
+  ],
+  [
+   "speech",
+   75.5,
+   75.9
+  ],
+  [
+   "silence",
+   75.9,
+   76.76
+  ],
+  [
+   "speech",
+   76.76,
+   76.98
+  ],
+  [
+   "silence",
+   76.98,
+   77.02
+  ],
+  [
+   "speech",
+   77.02,
+   77.36
+  ],
+  [
+   "silence",
+   77.36,
+   77.44
+  ],
+  [
+   "speech",
+   77.44,
+   77.82
+  ],
+  [
+   "silence",
+   77.82,
+   77.96
+  ],
+  [
+   "speech",
+   77.96,
+   78.02
+  ],
+  [
+   "silence",
+   78.02,
+   78.14
+  ],
+  [
+   "speech",
+   78.14,
+   78.4
+  ],
+  [
+   "silence",
+   78.4,
+   78.58
+  ],
+  [
+   "speech",
+   78.58,
+   78.6
+  ],
+  [
+   "silence",
+   78.6,
+   78.62
+  ],
+  [
+   "speech",
+   78.62,
+   78.8
+  ],
+  [
+   "silence",
+   78.8,
+   78.94
+  ],
+  [
+   "speech",
+   78.94,
+   79.4
+  ],
+  [
+   "silence",
+   79.4,
+   79.58
+  ],
+  [
+   "speech",
+   79.58,
+   80.56
+  ]
+ ],
+ "region_tables": {
+  "39.0-43.5": {
+   "range_s": [
+    39.0,
+    43.5
+   ],
+   "words": [
+    {
+     "script_index": 75,
+     "script_word": "and",
+     "parakeet_word": "and",
+     "parakeet_start_s": 39.222,
+     "parakeet_tdt_span_end_s": 39.462,
+     "whisper_word": "and",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 76,
+     "script_word": "put",
+     "parakeet_word": "put",
+     "parakeet_start_s": 39.462,
+     "parakeet_tdt_span_end_s": 39.702,
+     "whisper_word": "put",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 77,
+     "script_word": "him",
+     "parakeet_word": "him",
+     "parakeet_start_s": 39.942,
+     "parakeet_tdt_span_end_s": 40.262,
+     "whisper_word": "him",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 78,
+     "script_word": "up",
+     "parakeet_word": "up",
+     "parakeet_start_s": 40.262,
+     "parakeet_tdt_span_end_s": 40.582,
+     "whisper_word": "up",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 79,
+     "script_word": "into",
+     "parakeet_word": "into",
+     "parakeet_start_s": 40.582,
+     "parakeet_tdt_span_end_s": 40.902,
+     "whisper_word": "into",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 80,
+     "script_word": "the",
+     "parakeet_word": "the",
+     "parakeet_start_s": 40.982,
+     "parakeet_tdt_span_end_s": 41.222,
+     "whisper_word": "the",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 81,
+     "script_word": "tree",
+     "parakeet_word": "tree",
+     "parakeet_start_s": 41.222,
+     "parakeet_tdt_span_end_s": 41.942,
+     "whisper_word": "tree.",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 82,
+     "script_word": "and",
+     "parakeet_word": "and",
+     "parakeet_start_s": 42.742,
+     "parakeet_tdt_span_end_s": 42.902,
+     "whisper_word": "And",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 83,
+     "script_word": "the",
+     "parakeet_word": "the",
+     "parakeet_start_s": 42.902,
+     "parakeet_tdt_span_end_s": 43.142,
+     "whisper_word": "the",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 84,
+     "script_word": "tree",
+     "parakeet_word": "tree",
+     "parakeet_start_s": 43.142,
+     "parakeet_tdt_span_end_s": 43.702,
+     "whisper_word": "tree",
+     "whisper_time": "not given by the recogniser"
+    }
+   ],
+   "silencedetect_silences": [
+    {
+     "start_s": 38.6301,
+     "end_s": 39.3974,
+     "duration_s": 0.767
+    },
+    {
+     "start_s": 41.5361,
+     "end_s": 42.7987,
+     "duration_s": 1.263
+    }
+   ],
+   "energy_runs_20ms_minus38dB": [
+    [
+     "silence",
+     38.54,
+     39.38
+    ],
+    [
+     "speech",
+     39.38,
+     39.74
+    ],
+    [
+     "silence",
+     39.74,
+     39.76
+    ],
+    [
+     "speech",
+     39.76,
+     39.82
+    ],
+    [
+     "silence",
+     39.82,
+     39.84
+    ],
+    [
+     "speech",
+     39.84,
+     40.06
+    ],
+    [
+     "silence",
+     40.06,
+     40.18
+    ],
+    [
+     "speech",
+     40.18,
+     40.4
+    ],
+    [
+     "silence",
+     40.4,
+     40.58
+    ],
+    [
+     "speech",
+     40.58,
+     40.82
+    ],
+    [
+     "silence",
+     40.82,
+     40.84
+    ],
+    [
+     "speech",
+     40.84,
+     40.9
+    ],
+    [
+     "silence",
+     40.9,
+     40.92
+    ],
+    [
+     "speech",
+     40.92,
+     41.08
+    ],
+    [
+     "silence",
+     41.08,
+     41.14
+    ],
+    [
+     "speech",
+     41.14,
+     41.52
+    ],
+    [
+     "silence",
+     41.52,
+     42.8
+    ],
+    [
+     "speech",
+     42.8,
+     43.04
+    ],
+    [
+     "silence",
+     43.04,
+     43.12
+    ],
+    [
+     "speech",
+     43.12,
+     43.72
+    ]
+   ]
+  },
+  "55.0-59.5": {
+   "range_s": [
+    55.0,
+    59.5
+   ],
+   "words": [
+    {
+     "script_index": 112,
+     "script_word": "giant's",
+     "parakeet_word": "giant's",
+     "parakeet_start_s": 55.151,
+     "parakeet_tdt_span_end_s": 55.951,
+     "whisper_word": "giant's",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 113,
+     "script_word": "neck",
+     "parakeet_word": "neck",
+     "parakeet_start_s": 55.951,
+     "parakeet_tdt_span_end_s": 56.351,
+     "whisper_word": "neck",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 114,
+     "script_word": "and",
+     "parakeet_word": "and",
+     "parakeet_start_s": 56.511,
+     "parakeet_tdt_span_end_s": 56.751,
+     "whisper_word": "and",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 115,
+     "script_word": "kissed",
+     "parakeet_word": "kissed",
+     "parakeet_start_s": 56.751,
+     "parakeet_tdt_span_end_s": 57.471,
+     "whisper_word": "kissed",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 116,
+     "script_word": "him",
+     "parakeet_word": "him.",
+     "parakeet_start_s": 57.791,
+     "parakeet_tdt_span_end_s": 58.431,
+     "whisper_word": "him.",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 117,
+     "script_word": "and",
+     "parakeet_word": "And",
+     "parakeet_start_s": 58.751,
+     "parakeet_tdt_span_end_s": 58.991,
+     "whisper_word": "And",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 118,
+     "script_word": "the",
+     "parakeet_word": "the",
+     "parakeet_start_s": 58.991,
+     "parakeet_tdt_span_end_s": 59.151,
+     "whisper_word": "the",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 119,
+     "script_word": "other",
+     "parakeet_word": "other",
+     "parakeet_start_s": 59.151,
+     "parakeet_tdt_span_end_s": 59.471,
+     "whisper_word": "other",
+     "whisper_time": "not given by the recogniser"
+    },
+    {
+     "script_index": 120,
+     "script_word": "children",
+     "parakeet_word": "children,",
+     "parakeet_start_s": 59.471,
+     "parakeet_tdt_span_end_s": 60.671,
+     "whisper_word": "children,",
+     "whisper_time": "not given by the recogniser"
+    }
+   ],
+   "silencedetect_silences": [
+    {
+     "start_s": 56.3392,
+     "end_s": 56.6063,
+     "duration_s": 0.267
+    },
+    {
+     "start_s": 57.4771,
+     "end_s": 58.8653,
+     "duration_s": 1.388
+    }
+   ],
+   "energy_runs_20ms_minus38dB": [
+    [
+     "speech",
+     53.88,
+     55.14
+    ],
+    [
+     "silence",
+     55.14,
+     55.2
+    ],
+    [
+     "speech",
+     55.2,
+     55.76
+    ],
+    [
+     "silence",
+     55.76,
+     55.78
+    ],
+    [
+     "speech",
+     55.78,
+     56.1
+    ],
+    [
+     "silence",
+     56.1,
+     56.28
+    ],
+    [
+     "speech",
+     56.28,
+     56.3
+    ],
+    [
+     "silence",
+     56.3,
+     56.6
+    ],
+    [
+     "speech",
+     56.6,
+     56.78
+    ],
+    [
+     "silence",
+     56.78,
+     56.82
+    ],
+    [
+     "speech",
+     56.82,
+     56.88
+    ],
+    [
+     "silence",
+     56.88,
+     56.9
+    ],
+    [
+     "speech",
+     56.9,
+     57.16
+    ],
+    [
+     "silence",
+     57.16,
+     57.2
+    ],
+    [
+     "speech",
+     57.2,
+     57.24
+    ],
+    [
+     "silence",
+     57.24,
+     57.26
+    ],
+    [
+     "speech",
+     57.26,
+     57.46
+    ],
+    [
+     "silence",
+     57.46,
+     58.86
+    ],
+    [
+     "speech",
+     58.86,
+     59.42
+    ],
+    [
+     "silence",
+     59.42,
+     59.46
+    ],
+    [
+     "speech",
+     59.46,
+     59.76
+    ]
+   ]
+  }
+ },
+ "measurements": {
+  "a_tree_to_And": {
+   "label": "a",
+   "what": "end of \"...put him up into the tree.\" and start of the next sentence (\"And\")",
+   "last_word": "tree",
+   "next_word": "and",
+   "energy_last_speech_ends_s": 41.52,
+   "silencedetect_silence_start_s": 41.5361,
+   "energy_next_speech_starts_s": 42.8,
+   "silencedetect_silence_end_s": 42.7987,
+   "parakeet_last_word_start_s": 41.222,
+   "parakeet_next_word_start_s": 42.742,
+   "safe_interval_s": [
+    41.5961,
+    42.7387
+   ],
+   "safe_interval_samples_44100": [
+    1834389,
+    1884776
+   ],
+   "safe_width_ms": 1142.6,
+   "rule": "lower = max(energy speech end, silencedetect start)+0.060; upper = min(energy next-speech start, silencedetect end)-0.060; samples = ceil(lower*44100), floor(upper*44100) of the decoded take",
+   "minus50dB_tail_end_s": 41.56,
+   "minus50dB_next_onset_s": 42.78,
+   "levels_dB_steps_around_end": [
+    [
+     41.46,
+     -33.5
+    ],
+    [
+     41.48,
+     -34.7
+    ],
+    [
+     41.5,
+     -37.5
+    ],
+    [
+     41.52,
+     -43.1
+    ],
+    [
+     41.54,
+     -49.6
+    ],
+    [
+     41.56,
+     -52.3
+    ],
+    [
+     41.58,
+     -54.0
+    ],
+    [
+     41.6,
+     -61.5
+    ]
+   ],
+   "levels_dB_steps_around_next_start": [
+    [
+     42.7,
+     -87.8
+    ],
+    [
+     42.72,
+     -85.7
+    ],
+    [
+     42.74,
+     -85.9
+    ],
+    [
+     42.76,
+     -85.2
+    ],
+    [
+     42.78,
+     -49.1
+    ],
+    [
+     42.8,
+     -36.0
+    ],
+    [
+     42.82,
+     -15.6
+    ],
+    [
+     42.84,
+     -12.5
+    ]
+   ],
+   "parakeet_vs_energy_next_start_diff_s": -0.058
+  },
+  "b_him_to_following_speech": {
+   "label": "b",
+   "what": "end of \"...and kissed him.\" and the speech that follows (\"And the other children\")",
+   "last_word": "him",
+   "next_word": "and",
+   "energy_last_speech_ends_s": 57.46,
+   "silencedetect_silence_start_s": 57.4771,
+   "energy_next_speech_starts_s": 58.86,
+   "silencedetect_silence_end_s": 58.8653,
+   "parakeet_last_word_start_s": 57.791,
+   "parakeet_next_word_start_s": 58.751,
+   "safe_interval_s": [
+    57.5371,
+    58.8
+   ],
+   "safe_interval_samples_44100": [
+    2537387,
+    2593080
+   ],
+   "safe_width_ms": 1262.9,
+   "rule": "lower = max(energy speech end, silencedetect start)+0.060; upper = min(energy next-speech start, silencedetect end)-0.060; samples = ceil(lower*44100), floor(upper*44100) of the decoded take",
+   "minus50dB_tail_end_s": 57.5,
+   "minus50dB_next_onset_s": 58.86,
+   "levels_dB_steps_around_end": [
+    [
+     57.4,
+     -31.1
+    ],
+    [
+     57.42,
+     -32.0
+    ],
+    [
+     57.44,
+     -34.3
+    ],
+    [
+     57.46,
+     -39.0
+    ],
+    [
+     57.48,
+     -48.4
+    ],
+    [
+     57.5,
+     -59.3
+    ],
+    [
+     57.52,
+     -64.9
+    ],
+    [
+     57.54,
+     -70.7
+    ]
+   ],
+   "levels_dB_steps_around_next_start": [
+    [
+     58.76,
+     -89.2
+    ],
+    [
+     58.78,
+     -89.3
+    ],
+    [
+     58.8,
+     -89.1
+    ],
+    [
+     58.82,
+     -89.4
+    ],
+    [
+     58.84,
+     -59.0
+    ],
+    [
+     58.86,
+     -29.4
+    ],
+    [
+     58.88,
+     -22.1
+    ],
+    [
+     58.9,
+     -14.6
+    ]
+   ],
+   "parakeet_vs_energy_next_start_diff_s": -0.109
+  },
+  "d_before_And_the_Giant_stole_up": {
+   "label": "d",
+   "what": "silence before \"And the Giant stole up...\" (previous sentence \"...did not see the Giant coming.\" ends first)",
+   "last_word": "coming",
+   "next_word": "and",
+   "energy_last_speech_ends_s": 30.86,
+   "silencedetect_silence_start_s": 30.8673,
+   "energy_next_speech_starts_s": 32.48,
+   "silencedetect_silence_end_s": 32.4682,
+   "parakeet_last_word_start_s": 30.662,
+   "parakeet_next_word_start_s": 32.342,
+   "safe_interval_s": [
+    30.9273,
+    32.4082
+   ],
+   "safe_interval_samples_44100": [
+    1363894,
+    1429201
+   ],
+   "safe_width_ms": 1480.9,
+   "rule": "lower = max(energy speech end, silencedetect start)+0.060; upper = min(energy next-speech start, silencedetect end)-0.060; samples = ceil(lower*44100), floor(upper*44100) of the decoded take",
+   "minus50dB_tail_end_s": 30.88,
+   "minus50dB_next_onset_s": 32.46,
+   "levels_dB_steps_around_end": [
+    [
+     30.8,
+     -33.7
+    ],
+    [
+     30.82,
+     -34.7
+    ],
+    [
+     30.84,
+     -37.3
+    ],
+    [
+     30.86,
+     -42.2
+    ],
+    [
+     30.88,
+     -52.1
+    ],
+    [
+     30.9,
+     -53.7
+    ],
+    [
+     30.92,
+     -55.7
+    ],
+    [
+     30.94,
+     -59.3
+    ]
+   ],
+   "levels_dB_steps_around_next_start": [
+    [
+     32.38,
+     -89.4
+    ],
+    [
+     32.4,
+     -89.1
+    ],
+    [
+     32.42,
+     -89.2
+    ],
+    [
+     32.44,
+     -55.7
+    ],
+    [
+     32.46,
+     -38.6
+    ],
+    [
+     32.48,
+     -29.3
+    ],
+    [
+     32.5,
+     -19.2
+    ],
+    [
+     32.52,
+     -20.1
+    ]
+   ],
+   "parakeet_vs_energy_next_start_diff_s": -0.138
+  }
+ },
+ "sender_stale_values_for_comparison_only": {
+  "start": {
+   "t_s": 31.665,
+   "energy_run": [
+    "silence",
+    30.86,
+    32.48
+   ],
+   "silencedetect_silence": {
+    "start_s": 30.8673,
+    "end_s": 32.4682,
+    "duration_s": 1.601
+   }
+  },
+  "boundary": {
+   "t_s": 40.49,
+   "energy_run": [
+    "silence",
+    40.4,
+    40.58
+   ],
+   "silencedetect_silence": null
+  },
+  "end": {
+   "t_s": 56.455,
+   "energy_run": [
+    "silence",
+    56.3,
+    56.6
+   ],
+   "silencedetect_silence": {
+    "start_s": 56.3392,
+    "end_s": 56.6063,
+    "duration_s": 0.267
+   }
+  }
+ },
+ "disagreements_over_150ms_or_notes": [
+  {
+   "boundary": "b: end of \"him.\"",
+   "finding": "parakeet gives start 57.791 s (tdt span end 58.43) for \"him.\", but energy shows the last speech ends 57.46 and silence runs 57.46-58.86 s. Parakeet start is 0.53 s after the word onset in the energy table (57.26 s) and 0.33 s after the last speech ended. Difference > 150 ms; no winner picked. Whisper gives no times."
+  },
+  {
+   "boundary": "a: \"And\" after \"tree.\"",
+   "finding": "parakeet start 42.742 s, energy onset 42.80 s (diff -0.058 s). Within 150 ms."
+  },
+  {
+   "boundary": "b: \"And\" after \"him.\"",
+   "finding": "parakeet 58.751 s, energy onset 58.86 s (diff -0.109 s). Within 150 ms."
+  },
+  {
+   "boundary": "d: \"And\" (stole up)",
+   "finding": "parakeet 32.342 s, energy onset 32.48 s (diff -0.138 s). Within 150 ms, close to it."
+  },
+  {
+   "boundary": "a: \"tree.\"",
+   "finding": "parakeet start 41.222 s; energy has speech 41.14-41.52 s. Parakeet gives no end; the energy end (41.52 s) is the only end measured."
+  }
+ ],
+ "limits": "Recogniser timestamps and energy runs, not forced alignment and not a listening test. They locate pauses; they do not certify a splice. The workstream's owner validates the cut points."
+}

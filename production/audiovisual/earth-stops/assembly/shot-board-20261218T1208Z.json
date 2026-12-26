@@ -1,0 +1,2599 @@
+{
+ "schema": "earth-stops.shot-board/1",
+ "built_utc": "2026-12-18T12:08:11Z",
+ "timing": {
+  "file": "timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "master_frames": 12854
+ },
+ "review_state": {
+  "file": "review-state.json",
+  "sha256": "283eee58d1f42379c9f59279639226c9cbfa3ba2aca25f35beb1786e39df1dd6"
+ },
+ "rulings": {
+  "file": "source-rulings.json",
+  "sha256": "84dbe6556c3200a372c36d57febbd1c066b92ac9fec67807459f15bcfe95e6d5"
+ },
+ "counts": {
+  "READY-ACCEPTED": 20,
+  "READY-UNREVIEWED": 1,
+  "IN-FIX": 11,
+  "MISSING": 27,
+  "STALE": 1,
+  "AMBIGUOUS": 5
+ },
+ "shots_by_state": {
+  "READY-ACCEPTED": [
+   9,
+   10,
+   11,
+   12,
+   14,
+   18,
+   21,
+   25,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   39,
+   41,
+   51,
+   58,
+   60,
+   62
+  ],
+  "READY-UNREVIEWED": [
+   24
+  ],
+  "IN-FIX": [
+   6,
+   20,
+   22,
+   34,
+   38,
+   44,
+   47,
+   48,
+   52,
+   55,
+   63
+  ],
+  "MISSING": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   13,
+   15,
+   16,
+   19,
+   26,
+   27,
+   36,
+   37,
+   40,
+   42,
+   43,
+   45,
+   46,
+   49,
+   50,
+   54,
+   57,
+   59,
+   61,
+   64
+  ],
+  "STALE": [
+   53
+  ],
+  "AMBIGUOUS": [
+   17,
+   23,
+   35,
+   56,
+   65
+  ]
+ },
+ "moving_clips": {
+  "MV-1": {
+   "frames_timing_needs": 358,
+   "size": [
+    1920,
+    1080
+   ],
+   "shots": [
+    {
+     "shot": 1,
+     "file_numbers": [
+      1,
+      251
+     ],
+     "own_or_reuse": "rendered"
+    },
+    {
+     "shot": 2,
+     "file_numbers": [
+      252,
+      358
+     ],
+     "own_or_reuse": "rendered"
+    }
+   ]
+  },
+  "MV-2": {
+   "frames_timing_needs": 226,
+   "size": [
+    2560,
+    1440
+   ],
+   "shots": [
+    {
+     "shot": 5,
+     "file_numbers": [
+      1,
+      103
+     ],
+     "own_or_reuse": "reuse"
+    },
+    {
+     "shot": 7,
+     "file_numbers": [
+      1,
+      226
+     ],
+     "own_or_reuse": "rendered"
+    },
+    {
+     "shot": 13,
+     "file_numbers": [
+      39,
+      180
+     ],
+     "own_or_reuse": "reuse"
+    }
+   ]
+  },
+  "MV-3": {
+   "frames_timing_needs": 419,
+   "size": [
+    2560,
+    1440
+   ],
+   "shots": [
+    {
+     "shot": 59,
+     "file_numbers": [
+      1,
+      69
+     ],
+     "own_or_reuse": "rendered"
+    },
+    {
+     "shot": 37,
+     "file_numbers": [
+      70,
+      209
+     ],
+     "own_or_reuse": "reuse"
+    },
+    {
+     "shot": 61,
+     "file_numbers": [
+      70,
+      223
+     ],
+     "own_or_reuse": "rendered"
+    },
+    {
+     "shot": 64,
+     "file_numbers": [
+      224,
+      419
+     ],
+     "own_or_reuse": "rendered"
+    }
+   ]
+  }
+ },
+ "frame_mismatches": [],
+ "ambiguous": [
+  {
+   "shot": 17,
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "file": "shot-17-finished.mp4",
+     "sha256": "4a801c3a4864f1da93d1adf86214c97ae4cde8e9a4d96a42e8fba163969bcb83",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: ACCEPT AFTER FIXES in the fix-pass-2 review; fixed in the fix-pass-3 build"
+     ]
+    },
+    {
+     "folder": "diagram-clips-fix3",
+     "file": "shot-17-finished.mp4",
+     "sha256": "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: accepted as a clip in the fix-pass-3 review, then rebuilt in roll-out 2; re-review C accepted the roll-out 2 file instead"
+     ]
+    },
+    {
+     "folder": "diagram-clips-fix4",
+     "file": "shot-17-finished.mp4",
+     "sha256": "1a8af909fe69001eae7ad63e103379c52855a161b8a66096bf03de3a59d3ab44",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: a fix-pass-4 build that no review file names; the roll-out 2 build is the one re-review C accepted"
+     ]
+    },
+    {
+     "folder": "diagram-clips-rollout2",
+     "file": "shot-17-finished.mp4",
+     "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950",
+     "review": "ACCEPTED",
+     "problems": []
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "candidates": [
+    {
+     "folder": "composite-rollout1-rev2b",
+     "file": "shot-23.mov",
+     "sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f",
+     "review": "WITH_REVIEWER",
+     "problems": []
+    },
+    {
+     "folder": "composite-rollout1-shots-23-56",
+     "file": "shot-23.mov",
+     "sha256": "453312b613149e5613672a99fe97d907186081600b7e9cf55d2d30e4dd05c38c",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: R-ref-R02 COMPARABLE on all eight attributes, but four Medium overlay defects; root ordered revision 2 (decisions.jsonl, 09:45Z)"
+     ]
+    }
+   ]
+  },
+  {
+   "shot": 35,
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "file": "shot-35-finished.mp4",
+     "sha256": "c79d29f5e879d1f9bb2bdecbf7e78085ddc5aa054932eef4ac456f5215e86cd6",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: ACCEPT AFTER FIXES in the fix-pass-2 review; fixed in the fix-pass-3 build"
+     ]
+    },
+    {
+     "folder": "diagram-clips-fix3",
+     "file": "shot-35-finished.mp4",
+     "sha256": "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: accepted as a clip in the fix-pass-3 review, then rebuilt in roll-out 2; re-review C accepted the roll-out 2 file instead"
+     ]
+    },
+    {
+     "folder": "diagram-clips-fix4",
+     "file": "shot-35-finished.mp4",
+     "sha256": "c63313d0e3bd5aeba705c8593baae262e78386a3f2116f1bb433a7fcee854ebf",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: a fix-pass-4 build that no review file names; the roll-out 2 build is the one re-review C accepted"
+     ]
+    },
+    {
+     "folder": "diagram-clips-rollout2",
+     "file": "shot-35-finished.mp4",
+     "sha256": "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544",
+     "review": "ACCEPTED",
+     "problems": []
+    }
+   ]
+  },
+  {
+   "shot": 56,
+   "candidates": [
+    {
+     "folder": "composite-rollout1-rev2b",
+     "file": "shot-56.mov",
+     "sha256": "f2e5863b1b78a5b9825d1b31342d66350a3e1779c7acf742e482d7b2a331970f",
+     "review": "WITH_REVIEWER",
+     "problems": []
+    },
+    {
+     "folder": "composite-rollout1-shots-23-56",
+     "file": "shot-56.mov",
+     "sha256": "570414cdb64ef4c4608f8cfaf7695cb84e402297815722f50c12cb8df73d85bb",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: R-ref-R02 COMPARABLE on all eight attributes, but four Medium overlay defects; root ordered revision 2 (decisions.jsonl, 09:45Z)"
+     ]
+    }
+   ]
+  },
+  {
+   "shot": 65,
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "file": "shot-65-finished.mp4",
+     "sha256": "a7f11d6755eb76e46baede0ceb08ba202568dd858d7a619da6a915e38d6010c9",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: first build; lacks the 2012 composite's credit that frozen row R-E8 requires on the end card; revision 2 ordered and built; not reviewed itself"
+     ]
+    },
+    {
+     "folder": "diagram-clips-rollout2-rev2",
+     "file": "shot-65-finished.mp4",
+     "sha256": "d463532883102d80395093c38e0c4d4d2dacda42281108c64579f8d678f720ca",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: revision 2: FIX NEEDED, M65-1 the courtesy line against the records; root's ruling: the end card carries the ISS photograph row's full attribution as R-E7 requires"
+     ]
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "shot": 1,
+   "start_frame": 0,
+   "frames_timing": 251,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot",
+    "NOTE: moving-mv1-run1/mv-1-frames-0001-0048.tar: frames 1 to 48 held in a tar archive, not a frame folder"
+   ],
+   "source": null,
+   "candidates": [],
+   "notes": [
+    "moving-mv1-run1/mv-1-frames-0001-0048.tar: frames 1 to 48 held in a tar archive, not a frame folder"
+   ],
+   "moving": {
+    "clip": "MV-1",
+    "own_or_reuse": "rendered",
+    "file_numbers": [
+     1,
+     251
+    ],
+    "frames": 251,
+    "clip_size": [
+     1920,
+     1080
+    ],
+    "plan": "full frame, slow push in"
+   }
+  },
+  {
+   "shot": 2,
+   "start_frame": 251,
+   "frames_timing": 107,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot",
+    "NOTE: moving-mv1-run1/mv-1-frames-0001-0048.tar: frames 1 to 48 held in a tar archive, not a frame folder"
+   ],
+   "source": null,
+   "candidates": [],
+   "notes": [
+    "moving-mv1-run1/mv-1-frames-0001-0048.tar: frames 1 to 48 held in a tar archive, not a frame folder"
+   ],
+   "moving": {
+    "clip": "MV-1",
+    "own_or_reuse": "rendered",
+    "file_numbers": [
+     252,
+     358
+    ],
+    "frames": 107,
+    "clip_size": [
+     1920,
+     1080
+    ],
+    "plan": "full frame, same push"
+   }
+  },
+  {
+   "shot": 3,
+   "start_frame": 358,
+   "frames_timing": 221,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "still_from_moving": {
+    "clip": "MV-1",
+    "frame": 358,
+    "why": "PL-2, the held still of the stopped globe (amendment 7 item 8)"
+   }
+  },
+  {
+   "shot": 4,
+   "start_frame": 579,
+   "frames_timing": 218,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "still_from_moving": {
+    "clip": "MV-1",
+    "frame": 358,
+    "why": "PL-2, the held still of the stopped globe (amendment 7 item 8)"
+   }
+  },
+  {
+   "shot": 5,
+   "start_frame": 797,
+   "frames_timing": 103,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "moving": {
+    "clip": "MV-2",
+    "own_or_reuse": "reuse",
+    "file_numbers": [
+     1,
+     103
+    ],
+    "frames": 103,
+    "clip_size": [
+     2560,
+     1440
+    ],
+    "plan": "crop of no more than 1.25 times on the equator band, push toward the equator, placed on the picture as rendered (amendment 7 item 7)"
+   }
+  },
+  {
+   "shot": 6,
+   "start_frame": 900,
+   "frames_timing": 258,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: re-review C: FIX NEEDED, V84 (Medium) forward drift of the passenger at rest"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-06-finished.mp4",
+    "sha256": "9ad0edd11df87cd6c8b058b853239be68b8c36ac308d5cdf3cb543e771802a7c",
+    "frames_decoded": 258,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: re-review C: FIX NEEDED, V84 (Medium) forward drift of the passenger at rest"
+     ],
+     "file": "shot-06-finished.mp4",
+     "sha256": "9ad0edd11df87cd6c8b058b853239be68b8c36ac308d5cdf3cb543e771802a7c",
+     "frames_decoded": 258,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 7,
+   "start_frame": 1158,
+   "frames_timing": 226,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "moving": {
+    "clip": "MV-2",
+    "own_or_reuse": "rendered",
+    "file_numbers": [
+     1,
+     226
+    ],
+    "frames": 226,
+    "clip_size": [
+     2560,
+     1440
+    ],
+    "plan": "locked full frame"
+   }
+  },
+  {
+   "shot": 8,
+   "start_frame": 1384,
+   "frames_timing": 234,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 9,
+   "start_frame": 1618,
+   "frames_timing": 185,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-09-finished.mp4",
+    "sha256": "ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805",
+    "frames_decoded": 185,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+    "frames_packets": 185
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-09-finished.mp4",
+     "sha256": "ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805",
+     "frames_decoded": 185,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 10,
+   "start_frame": 1803,
+   "frames_timing": 234,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix3",
+    "file": "shot-10-finished.mp4",
+    "sha256": "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb",
+    "frames_decoded": 234,
+    "colour": "declared by a colour ruling",
+    "ruled_by": "root (integration owner)",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md",
+    "frames_packets": 234
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: ACCEPT AFTER FIXES in the fix-pass-2 review; V64 fixed in the fix-pass-3 build"
+     ],
+     "file": "shot-10-finished.mp4",
+     "sha256": "7c400c5fd23b44f9ea2abeb34934e4366688504dd8205f6310dda41d8b64cb1e",
+     "frames_decoded": 234,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix3",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-10-finished.mp4",
+     "sha256": "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb",
+     "frames_decoded": 234,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 11,
+   "start_frame": 2037,
+   "frames_timing": 157,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-11-finished.mp4",
+    "sha256": "2cafe5ea96da4877262e739fb96269f1d238c0a3fb1454dee5bd5eefa7796703",
+    "frames_decoded": 157,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+    "frames_packets": 157
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-11-finished.mp4",
+     "sha256": "2cafe5ea96da4877262e739fb96269f1d238c0a3fb1454dee5bd5eefa7796703",
+     "frames_decoded": 157,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 12,
+   "start_frame": 2194,
+   "frames_timing": 166,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-12-finished.mp4",
+    "sha256": "d322f9141d431a4b203863fa04c5160c554f262deafe17a7a347f3f583c52d75",
+    "frames_decoded": 166,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+    "frames_packets": 166
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-12-finished.mp4",
+     "sha256": "d322f9141d431a4b203863fa04c5160c554f262deafe17a7a347f3f583c52d75",
+     "frames_decoded": 166,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 13,
+   "start_frame": 2360,
+   "frames_timing": 142,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "moving": {
+    "clip": "MV-2",
+    "own_or_reuse": "reuse",
+    "file_numbers": [
+     39,
+     180
+    ],
+    "frames": 142,
+    "clip_size": [
+     2560,
+     1440
+    ],
+    "plan": "crop of no more than 1.25 times on the upper part, slow push (amendment 7 item 7)"
+   }
+  },
+  {
+   "shot": 14,
+   "start_frame": 2502,
+   "frames_timing": 283,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-14-finished.mp4",
+    "sha256": "495771096c8c9d09e4f6d0337cb88f105fb3248d15f5d8a9e623d012b258c81a",
+    "frames_decoded": 283,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+    "frames_packets": 283
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-14-finished.mp4",
+     "sha256": "495771096c8c9d09e4f6d0337cb88f105fb3248d15f5d8a9e623d012b258c81a",
+     "frames_decoded": 283,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 15,
+   "start_frame": 2785,
+   "frames_timing": 169,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 16,
+   "start_frame": 2954,
+   "frames_timing": 362,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 17,
+   "start_frame": 3316,
+   "frames_timing": 278,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "AMBIGUOUS",
+   "edl_state": "AMBIGUOUS",
+   "reasons": [
+    "AMBIGUOUS: 4 different clips stored for this shot; root rules in source-rulings.json"
+   ],
+   "source": null,
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: ACCEPT AFTER FIXES in the fix-pass-2 review; fixed in the fix-pass-3 build"
+     ],
+     "file": "shot-17-finished.mp4",
+     "sha256": "4a801c3a4864f1da93d1adf86214c97ae4cde8e9a4d96a42e8fba163969bcb83",
+     "frames_decoded": 278,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix3",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: accepted as a clip in the fix-pass-3 review, then rebuilt in roll-out 2; re-review C accepted the roll-out 2 file instead"
+     ],
+     "file": "shot-17-finished.mp4",
+     "sha256": "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0",
+     "frames_decoded": 278,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix4",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: a fix-pass-4 build that no review file names; the roll-out 2 build is the one re-review C accepted"
+     ],
+     "file": "shot-17-finished.mp4",
+     "sha256": "1a8af909fe69001eae7ad63e103379c52855a161b8a66096bf03de3a59d3ab44",
+     "frames_decoded": 278,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-17-finished.mp4",
+     "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950",
+     "frames_decoded": 278,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 18,
+   "start_frame": 3594,
+   "frames_timing": 288,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "composite",
+    "folder": "composite-proofs-fix4",
+    "file": "shot-18.mov",
+    "sha256": "a20e87c7e392a07d5891641c93324e15d7f710c346eeb40d0a32ac7ae7ff836e",
+    "frames_decoded": 288,
+    "colour": "tagged in the file",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md",
+    "frames_packets": 288
+   },
+   "candidates": [
+    {
+     "folder": "composite-proofs-fix4",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-18.mov",
+     "sha256": "a20e87c7e392a07d5891641c93324e15d7f710c346eeb40d0a32ac7ae7ff836e",
+     "frames_decoded": 288,
+     "also_in": []
+    }
+   ],
+   "absent_from_this_checkout": [
+    "composite-proofs-fix2/shot-18.mov"
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
+   }
+  },
+  {
+   "shot": 19,
+   "start_frame": 3882,
+   "frames_timing": 279,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 20,
+   "start_frame": 4161,
+   "frames_timing": 204,
+   "mode": "C",
+   "kind": "-",
+   "plan_lane": "title-card",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: re-review C: FIX NEEDED, V89 (Medium) the card sits on the planet for about 7 s"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-20-finished.mp4",
+    "sha256": "ecbdd86fd19394a5c13163614349642c1c218c218675af92cf4e67fd06b0b7a4",
+    "frames_decoded": 204,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: re-review C: FIX NEEDED, V89 (Medium) the card sits on the planet for about 7 s"
+     ],
+     "file": "shot-20-finished.mp4",
+     "sha256": "ecbdd86fd19394a5c13163614349642c1c218c218675af92cf4e67fd06b0b7a4",
+     "frames_decoded": 204,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 21,
+   "start_frame": 4365,
+   "frames_timing": 263,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-21-finished.mp4",
+    "sha256": "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246",
+    "frames_decoded": 263,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+    "frames_packets": 263
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-21-finished.mp4",
+     "sha256": "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246",
+     "frames_decoded": 263,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 22,
+   "start_frame": 4628,
+   "frames_timing": 302,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: M22-1 Sun time-lapse unlabelled; M22-2 no orbit arrow round the Sun"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-22-finished.mp4",
+    "sha256": "cdbb8c6a3afae0b9c0f0fd1c4945e96b04cab12a826ad21de1bc7b0476c95322",
+    "frames_decoded": 302,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: M22-1 Sun time-lapse unlabelled; M22-2 no orbit arrow round the Sun"
+     ],
+     "file": "shot-22-finished.mp4",
+     "sha256": "cdbb8c6a3afae0b9c0f0fd1c4945e96b04cab12a826ad21de1bc7b0476c95322",
+     "frames_decoded": 302,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   }
+  },
+  {
+   "shot": 23,
+   "start_frame": 4930,
+   "frames_timing": 75,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "AMBIGUOUS",
+   "edl_state": "AMBIGUOUS",
+   "reasons": [
+    "AMBIGUOUS: 2 different clips stored for this shot; root rules in source-rulings.json"
+   ],
+   "source": null,
+   "candidates": [
+    {
+     "folder": "composite-rollout1-rev2b",
+     "form": "video",
+     "review": "WITH_REVIEWER",
+     "problems": [],
+     "file": "shot-23.mov",
+     "sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f",
+     "frames_decoded": 75,
+     "also_in": []
+    },
+    {
+     "folder": "composite-rollout1-shots-23-56",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: R-ref-R02 COMPARABLE on all eight attributes, but four Medium overlay defects; root ordered revision 2 (decisions.jsonl, 09:45Z)"
+     ],
+     "file": "shot-23.mov",
+     "sha256": "453312b613149e5613672a99fe97d907186081600b7e9cf55d2d30e4dd05c38c",
+     "frames_decoded": 75,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/evidence/attr-review-r02-shots-23-56-20261218.md"
+   }
+  },
+  {
+   "shot": 24,
+   "start_frame": 5005,
+   "frames_timing": 88,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "READY-UNREVIEWED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "composite",
+    "folder": "composite-shot24-photo-rev2",
+    "file": "shot-24.mov",
+    "sha256": "35f79779d08ae6430c69b6e24c2ed6e072d100e02dc413d278b6a7ab8f721e71",
+    "frames_decoded": 88,
+    "colour": "tagged in the file",
+    "ruled_by": "root (integration owner)",
+    "review": "REVIEWED_NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/composite/evidence/shot24-finished-review2-20261218.md",
+    "frames_packets": 88
+   },
+   "candidates": [
+    {
+     "folder": "composite-shot24-photo",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: R-ref-R03 COMPARABLE but R-E7 FAIL on one clause (S24-01, High); redesigned"
+     ],
+     "file": "shot-24.mov",
+     "sha256": "799cff36ce6263a149d9e354abf651691942ad7bfd726d2383eec9e78538eb7a",
+     "frames_decoded": 88,
+     "also_in": []
+    },
+    {
+     "folder": "composite-shot24-photo-rev2",
+     "form": "video",
+     "review": "REVIEWED_NOT_ACCEPTED",
+     "problems": [],
+     "file": "shot-24.mov",
+     "sha256": "35f79779d08ae6430c69b6e24c2ed6e072d100e02dc413d278b6a7ab8f721e71",
+     "frames_decoded": 88,
+     "also_in": []
+    },
+    {
+     "folder": "composite-shot24-photo-rev3",
+     "form": "video",
+     "review": "WITH_REVIEWER",
+     "problems": [],
+     "file": "shot-24.mov",
+     "sha256": "ca95c44188ed49d14d93e42536a85f650f4091b2f1fcd86d770cf5ef1aced954",
+     "frames_decoded": 88,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "WITH_REVIEWER",
+    "evidence": "docs/media-studio/render/composite/evidence/shot24-finished-review2-20261218.md"
+   }
+  },
+  {
+   "shot": 25,
+   "start_frame": 5093,
+   "frames_timing": 152,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-25-finished.mp4",
+    "sha256": "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a",
+    "frames_decoded": 152,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+    "frames_packets": 152
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-25-finished.mp4",
+     "sha256": "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a",
+     "frames_decoded": 152,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 26,
+   "start_frame": 5245,
+   "frames_timing": 91,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 27,
+   "start_frame": 5336,
+   "frames_timing": 41,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 28,
+   "start_frame": 5377,
+   "frames_timing": 133,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-28-finished.mp4",
+    "sha256": "ad1c634f80281e127760afadf7cd0a3ec68659e10e152003367080a615e00d0a",
+    "frames_decoded": 133,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+    "frames_packets": 133
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-28-finished.mp4",
+     "sha256": "ad1c634f80281e127760afadf7cd0a3ec68659e10e152003367080a615e00d0a",
+     "frames_decoded": 133,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   }
+  },
+  {
+   "shot": 29,
+   "start_frame": 5510,
+   "frames_timing": 101,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "composite",
+    "folder": "composite-proofs-fix4",
+    "file": "shot-29.mov",
+    "sha256": "c78dd6145dbacd576cbdf9d34266ce42c77832aa086344f55b9b68713fd1318b",
+    "frames_decoded": 101,
+    "colour": "tagged in the file",
+    "ruled_by": "root (integration owner)",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md",
+    "frames_packets": 101
+   },
+   "candidates": [
+    {
+     "folder": "composite-proofs-fix1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "UNTAGGED_COLOUR: no colour range tag in the file and no complete colour ruling for sha256 ff305eed2360 in source-rulings.json",
+      "NOT_THE_ACCEPTED_BUILD: not the build the review accepted (accepted sha256 c78dd6145dba): rebuilt after the review, or an older build"
+     ],
+     "file": "shot-29.mov",
+     "sha256": "ff305eed236014264d67835e088f5e6a0d6e4b563c2986149cd2b24fa6807e91",
+     "frames_decoded": 101,
+     "also_in": []
+    },
+    {
+     "folder": "composite-proofs-fix4",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-29.mov",
+     "sha256": "c78dd6145dbacd576cbdf9d34266ce42c77832aa086344f55b9b68713fd1318b",
+     "frames_decoded": 101,
+     "also_in": []
+    }
+   ],
+   "absent_from_this_checkout": [
+    "composite-proofs-fix2/shot-29.mov"
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
+   }
+  },
+  {
+   "shot": 30,
+   "start_frame": 5611,
+   "frames_timing": 381,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-30-finished.mp4",
+    "sha256": "0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355",
+    "frames_decoded": 381,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+    "frames_packets": 381
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-30-finished.mp4",
+     "sha256": "0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355",
+     "frames_decoded": 381,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 31,
+   "start_frame": 5992,
+   "frames_timing": 74,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "composite",
+    "folder": "composite-proofs-fix4",
+    "file": "shot-31.mov",
+    "sha256": "eb3fa5c66afde6493560b4ca7e394364ad1b2a3479d1c379e56e4c015aaeb6ec",
+    "frames_decoded": 74,
+    "colour": "tagged in the file",
+    "ruled_by": "root (integration owner)",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md",
+    "frames_packets": 74
+   },
+   "candidates": [
+    {
+     "folder": "composite-proofs-fix1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "UNTAGGED_COLOUR: no colour range tag in the file and no complete colour ruling for sha256 b3f087e7eb48 in source-rulings.json",
+      "NOT_THE_ACCEPTED_BUILD: not the build the review accepted (accepted sha256 eb3fa5c66afd): rebuilt after the review, or an older build"
+     ],
+     "file": "shot-31.mov",
+     "sha256": "b3f087e7eb480ef1ebfffa9673868e8898955f4fb9e654aed42e9214cfbad8ca",
+     "frames_decoded": 74,
+     "also_in": []
+    },
+    {
+     "folder": "composite-proofs-fix4",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-31.mov",
+     "sha256": "eb3fa5c66afde6493560b4ca7e394364ad1b2a3479d1c379e56e4c015aaeb6ec",
+     "frames_decoded": 74,
+     "also_in": []
+    }
+   ],
+   "absent_from_this_checkout": [
+    "composite-proofs-fix2/shot-31.mov"
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
+   }
+  },
+  {
+   "shot": 32,
+   "start_frame": 6066,
+   "frames_timing": 166,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-32-finished.mp4",
+    "sha256": "42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868",
+    "frames_decoded": 166,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+    "frames_packets": 166
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-32-finished.mp4",
+     "sha256": "42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868",
+     "frames_decoded": 166,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 33,
+   "start_frame": 6232,
+   "frames_timing": 234,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-33-finished.mp4",
+    "sha256": "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f",
+    "frames_decoded": 234,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+    "frames_packets": 234
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-33-finished.mp4",
+     "sha256": "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f",
+     "frames_decoded": 234,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 34,
+   "start_frame": 6466,
+   "frames_timing": 156,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: sent back by root before independent review: the caption panel lies across the planet's limb and ocean; revision 2 in work"
+   ],
+   "source": {
+    "lane": "composite",
+    "folder": "composite-shot34-rev1",
+    "file": "shot-34.mov",
+    "sha256": "a967bce321a555f323c4fc45293919252e6daf2a8f6742715b1a8561d4e03a23",
+    "frames_decoded": 156,
+    "colour": "tagged in the file",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "production/audiovisual/earth-stops/decisions.jsonl"
+   },
+   "candidates": [
+    {
+     "folder": "composite-shot34-rev1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: sent back by root before independent review: the caption panel lies across the planet's limb and ocean; revision 2 in work"
+     ],
+     "file": "shot-34.mov",
+     "sha256": "a967bce321a555f323c4fc45293919252e6daf2a8f6742715b1a8561d4e03a23",
+     "frames_decoded": 156,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "production/audiovisual/earth-stops/decisions.jsonl (maker_handback 11:51:21Z)"
+   }
+  },
+  {
+   "shot": 35,
+   "start_frame": 6622,
+   "frames_timing": 208,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "AMBIGUOUS",
+   "edl_state": "AMBIGUOUS",
+   "reasons": [
+    "AMBIGUOUS: 4 different clips stored for this shot; root rules in source-rulings.json"
+   ],
+   "source": null,
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: ACCEPT AFTER FIXES in the fix-pass-2 review; fixed in the fix-pass-3 build"
+     ],
+     "file": "shot-35-finished.mp4",
+     "sha256": "c79d29f5e879d1f9bb2bdecbf7e78085ddc5aa054932eef4ac456f5215e86cd6",
+     "frames_decoded": 208,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix3",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: accepted as a clip in the fix-pass-3 review, then rebuilt in roll-out 2; re-review C accepted the roll-out 2 file instead"
+     ],
+     "file": "shot-35-finished.mp4",
+     "sha256": "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae",
+     "frames_decoded": 208,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix4",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: a fix-pass-4 build that no review file names; the roll-out 2 build is the one re-review C accepted"
+     ],
+     "file": "shot-35-finished.mp4",
+     "sha256": "c63313d0e3bd5aeba705c8593baae262e78386a3f2116f1bb433a7fcee854ebf",
+     "frames_decoded": 208,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-35-finished.mp4",
+     "sha256": "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544",
+     "frames_decoded": 208,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 36,
+   "start_frame": 6830,
+   "frames_timing": 159,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 37,
+   "start_frame": 6989,
+   "frames_timing": 140,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "moving": {
+    "clip": "MV-3",
+    "own_or_reuse": "reuse",
+    "file_numbers": [
+     70,
+     209
+    ],
+    "frames": 140,
+    "clip_size": [
+     2560,
+     1440
+    ],
+    "plan": "crop toward the upper left, locked"
+   }
+  },
+  {
+   "shot": 38,
+   "start_frame": 7129,
+   "frames_timing": 131,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: H38-1 flat vector section (look spec 11); M38-1 does not read as Earth's interior"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-38-finished.mp4",
+    "sha256": "37d754e9d02066c75bede341d280a6d62079e77b0558a96f523473ceb85c2219",
+    "frames_decoded": 131,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: H38-1 flat vector section (look spec 11); M38-1 does not read as Earth's interior"
+     ],
+     "file": "shot-38-finished.mp4",
+     "sha256": "37d754e9d02066c75bede341d280a6d62079e77b0558a96f523473ceb85c2219",
+     "frames_decoded": 131,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   }
+  },
+  {
+   "shot": 39,
+   "start_frame": 7260,
+   "frames_timing": 273,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-39-finished.mp4",
+    "sha256": "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0",
+    "frames_decoded": 273,
+    "colour": "declared by a colour ruling",
+    "ruled_by": "root (integration owner)",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+    "frames_packets": 273
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "FRAMES: 272 frames, timing says 273 (-1)",
+      "NOT_THE_ACCEPTED_BUILD: not the build the review accepted (accepted sha256 e7a0fac9ec0d): rebuilt after the review, or an older build"
+     ],
+     "file": "shot-39-finished.mp4",
+     "sha256": "a11d00299c302f1fc540a34ef01f85ae5ba29faf11eb14bf3de989eef97f1968",
+     "frames_decoded": 272,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-39-finished.mp4",
+     "sha256": "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0",
+     "frames_decoded": 273,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 40,
+   "start_frame": 7533,
+   "frames_timing": 142,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 41,
+   "start_frame": 7675,
+   "frames_timing": 295,
+   "mode": "C",
+   "kind": "-",
+   "plan_lane": "title-card",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-41-finished.mp4",
+    "sha256": "20bb5814cb5b83b8aa0ba6fa484bf6777f9e0cdc99ea720e86a86e94edc13177",
+    "frames_decoded": 295,
+    "colour": "tagged in the file",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+    "frames_packets": 295
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-41-finished.mp4",
+     "sha256": "20bb5814cb5b83b8aa0ba6fa484bf6777f9e0cdc99ea720e86a86e94edc13177",
+     "frames_decoded": 295,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   }
+  },
+  {
+   "shot": 42,
+   "start_frame": 7970,
+   "frames_timing": 146,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 43,
+   "start_frame": 8116,
+   "frames_timing": 211,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 44,
+   "start_frame": 8327,
+   "frames_timing": 196,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: M44-1 tide ellipse exaggerated and unlabelled"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-44-finished.mp4",
+    "sha256": "82b246f1d3748fd606bf648e81f1c26434cd94cbb836da38526e96889fed0872",
+    "frames_decoded": 196,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: M44-1 tide ellipse exaggerated and unlabelled"
+     ],
+     "file": "shot-44-finished.mp4",
+     "sha256": "82b246f1d3748fd606bf648e81f1c26434cd94cbb836da38526e96889fed0872",
+     "frames_decoded": 196,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   }
+  },
+  {
+   "shot": 45,
+   "start_frame": 8523,
+   "frames_timing": 267,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 46,
+   "start_frame": 8790,
+   "frames_timing": 115,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 47,
+   "start_frame": 8905,
+   "frames_timing": 156,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: M47-1 Moon drift exaggerated and unlabelled"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-47-finished.mp4",
+    "sha256": "7b96ff618da5f78608f6c23c61114bd28e194172d0361ecffc5e1dc9668d6212",
+    "frames_decoded": 156,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: M47-1 Moon drift exaggerated and unlabelled"
+     ],
+     "file": "shot-47-finished.mp4",
+     "sha256": "7b96ff618da5f78608f6c23c61114bd28e194172d0361ecffc5e1dc9668d6212",
+     "frames_decoded": 156,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   }
+  },
+  {
+   "shot": 48,
+   "start_frame": 9061,
+   "frames_timing": 306,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: H48-1 the Moon stops orbiting for the last 5.75 s; M48-1 inward step too small to read"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-48-finished.mp4",
+    "sha256": "ed71eea62713e112d974872c5679ad41ef80c9970cd0f739603af41404693db8",
+    "frames_decoded": 306,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: H48-1 the Moon stops orbiting for the last 5.75 s; M48-1 inward step too small to read"
+     ],
+     "file": "shot-48-finished.mp4",
+     "sha256": "ed71eea62713e112d974872c5679ad41ef80c9970cd0f739603af41404693db8",
+     "frames_decoded": 306,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+   }
+  },
+  {
+   "shot": 49,
+   "start_frame": 9367,
+   "frames_timing": 234,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 50,
+   "start_frame": 9601,
+   "frames_timing": 362,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 51,
+   "start_frame": 9963,
+   "frames_timing": 382,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-51-finished.mp4",
+    "sha256": "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2",
+    "frames_decoded": 382,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+    "frames_packets": 382
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-51-finished.mp4",
+     "sha256": "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2",
+     "frames_decoded": 382,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 52,
+   "start_frame": 10345,
+   "frames_timing": 238,
+   "mode": "C",
+   "kind": "-",
+   "plan_lane": "title-card",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: M52-1"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-52-finished.mp4",
+    "sha256": "c85c53aa035ae1711cef1bcabb1bcdd94cfb10bc51546677a9f062addcd879cc",
+    "frames_decoded": 238,
+    "colour": "tagged in the file",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: M52-1"
+     ],
+     "file": "shot-52-finished.mp4",
+     "sha256": "c85c53aa035ae1711cef1bcabb1bcdd94cfb10bc51546677a9f062addcd879cc",
+     "frames_decoded": 238,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   }
+  },
+  {
+   "shot": 53,
+   "start_frame": 10583,
+   "frames_timing": 91,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "STALE",
+   "edl_state": "STALE",
+   "reasons": [
+    "UNTAGGED_COLOUR: no colour range tag in the file and no complete colour ruling for sha256 81fa6124a247 in source-rulings.json",
+    "STALE_PROOF: the stored fix-pass-1 proof is built on plate frame 355 of an older timing (PL-2 is now MV-1 frame 358, not yet rendered); never reviewed as a finished shot"
+   ],
+   "source": {
+    "lane": "composite",
+    "folder": "composite-proofs-fix1",
+    "file": "shot-53.mov",
+    "sha256": "81fa6124a24729284e95a4fe6135dee06c7efd42554691aa5902ff25ce3ca6c7",
+    "frames_decoded": 91,
+    "colour": "undeclared",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/P0_CRITICAL_PATH.md section 4b, shot 53 (composite shot 53: spec only; the stale fix-pass-1 proof)"
+   },
+   "candidates": [
+    {
+     "folder": "composite-proofs-fix1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "UNTAGGED_COLOUR: no colour range tag in the file and no complete colour ruling for sha256 81fa6124a247 in source-rulings.json",
+      "STALE_PROOF: the stored fix-pass-1 proof is built on plate frame 355 of an older timing (PL-2 is now MV-1 frame 358, not yet rendered); never reviewed as a finished shot"
+     ],
+     "file": "shot-53.mov",
+     "sha256": "81fa6124a24729284e95a4fe6135dee06c7efd42554691aa5902ff25ce3ca6c7",
+     "frames_decoded": 91,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "STALE_PROOF",
+    "evidence": "docs/media-studio/P0_CRITICAL_PATH.md section 4b, shot 53 (composite shot 53: spec only; the stale fix-pass-1 proof)"
+   },
+   "still_from_moving": {
+    "clip": "MV-1",
+    "frame": 358,
+    "why": "PL-2, the held still of the stopped globe (amendment 7 item 8)"
+   }
+  },
+  {
+   "shot": 54,
+   "start_frame": 10674,
+   "frames_timing": 358,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 55,
+   "start_frame": 11032,
+   "frames_timing": 216,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: H55-1 'only' against script change C30; M55-1"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-55-finished.mp4",
+    "sha256": "a4da8073c7b80a1de05d38a8c420d651c1b71012c36502607f2a12a3a29d4586",
+    "frames_decoded": 216,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: H55-1 'only' against script change C30; M55-1"
+     ],
+     "file": "shot-55-finished.mp4",
+     "sha256": "a4da8073c7b80a1de05d38a8c420d651c1b71012c36502607f2a12a3a29d4586",
+     "frames_decoded": 216,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   }
+  },
+  {
+   "shot": 56,
+   "start_frame": 11248,
+   "frames_timing": 159,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "AMBIGUOUS",
+   "edl_state": "AMBIGUOUS",
+   "reasons": [
+    "AMBIGUOUS: 2 different clips stored for this shot; root rules in source-rulings.json"
+   ],
+   "source": null,
+   "candidates": [
+    {
+     "folder": "composite-rollout1-rev2b",
+     "form": "video",
+     "review": "WITH_REVIEWER",
+     "problems": [],
+     "file": "shot-56.mov",
+     "sha256": "f2e5863b1b78a5b9825d1b31342d66350a3e1779c7acf742e482d7b2a331970f",
+     "frames_decoded": 159,
+     "also_in": []
+    },
+    {
+     "folder": "composite-rollout1-shots-23-56",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: R-ref-R02 COMPARABLE on all eight attributes, but four Medium overlay defects; root ordered revision 2 (decisions.jsonl, 09:45Z)"
+     ],
+     "file": "shot-56.mov",
+     "sha256": "570414cdb64ef4c4608f8cfaf7695cb84e402297815722f50c12cb8df73d85bb",
+     "frames_decoded": 159,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/evidence/attr-review-r02-shots-23-56-20261218.md"
+   }
+  },
+  {
+   "shot": 57,
+   "start_frame": 11407,
+   "frames_timing": 82,
+   "mode": "P",
+   "kind": "STILL",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": []
+  },
+  {
+   "shot": 58,
+   "start_frame": 11489,
+   "frames_timing": 44,
+   "mode": "C",
+   "kind": "-",
+   "plan_lane": "title-card",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-58-finished.mp4",
+    "sha256": "51e9e3c43bf90de6e39e87c264190ae77cb03ce336ba9282086b763f3d6c7179",
+    "frames_decoded": 44,
+    "colour": "tagged in the file",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+    "frames_packets": 44
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-58-finished.mp4",
+     "sha256": "51e9e3c43bf90de6e39e87c264190ae77cb03ce336ba9282086b763f3d6c7179",
+     "frames_decoded": 44,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   }
+  },
+  {
+   "shot": 59,
+   "start_frame": 11533,
+   "frames_timing": 69,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "moving": {
+    "clip": "MV-3",
+    "own_or_reuse": "rendered",
+    "file_numbers": [
+     1,
+     69
+    ],
+    "frames": 69,
+    "clip_size": [
+     2560,
+     1440
+    ],
+    "plan": "locked full frame"
+   }
+  },
+  {
+   "shot": 60,
+   "start_frame": 11602,
+   "frames_timing": 332,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-60-finished.mp4",
+    "sha256": "72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73",
+    "frames_decoded": 332,
+    "colour": "declared by a colour ruling",
+    "ruled_by": null,
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+    "frames_packets": 332
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-60-finished.mp4",
+     "sha256": "72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73",
+     "frames_decoded": 332,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+   }
+  },
+  {
+   "shot": 61,
+   "start_frame": 11934,
+   "frames_timing": 154,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "moving": {
+    "clip": "MV-3",
+    "own_or_reuse": "rendered",
+    "file_numbers": [
+     70,
+     223
+    ],
+    "frames": 154,
+    "clip_size": [
+     2560,
+     1440
+    ],
+    "plan": "locked full frame"
+   }
+  },
+  {
+   "shot": 62,
+   "start_frame": 12088,
+   "frames_timing": 140,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "READY-ACCEPTED",
+   "edl_state": "READY",
+   "reasons": [],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix3",
+    "file": "shot-62-finished.mp4",
+    "sha256": "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f",
+    "frames_decoded": 140,
+    "colour": "declared by a colour ruling",
+    "ruled_by": "root (integration owner)",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md",
+    "frames_packets": 140
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-fix1",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "FRAMES: 141 frames, timing says 140 (+1)",
+      "NOT_THE_ACCEPTED_BUILD: not the build the review accepted (accepted sha256 8902d7e48c58): rebuilt after the review, or an older build"
+     ],
+     "file": "shot-62-finished.mp4",
+     "sha256": "6a42240eefcce0bcb8af04c6a94d589cb30050231507aca9957016883dd44feb",
+     "frames_decoded": 141,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: ACCEPT AFTER FIXES in the fix-pass-2 review; V108 fixed in the fix-pass-3 build"
+     ],
+     "file": "shot-62-finished.mp4",
+     "sha256": "2e6ed7defdd124ba9868c5a7bd9f4f2f603562a7077e25633d78788f3e211080",
+     "frames_decoded": 140,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-fix3",
+     "form": "video",
+     "review": "ACCEPTED",
+     "problems": [],
+     "file": "shot-62-finished.mp4",
+     "sha256": "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f",
+     "frames_decoded": 140,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "ACCEPTED_AS_CLIP",
+    "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
+   }
+  },
+  {
+   "shot": 63,
+   "start_frame": 12228,
+   "frames_timing": 238,
+   "mode": "V",
+   "kind": "-",
+   "plan_lane": "manim",
+   "state": "IN-FIX",
+   "edl_state": "STALE",
+   "reasons": [
+    "SENT_BACK: FIX NEEDED: M63-1, M63-2"
+   ],
+   "source": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-63-finished.mp4",
+    "sha256": "98acecbdeef6ea34cf4622ff21887b7f90057b59b1049073d315541db20224ba",
+    "frames_decoded": 238,
+    "colour": "tagged in the file",
+    "ruled_by": null,
+    "review": "NOT_ACCEPTED",
+    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   },
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: FIX NEEDED: M63-1, M63-2"
+     ],
+     "file": "shot-63-finished.mp4",
+     "sha256": "98acecbdeef6ea34cf4622ff21887b7f90057b59b1049073d315541db20224ba",
+     "frames_decoded": 238,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   }
+  },
+  {
+   "shot": 64,
+   "start_frame": 12466,
+   "frames_timing": 196,
+   "mode": "P",
+   "kind": "MOVING",
+   "plan_lane": "earth-scene",
+   "state": "MISSING",
+   "edl_state": "MISSING",
+   "reasons": [
+    "NO_CLIP: no clip stored for this shot"
+   ],
+   "source": null,
+   "candidates": [],
+   "moving": {
+    "clip": "MV-3",
+    "own_or_reuse": "rendered",
+    "file_numbers": [
+     224,
+     419
+    ],
+    "frames": 196,
+    "clip_size": [
+     2560,
+     1440
+    ],
+    "plan": "reverse push from a 1.08 crop to the full frame"
+   }
+  },
+  {
+   "shot": 65,
+   "start_frame": 12662,
+   "frames_timing": 192,
+   "mode": "C",
+   "kind": "-",
+   "plan_lane": "title-card",
+   "state": "AMBIGUOUS",
+   "edl_state": "AMBIGUOUS",
+   "reasons": [
+    "AMBIGUOUS: 2 different clips stored for this shot; root rules in source-rulings.json"
+   ],
+   "source": null,
+   "candidates": [
+    {
+     "folder": "diagram-clips-rollout2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SUPERSEDED: first build; lacks the 2012 composite's credit that frozen row R-E8 requires on the end card; revision 2 ordered and built; not reviewed itself"
+     ],
+     "file": "shot-65-finished.mp4",
+     "sha256": "a7f11d6755eb76e46baede0ceb08ba202568dd858d7a619da6a915e38d6010c9",
+     "frames_decoded": 192,
+     "also_in": []
+    },
+    {
+     "folder": "diagram-clips-rollout2-rev2",
+     "form": "video",
+     "review": "NOT_ACCEPTED",
+     "problems": [
+      "SENT_BACK: revision 2: FIX NEEDED, M65-1 the courtesy line against the records; root's ruling: the end card carries the ISS photograph row's full attribution as R-E7 requires"
+     ],
+     "file": "shot-65-finished.mp4",
+     "sha256": "d463532883102d80395093c38e0c4d4d2dacda42281108c64579f8d678f720ca",
+     "frames_decoded": 192,
+     "also_in": []
+    }
+   ],
+   "review_row": {
+    "status": "SENT_BACK",
+    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+   }
+  }
+ ]
+}

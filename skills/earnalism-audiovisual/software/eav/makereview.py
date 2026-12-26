@@ -23,6 +23,7 @@ import re
 from pathlib import Path
 
 from . import makeinputs, rubric
+from . import indreview
 
 WAIVE_EVENT = ("make", "rubric_waived")     # {target, lang, report_sha256, items, by, quote[, reason]}
 PROMO_EVENT = ("make", "promo_reviewed")    # {lang, manifest_sha256, n, by, quote}
@@ -134,12 +135,16 @@ def latest_manifest(root, lang):
     return None, None, None, None
 
 
-def record_promo(rec, root, lang, sha, by, quote) -> dict:
+def record_promo(rec, root, lang, sha, by, quote, review=False) -> dict:
     """Record make/promo_reviewed for the newest draft manifest of `lang` (it binds every film's draft set the manifest
     lists, through its sha256). ValueError (nothing recorded) when --by or --quote is blank, there is no draft, `sha` is
     not its sha256 (a stale manifest), its sidecar disagrees, or it is not a `draft` (a blocked manifest is not reviewed:
     it is fixed)."""
-    _words(sha, by, quote)
+    if review:
+        if by or quote:
+            raise ValueError("an independent review takes no --by and no --quote; nothing recorded")
+    else:
+        _words(sha, by, quote)
     doc, current, side, _ = latest_manifest(root, lang)
     if doc is None:
         raise ValueError(f"there is no promo draft of {lang} under {Path(root) / PROMO_DIR / lang} yet; make builds it "
@@ -153,17 +158,24 @@ def record_promo(rec, root, lang, sha, by, quote) -> dict:
         raise ValueError(f"the promo manifest of {lang} is {doc.get('status')!r}, not 'draft' "
                          f"({'; '.join(map(str, doc.get('problems') or [])) or 'see its problems'}): a blocked draft is "
                          "fixed, never reviewed; nothing recorded")
-    detail = {"lang": lang, "manifest_sha256": current, "n": doc.get("n"), "by": by.strip(), "quote": quote.strip()}
+    if review:
+        cited, why = indreview.find(root, "promo_manifest", current)
+        if not cited:
+            raise ValueError(f"{indreview.how('promo_manifest', current)} ({why}); nothing recorded")
+        who = {"by": cited["reviewer"], "independent_review": cited}
+    else:
+        who = {"by": by.strip(), "quote": quote.strip()}
+    detail = {"lang": lang, "manifest_sha256": current, "n": doc.get("n"), **who}
     rec.event(*PROMO_EVENT, detail)
     return detail
 
 
 def promo_reviewed(rec, lang, manifest_sha):
-    """The owner's make/promo_reviewed detail for exactly this manifest sha256 of `lang`, or None."""
+    """The make/promo_reviewed detail (an independent review's, or the owner's) for exactly this manifest sha256 of `lang`, or None."""
     for e in reversed(rec.data["events"]):
         d = e["detail"]
         if (e["stage"], e["result"]) == PROMO_EVENT and d.get("lang") == lang and d.get("manifest_sha256") == manifest_sha \
-                and str(d.get("by") or "").strip() and str(d.get("quote") or "").strip():
+                and str(d.get("by") or "").strip() and (str(d.get("quote") or "").strip() or d.get("independent_review")):
             return d
     return None
 
@@ -175,8 +187,7 @@ def owner_command(root, slot, target=None, lang=None, sha="<sha>", items=None) -
         return (f"{cli.PROG} make-review --root {root} --slot rubric --target {target}"
                 + (f" --lang {lang}" if lang else "") + f" --record --sha {sha} --waive {','.join(items or ['<item>'])} "
                 "--by <owner> --quote \"<the owner's words>\"")
-    return (f"{cli.PROG} make-review --root {root} --slot promo --lang {lang} --record --sha {sha} --by <owner> "
-            "--quote \"<the owner's words>\"")
+    return f"{cli.PROG} make-review --root {root} --slot promo --lang {lang} --record --sha {sha} --independent-review"
 
 
 def _print_report(root, report, sha, target):
@@ -203,8 +214,12 @@ def cmd_make_review(args) -> int:
     given = [f for f, v in (("--sha", args.sha), ("--by", args.by), ("--quote", args.quote), ("--waive", args.waive),
                             ("--reason", args.reason)) if v]
     if args.record:
-        if not ((args.by or "").strip() and (args.quote or "").strip() and (args.sha or "").strip()):
-            raise stop("--record is the owner's decision: it needs --sha <the sha256 printed here>, --by <owner> and "
+        by_review = bool(args.independent_review)
+        if by_review and slot == "rubric":
+            raise stop("a waiver lowers a blocking rubric item: it is never a review's; fix the item", "Drop "
+                       "--independent-review")
+        if not ((args.sha or "").strip() and (by_review or ((args.by or "").strip() and (args.quote or "").strip()))):
+            raise stop("--record needs --independent-review (--slot promo), or it is the owner's decision: it needs --sha <the sha256 printed here>, --by <owner> and "
                        "--quote \"<words>\"", "Add --sha, --by and --quote (the owner's own words); make never records it")
     elif given:
         raise stop(f"{', '.join(given)} go with --record", "Add --record, or drop them")
@@ -246,13 +261,13 @@ def cmd_make_review(args) -> int:
         print(f" PROBLEM: {p}")
     cmd = owner_command(root, "promo", lang=lang, sha=sha)
     if not args.record:
-        print("Next: " + (f"the owner watches the drafts and, to record the review, runs: {cmd}" if doc.get("status") == "draft"
+        print("Next: " + (f"an independent reviewer checks the drafts and records it: {cmd}" if doc.get("status") == "draft"
                           else "nothing to review: the draft is blocked; it is fixed first"))
         return 0
     try:
-        detail = record_promo(rec, root, lang, args.sha, args.by, args.quote)
+        detail = record_promo(rec, root, lang, args.sha, args.by, args.quote, review=bool(args.independent_review))
     except ValueError as e:
         raise stop(str(e), "Read the manifest above and record its sha: " + cmd) from e
-    print(f"Recorded the owner's review of the {lang} promo draft {detail['n']} ({sha[:12]}, by {detail['by']}).")
+    print(f"Recorded the {'independent' if args.independent_review else 'owner' + chr(39) + 's'} review of the {lang} promo draft {detail['n']} ({sha[:12]}, by {detail['by']}).")
     print(f"Next: run {cli.PROG} make for the title again")
     return 0

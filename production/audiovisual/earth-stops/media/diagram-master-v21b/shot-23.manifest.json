@@ -1,0 +1,26 @@
+{
+ "shot": 23,
+ "clip": "shot-23.mov",
+ "clip_sha256": "f4bc4e5e1ffe0157aed8f29fcc36719dd9cce74ed14d0585b2ebf7779e84940b",
+ "bytes": 545094,
+ "frames": 75,
+ "source": {
+  "file": "media/diagram-master-v21b/work23/shot-23.mov",
+  "sha256": "749ca6f13412758c38a47a41d8d9df5f55e3abb37204661e87dd53d327908d22"
+ },
+ "change": {
+  "W07": "limb band exposure down by at most 14 per cent away from the Sun (graded PL-7 rebuild)",
+  "N12": "note size as in rev_v19",
+  "source_note": "the source file is the graded rebuild made by shot23.py from PL-7; it is not kept",
+  "v21b_driver": {
+   "path": "production/audiovisual/earth-stops/master-v21b/shot23.py",
+   "sha256": "2a04a599b4695b3069df02d829ac1852cf24bc83b1e33e59e5d9866d1841c0df"
+  }
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "13d601c3585a1bb0fc7a4c81bd30b4bc1c42e477ff1c5d9695b318dace423a47"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}

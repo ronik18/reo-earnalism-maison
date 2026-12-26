@@ -1,0 +1,112 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "27483afded8bab90869918a85bfbcd9867e8a02cd9753dc613593ef6d5d8915c"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg-n02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "25d0f53cd580db669a2a4c845f079db6c3cecc5c7b5cf7d7917b5977a66c05f5"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 4,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.sg-n02#1",
+ "identity": "042d492c91f05172d7c98fa6b2c783c39b2901f86e70b4bb4558f35eecd7889f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "A word substitution occurs in the dialogue."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Diction and pronunciation are clear throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Clean recording without synthetic artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pacing and pausing are natural."
+   },
+   {
+    "answer": "yes",
+    "id": "feeling",
+    "note": "Conveys mood appropriately; strongest moment at 02:10."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "01:52",
+    "observation": "Narrator says 'have' instead of 'hath'.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/sg-n02/packet.json",
+  "sha256": "e64d7d13b367aee8918bd9a94693c1eccff20e881f5949c3ab5f7ee32e92f876"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "27483afded8bab90869918a85bfbcd9867e8a02cd9753dc613593ef6d5d8915c",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "51d624d36d34a368bfda9fabfc402fecd91685f57727e7bfadf06db6f0bb9715",
+ "result_sha256": "504a7bd023c2affea6738e915d792cff33532842cf52c4a82e45aa8d30eebe09",
+ "review_id": "sg-n02",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "8dc54042e724eb4a5ced06161cec2ba4b6a286837f48ae48dad17fc2ddded729",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 4196,
+   "text": 1413
+  },
+  "output_tokens": 1447
+ },
+ "usage_usd": "0.009633",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:51:06Z"
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. the row pins no asset hash; licence evidence file present, hash equals the row; generation record present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/model-elevenlabs-v4.checks.json",
+   "sha256": "078f71b414a2b50cb911af577a3195dff0f7d04cfa2aeded3a6233f9f8bb929e"
+  }
+ ],
+ "conditions": [
+  "provider terms for generated output not read (host refused; snapshots absent here)",
+  "plan in force not recorded",
+  "commercial use and territory not established"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

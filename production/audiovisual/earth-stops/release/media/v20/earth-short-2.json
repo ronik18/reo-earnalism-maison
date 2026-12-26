@@ -1,0 +1,48 @@
+{
+ "schema": "earth-stops.short/2",
+ "status": "maker's cut, not reviewed, not published",
+ "file": "earth-short-2.mp4",
+ "sha256": "886103c92a0bd06b854097a7a0dcf6c82a76aff4e2ba41aedcb08d7142455326",
+ "bytes": 3011378,
+ "srt": "earth-short-2.srt",
+ "srt_sha256": "abf9b6bff8f96bb883b952b9b6b4b69abfa0729c469ad1a92171e6f53e76b609",
+ "width": 1080,
+ "height": 1920,
+ "fps": 24,
+ "frames": 476,
+ "seconds": 19.833,
+ "master": {
+  "sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
+  "frames": [
+   11959,
+   12254
+  ],
+  "cues": [
+   132,
+   135
+  ]
+ },
+ "parts": {
+  "film": 296,
+  "held_at_cut_edge": 2,
+  "glimpse": 36,
+  "logo": 72,
+  "like_and_follow": 72
+ },
+ "lettering_check": {
+  "bright_outside_layout_worst": 1,
+  "limit": 120
+ },
+ "head": [
+  "IS EARTH'S SPIN",
+  "SLOWING DOWN?"
+ ],
+ "inputs": {
+  "skills/earnalism-video/software/assets/standard-intro/v1/portrait.mp4": "8ffd07e69bd4715dc06e26eccaf7b884f01793ea411f736b04486ebc1ab7470e",
+  "production/audiovisual/earth-stops/media/sound-mix3-stems/mix3-music-at-master-level.wav": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+  "production/audiovisual/earth-stops/media/end-sequence-v6/glimpse-ocean-render.mp4": "8db3f8ef6d1424af00379fbb5080e48d68ef5b6668a3ade636c1a929452f0d8b",
+  "production/audiovisual/thakurda/thumbnail/lockup.png": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+ },
+ "made_by": "release/cut_shorts_v20.py",
+ "made_by_sha256": "6858e52c9c954228c1bebc23b7eddccdd8d2eb7eff38e1615c95fe25cf6b37bc"
+}

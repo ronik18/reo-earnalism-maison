@@ -34,9 +34,9 @@ def step_to(h, slot):
     for _ in range(12):
         row = h.step()
         w = wait_of(h)
-        if w["on"] == "owner" and w.get("input") == slot:
+        if w["on"] == "reviewer" and w.get("input") == slot:
             return row
-        assert w["on"] == "owner" and w.get("input"), f"unexpected wait before {slot}: {row}"
+        assert w["on"] == "reviewer" and w.get("input"), f"unexpected wait before {slot}: {row}"
         h.actors.owner_confirms_input(row["next"])
     raise AssertionError(f"never reached the {slot} wait")
 
@@ -66,7 +66,7 @@ def test_every_slot_waits_on_owner_before_g2(tmp_path):
         seen.append((row["stage"], w["on"], row["gate"], w.get("input")))
         if row["gate"] == "G2":
             break
-        assert (w["on"], row["gate"]) == ("owner", None) and w["input"] in makestate.INPUT_SLOTS
+        assert (w["on"], row["gate"]) == ("reviewer", None) and w["input"] in makestate.INPUT_SLOTS
         assert row["next"].count("make-confirm --root") == 2 and "--record --sha " in row["next"]
         assert "a proposal, not a decision" in row["next"] or "it is a proposal" in row["next"]
         assert "\n" not in row["next"] and "Next:" not in row["next"]
@@ -111,7 +111,7 @@ def test_full_confidence_still_waits(tmp_path, monkeypatch):
     h = Harness(tmp_path, SLUG)
     row = h.step()
     w = wait_of(h)
-    assert (w["on"], w["gate"], w["input"]) == ("owner", None, "treatment")
+    assert (w["on"], w["gate"], w["input"]) == ("reviewer", None, "treatment")
     assert "style pack fable" in row["next"] and "--choose" not in row["next"]
     doc = makeinputs.read_proposal(h.root, "treatment")[0]
     assert doc["proposed"]["pack"] == "fable" and doc["proposed"]["scores"]["fable"] == 1.0
@@ -131,7 +131,7 @@ def test_forged_state_never_confirms(tmp_path):
     makestate.write(h.root, st)
     assert not [e for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == makeinputs.EVENT]
     d = make.derive(h.root, h._spec(), h.langs, orchestrate.load_config(h.root))
-    assert (d["waiting"]["on"], d["waiting"]["input"], d["waiting"]["gate"]) == ("owner", "treatment", None)
+    assert (d["waiting"]["on"], d["waiting"]["input"], d["waiting"]["gate"]) == ("reviewer", "treatment", None)
     assert d["stage"] == "quote" and d["gates"]["G2"]["status"] != "passed"
     assert d["inputs"]["treatment"]["status"] == "proposed" and d["inputs"]["cast"] is None   # from files and record
     row = h.step()
@@ -147,7 +147,7 @@ def test_incomplete_cast_names_what_is_missing(tmp_path):
     h.roster.write_text(json.dumps(roster, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     row = step_to(h, "cast")
     w = wait_of(h)
-    assert (w["on"], w["gate"], w["input"]) == ("owner", None, "cast")
+    assert (w["on"], w["gate"], w["input"]) == ("reviewer", None, "cast")
     assert "no qualifying voice" in row["next"] and "en narrator" in row["next"] and "rights" in row["next"]
     assert "voices-elevenlabs.json" in row["next"] and "--choose" in row["next"]
     doc = makeinputs.read_proposal(h.root, "cast")[0]
@@ -189,11 +189,11 @@ def test_reconfirming_treatment_reopens_downstream(tmp_path):
                   OWNER, "--quote", "history instead (scripted)", "--choose", "history")
     assert makeinputs.resolved(Record.load(h.root), h.root, "style_pack")["pack"] == "history"
     row = h.step()
-    assert (wait_of(h)["on"], wait_of(h)["input"], row["gate"]) == ("owner", "cast", None)   # not G2, not the arc
+    assert (wait_of(h)["on"], wait_of(h)["input"], row["gate"]) == ("reviewer", "cast", None)   # not G2, not the arc
     assert sha_of(h, "cast") != before["cast"]
     h.actors.owner_confirms_input(row["next"])
     row = h.step()
-    assert (wait_of(h)["on"], wait_of(h)["input"]) == ("owner", "score_arc")
+    assert (wait_of(h)["on"], wait_of(h)["input"]) == ("reviewer", "score_arc")
     assert sha_of(h, "score_arc") != before["score_arc"]
     cast = makeinputs.read_proposal(h.root, "cast")[0]
     assert cast["bound"]["style_pack"] == makeinputs._canon_pack("history", makeinputs.stylepacks.DIR)
@@ -215,7 +215,7 @@ def test_cast_change_after_g2_reopens_cast(tmp_path):
     h.roster.write_text(json.dumps(roster, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     row = h.step()
     w = wait_of(h)
-    assert (w["on"], w["gate"], w["input"]) == ("owner", None, "cast") and row["stage"] == "quote"
+    assert (w["on"], w["gate"], w["input"]) == ("reviewer", None, "cast") and row["stage"] == "quote"
     h.actors.owner_confirms_input(row["next"])
     assert h.step()["stage"] != "quote" or wait_of(h).get("input") is None   # confirmed again: nothing else reopened
 
@@ -298,12 +298,12 @@ def test_existing_inputs_proposed_unchanged(tmp_path):
     row = step_to(h, "cast")
     cast = makeinputs.read_proposal(h.root, "cast")[0]
     assert cast["proposed"]["source"] == "existing" and cast["proposed"]["path"] == "specs/cast-voices.json"
-    assert wait_of(h)["on"] == "owner" and "existing specs/cast-voices.json unchanged" in row["next"]
+    assert wait_of(h)["on"] == "reviewer" and "existing specs/cast-voices.json unchanged" in row["next"]
     h.actors.owner_confirms_input(row["next"])
     row = step_to(h, "score_arc")
     arc = makeinputs.read_proposal(h.root, "score_arc")[0]
     assert arc["route"] == "existing" and sorted(arc["skip_scenes"]) == sorted(sids)
-    assert wait_of(h)["on"] == "owner" and "existing route" in row["next"]
+    assert wait_of(h)["on"] == "reviewer" and "existing route" in row["next"]
     assert {p: p.read_bytes() for d in (specs, h.root / "music") if d.is_dir() for p in d.rglob("*") if p.is_file()} \
         == watched   # nothing under specs/ or music/ changed
 

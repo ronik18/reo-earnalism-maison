@@ -21,12 +21,14 @@ from pathlib import Path
 from . import compose, cue
 from .colab_jobs import (EDIT_REPO, FILM_DEPTH_REPO, FILM_REPO, MUSIC_REPO, RETOUCH_REPO, STILLS_REPO)
 from .importer import OUTPUTS_SCHEMA
-from .record import sha256_file
+from .record import Record, sha256_file
 
 SCHEMA = "earnalism.audiovisual-adoption.v1"
 # the licence of each model whose outputs may be adopted (global constraints: Apache-2.0, MIT, CC0, OpenRAIL++)
 MODEL_LICENCES = {STILLS_REPO: "Apache-2.0", FILM_REPO: "Apache-2.0", FILM_DEPTH_REPO: "Apache-2.0",
                   MUSIC_REPO: "Apache-2.0", EDIT_REPO: "Apache-2.0", RETOUCH_REPO: "OpenRAIL++"}
+# Jobs built before the Hub moved the score model recorded its old id in their manifests; an adoption reads that record.
+FORMER_MODEL_IDS = {"ACE-Step/ACE-Step-v1-3.5B": MUSIC_REPO}
 KINDS = {"stills": "stills", "retouch": "retouch", "edit": "edit", "touchup": "touchup", "music": "music",
          "film_clips": "film_clips", "motion": "film_clips"}   # a pilot "motion" notebook made Wan clips and depth
 _DEPTH_REPO = re.compile(r"depth-anything/[A-Za-z0-9._-]+")
@@ -78,7 +80,8 @@ class Source:
         return next((i for i in self.job.get("items") or [] if isinstance(i, dict) and i.get("key") == key), None)
 
     def model_repo(self):
-        return (self.prov.get("model") or {}).get("repo")
+        repo = (self.prov.get("model") or {}).get("repo")
+        return FORMER_MODEL_IDS.get(repo, repo)
 
     def licence(self, what: str) -> dict:
         """{"model", "licence"} of an output of this job: "depth" (Depth Anything V2 Small only) or its main model."""
@@ -147,7 +150,87 @@ def composed_licence_problems(src) -> list:
     return out
 
 
-def record_source(src_root: Path, job_row: dict, artifacts: list, job_json: dict, label: str) -> Source:
+def _section_s_marked(job):
+    return "section_s" in job or any(isinstance(item, dict) and (
+        any(k in item for k in ("variant", "native_size", "source_derivative"))
+        or "--v-" in str(item.get("key", ""))) for item in job.get("items", []))
+
+
+def _section_s_destination_evidence(root, job_id, hashes):
+    if root is None:
+        return False
+    from .colab_jobs import _SECTION_S_AUTHORITY, _section_s_register, _section_s_authority_file
+    try:
+        record = Record.load(root)
+        data = record.data
+    except (OSError, ValueError) as error:
+        raise Refused("section_s destination record cannot be classified") from error
+    # Reconciliation of S authority must not hold unrelated ordinary jobs.
+    # Classify from persisted evidence, even when the independent copies disagree.
+    if not isinstance(data, dict):
+        raise Refused("section_s destination record is malformed")
+    for field, nested in (("events", "detail"), ("artifacts", "meta")):
+        values = data.get(field, [])
+        if not isinstance(values, list) or any(not isinstance(v, dict) or
+                (nested in v and not isinstance(v[nested], dict)) for v in values):
+            raise Refused("section_s destination record evidence is malformed")
+    register = data.get("section_s_run")
+    def raw_runs(value):
+        if value is None:
+            return []
+        if (not isinstance(value, dict) or value.get("schema") != "eav.section-s-run/1"
+                or value.get("authority_sha256") != _SECTION_S_AUTHORITY
+                or value.get("title") != data.get("title_slug")
+                or not isinstance(value.get("runs"), list) or not 1 <= len(value["runs"]) <= 2
+                or any(not isinstance(v, dict) or not isinstance(v.get("job_id"), str)
+                       or not v["job_id"].strip() for v in value["runs"])):
+            raise Refused("section_s destination raw register is malformed")
+        if len({v["job_id"] for v in value["runs"]}) != len(value["runs"]):
+            raise Refused("section_s destination raw register has ambiguous job IDs")
+        return value["runs"]
+    runs = raw_runs(register)
+    try:
+        _section_s_register(record)
+    except (OSError, ValueError):
+        # Recover known IDs/pins from a readable independent marker after a clean
+        # Record reset. An unreadable marker is not evidence against an ordinary job.
+        try:
+            authority = _section_s_authority_file(record)
+            marker = json.loads(authority.read_text()) if authority.is_file() and not authority.is_symlink() else None
+            marker_runs = raw_runs(marker)
+        except (OSError, ValueError, Refused):
+            marker, marker_runs = None, []
+        runs = runs + marker_runs
+    else:
+        marker = None
+    register = register or {}
+    events = [e.get("detail") or {} for e in data.get("events", [])
+              if (e.get("detail") or {}).get("authority_sha256",
+                  (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY]
+    artifacts = [a for a in data.get("artifacts", [])
+                 if (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY]
+    if any(not isinstance(v.get("job_id"), str) or not v["job_id"].strip() for v in events) or any(
+            not isinstance((a.get("meta") or {}).get("job_id"), str) or not a["meta"]["job_id"].strip() for a in artifacts):
+        raise Refused("section_s destination authority evidence has ambiguous job IDs")
+    ids = {v.get("job_id") for v in runs + events if isinstance(v, dict)}
+    ids.update((a.get("meta") or {}).get("job_id") for a in artifacts)
+    ids.discard(None)
+    if job_id in ids:
+        return True
+    # Detect a renamed raw return by its recorded packet/return hashes too.
+    evidence = [register, marker, events, [a for a in data.get("artifacts", [])
+                                 if (a.get("meta") or {}).get("job_id") in ids]]
+    def digests(value):
+        if isinstance(value, dict):
+            return set().union(*(digests(v) for v in value.values())) if value else set()
+        if isinstance(value, list):
+            return set().union(*(digests(v) for v in value)) if value else set()
+        return {value} if isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) else set()
+    return bool(set(hashes) & digests(evidence))
+
+
+def record_source(src_root: Path, job_row: dict, artifacts: list, job_json: dict, label: str,
+                  *, destination_root=None) -> Source:
     """A job imported into an eav record. job_row is that record's `_jobs` row (imported, not ended)."""
     jid, kind = job_row["job_id"], job_row["kind"]
     if not job_row["imported"] or job_row["superseded"] or job_row["closed"]:
@@ -170,12 +253,42 @@ def record_source(src_root: Path, job_row: dict, artifacts: list, job_json: dict
     job = job_json or zjob
     depth = job.get("depth_model") or (model or {}).get("depth_repo")
     zip_sha = sha256_file(job_row["inputs_zip"]) if job_row.get("inputs_zip") and Path(job_row["inputs_zip"]).is_file() else None
+    if (_section_s_marked(job) or _section_s_marked(zjob)
+            or _section_s_destination_evidence(src_root, jid, [v[1] for v in files.values()])):
+        # Labels are display text, and a different record can be named "this record".
+        try:
+            same_record = destination_root is not None and Path(src_root).resolve() == Path(destination_root).resolve()
+        except (OSError, TypeError, ValueError):
+            same_record = False
+        if not same_record:
+            raise Refused(f"{jid}: section_s needs an explicit matching destination root after import_job; "
+                          "cross-record adoption is refused")
+        try:
+            imported = Record.load(src_root)
+            from .colab_jobs import _section_s_register
+            _section_s_register(imported)
+        except (OSError, ValueError) as error:
+            raise Refused(f"{jid}: section_s authority requires reconciliation before accepted import_job adoption") from error
+        receipts = {"model-pin-receipt.json": "model_pin_receipt",
+                    "section-s-attempt.json": "generation_attempt_receipt"}
+        accepted = [e.get("detail") or {} for e in imported.data["events"]
+                    if e.get("stage") == "import" and e.get("result") == "accepted"
+                    and (e.get("detail") or {}).get("job_id") == jid]
+        matching = [d for d in accepted if d.get("kind") == kind and d.get("input_zip_sha256") == zip_sha
+                    and isinstance(d.get("section_s_receipts"), dict)
+                    and set(d["section_s_receipts"]) == set(receipts)]
+        if not any(all(any(a.get("kind") == receipt_kind and a.get("path") == prefix + name
+                              and a.get("sha256") == detail["section_s_receipts"][name]
+                              and (a.get("meta") or {}).get("input_zip_sha256") == zip_sha
+                              for a in imported.data["artifacts"])
+                       for name, receipt_kind in receipts.items()) for detail in matching):
+            raise Refused(f"{jid}: section_s needs accepted import_job and both bound receipt artifacts in this record")
     prov = {"origin": "record", "record": label, "job_id": jid, "kind": kind, "model": model, "packages": packages,
             "input_zip_sha256": zip_sha, "verified_against": "the output sha256 recorded when eav imported the job"}
     return Source(jid, kind, files, job, images, prov, depth, motion)
 
 
-def folder_source(folder: Path, job_id: str, label: str) -> Source:
+def folder_source(folder: Path, job_id: str, label: str, *, destination_root=None) -> Source:
     """A pilot job folder eav never imported: its outputs manifest (COMPLETE) and inputs.zip, verified together."""
     folder = Path(folder)
     man_path = next((p for p in (folder / "out" / "manifest.json", folder / "manifest.json") if p.is_file()), None)
@@ -200,6 +313,8 @@ def folder_source(folder: Path, job_id: str, label: str) -> Source:
         raise Refused(f"{label}: {man_path} lists no outputs")
     files = {name: (man_path.parent / name, sha) for name, sha in outputs.items()}
     images, job = _zip_contents(zpath)
+    if (_section_s_marked(job) or _section_s_destination_evidence(destination_root, job_id, outputs.values())):
+        raise Refused(f"{job_id}: section_s folder outputs must pass import_job into this record before adoption")
     # the depth model of a pilot notebook is not in its manifest: read from the job's own notebook(s), recorded
     found = {}
     for nb in sorted(folder.glob("*.ipynb")):

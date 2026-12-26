@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6055,
+ "body_sha256": "1b655185cc1fbb4da43bbae494fd2c5c76717171a48a7cb5485e9823fc2d1440",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a07#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:46\",\n      \"observation\": \"Narrator added the word 'Only' before 'a spin-down'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The word 'Only' was inserted at 00:46.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Pronunciation is clear throughout.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"Voice is natural and artefact-free.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"Pacing is appropriate.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at phrase boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Engagement and tone fit the content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio is clear with no noticeable noise.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Passage is recorded completely.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 383,
+  "promptTokenCount": 2818,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1396
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1422
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 823,
+  "totalTokenCount": 4024
+ }
+}

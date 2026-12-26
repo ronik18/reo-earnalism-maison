@@ -1,0 +1,133 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r5-a08#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4"
+ },
+ "counts": {
+  "answer_no": 3,
+  "answer_unclear": 0,
+  "answer_yes": 5,
+  "finding_high": 1,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 2
+ },
+ "final_key": "gr.es-narr-r5-a08#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "A cut-off 's-' precedes the pause at 00:13 before 'so' is spoken at 00:16."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, numbers, and terms are pronounced clearly and accurately."
+   },
+   {
+    "answer": "no",
+    "id": "w3",
+    "note": "Voice is generally natural, but there is an abrupt cut-off syllable/edit at 00:13."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Speaking pace is comfortable and suitable for a documentary."
+   },
+   {
+    "answer": "no",
+    "id": "w5",
+    "note": "There is an unnatural ~3-second silence mid-sentence from 00:13 to 00:16."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Delivery is engaged and appropriately emphasized."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Recording is clean with no background noise, distortion, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "Recording includes the full text from start to finish without clipping."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:13",
+    "observation": "Narrator starts saying 'so' ('s-') before pausing, then repeats 'so' at 00:16.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w3",
+    "locator": "00:13",
+    "observation": "Abruptly cut-off syllable ('s-') followed by dead silence, indicating an edit glitch or doubled syllable.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w5",
+    "locator": "00:13-00:16",
+    "observation": "Unnatural silence lasting approximately 3 seconds inside the sentence after 'size'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r5-a08/packet.json",
+  "sha256": "0561dc459733915d57cb949963f344b30b03d71bd0c97204607ed773620a04d2"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "b3104514cb6c4fe2a37acd44bb704295f8d1a048403a2fe4a104751e2f30e491",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "ff838cfe1412c1d537aab0c226be55c1c741da3350ff1b138a9afbbaf047ceb2",
+ "result_sha256": "0e431c4f0d4f062fd051d968cf25075d38a077affb8e38ee9a7221f00ce1580e",
+ "review_id": "es-narr-r5-a08",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 807,
+   "text": 1999
+  },
+  "output_tokens": 1954
+ },
+ "usage_usd": "0.018864",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:13:52Z"
+}

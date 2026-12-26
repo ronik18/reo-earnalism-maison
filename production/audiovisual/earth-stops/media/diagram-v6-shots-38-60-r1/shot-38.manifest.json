@@ -1,0 +1,167 @@
+{
+ "revision": "shot-38-v6r1",
+ "shot": 38,
+ "clip": "shot-38-finished.mp4",
+ "clip_sha256": "8a52e0fcbbd7bb01712129916bfe09a63ff80d5b21182251f86684c5779f5736",
+ "frames": 131,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "spec": "docs/media-studio/render/vector/shots-v6/shot-38.json",
+ "spec_sha256": "dc7feab840743df9ae13af0dcb095a27d6ffba15ed934d59948e0d88e2769402",
+ "timing": "production/audiovisual/earth-stops/timing/timing-v6.json",
+ "timing_sha256": "5319d4d1967738514a8c0c6f633de3493b3ff3bb6d25981728beaa1f21aa0152",
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "state": "maker's revision for timing v6; not accepted; the accepted build stands by hash",
+ "cues": [
+  {
+   "action": "section",
+   "anchor": "Rotation",
+   "t": 0.2293
+  },
+  {
+   "action": "liquid",
+   "anchor": "liquid",
+   "t": 2.4693
+  },
+  {
+   "action": "columns",
+   "anchor": "columns",
+   "t": 3.2583
+  },
+  {
+   "action": "axis",
+   "anchor": "axis",
+   "t": 3.2583
+  }
+ ],
+ "retime_log": [
+  "cue 2 (columns) moved from 3.5893 to 3.2583: a fact must be fully visible for 1.5 s before the end (earlier than its word)",
+  "cue 3 (axis) moved from 4.5493 to 3.2583: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+ ],
+ "cue_table": [
+  {
+   "element": "case_tag",
+   "first_shown_frame": 0,
+   "whole_from_frame": 0,
+   "whole_frames_to_the_cut": 131
+  },
+  {
+   "element": "caption",
+   "first_shown_frame": 0,
+   "whole_from_frame": 0,
+   "whole_frames_to_the_cut": 131
+  },
+  {
+   "element": "spin-arrow",
+   "first_shown_frame": 18,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "liquid",
+   "first_shown_frame": 57,
+   "whole_from_frame": 64,
+   "whole_frames_to_the_cut": 67
+  },
+  {
+   "element": "leader-liquid",
+   "first_shown_frame": 57,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "leader-halo-liquid",
+   "first_shown_frame": 58,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "columns",
+   "first_shown_frame": 76,
+   "whole_from_frame": 83,
+   "whole_frames_to_the_cut": 48
+  },
+  {
+   "element": "leader-columns",
+   "first_shown_frame": 76,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "axis",
+   "first_shown_frame": 76,
+   "whole_from_frame": 82,
+   "whole_frames_to_the_cut": 49
+  },
+  {
+   "element": "leader-halo-columns",
+   "first_shown_frame": 77,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "column-0",
+   "first_shown_frame": 81,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "column-1",
+   "first_shown_frame": 84,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "column-2",
+   "first_shown_frame": 86,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "column-3",
+   "first_shown_frame": 89,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "column-4",
+   "first_shown_frame": 92,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "column-5",
+   "first_shown_frame": 95,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  }
+ ],
+ "rendered_strings": [
+  "Today",
+  "schematic, not to scale",
+  "liquid iron",
+  "columns",
+  "axis"
+ ],
+ "code": {
+  "docs/media-studio/render/vector/cutaway.py": "da97612debc9f2f1da44cc6533751b2864d91569e9735ca88af08f2a02b82c71",
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/rev6.py": "69c024611950455169a874d3bba061574d9959f2d594f145557c7cd9fb18cd13",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ }
+}

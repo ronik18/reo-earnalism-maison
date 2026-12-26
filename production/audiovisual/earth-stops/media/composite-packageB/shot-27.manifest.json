@@ -1,0 +1,205 @@
+{
+ "shot": 27,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/clips-packageB/shot-27.mov",
+ "clip_sha256": "610ca9e862943cc7a0171927bf81d8e6386571c262a08e6481c54ba931758edd",
+ "frames": 41,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 44.8,
+ "plate": {
+  "id": "PL-10",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-10.png",
+  "sha256": "73d7ca4447eccf17572a4ce53308931da6bef3cadc29e8a9cdb430aa341c8627",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-10_0001.png",
+  "sha1080_sha256": "7ea487bc25b31d316d1989b0cbe3397715cc8d62e64c4e59aa5f79ee95dbe7ca",
+  "max_zoom": 1.5
+ },
+ "windows": {
+  "first": [
+   91.42857142857156,
+   51.42857142857156,
+   3748.5714285714284,
+   2108.5714285714284
+  ],
+  "last": [
+   136.3846689895472,
+   51.42857142857156,
+   3793.527526132404,
+   2108.5714285714284
+  ],
+  "zoom": [
+   1.05,
+   1.05
+  ]
+ },
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-27.json",
+  "sha256": "f104092af61220be2ac47da10920829d466a2a1ae1b6779ca211be9c99263f01"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "t",
+   "t": 0.0,
+   "word_t": null
+  },
+  {
+   "action": "down",
+   "t": 0.4767,
+   "word_t": 0.4767
+  }
+ ],
+ "credit_lines": [
+  "rendered and",
+  "composited",
+  "from satellite",
+  "data, not a",
+  "live view or a",
+  "photograph",
+  "night side",
+  "lightened",
+  "today's lights,",
+  "for place only"
+ ],
+ "encoder": {
+  "name": "prores-hq-bpm8000",
+  "extra": "-bits_per_mb 8000",
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "declared": {
+  "rule": "24 px at VISIBLE_LUMA_8BIT applies to opaque panels and text standing in the sky; an element inside the halo or on the planet's ground is measured and declared here (no pass or fail)",
+  "text_worst_distance_px_floor_6": {
+   "unit:rendered and": {
+    "worst_distance_px": 79.0,
+    "frame": 40
+   },
+   "unit:composited": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:from satellite": {
+    "worst_distance_px": 74.5,
+    "frame": 40
+   },
+   "unit:data, not a": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:live view or a": {
+    "worst_distance_px": 58.0,
+    "frame": 40
+   },
+   "unit:photograph": {
+    "worst_distance_px": 86.0,
+    "frame": 40
+   },
+   "unit:night side": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:lightened": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   },
+   "unit:today's lights,": {
+    "worst_distance_px": 83.2,
+    "frame": 40
+   },
+   "unit:for place only": {
+    "worst_distance_px": 96.0,
+    "frame": 0
+   }
+  },
+  "shapes_nearest_px": {
+   "floor_6": {
+    "clock": 96.0
+   },
+   "floor_10": {
+    "clock": 96.0
+   },
+   "floor_20": {
+    "clock": 96.0
+   }
+  }
+ },
+ "code": {
+  "git_head": "8609954530957db5b3827e6b68f8f0f1354af922",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "f5cbe4a90c0f70e430905babe90020a9d4234df6c06e68b1f36f48350f834886",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_clearance.py": "b54e52ce7069b19f16918de398d9cd31dd0f930c649a381e6c4463eb85f652f8",
+   "docs/media-studio/render/composite/limb_measure.py": "06c52d63391d2ea705b154fe562fcdab9a3773e83becac184877f2f76e0a41ba",
+   "docs/media-studio/render/composite/limbshots.py": "6dd033d253ba52127cf982acdcaa5ce9b9bd767038933c03d88414071f234773",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+   "docs/media-studio/render/composite/photo_measure.py": "8b5fcd0ac77254e97d3c1b060ca8a2394f2d55d11a40f9a0de4af0e8d65e7554",
+   "docs/media-studio/render/composite/pkgb.py": "149958ed8a54e162a2c627ba3799de63667881920d6f1355f2e8c03a32b828ee",
+   "docs/media-studio/render/composite/pkgb_measure.py": "ceed6b4cbc3e29f2de1da7cae328f07f7062089472e45555d602056665da9603",
+   "docs/media-studio/render/composite/rules.py": "3ce09fc8d6366c949af7a21ba380df57553fc2ef53b7c886fdd37400fc73636c",
+   "docs/media-studio/render/vector/pictures.py": "aa106940d8361c4b3c858e533591a609dba05885a4d9c2081315d75b463a33e0",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+  }
+ },
+ "code_files_read_by_the_build": {
+  "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+  "docs/media-studio/render/composite/credits.py": "f5cbe4a90c0f70e430905babe90020a9d4234df6c06e68b1f36f48350f834886",
+  "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+  "docs/media-studio/render/composite/limbshots.py": "6dd033d253ba52127cf982acdcaa5ce9b9bd767038933c03d88414071f234773",
+  "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+  "docs/media-studio/render/composite/pkgb.py": "149958ed8a54e162a2c627ba3799de63667881920d6f1355f2e8c03a32b828ee",
+  "docs/media-studio/render/composite/rules.py": "3ce09fc8d6366c949af7a21ba380df57553fc2ef53b7c886fdd37400fc73636c",
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/limbparts.py": "2c3dd0864c44309edaae860177b3709072ef5936ffca67568209b09a9b6c56bd",
+  "docs/media-studio/render/vector/pictures.py": "aa106940d8361c4b3c858e533591a609dba05885a4d9c2081315d75b463a33e0",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ },
+ "frame_records": {
+  "count": 41,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "rows": {
+   "rows": 1,
+   "baselines_plain": 1,
+   "words": 21,
+   "exception_b_statements": [],
+   "uses_exception_b": false
+  },
+  "densest_frame": {
+   "frame": 0,
+   "words": 26,
+   "words_include_tag": true,
+   "baselines_plain": 1,
+   "items": 1
+  },
+  "file_sha256": "45d156cb19bff4b7c27c908cafb06a39c786af603f11dc05440953d0557ff574"
+ }
+}

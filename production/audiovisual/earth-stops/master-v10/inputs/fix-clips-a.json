@@ -1,0 +1,533 @@
+{
+ "schema": "earth-stops.master-v10.fix-clips-a/1",
+ "written": "2026-12-23",
+ "lane": "diagram (vector) shots",
+ "state": "maker's builds; not accepted; independent clip review owed",
+ "tool": {
+  "path": "docs/media-studio/render/vector/rev_v10.py",
+  "sha256": "57dcf02efd1c8a7dea043dd7d95f2c92d91e0cd2e6d57ffafc60996685b1d3dd"
+ },
+ "grain_luma_sigma": {
+  "was": 0.015,
+  "now": 0.004
+ },
+ "maker_checks": {
+  "decode": "all 29 decode at 1920x1080, 24 fps, BT.709, frame counts equal to the V9 EDL",
+  "content": "at first, middle and last frame, after a 4 px blur, unchanged clips differ from the replaced ones by at most 6 of 255; larger differences only on the intended changes in shots 6, 17, 28, 41, 52, 58, 60",
+  "grain": "measured on shot 25 only: mean dark-area frame-to-frame difference 0.48-0.49 (was 3.97-4.12; globe shots 24 and 26: 0.22, 0.38); raw maximum pixel difference against the replaced clip 31, above the 20 the creative direction proposed",
+  "motion": "not watched in motion"
+ },
+ "open": [
+  "shot 65 (composite lane) keeps its grain",
+  "captions 7.5: cues 9, 18, 51, 58, 63, 78, 109 cannot be re-broken without moving words between cues",
+  "phone-width text: smallest diagram text role is 32 px, above the 29.5 px floor; nothing changed"
+ ],
+ "provenance": {
+  "shot_63": "manifest written in media/diagram-master-v9 after a byte-identical re-render",
+  "shots_29_40": "their manifests name timing v5, which composite.py pins and reads; left as they are (shot 29 is identical in v7; shot 40 has the same 142 frames, word offset 0.011 s)"
+ },
+ "rows": [
+  {
+   "shot": 6,
+   "folder": "diagram-master-v10",
+   "file": "shot-06-finished.mp4",
+   "sha256": "c717c9f4ad8be7a8094ddc8bae80be270f0be14ce135694f1ec46363699d8831",
+   "bytes": 5680340,
+   "frames": 258,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix6",
+    "file": "shot-06-finished.mp4",
+    "sha256": "fffd1c9ea7d1e42dbf806ba2d828f4d09228e303e8fb8625aa7b4bda4498b51a"
+   },
+   "findings": [
+    "V8-04",
+    "V8-07"
+   ]
+  },
+  {
+   "shot": 9,
+   "folder": "diagram-master-v10",
+   "file": "shot-09-finished.mp4",
+   "sha256": "59a4c53bada96b1a63202f58f01772d5dcf608d61afa484f768defc008c6a16b",
+   "bytes": 3940442,
+   "frames": 185,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-09-finished.mp4",
+    "sha256": "ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 10,
+   "folder": "diagram-master-v10",
+   "file": "shot-10-finished.mp4",
+   "sha256": "eb13adaa39b4e75d32899950dc6c500431ea332d5a4a90257418042690ced3d9",
+   "bytes": 6409717,
+   "frames": 234,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix3",
+    "file": "shot-10-finished.mp4",
+    "sha256": "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 11,
+   "folder": "diagram-master-v10",
+   "file": "shot-11-finished.mp4",
+   "sha256": "3bc04cc5601659f876fb225990b01ae46fa97055760303f3cf56db8994dd3827",
+   "bytes": 4843106,
+   "frames": 157,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-11-finished.mp4",
+    "sha256": "2cafe5ea96da4877262e739fb96269f1d238c0a3fb1454dee5bd5eefa7796703"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 12,
+   "folder": "diagram-master-v10",
+   "file": "shot-12-finished.mp4",
+   "sha256": "a6ac93e07197c1842724f01ebccc7f4b02170dc9d4f28ce79be4c9ef2876ece8",
+   "bytes": 4151545,
+   "frames": 166,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-12-finished.mp4",
+    "sha256": "d322f9141d431a4b203863fa04c5160c554f262deafe17a7a347f3f583c52d75"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 14,
+   "folder": "diagram-master-v10",
+   "file": "shot-14-finished.mp4",
+   "sha256": "e7d0bf129830db73fd269dcba9c25cbfed5b952f01b2506b9278ee81678b7195",
+   "bytes": 11014365,
+   "frames": 283,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-14-finished.mp4",
+    "sha256": "495771096c8c9d09e4f6d0337cb88f105fb3248d15f5d8a9e623d012b258c81a"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 17,
+   "folder": "diagram-master-v10-r2",
+   "file": "shot-17-finished.mp4",
+   "sha256": "59ca49bfabcf231aa6f73d2f7497bc58834d774e6096af5afc46ffbe47447e57",
+   "bytes": 9995417,
+   "frames": 278,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-17-finished.mp4",
+    "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950"
+   },
+   "findings": [
+    "V8-04",
+    "V8-03"
+   ],
+   "tool": "docs/media-studio/render/vector/rev_v10_17.py",
+   "note": "retest condition C1: label moved to the globe's lower left, two lines; supersedes 965ff0ab3c51 (file kept); against it, all 278 frames after a 4 px blur differ by at most 5 of 255 outside the old and new label areas"
+  },
+  {
+   "shot": 20,
+   "folder": "diagram-master-v10",
+   "file": "shot-20-finished.mp4",
+   "sha256": "5b7769432db78af8b924d781da4ac13d8f427ffcc4f641d8703557c48199dd50",
+   "bytes": 7470897,
+   "frames": 204,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix5",
+    "file": "shot-20-finished.mp4",
+    "sha256": "7b4b474dde8e777a6c74d493b968e0bbf63e6ca4a7d1d2d3cf83ca956fa560dc"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 21,
+   "folder": "diagram-master-v10",
+   "file": "shot-21-finished.mp4",
+   "sha256": "cf2a3ba02213d6ae32763a99101798a3e98e94b9b70f95b6317d8c461062478c",
+   "bytes": 7545481,
+   "frames": 263,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-21-finished.mp4",
+    "sha256": "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 22,
+   "folder": "diagram-master-v10",
+   "file": "shot-22-finished.mp4",
+   "sha256": "32a9ef57cb7b3c4fd40feec7156acc9a5fb03cda4e39ed0a2eba051ad30f228f",
+   "bytes": 6882765,
+   "frames": 302,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix7",
+    "file": "shot-22-finished.mp4",
+    "sha256": "ca75859e58763901f3de3efaef6bbcfceaf9a391617838ef10940a3eeafdf808"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 25,
+   "folder": "diagram-master-v10",
+   "file": "shot-25-finished.mp4",
+   "sha256": "c6e6ddd88aeb380b0e5dc986807a035000331d83c1660a7c3ef6ccd091207516",
+   "bytes": 4820610,
+   "frames": 152,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-25-finished.mp4",
+    "sha256": "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 28,
+   "folder": "diagram-master-v10",
+   "file": "shot-28-finished.mp4",
+   "sha256": "1fa3ed8f45a851daed5069dc3615a89c97772c575baf9839f198070f25e120aa",
+   "bytes": 2740823,
+   "frames": 133,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-28-finished.mp4",
+    "sha256": "ad1c634f80281e127760afadf7cd0a3ec68659e10e152003367080a615e00d0a"
+   },
+   "findings": [
+    "V8-04",
+    "V8-07"
+   ]
+  },
+  {
+   "shot": 30,
+   "folder": "diagram-master-v10",
+   "file": "shot-30-finished.mp4",
+   "sha256": "d02a975b9a241071a5394d7d658e95fc29facfe42b8d4ef978d0c410fb08b963",
+   "bytes": 7594126,
+   "frames": 381,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-30-finished.mp4",
+    "sha256": "0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 32,
+   "folder": "diagram-master-v10",
+   "file": "shot-32-finished.mp4",
+   "sha256": "a74e972edf43225115dc99a9953aa128ad7beb8284340704b253d1b4ca9dd0a0",
+   "bytes": 3565235,
+   "frames": 166,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix1",
+    "file": "shot-32-finished.mp4",
+    "sha256": "42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 33,
+   "folder": "diagram-master-v10",
+   "file": "shot-33-finished.mp4",
+   "sha256": "140f74bb9ee0a5d42fec919796e6eac6049a396715b0bef8a3cb06c33380daf9",
+   "bytes": 5005730,
+   "frames": 234,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-master-v7-fv1",
+    "file": "shot-33-finished.mp4",
+    "sha256": "12c5926a1a6930da8c3854fafe89d06db1d5f9fa5945da6d7dbddde7afe38755"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 35,
+   "folder": "diagram-master-v10",
+   "file": "shot-35-finished.mp4",
+   "sha256": "6f425b5f1d38b4e8b856dc7a33997be7109139a2760bc17cda1385e1394dd233",
+   "bytes": 4006647,
+   "frames": 208,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-master-v7-fv1",
+    "file": "shot-35-finished.mp4",
+    "sha256": "f55aa87281b85fa1557699016610edb5f23062cdc147c84ac43a1ff3d1b3e2f2"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 38,
+   "folder": "diagram-master-v10",
+   "file": "shot-38-finished.mp4",
+   "sha256": "a68586865af6f6412f8025ed93b90b67d148defa212ac68c2961f781f61fb071",
+   "bytes": 5370310,
+   "frames": 131,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-v6-shots-38-60-r1",
+    "file": "shot-38-finished.mp4",
+    "sha256": "8a52e0fcbbd7bb01712129916bfe09a63ff80d5b21182251f86684c5779f5736"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 39,
+   "folder": "diagram-master-v10",
+   "file": "shot-39-finished.mp4",
+   "sha256": "7993b90b84f5552a6042e62e5f317ec39395262ae6f108c6d9435bb7120338f0",
+   "bytes": 6706855,
+   "frames": 273,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-master-v7-fv1",
+    "file": "shot-39-finished.mp4",
+    "sha256": "b7542a9206c186efa1787754fb1b87595cd141915b46a90a18443b8266732bc8"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 41,
+   "folder": "diagram-master-v10",
+   "file": "shot-41-finished.mp4",
+   "sha256": "f7112fc57cc4f4f135c50927ec483bfed7ef74ac9c6477f41928fa020d397169",
+   "bytes": 6509356,
+   "frames": 295,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-master-v7-fv1",
+    "file": "shot-41-finished.mp4",
+    "sha256": "b505065be4f074d774fd9a70215d183d30528720a1d2d3003d58a3c71f5397cd"
+   },
+   "findings": [
+    "V8-04",
+    "V8-07"
+   ]
+  },
+  {
+   "shot": 44,
+   "folder": "diagram-master-v10",
+   "file": "shot-44-finished.mp4",
+   "sha256": "fbbd04c3e705255bc2765b1ce8eba1deeb63aaef6821ec7ee95b3c8b1beaa970",
+   "bytes": 6166988,
+   "frames": 196,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix5",
+    "file": "shot-44-finished.mp4",
+    "sha256": "9c4d8224fffb9fa99ff6676099ad53a3da37f8012159947e1bd369aabe822fe3"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 47,
+   "folder": "diagram-master-v10",
+   "file": "shot-47-finished.mp4",
+   "sha256": "25f40c871730c7ac5ad0e59187f830c28d81a81081697d5494816f88f12189e2",
+   "bytes": 4419295,
+   "frames": 156,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix5",
+    "file": "shot-47-finished.mp4",
+    "sha256": "1cd157a11177eb5d8668468cbfbfd7ab83750144dc75951b416945fcdce74682"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 48,
+   "folder": "diagram-master-v10",
+   "file": "shot-48-finished.mp4",
+   "sha256": "c03f60331f92ff2566012f699fb6856d5718d9d977097eef39fffd48e1dedfe8",
+   "bytes": 7685373,
+   "frames": 306,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix8",
+    "file": "shot-48-finished.mp4",
+    "sha256": "1866cfe39145a0af1f8e4b71b9822b9005603b13f73b4b6b8c3c4f70dad7d68c"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 51,
+   "folder": "diagram-master-v10",
+   "file": "shot-51-finished.mp4",
+   "sha256": "6a9130af3e4fb909281c8fde31d8ac40029f341b87ec598006df52f6074771ad",
+   "bytes": 13893047,
+   "frames": 382,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix2",
+    "file": "shot-51-finished.mp4",
+    "sha256": "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 52,
+   "folder": "diagram-master-v10",
+   "file": "shot-52-finished.mp4",
+   "sha256": "a745497e59c63e9daae676068156a3c7debf4715094469a969c084ffed5f8ba4",
+   "bytes": 5147895,
+   "frames": 238,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix6",
+    "file": "shot-52-finished.mp4",
+    "sha256": "8615a92db68e906b93fd28fa36d63cc5bf44f36e456d731dcbbbe38e7067ff45"
+   },
+   "findings": [
+    "V8-04",
+    "V8-07"
+   ]
+  },
+  {
+   "shot": 55,
+   "folder": "diagram-master-v10",
+   "file": "shot-55-finished.mp4",
+   "sha256": "cafbd340b76192efe199974d5eab685a716bdeb7db67817c3f9e20b58e9ca37b",
+   "bytes": 4750568,
+   "frames": 216,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix5",
+    "file": "shot-55-finished.mp4",
+    "sha256": "dd0a5e2b86dab30264c16f2957aa0c3b5b2e887adf1a22213431fb8dcc25f045"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 58,
+   "folder": "diagram-master-v10",
+   "file": "shot-58-finished.mp4",
+   "sha256": "b628bc8d8af22b1d5dc2de65f3e617b8131079ee40566f489810d0389c934414",
+   "bytes": 902549,
+   "frames": 44,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-rollout2",
+    "file": "shot-58-finished.mp4",
+    "sha256": "51e9e3c43bf90de6e39e87c264190ae77cb03ce336ba9282086b763f3d6c7179"
+   },
+   "findings": [
+    "V8-04",
+    "V8-07"
+   ]
+  },
+  {
+   "shot": 60,
+   "folder": "diagram-master-v10",
+   "file": "shot-60-finished.mp4",
+   "sha256": "86a6bdeb64ef46e6213d0c0d0799ca4706b2118be33c3bea10ba8d90b6434363",
+   "bytes": 9405329,
+   "frames": 306,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-v7-shot60-r1",
+    "file": "shot-60-finished.mp4",
+    "sha256": "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7"
+   },
+   "findings": [
+    "V8-04",
+    "V8-09"
+   ]
+  },
+  {
+   "shot": 62,
+   "folder": "diagram-master-v10",
+   "file": "shot-62-finished.mp4",
+   "sha256": "dab9a08e9bd4dfe0c5bdaf3d925f31fd2e5fd90432eb2ee785b51fb8b2a9db00",
+   "bytes": 4653837,
+   "frames": 140,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-clips-fix3",
+    "file": "shot-62-finished.mp4",
+    "sha256": "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  },
+  {
+   "shot": 63,
+   "folder": "diagram-master-v10",
+   "file": "shot-63-finished.mp4",
+   "sha256": "5b19b0f6307d8fece434190c63c9f00e0dcc1dc1cfd74f3ceea0430e70f05a38",
+   "bytes": 5594160,
+   "frames": 238,
+   "replaces": {
+    "lane": "vector",
+    "folder": "diagram-master-v9",
+    "file": "shot-63-finished.mp4",
+    "sha256": "f8e74b9eb91da5730ba326712d36edcabf5007f79472082899641288002957c8"
+   },
+   "findings": [
+    "V8-04"
+   ]
+  }
+ ]
+}

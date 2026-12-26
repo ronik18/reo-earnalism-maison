@@ -1,0 +1,28 @@
+{
+  "target": "film-01",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "f01s008-6",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [],
+      "instruction": "Reframe this empty location plate as the shot: close-up. a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding a little dry brown tobacco, in plain bright daylight. Keep the place exactly as in the plate, lit by plain bright daylight; add no people, animals or lettering. Skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state; each object as the subject names it, whole and in its usual form.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, blood, red stain, wound, extra person, extra animal, duplicate figure, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion",
+      "seed": 427187291,
+      "candidates": 2
+    },
+    {
+      "key": "f01s008-10",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [],
+      "instruction": "Reframe this empty location plate as the shot: medium shot. a brass hookah on its stand, a small open clay tobacco bowl sitting on its top, its coiled pipe laid ready on the floor, the barred window showing bright white daylight, in plain bright daylight. Keep the place exactly as in the plate, lit by plain bright daylight; add no people, animals or lettering. Skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state; each object as the subject names it, whole and in its usual form.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, blood, red stain, wound, extra person, extra animal, duplicate figure, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion",
+      "seed": 186014326,
+      "candidates": 2
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "what": "Editorial read of the whole wording of script v7.7 by an AI reviewer who wrote none of it. Text only: the narration audio was not heard.",
+ "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+ "sentences_read": 77,
+ "checks": [
+  {
+   "check": "S46 equals the wording the owner chose (OWNER_AMENDMENTS_20261222, section X)",
+   "result": "equal word for word"
+  },
+  {
+   "check": "S73 equals the wording the owner chose (OWNER_AMENDMENTS_20261222, section AI)",
+   "result": "equal word for word"
+  },
+  {
+   "check": "S34 to S36, the sentence split recorded as change C21",
+   "result": "punctuation split around the owner sentence S35; no fact, figure, hedging or attribution changed"
+  },
+  {
+   "check": "structure: hook, question, three cases, answer, today",
+   "result": "present and in order"
+  }
+ ],
+ "observations": [
+  "S69 says would send water toward the poles where S23 says would tend to move; both sit inside a stated condition of the thought experiment, and the wording is kept"
+ ]
+}

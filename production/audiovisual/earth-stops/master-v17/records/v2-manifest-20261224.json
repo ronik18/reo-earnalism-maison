@@ -1,0 +1,36 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-24T20:56:47Z",
+ "what": "Revision 2 of the v11 baseline (owner direction CG): four rebuilt shots and end sequence v8 on top of the revision 2 picture fixes; sound unchanged from v1.",
+ "master": {
+  "file": "master-v17/media/private-master-v17.mp4",
+  "sha256": "b8f9d20deafd64021dafc4d3865709bf8360d8f10d9650b1a2a199d6ae47d499",
+  "bytes": 337000228,
+  "frames": 13323,
+  "duration_s": 555.125,
+  "decoded_audio_s16le_sha256": "60b38ca0f903cd6f1bcbdaa638f702d8f0cf07db2ab09a2cc82564ea3e157a3f",
+  "sound_equals_v1": "packets and decoded samples compared, equal",
+  "private_store_parts": [
+   "a24d0500527e4e34de54538d7b0f38d943f08e01d12be78e014138b45671e224",
+   "764a97d1b5c4b9b5dc30362fd8600f34b47911a9ff3beb2e0a82049afaf7ab25",
+   "916a8576a2763ca0629b9345a7b3a5e7ad8e1b4160f8992c820b61a02f993b22"
+  ]
+ },
+ "sidecar_sha256": "98de6bdceef8d89ee15ab28cac591afe871be812a5cfee6f4782e5470c228e03",
+ "sidecar_store_zip_sha256": "4a87698636dc682c20eb34145d19f801191a1f1a5b7c0307fecf5054553904e6",
+ "check_report": {
+  "file": "master-v17/records/check-master-v17.json",
+  "sha256": "b2865790d64273e7b9415dc2b773e0d36bace4e1477f0238a96813eed4989691"
+ },
+ "inputs": {
+  "master-v17/edl/edl-v17-master.json": "f3a17d2d73dfc525179a70b0d07af05ce6ee3cf0adf1e7eac2081915774f61d5",
+  "master-v17/inputs/build-inputs.json": "1bc4fb49a3f3fd9067fab2dffa092a6081b40f9ece4ffbf746086f5167e10bdf",
+  "master-v17/inputs/picture-fixes.json": "d0872aca8975b6eb6c3770e678fc09e59e695d582e9813cec77a99b85f07d5f6",
+  "master-v17/inputs/fix-clips.json": "e8c07baf8823e8cde354186b3e3e4c32a2ef7198d29acfc84193ae678837f9d9",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+ },
+ "not_done": [
+  "independent whole-film review",
+  "Gemini review (one request, section CI, final master only)"
+ ]
+}

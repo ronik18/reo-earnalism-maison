@@ -1,0 +1,441 @@
+{
+ "schema": "earnalism.direction.repair-neighbours.v1",
+ "note": "neighbour frames are rendered from the neighbour still at the film framing (cover crop, 1.03 base, end or start of its glide); animated neighbours are represented by their start still and marked proxy",
+ "cuts": [
+  {
+   "name": "F2-j-6-to-clip",
+   "kind": "j reference",
+   "a": {
+    "label": "j shot 6 tin, end of glide",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s008-6--c1.png",
+    "box": [
+     38.58,
+     27.7,
+     1305.42,
+     740.3
+    ]
+   },
+   "b": {
+    "label": "clip f01s008-7 (start still as proxy)",
+    "source": "clip-sources/f01s008-7.png",
+    "box": [
+     108.44,
+     65.0,
+     1235.56,
+     699.0
+    ],
+    "proxy": true
+   }
+  },
+  {
+   "name": "F2-j-clip-to-8",
+   "kind": "j reference",
+   "a": {
+    "label": "clip f01s008-7 (start still as proxy)",
+    "source": "clip-sources/f01s008-7.png",
+    "box": [
+     108.44,
+     65.0,
+     1235.56,
+     699.0
+    ],
+    "proxy": true
+   },
+   "b": {
+    "label": "j shot 8, start",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s008-8--c1.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ]
+   }
+  },
+  {
+   "name": "F2-j-8-to-9",
+   "kind": "j reference",
+   "a": {
+    "label": "j shot 8, end",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s008-8--c1.png",
+    "box": [
+     44.67,
+     31.12,
+     1299.33,
+     736.88
+    ]
+   },
+   "b": {
+    "label": "j shot 9 hookah, start",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s008-9--c1.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ]
+   }
+  },
+  {
+   "name": "F2-6-to-W2",
+   "a": {
+    "label": "j shot 6 tin, end of glide",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s008-6--c1.png",
+    "box": [
+     38.58,
+     27.7,
+     1305.42,
+     740.3
+    ]
+   },
+   "b": {
+    "asset": "THK-F2-W2-twoshot"
+   }
+  },
+  {
+   "name": "F2-W2-to-B",
+   "a": {
+    "asset": "THK-F2-W2-twoshot"
+   },
+   "b": {
+    "asset": "THK-F2-B-giver"
+   }
+  },
+  {
+   "name": "F2-clip-to-A",
+   "a": {
+    "label": "clip f01s008-7 (start still as proxy)",
+    "source": "clip-sources/f01s008-7.png",
+    "box": [
+     108.44,
+     65.0,
+     1235.56,
+     699.0
+    ],
+    "proxy": true
+   },
+   "b": {
+    "asset": "THK-F2-A-listener"
+   }
+  },
+  {
+   "name": "F2-A-to-B",
+   "a": {
+    "asset": "THK-F2-A-listener"
+   },
+   "b": {
+    "asset": "THK-F2-B-giver"
+   }
+  },
+  {
+   "name": "F2-B-to-9",
+   "a": {
+    "asset": "THK-F2-B-giver"
+   },
+   "b": {
+    "label": "j shot 9 hookah, start",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s008-9--c1.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ]
+   }
+  },
+  {
+   "name": "F2-clip-to-E2a",
+   "a": {
+    "label": "clip f01s008-7 (start still as proxy)",
+    "source": "clip-sources/f01s008-7.png",
+    "box": [
+     108.44,
+     65.0,
+     1235.56,
+     699.0
+    ],
+    "proxy": true
+   },
+   "b": {
+    "asset": "THK-F2-E2a-neighbours"
+   }
+  },
+  {
+   "name": "F2-E2a-to-E2b",
+   "a": {
+    "asset": "THK-F2-E2a-neighbours"
+   },
+   "b": {
+    "asset": "THK-F2-E2b-tin"
+   }
+  },
+  {
+   "name": "F3-j-1-to-2",
+   "kind": "j reference",
+   "a": {
+    "label": "j shot 1, end",
+    "source": "stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+    "box": [
+     38.58,
+     27.7,
+     1305.42,
+     740.3
+    ]
+   },
+   "b": {
+    "label": "j shot 2, start",
+    "source": "stills/stills-42efe319-c1of2/f01s010-2--c2.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ]
+   }
+  },
+  {
+   "name": "F3-1-to-S2hold",
+   "a": {
+    "label": "j shot 1, end",
+    "source": "stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+    "box": [
+     38.58,
+     27.7,
+     1305.42,
+     740.3
+    ]
+   },
+   "b": {
+    "asset": "THK-F3-S2-hold-fallback"
+   }
+  },
+  {
+   "name": "F3-S2hold-to-S3",
+   "a": {
+    "asset": "THK-F3-S2-hold-fallback"
+   },
+   "b": {
+    "asset": "THK-F3-S3-invitation"
+   }
+  },
+  {
+   "name": "F3-j-5-to-6",
+   "kind": "j reference",
+   "a": {
+    "label": "j shot 5 sky, end",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s010-5--c1.png",
+    "box": [
+     44.67,
+     31.12,
+     1299.33,
+     736.88
+    ]
+   },
+   "b": {
+    "label": "j shot 6, start",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s010-6--c1.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ]
+   }
+  },
+  {
+   "name": "F3-5-to-S6",
+   "a": {
+    "label": "j shot 5 sky, end",
+    "source": "stills/stills-ed96d9b7-c1of4/f01s010-5--c1.png",
+    "box": [
+     44.67,
+     31.12,
+     1299.33,
+     736.88
+    ]
+   },
+   "b": {
+    "asset": "THK-F3-S6-sky-tumbler"
+   }
+  },
+  {
+   "name": "F3-S6-to-7",
+   "a": {
+    "asset": "THK-F3-S6-sky-tumbler"
+   },
+   "b": {
+    "label": "j shot 7 rain, start",
+    "source": "stills/stills-ed96d9b7-c2of4/f01s010-7--c1.png",
+    "box": [
+     114.32,
+     70.31,
+     1229.68,
+     697.69
+    ]
+   }
+  },
+  {
+   "name": "F5-clip-to-K1",
+   "a": {
+    "label": "clip f01s023-10 (start still as proxy)",
+    "source": "clip-sources/f01s023-10.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ],
+    "proxy": true
+   },
+   "b": {
+    "asset": "THK-F5-K1-kusum"
+   }
+  },
+  {
+   "name": "F5-K1-to-K2a",
+   "a": {
+    "asset": "THK-F5-K1-kusum"
+   },
+   "b": {
+    "asset": "THK-F5-K2a-kusum-close"
+   }
+  },
+  {
+   "name": "F5-K1-to-K2b",
+   "a": {
+    "asset": "THK-F5-K1-kusum"
+   },
+   "b": {
+    "asset": "THK-F5-K2b-kusum-eyes"
+   }
+  },
+  {
+   "name": "F5-K2a-to-12",
+   "a": {
+    "asset": "THK-F5-K2a-kusum-close"
+   },
+   "b": {
+    "label": "shot 12 candidate (j file not here), start",
+    "source": "stills/stills-ed96d9b7-c4of4/f01s023-12--c1.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ],
+    "proxy": true
+   }
+  },
+  {
+   "name": "F6-j-4-to-clip",
+   "kind": "j reference",
+   "a": {
+    "label": "j shot 4 balance, end",
+    "source": "stills/stills-ed96d9b7-c4of4/f01s028-4--c1.png",
+    "box": [
+     38.58,
+     27.7,
+     1305.42,
+     740.3
+    ]
+   },
+   "b": {
+    "label": "clip f01s028-5 (start still as proxy)",
+    "source": "clip-sources/f01s028-5.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ],
+    "proxy": true
+   }
+  },
+  {
+   "name": "F6-j-clip-to-6",
+   "kind": "j reference",
+   "a": {
+    "label": "clip f01s028-5 (start still as proxy)",
+    "source": "clip-sources/f01s028-5.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ],
+    "proxy": true
+   },
+   "b": {
+    "label": "j shot 6, start",
+    "source": "stills/stills-ed96d9b7-c4of4/f01s028-6--c1.png",
+    "box": [
+     114.32,
+     70.31,
+     1229.68,
+     697.69
+    ]
+   }
+  },
+  {
+   "name": "F6-S4-to-S5a-canon",
+   "a": {
+    "asset": "THK-F6-S4-balance-ext"
+   },
+   "b": {
+    "asset": "THK-F6-S5a-face-canon"
+   }
+  },
+  {
+   "name": "F6-S5a-canon-to-S5b",
+   "a": {
+    "asset": "THK-F6-S5a-face-canon"
+   },
+   "b": {
+    "asset": "THK-F6-S5b-youngman"
+   }
+  },
+  {
+   "name": "F6-S5b-to-S6-canon",
+   "a": {
+    "asset": "THK-F6-S5b-youngman"
+   },
+   "b": {
+    "asset": "THK-F6-S6-speaker-canon"
+   }
+  },
+  {
+   "name": "F6-S6-canon-to-7",
+   "a": {
+    "asset": "THK-F6-S6-speaker-canon"
+   },
+   "b": {
+    "label": "j shot 7 sari and bangle, start",
+    "source": "stills/stills-ed96d9b7-c4of4/f01s028-7--c1.png",
+    "box": [
+     19.57,
+     17.01,
+     1324.43,
+     750.99
+    ]
+   }
+  },
+  {
+   "name": "F6-S4-to-S5a-jfamily",
+   "a": {
+    "asset": "THK-F6-S4-balance-ext"
+   },
+   "b": {
+    "asset": "THK-F6-S5a-face-jfamily"
+   }
+  },
+  {
+   "name": "F6-S5b-to-S6-jfamily",
+   "a": {
+    "asset": "THK-F6-S5b-youngman"
+   },
+   "b": {
+    "asset": "THK-F6-S6-speaker-jfamily"
+   }
+  }
+ ]
+}

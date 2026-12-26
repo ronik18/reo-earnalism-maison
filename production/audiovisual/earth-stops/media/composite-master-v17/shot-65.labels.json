@@ -1,0 +1,78 @@
+{
+ "shot": 65,
+ "state": "maker's state, not accepted",
+ "findings": [
+  "D11"
+ ],
+ "change": "every earlier line kept word for word; the night-light credit added; translucent dark backing, heavier strokes, 48 px under a 68 px heading, lighter ink",
+ "credit_added": {
+  "text": "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center).",
+  "source": {
+   "page": "https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/",
+   "file_it_links": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg",
+   "capture": "production/audiovisual/compliance/.local/snapshots/sha256/bbccf37dc5d4b1191d52c89ee11b4975d304ec5ebba7228b244ac94cd66824f1",
+   "capture_sha256": "bbccf37dc5d4b1191d52c89ee11b4975d304ec5ebba7228b244ac94cd66824f1"
+  }
+ },
+ "lines": [
+  "Earnalism",
+  "Maps: NASA Visible Earth and NASA Earth Observatory.",
+  "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi",
+  "NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National",
+  "Geophysical Data Center).",
+  "Views rendered by Earnalism.",
+  "Synthetic narration. No NASA endorsement implied.",
+  "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson",
+  "Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
+  "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi",
+  "NPP/VIIRS/Norman Kuring.",
+  "Some clouds estimated from a satellite composite (NASA Blue Marble 2002;",
+  "Reto Stöckli, Robert Simmon), modified by Earnalism."
+ ],
+ "worst_contrast": 10.13,
+ "frames": 192,
+ "clip_sha256": "2440c97491b54b9bec384623d4d0b7d96ada7880f154269c6f250b84179841a2",
+ "background": {
+  "dim": 0.34,
+  "backing_alpha": 0.8,
+  "plates": [
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-03.png",
+    "sha256": "aac54e244e4b22d3dd20f2470cdab42e90d2e8c1c32e646cb5c53bf7e8b2fdb2"
+   },
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-04.png",
+    "sha256": "5228644c75e757bac84b346aac363792629f2c7e3eabfd93a6ee9c48e6dc11ca"
+   },
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-06b.png",
+    "sha256": "e67aa27d3d39886a80c42f50c49b375498ebd7b18ea674c4bee1a36f510aaf46"
+   },
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-15.png",
+    "sha256": "7c39147d6a274a38f0520bb7013af6994a643508fd64fa0aa8197d87cee2b639"
+   },
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-16.png",
+    "sha256": "54301fbfb956d225927c094130c3c5d713df856e8adc343b7ece413880e67d8c"
+   },
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-17.png",
+    "sha256": "9e1e3dc264a3be4aca4ad25c375e7bd9f122e5d3bf12cb33d016f068cfdfd9d9"
+   },
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-09_0001.png",
+    "sha256": "2f7fddabf60895d01994f2d121618bf3a0fddb74534276ed24d533a763187d53"
+   },
+   {
+    "path": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-10_0001.png",
+    "sha256": "de6fb765118a2a5b10ad1fc516a0b95c519430d848dc01d8f0ff8b9c7cb25ade"
+   }
+  ]
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_65.py",
+  "sha256": "45d9ffffcf8e9e8ff0f54205d07a14e740d074d7be5c014c36e0c5075d085fe6",
+  "base_sha256": "022569c1900a658dca5108dec4b0560c59362953d982b39227ab8d2988fed0cb"
+ }
+}

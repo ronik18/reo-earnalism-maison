@@ -29,8 +29,8 @@ of growth: our own first ten uploads are the test (section 6). Read this before 
   - its own story, its own style-pack look and score, and its own thumbnail and title from `packaging`;
   - no template uploads (no audiobook over a still image on the film channel);
   - no re-uploads of the same film cut differently.
-- **Packaging pattern:** `<Bengali title> || <author> || <romanised title>`. Thumbnail and title come from the owner's
-  `packaging-pick`, never from `make`.
+- **Packaging pattern:** `<Bengali title> || <author> || <romanised title>`. Thumbnail and title come from `packaging-pick`
+  (the skill's delegated pick, or the owner's own, which always wins), never from `make`.
 - **Session chain:** chapters (`social` writes them from the book's unit titles), the captions file, the series or
   author playlist, and an end screen pointing to the next film (`retention` end line).
 
@@ -58,7 +58,8 @@ of growth: our own first ten uploads are the test (section 6). Read this before 
   - use wording that makes AI content look human-made;
   - leave the toggle off "because it is animation".
 - The same applies on Instagram, Facebook and every audio platform (Spotify's AI-narration disclosure).
-- Audience is always **"No, it's not made for kids"**: adults only, under the house policy.
+- Audience is decided per video from its content and recorded with its reason; the adults-only house policy is about
+  website accounts, not a video's audience. A video classed as made for kids is held for the owner's decision.
 
 ## 5. Rules for reach
 
@@ -92,5 +93,5 @@ of growth: our own first ten uploads are the test (section 6). Read this before 
 
 ## 7. What stays with the owner
 
-Channel creation, every upload and its timing, the packaging pick, YouTube availability outside the six active regions,
+Channel creation, every upload and its timing, YouTube availability outside the six active regions,
 a separate channel for English non-fiction, Hindi versions, and audio-platform accounts.

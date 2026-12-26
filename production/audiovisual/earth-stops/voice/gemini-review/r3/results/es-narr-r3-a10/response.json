@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2196,
+ "body_sha256": "2ab54b6e3089a2f3c03046c762198d6cad98e2c5f7d2fac3d97e545baf72b345",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r3-a10#1",
+ "modelVersion": "gemini-3.5-flash-lite",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator says exactly the words in the script without additions, omissions, or replacements.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word is pronounced correctly and clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clean of synthetic artefacts, clicks, or robotic timbre.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is comfortable and well-suited for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are natural at clause and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged and appropriate for scientific narration.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean without background noise, hiss, or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording starts cleanly and ends completely without clipping.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 353,
+  "promptTokenCount": 1933,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 671
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1262
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 2286
+ }
+}

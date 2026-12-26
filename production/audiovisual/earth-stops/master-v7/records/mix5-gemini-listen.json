@@ -1,0 +1,150 @@
+{
+ "schema": "earth-stops.mix-gemini-listen/1",
+ "written_at": "2026-12-22T16:23:37Z",
+ "authority": "owner, 22 December 2026, section AQ: one Gemini listen of mix 5. Advisory model reading only: not a person's listening, not rights clearance, not acceptance or release approval.",
+ "master": {
+  "path": "production/audiovisual/earth-stops/master-v7/media/mix5-master-24bit.wav",
+  "sha256": "22d1c07cd49c929233c801d7f8ba08ae587034ed3bbfbbb0fccae849545f441e",
+  "seconds": 536.625
+ },
+ "sent": {
+  "sha256": "c45a37ac4e7cba7165a198bac2ebf5fc577c8f5dd3a00d3bb47587c793a6d347",
+  "encoding": "mp3 128 kb/s, 48 kHz stereo, ffmpeg bitexact, whole film in one piece"
+ },
+ "script": {
+  "path": "docs/media-studio/flagship/earth-stops/script-v7.7-reading.md",
+  "sha256": "69f5ad3dd22797f31a7d5d886be5cce7fa1046214bdd63d6244968676b2d2a62"
+ },
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "thinking_level": "medium",
+ "rubric": {
+  "version": "mix-listen/1 (m1 to m4) extended with n1 to n3, j1, t1, d1, d2 for this run",
+  "questions": [
+   {
+    "id": "m1",
+    "ask": "Compare the speech with the text in SOURCE id=script, word by word over the whole recording (headings and the file's introductory paragraph are not spoken; numerals may be read as words). Does the narrator say exactly those words in that order, with no word added, left out, repeated or replaced? Answer no if even one word differs, and give a finding for each difference with the words heard against the words of the text. Give times in seconds from the start of this recording."
+   },
+   {
+    "id": "n1",
+    "ask": "Is every number, unit and name spoken exactly as the text has it? Listen to each one. Answer no if any differs, with a finding for each. Give times in seconds from the start of this recording."
+   },
+   {
+    "id": "n2",
+    "ask": "Near 291 s: in the note write word for word what the narrator says from 286 s to 300 s as you hear it, without completing from the text. Answer yes if it matches the text, no if not."
+   },
+   {
+    "id": "n3",
+    "ask": "Near 486 s: in the note write word for word what the narrator says from 483 s to 501 s as you hear it, without completing from the text. Answer yes if it matches the text, no if not."
+   },
+   {
+    "id": "m2",
+    "ask": "Is every spoken word easily intelligible over the music and sound effects? Answer no if at any moment the music or an effect masks a word, with a finding for each. Give times in seconds from the start of this recording."
+   },
+   {
+    "id": "m3",
+    "ask": "Is the recording free of audible defects: a click or pop, a dropout, clipping or distortion, pumping, an abrupt start or end of a musical or sound element, hum or rumble? Give a finding for each fault. Give times in seconds from the start of this recording."
+   },
+   {
+    "id": "j1",
+    "ask": "Are the joins clean: no audible change of voice, tone, level or room sound between one stretch of narration and the next, and no audible splice, including around 291 s and 486 s to 500 s? Give a finding for each audible join. Give times in seconds from the start of this recording."
+   },
+   {
+    "id": "m4",
+    "ask": "Does the music rise and fall naturally at each pause in the speech, with no sudden jump, dip, cut or surge, and is the balance of music to narration comfortable throughout? Give a finding for each fault. Give times in seconds from the start of this recording."
+   },
+   {
+    "id": "t1",
+    "ask": "At about 488.7 s a short tick sound effect may be placed under the narration. Listen from 486 s to 491 s. Answer yes if any tick there is unobtrusive and covers no word, no if it masks a word or sounds like a fault, unclear if you hear no tick. In the note say what you hear and at what time."
+   },
+   {
+    "id": "d1",
+    "ask": "Is the pace comfortable for a general listener of a documentary, neither rushed nor dragging, with natural pauses, over the whole film? Give a finding for each stretch that is not. Give times in seconds from the start of this recording."
+   },
+   {
+    "id": "d2",
+    "ask": "Is the delivery engaged and fitted to the meaning (emphasis, questions sounding like questions, weight at the turning points and the ending), neither flat nor overacted? Give a finding for each weak stretch. Give times in seconds from the start of this recording."
+   }
+  ]
+ },
+ "request": {
+  "review_id": "es-mix5-listen-01",
+  "requests_sent": 1,
+  "retry": false,
+  "request_sha256": "717ae70ec8f2b31e72f86d52a49283e60e2a86d4a24ff45666d066ed40a7929d",
+  "result": "production/audiovisual/earth-stops/sound/gemini-review/m5/results/es-mix5-listen-01/result.json",
+  "result_sha256": "61007f8306a47babb0fe03aeac15b54bed7990669b61e7fdbdf4c9355b03fdf2",
+  "check": "passes gemini-review check",
+  "ledger_key": "gr.es-mix5-listen-01#1",
+  "cost_usd": "0.025211"
+ },
+ "answers": [
+  {
+   "answer": "yes",
+   "id": "m1",
+   "note": "The narrator delivers the script text verbatim with no words added, omitted, repeated, or altered."
+  },
+  {
+   "answer": "yes",
+   "id": "n1",
+   "note": "All numbers, units, and proper names are pronounced accurately according to the script."
+  },
+  {
+   "answer": "yes",
+   "id": "n2",
+   "note": "Heard from 286 s to 300 s: 'Then, the magnetic field. You may have heard that without spin, the magnetic field vanishes. Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field.' Exactly matches the text."
+  },
+  {
+   "answer": "yes",
+   "id": "n3",
+   "note": "Heard from 483 s to 501 s: 'something much gentler. In 2015, the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then, it has averaged slightly shorter than that. And although Earth's spin is slowing on average,' Exactly matches the text."
+  },
+  {
+   "answer": "yes",
+   "id": "m2",
+   "note": "The narration is cleanly balanced and entirely intelligible over the music and atmospheric background beds throughout."
+  },
+  {
+   "answer": "yes",
+   "id": "m3",
+   "note": "The audio is free from clicks, pops, distortion, clipping, dropouts, pumping, or room rumble."
+  },
+  {
+   "answer": "yes",
+   "id": "j1",
+   "note": "All audio transitions, splices, room tones, and vocal levels are smooth and seamlessly joined without audible artifacts."
+  },
+  {
+   "answer": "yes",
+   "id": "m4",
+   "note": "Music levels duck and rise naturally around spoken lines, maintaining comfortable balance throughout."
+  },
+  {
+   "answer": "yes",
+   "id": "t1",
+   "note": "A subtle, faint tick effect is audible around 488.7 s under 'average day'; it is unobtrusive, artistic, and does not mask or interfere with speech comprehension."
+  },
+  {
+   "answer": "yes",
+   "id": "d1",
+   "note": "The narration pace is measured, clear, and well suited for an engaging science documentary."
+  },
+  {
+   "answer": "yes",
+   "id": "d2",
+   "note": "The vocal delivery is naturally expressive, well inflected, appropriately weighted, and matches the narrative tone."
+  }
+ ],
+ "findings": [],
+ "timecodes": "seconds of the film; about 291 s = 04:51, 483 to 501 s = 08:03 to 08:21, 488.7 s = 08:08.7",
+ "reading": "11 of 11 yes, no findings. No planted defect was included in this request, and all-yes answers with generic notes are weak evidence of absence. The transcripts in n2 and n3 match the script, but the model had the script in the same request, so they are not blind.",
+ "not_inspected_or_not_validated": [
+  "the 24-bit master itself: the model heard a lossy mp3",
+  "picture, captions and picture-to-sound sync",
+  "pace, emotional delivery and expression (d1, d2): no model is validated for these; notes only, a qualified listener is still owed",
+  "music balance, joins and the tick (m4, j1, t1): no known-answer control for these checks; notes only",
+  "clipping, hiss, loudness and masking margins: read by meters (mix5-audio-check.json), not relied on from the model",
+  "word-for-word accuracy beyond the model's reading: see records/mix5-word-check.json (offline, another worker); the model transcribed only two passages",
+  "stereo image and low-frequency behaviour on playback systems"
+ ]
+}

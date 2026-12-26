@@ -1,0 +1,34 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "e76d212a4b7bff7b4ddf868ab3ef10613d06ddd8",
+    "dirty": true
+  },
+  "deadline_seconds": 3877,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/the-selfish-giant/sheets-selfish-giant-lift-20261222",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "7d62e7898aef5132393ca91d4aa0548545867c1c2ce0030d4d2beb90060228d8",
+  "job_id": "sheets-selfish-giant-lift-20261222",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "cf24eb7d345f2ff8fdc08ce83d58fe1144903a6ec91a9887d398bc7b70661dac",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "the-selfish-giant"
+}

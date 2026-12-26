@@ -1,0 +1,68 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-rahamat-default--c1.png",
+      "candidate_sha256": "1e85d31940214d59c89b8f641eb908e623af0b7cb197c4feb36202ad6c89c65c",
+      "key": "anchor-rahamat-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-rahamat-default--mask.png",
+      "mask_sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+          "note": "Rahamat: fifth toe, turban end joined, hair to the shoulders, bag's far rim. Constables: staffs cut to short batons. After the fourth blind review of 24 Dec.",
+          "op": "patch",
+          "sha256": "1e85d31940214d59c89b8f641eb908e623af0b7cb197c4feb36202ad6c89c65c"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+      "source_file": "anchor-rahamat-default--c2.png",
+      "source_job": "sheets-kabuliwala-redo2-20261216-l1of4",
+      "source_kind": "sheets",
+      "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--c1.png",
+      "candidate_sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b",
+      "key": "anchor-constables-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--mask.png",
+      "mask_sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1136,
+            1472
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-constables-default--v2.png",
+          "note": "Rahamat: fifth toe, turban end joined, hair to the shoulders, bag's far rim. Constables: staffs cut to short batons. After the fourth blind review of 24 Dec.",
+          "op": "patch",
+          "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+      "source_file": "anchor-constables-default--c3.png",
+      "source_job": "sheets-kabuliwala-redo-20261215-l2of5",
+      "source_kind": "sheets",
+      "source_sha256": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+    }
+  ],
+  "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "593010592d14b93f51cd439d9044e1a0f1b4a11511ccbe1cb470a67720f612e4",
+  "target": "refs"
+}

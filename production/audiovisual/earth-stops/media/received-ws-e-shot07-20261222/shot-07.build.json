@@ -1,0 +1,156 @@
+{
+  "scope": "New, reproducible E and E+ shot 07 versions from recovered production plates. No r1 approval, missing sidecar, derivative comparison or cloud alternative substituted.",
+  "renderer": {
+    "host_bpy_distribution": "5.3.1",
+    "version_basis": "Pinned Earth host package metadata rechecked. Historical ground output bound by five pinned files and render timing. No new 3D dispatch.",
+    "ground_receipt": "2be516446e36c2ab77aebc31b08b7c1549637df35e2ad913eff89d3d1e4c7f9b",
+    "ground": {
+      "D-stationary-ground_0065_linear.exr": "529fc39876f369c7e57146756a9fcbae91782c26131edc3d38689a068d43186d",
+      "D-stationary-ground.timing.jsonl": "4ba7fb593b325fbde89cb47346b7c96382d562025b353667f3aafceff67cca90",
+      "D-stationary-ground_0065.png": "bb8af70a7d694d19c9f8cdebf56aa17558687b2acff90da1cdb29deccdf26be0",
+      "D-stationary-ground_0065_surface.exr": "c804825010d63bac6fed0187f38c7bb5bc14be1428cc32f8d9ae53c7f0055f65",
+      "D-stationary-ground_0065_coverage.npy": "681101a1e89148b6e8bc4402f30891621415a2940d9b510482772a495a203c90"
+    },
+    "timing": {
+      "frame": 65,
+      "t_s": 2.6667,
+      "seconds": 46.27,
+      "w": 2560,
+      "h": 1440,
+      "samples": 48,
+      "engine": "CYCLES-CPU",
+      "layers": [
+        "surface",
+        "specular",
+        "lighting"
+      ],
+      "surface_seconds": 46.27,
+      "atmosphere_seconds": 76.91,
+      "pipeline": "surface EXR + analytic atmosphere + AgX"
+    },
+    "renderer_modules": {
+      "atmosphere_pass.py": "9ccab199a79e5e61cff9246e821b4a0af3f8df656e76f5d2beb32b2a7bf8db61",
+      "earth_spec.py": "3f2617f7af34fde04899bca9990b66a907c7cdfb9797dea2e6aabeff9fe83a7a",
+      "limb_spec.py": "5e1b108925cba60513303f500a93d708820d8a131bc622f6d4af9dadd092b855",
+      "limb_atmosphere.py": "50e8ccb33bf3ac13a925359298ba0bf3e3206808140b8b1e4177a08b53ddd5cc",
+      "earth_scene.py": "5866a34b202be165a683a2c5ef3a1b53aeba803e2b43410168c2e4db4ae0e470"
+    },
+    "scene": "1b2ee62ba4cbba2006c47e7461c3ed9b199883dfcbac611b5e0302edc85ad3c0",
+    "inputs": {
+      "cloud_derived_8192.png": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+      "water_mask.png": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+      "day_8192.png": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973"
+    },
+    "spin": {
+      "rate_deg_per_s": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "cloud_rate_deg_per_s": [
+        [
+          0.0,
+          6.0
+        ]
+      ]
+    },
+    "method": "Linear resize of stationary Cycles ground, analytic atmosphere, inherited layered cloud transport, shoulder control. E+ adds the pinned eased monotone display curve and revised information layout. No rescaling of proxies or sharpening."
+  },
+  "inputs": {
+    "plates": 226,
+    "reused_controls": [
+      64,
+      80,
+      113
+    ],
+    "render": "b09188859b4327fbb1be08fd92f1787a936eeac09d762f58ad7eec0f269aa6d1",
+    "selection": "857e73ab798b1ae924e469a762168d0339632378aaac6d51e5051c803cd3fd55",
+    "source_rgb_pins": "5794ab0a4c409644aa914763d9a8d6f6b5390033dc2e9ac0328540a6b9bbc629",
+    "E_rgb_pins": "80519c83c61332f636c72e58d205d1d69717789f2888f72495c85906f9c4326f",
+    "native_inventory": "26165c3d6292c44b50f5af448c3089b74efddc9abc4d7cd7d494bbb69212bf4e",
+    "stills": "6ed97646c9814c183702ed15e00520a341dbd996530376b1f24c58e71d1ef74c",
+    "layer": "2d46abfbd4f69ea68c7e5424bd9e5b5a59509ccdbf0575345cab957ecb033406",
+    "transport": "85856ce8915841f9ef995c27fbfa8c875420e81deb8a3abb7bd6ed48c99038a7",
+    "spec": "4b6db3a1dec6bf5163994c3edd1f7d954cc021de837c9542ac4c73e0cb66e8bb",
+    "support": {
+      "eplus.py": "0cb8fb240644081276fb4e245bcebeb8daebab5b8086b5cf22e20fd4286a2fa6",
+      "native-frame-pins.jsonl": "26165c3d6292c44b50f5af448c3089b74efddc9abc4d7cd7d494bbb69212bf4e",
+      "eplus-pins.jsonl": "5794ab0a4c409644aa914763d9a8d6f6b5390033dc2e9ac0328540a6b9bbc629",
+      "validated-plus.json": "e7be77a141aa251bbf1ca930de5948fa1b4d5e44480c2117a21853c9cd65432f",
+      "render-receipt.json": "b09188859b4327fbb1be08fd92f1787a936eeac09d762f58ad7eec0f269aa6d1",
+      "matched-comparison-receipt.json": "5b507d1472fc5dd2353d20975fc5635a274c377686a3afe5a457239c9f9aa205",
+      "encode_plus.py": "e4862c428b38faaccdd40ff0bf46d66ad0cdb5ec27ce41dfa120ea48ee026054",
+      "match_motion.py": "b22e5fb5ef33db6181818b0dd441ad6229172b22f15bd55b762b1415b48d4aa4",
+      "overlay_study.py": "8a9faecf00e8d99869ebff6100c4ca02d84cd77e7a2c7a713f7947b281206ce7",
+      "moving.py": "2e32fcf6ff49bd216380ddfd797e12d544c2b65604f830c9d32abac1e4cbfe87",
+      "photo.py": "6fcda2ee021caaca2a7bbb1a969c918b79cdf35eaa878f6faa455ad8feb6c07e",
+      "pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+      "shot-07.json": "4b6db3a1dec6bf5163994c3edd1f7d954cc021de837c9542ac4c73e0cb66e8bb",
+      "timing-v5.json": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+    },
+    "fonts": {
+      "Inter-Regular.otf": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+      "Inter-Medium.otf": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+      "Inter-SemiBold.otf": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+      "Inter-Bold.otf": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+      "InterDisplay-SemiBold.otf": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+      "InterDisplay-Bold.otf": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+    }
+  },
+  "encode": {
+    "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+    "filter": "scale=flags=lanczos+accurate_rnd+full_chroma_int:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv444p10le",
+    "options": [
+      "-c:v",
+      "libx264",
+      "-qp",
+      "0",
+      "-threads:v",
+      "2",
+      "-preset",
+      "veryfast",
+      "-g",
+      "24",
+      "-bf",
+      "0",
+      "-pix_fmt",
+      "yuv444p10le",
+      "-video_track_timescale",
+      "12288",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-color_range",
+      "tv",
+      "-an",
+      "-sn",
+      "-dn",
+      "-map_metadata",
+      "-1",
+      "-movflags",
+      "+write_colr",
+      "-x264-params",
+      "colorprim=bt709:transfer=bt709:colormatrix=bt709:fullrange=off",
+      "-f",
+      "mov"
+    ],
+    "description": "Silent AVC QP 0 MOV after one full-resolution RGB24 to BT.709 limited 10-bit 4:4:4 conversion. Lossless against converted planes. Input RGB and decoded output pins are distinct. 06 is AVC 4:2:0. 08 is ProRes HQ 4:2:2 10-bit. Decode each input with its own format. No frame interpolation, stretch or retime.",
+    "E_program": "2d6f3ab69f5d427a32a679750adac6275cdeead9968d1a4548210c5a277d86c1",
+    "Eplus_programs": [
+      "865164497dfaa7d4e16160a906afe3a194f710bfcfca5c0d4b6239f29e2eff1b",
+      "ebaab3b6db80a85c29746cb202ff32a56609c088e5dde155c48511a0998e870f"
+    ],
+    "recovery": "The primary Python 3.11 and Pillow 10.3 environment deviated at index 65. Retained the verified first 65 pre-conversion and post-conversion frames. Resumed at 65 with Python 3.12 and Pillow 13.0.0, joined lossless AVC with BT.709 VUI tags. All 226 source RGB pins matched.",
+    "versions": {
+      "python": "3.12.13",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5"
+    },
+    "E_reference": "Native plates and original E overlay function plus decoded comparison. No historical composite RGB pin claimed for E.",
+    "Eplus_reference": "226/226 exact historical pre-encode RGB hashes. Both versions verified all 226 lossless output frame hashes."
+  }
+}

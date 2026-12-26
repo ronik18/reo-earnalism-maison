@@ -45,7 +45,7 @@ RECORDS = [
                                               defect("object", "Overhead wires cross the sky.", "high"),
                                               defect("geometry", "The safe's keyhole reads like an eye.", "low")]),
     (sha(4), "plate-lane-day--c2", "still", [defect("faces", "The door has cartoon eyes drawn on it.", "high"),
-                                              defect("other", "Street setting despite 'plain background'.", "low")]),
+                                              defect("other", "Something about the lane looks wrong.", "low")]),
     (sha(5), "f01s004-2", "still", [defect("hands", "Six fingers on the left hand.", "high"),
                                     defect("extra-figure", "A third horse behind the pair.", "high")]),
     (sha(6), "f01s004-3-t1", "clip", [defect("motion", "The face edge tears in the glide.", "high")]),
@@ -119,6 +119,30 @@ def test_rules_use_scope_and_detail_and_the_first_match_decides():
     assert c("object", "anchor", "a long cane, not a short staff")["kind"] == "prop_object"
     for kind in ("other", "geometry"):
         assert c(kind, "plate", "anything") == {"kind": None, "rule": "other", "map_version": v}
+    # version 2: a kind that names nothing is classified by the detail's own wording, and only by it
+    assert c("geometry", "plate", "The keyhole reads like a cartoon eye") == {
+        "kind": "face_in_object", "rule": "face-in-object-by-wording", "map_version": v}
+    for kind, detail in (("other", "A locket rather than a plain plate"), ("face", "Two dots instead of one small bindi"),
+                         ("other", "Street setting despite 'plain background'")):
+        assert c(kind, "anchor", detail) == {"kind": "off_canon", "rule": "departs-from-brief", "map_version": v}
+    assert c("other", "anchor", "The keyhole reads like an eye")["kind"] is None      # no rule's words: still kept
+    assert c("people", "still", "a boy instead of the old man")["rule"] == "people-other"   # other kinds keep their rules
+    # version 3: the two words a masked-edit review uses
+    assert c("seam", "anchor", "a flat blurred line at the box edge") == {"kind": "edge_tear", "rule": "edit-seam",
+                                                                         "map_version": v}
+    assert c("Instruction", "anchor", "sleeves still rolled")["rule"] == "edit-instruction-missed"
+    assert c("instruction", "plate", "the nail is still there")["kind"] == "off_canon"
+    # version 4: a face shown on a character sheet whose brief forbids it departs from the brief
+    for detail in ("The right view shows the rider's face in profile although the brief says rider and mule are seen "
+                   "only from behind.", "Both views show the old man's face although the face must never be shown."):
+        assert c("face", "anchor", detail) == {"kind": "off_canon", "rule": "face-shown-where-forbidden", "map_version": v}
+    for detail in ("right view shows the eye and lashes at the side of the face; head not turned away",
+                   "middle view is a left-facing profile; canon requires no face",
+                   "right view turns to profile showing eye, nose and moustache; subject requires the face never shown"):
+        assert c("faces", "anchor", detail)["rule"] == "face-shown-where-forbidden"
+    assert c("faces", "anchor", "grey stubble shading on chin and jaw in middle and right views")["rule"] == "face-other"
+    assert c("face", "anchor", "The right view shows a strip of his profile with the cheek.")["rule"] == "face-other"
+    assert c("face", "plate", "a face although the brief says the plate is empty")["rule"] == "face-other"   # anchors only
     # no rule: the taxonomy's exact match (separators folded), then its whole words, else nothing; never a substring
     for text in ("off-canon", "off_canon", "Off Canon"):
         assert c(text, "anchor", "x") == {"kind": "off_canon", "rule": "taxonomy-exact", "map_version": v}
@@ -144,7 +168,7 @@ def test_real_reviewer_vocabulary_is_learned_or_kept(tmp_path):
         kept += c["kind"] is None
         learned += c["kind"] is not None
     assert len(defects.read(tmp_path)) == learned and len(defectmap.read_unclassified(tmp_path)) == kept
-    assert kept + learned == len(cases) and kept == 4            # nothing is dropped: every case is in one of the two
+    assert kept + learned == len(cases) and kept == 1            # nothing is dropped: every case is in one of the two
     for r in defects.read(tmp_path):                              # every classification can be read back
         assert r["reviewer_kind"] and r["map_rule"] and r["map_version"].startswith("eav.defect-map/1#")
         assert r["scope"] in defectmap.SCOPES and r["source"] == "review" and "--c" not in r["key"]

@@ -1,0 +1,212 @@
+{
+ "shot": 7,
+ "kind": "moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "07: full frame, locked; the cloud layer drifting east over the stopped ground, labels 'ground: stopped' [stopped], 'air: drifting east, illustrative' [they], an east arrow at the equator [east], 'the ground's old speed' [ground's], the readout '1,674 km/h' [1,674], the equator line drawn [equator]; the time-lapse rate is shown where the ground's speed is read out (contract v4 es03). MV-2 file numbers 1-226 (timing v5: 226 frames).",
+ "cues": [
+  {
+   "t": 0.8,
+   "anchor": "stopped",
+   "action": "stopped"
+  },
+  {
+   "t": 1.6,
+   "anchor": "they",
+   "action": "they"
+  },
+  {
+   "t": 3.2,
+   "anchor": "east",
+   "action": "east"
+  },
+  {
+   "t": 4.4,
+   "anchor": "ground's",
+   "action": "grounds"
+  },
+  {
+   "t": 6.4,
+   "anchor": "1,674",
+   "action": "kmh"
+  },
+  {
+   "t": 8.8,
+   "anchor": "equator",
+   "action": "equator"
+  }
+ ],
+ "duration": 9.4167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-2",
+  "file_first": 1,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-2.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "MV-2 frames of the second host, verified against each tar's MANIFEST.json (PNG_sha256 and RGB_sha256); the manifests record a conditional production admission, not an accepted clip"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph",
+  "cloud drift: time-lapse illustration, not a model"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   760
+  ],
+  "lead_k": 1.1,
+  "lines": [
+   "rendered",
+   "from satellite",
+   "data, not a live",
+   "view or a photograph"
+  ]
+ },
+ "plain_hyphen": true,
+ "elements": [
+  {
+   "id": "gnd",
+   "type": "text",
+   "cue": "stopped",
+   "out": "they",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "ground: stopped"
+   ],
+   "xy": [
+    290,
+    300
+   ],
+   "colour": "#F3EFE6",
+   "panel": true
+  },
+  {
+   "id": "air",
+   "type": "text",
+   "cue": "they",
+   "out": "grounds",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "air: drifting",
+    "east, illustrative"
+   ],
+   "xy": [
+    290,
+    420
+   ],
+   "colour": "#F3EFE6",
+   "panel": true,
+   "lead_k": 1.0
+  },
+  {
+   "id": "east",
+   "type": "geoarrow",
+   "cue": "east",
+   "done": "grounds",
+   "lat": 0.0,
+   "lon0": -40.0,
+   "lon1": 18.0,
+   "colour": "#5BB8F0",
+   "width": 9,
+   "head": 34,
+   "keyline": 2.5
+  },
+  {
+   "id": "old",
+   "type": "text",
+   "cue": "grounds",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "the ground's old speed"
+   ],
+   "xy": [
+    700,
+    420
+   ],
+   "colour": "#F3EFE6",
+   "panel_group": "oldspeed"
+  },
+  {
+   "id": "fig",
+   "type": "text",
+   "cue": "kmh",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "1,674 km/h"
+   ],
+   "xy": [
+    700,
+    478
+   ],
+   "colour": "#F3EFE6",
+   "panel_group": "oldspeed"
+  },
+  {
+   "id": "lapse",
+   "type": "text",
+   "cue": "kmh",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "time-lapse: about 1,400",
+    "times real speed"
+   ],
+   "xy": [
+    1000,
+    260
+   ],
+   "colour": "#F3EFE6",
+   "panel": true,
+   "lead_k": 1.0
+  },
+  {
+   "id": "equator",
+   "type": "geoarrow",
+   "headless": true,
+   "cue": "equator",
+   "done": "end",
+   "lat": 0.0,
+   "lon0": -72.0,
+   "lon1": 58.0,
+   "colour": "#F3EFE6",
+   "width": 5,
+   "keyline": 2.5
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. Spec only: the build refuses until MV-2 files 160 to 226 are held. Labels on the planet follow the standing rule (wholly on it, more than 24 px inside the limb, contrast 4.5 or more, a panel behind)."
+ ],
+ "time_lapse_label": true,
+ "unit2": {
+  "role": "credit",
+  "xy": [
+   1810,
+   760
+  ],
+  "lead_k": 1.1,
+  "align": "right",
+  "lines": [
+   "cloud drift:",
+   "time-lapse",
+   "illustration,",
+   "not a model"
+  ]
+ }
+}

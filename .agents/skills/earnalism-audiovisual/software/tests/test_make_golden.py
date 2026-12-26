@@ -39,8 +39,8 @@ P5_GOLDENS = {"weak-giant": {"slug": "weak-giant", "langs": ["en"], "faults": WE
 ROOT_TOKEN, SHA_TOKEN, TMP_TOKEN = "@@ROOT@@", "@@SHA@@", "@@TMP@@"
 # the owner's waits, in design section 4.7 order (see test below): P3 first has the owner confirm the treatment with its
 # style pack, the cast and the score arc (three steps, R7), each a wait with no gate, then the quote and the rest as in P2
-INPUT_WAITS = [("quote", None, "owner")] * 3
-OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "pick", "G5", "G6"]
+INPUT_WAITS = [("quote", None, "reviewer")] * 3
+DESIGNED_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "pick", "G5", "G6"]
 
 
 # ------------------------------------------------------------------------------------------------ golden plumbing
@@ -187,26 +187,42 @@ def assert_matches_golden(h, rows, name=None):
     assert doc["source_kind"] == g.get("source_kind", "maison_export")
 
 
-def expected_owner_order(slug) -> list:
-    """The owner's waits for a title: G1 first (the rights evidence or the script sign-off) for an adapter source; a
-    derived language (bn+en) adds its own G3 and G5 after the source's G5, before G6 (no standing approval)."""
+def expected_order(slug) -> list:
+    """The designed waits of a title, money, rights, publishing (the owner) and creative (an independent reviewer):
+    G1 first (the rights evidence or the script sign-off) for an adapter source; a derived language (bn+en) adds its
+    own G3 and G5 after the source's G5, before G6 (no standing approval)."""
     if slug == BNEN:
-        return OWNER_ORDER[:-1] + ["G3", "G5"] + OWNER_ORDER[-1:]
-    if slug in P5_GOLDENS:   # P5: the owner reviews each language's promo drafts (bn, then en) before G6
-        return expected_owner_order(P5_GOLDENS[slug]["slug"] if slug != "weak-giant" else "the-selfish-giant")[:-1] + [
+        return DESIGNED_ORDER[:-1] + ["G3", "G5"] + DESIGNED_ORDER[-1:]
+    if slug in P5_GOLDENS:   # P5: each language's promo drafts (bn, then en) are reviewed before G6
+        return expected_order(P5_GOLDENS[slug]["slug"] if slug != "weak-giant" else "the-selfish-giant")[:-1] + [
             "promo"] * len(P5_GOLDENS[slug]["langs"]) + ["G6"]
-    return (["G1"] if slug in ADAPTERS else []) + OWNER_ORDER
+    return (["G1"] if slug in ADAPTERS else []) + DESIGNED_ORDER
+
+
+def is_designed(r) -> bool:
+    """Every wait on the owner, and every creative wait on a reviewer. The reviewer's own checks that were never the
+    owner's (the fact-check at a series' G1, a scene's shot plan at G4) are not counted."""
+    return r["waiting_on"] == "owner" or (r["waiting_on"] == "reviewer" and r["gate"] not in ("G1", "G4"))
+
+
+def is_act(x) -> bool:
+    return x["actor"] in ("owner", "reviewer") and x["what"] != "factcheck" and not x["what"].startswith("approve ")
+
+
+def designed_waits(h, rows) -> list:
+    """The designed waits in transcript order, named by gate or, for a wait with no gate, by what is picked or decided."""
+    return [r["gate"] or ("confirm" if "make-confirm --root" in r["next"] else
+                          "pick" if "eav.cli pick" in r["next"] else
+                          "promo" if "--slot promo" in r["next"] else "estimate") for r in rows if is_designed(r)]
 
 
 def owner_waits(h, rows) -> list:
-    """The owner's waits in transcript order, named by gate or, for a wait with no gate, by what is picked or decided."""
-    out = []
-    for r in rows:
-        if r["waiting_on"] == "owner":
-            out.append(r["gate"] or ("confirm" if "make-confirm --root" in r["next"] else
-                                     "pick" if "eav.cli pick" in r["next"] else
-                                     "promo" if "--slot promo" in r["next"] else "estimate"))
-    return out
+    return designed_waits(h, [r for r in rows if r["waiting_on"] == "owner"])
+
+
+def owner_only(order) -> list:
+    """What stays the owner's of a designed order: rights (G1), money (G2) and publishing (G6)."""
+    return [g for g in order if g in ("G1", "G2", "G6")]
 
 
 @pytest.mark.parametrize("slug", sorted(GOLDENS))
@@ -354,9 +370,9 @@ def test_fixture_sources_are_clean_cuts_that_plan_to_two_scenes(slug):
 
 
 
-def test_selfish_giant_reaches_first_owner_wait(tmp_path):
+def test_selfish_giant_reaches_first_wait(tmp_path):
     row = Harness(tmp_path, "the-selfish-giant").step()
-    assert (row["stage"], row["waiting_on"], row["gate"]) == ("quote", "owner", None)   # the treatment, before the quote
+    assert (row["stage"], row["waiting_on"], row["gate"]) == ("quote", "reviewer", None)   # the treatment, before the quote
     assert "make-confirm" in row["next"] and "treatment+style_pack" in row["next"]
 
 
@@ -364,7 +380,8 @@ def test_selfish_giant_transcript_matches_golden(walked):
     h, rows = walked("the-selfish-giant")
     assert h.langs == ["en"]
     assert_matches_golden(h, rows)
-    assert owner_waits(h, rows) == OWNER_ORDER
+    assert designed_waits(h, rows) == DESIGNED_ORDER
+    assert owner_waits(h, rows) == owner_only(DESIGNED_ORDER)   # money and publishing only
     assert rows[-1]["gate"] == "G6" and rows[-1]["waiting_on"] == "owner"
 
 
@@ -381,58 +398,60 @@ def test_thakurda_transcript_matches_golden(walked):
     assert [(x["lang"], x["label"]) for x in state["langs"]] == [("bn", None), ("en", "AI translation")]
     events = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.QUOTE_EVENT]
     assert events[0]["accepted_incomplete"] is True and events[0]["langs"] == ["bn"]   # the owner accepted it incomplete
-    assert [x["what"] for x in h.log if x["actor"] == "owner" and not x["what"].startswith("confirm")][:2] == [
-        "G2", "G3"]   # the owner, not make, decided it
+    assert [(x["actor"], x["what"]) for x in h.log if is_act(x) and not x["what"].startswith("confirm")][:2] == [
+        ("owner", "G2"), ("reviewer", "G3")]   # the owner decided the spend, an independent review the takes; never make
     assert_matches_golden(h, rows)
-    assert owner_waits(h, rows) == OWNER_ORDER
+    assert designed_waits(h, rows) == DESIGNED_ORDER
 
 
 @pytest.mark.parametrize("slug", sorted(GOLDENS) + sorted(P5_GOLDENS))
-def test_every_owner_wait_is_reached_by_make_not_skipped(walked, slug):
+def test_every_designed_wait_is_reached_by_make_not_skipped(walked, slug):
     h, rows = walked(slug)
-    want = expected_owner_order(slug)
-    assert owner_waits(h, rows) == want   # none skipped, none reordered: the rights, the quote, the listen, ...
-    # per language: the derived language's G3 and G5 are its own waits, met by the owner in its own root (P5: and its
-    # own review of its promo drafts, a wait with no gate)
-    lang_waits = [(r["gate"], r["lang"]) for r in rows if r["waiting_on"] == "owner" and r.get("lang")]
+    want = expected_order(slug)
+    assert designed_waits(h, rows) == want   # none skipped, none reordered: the rights, the quote, the takes, ...
+    assert owner_waits(h, rows) == owner_only(want)   # the owner is waited on for rights, money and publishing only
+    # per language: the derived language's G3 and G5 are its own waits, met in its own root (P5: and the review of its
+    # promo drafts, a wait with no gate)
+    lang_waits = [(r["gate"], r["lang"]) for r in rows if is_designed(r) and r.get("lang")]
     derived = slug == BNEN or (slug in P5_GOLDENS and len(P5_GOLDENS[slug]["langs"]) > 1)
     assert lang_waits == ([("G3", "en"), ("G5", "en")] + ([(None, "en")] if slug in P5_GOLDENS else [])
                           if derived else [])
     if slug in P5_GOLDENS:
-        assert_p5_owner_waits(h, rows)
+        assert_p5_designed_waits(h, rows)
         lang_waits = [(g or "promo", lang) for g, lang in lang_waits]
-    assert [x["what"] for x in h.log if x["actor"] == "owner" and len(x["what"].split()) == 2
+    acts = [x for x in h.log if is_act(x)]
+    assert [x["what"] for x in acts if len(x["what"].split()) == 2
             and x["what"].split()[1] in h.langs[1:]] == [f"{g} {lang}" for g, lang in lang_waits]
-    owner_acts = [x for x in h.log if x["actor"] == "owner"]
-    assert [x["what"].split()[0] for x in owner_acts] == [g for g in want if g != "G6"]
+    assert [x["what"].split()[0] for x in acts] == [g for g in want if g != "G6"]
+    assert [x["what"].split()[0] for x in acts if x["actor"] == "owner"] == [g for g in owner_only(want) if g != "G6"]
     for i, r in enumerate(rows):
-        if r["waiting_on"] != "owner":
+        if not is_designed(r):
             continue
-        mine = [x for x in owner_acts if x["after_run"] == r["run"]]
+        mine = [x for x in acts if x["after_run"] == r["run"] and x["actor"] == r["waiting_on"]]
         if r is rows[-1]:   # G6: the owner's wait is where the walk ends; nothing runs past it
             assert not mine
             continue
-        assert len(mine) == 1, f"row {r['run']} ({r['gate']}): the owner did not act before the next run"
+        assert len(mine) == 1, f"row {r['run']} ({r['gate']}): nobody the row waits on acted before the next run"
         nxt = rows[i + 1]
         assert (nxt["stage"], nxt["gate"], nxt["next"]) != (r["stage"], r["gate"], r["next"]), "the wait did not move"
-    # and no owner act happened without make having waited on the owner at that run
-    waiting_runs = {r["run"] for r in rows if r["waiting_on"] == "owner"}
-    assert {x["after_run"] for x in owner_acts} <= waiting_runs
-    # the gates in the record were passed only by owner events (never by make)
+    # and no designed act happened without make having waited on that role at that run
+    assert {(x["after_run"], x["actor"]) for x in acts} <= {(r["run"], r["waiting_on"]) for r in rows if is_designed(r)}
+    # the gates in the record: money passed only by owner events, creative gates by the independent reviewer recorded as
+    # itself (never as the owner, never quoted), and none of them by make
     events = Record.load(h.root).data["events"]
-    owner_events = [e for e in events if (e["stage"], e["result"]) in (make.QUOTE_EVENT, ("episodes", "owner_approved"),
-                                                                         ("film_estimate", "owner_decided"))]
-    assert owner_events and all(e["detail"].get("by") for e in owner_events)
+    money = [e for e in events if (e["stage"], e["result"]) in (make.QUOTE_EVENT, ("film_estimate", "owner_decided"))]
+    assert money and {e["detail"]["by"] for e in money} == {OWNER}
+    assert not [e for e in events if (e["stage"], e["result"]) == ("episodes", "owner_approved")]
+    creative = [e for e in events if (e["stage"], e["result"]) in (make.INPUT_EVENT, ("episodes", "review_approved"),
+                                                                    makereview.PROMO_EVENT)]
+    assert creative and all(e["detail"]["by"] == "stub-reviewer-agent" and e["detail"]["independent_review"]
+                            and "quote" not in e["detail"] for e in creative)
     # the film-estimate hold was decided by the owner, in the same act that re-recorded the measured quote
     holds = [e for e in events if (e["stage"], e["result"]) == ("film_estimate", "owner_decided")]
-    assert len(holds) == 1 and holds[0]["detail"]["by"] == OWNER
-    assert [e["detail"]["by"] for e in events if (e["stage"], e["result"]) == make.QUOTE_EVENT] == [OWNER] * len(
-        [e for e in events if (e["stage"], e["result"]) == make.QUOTE_EVENT])
-    inputs = [e for e in events if (e["stage"], e["result"]) == make.INPUT_EVENT]   # the owner's three confirmations
-    assert len(inputs) == 3 and all(e["detail"]["by"] == OWNER for e in inputs)
+    assert len(holds) == 1
+    assert len([e for e in events if (e["stage"], e["result"]) == make.INPUT_EVENT]) == 3   # the three confirmations
     assert not [e for e in events if e["stage"] == "make" and e["result"] not in ("quote_decided", "input_confirmed")
                 and (e["stage"], e["result"]) != makereview.PROMO_EVENT and "by" in e["detail"]]
-    assert all(e["detail"]["by"] == OWNER for e in events if (e["stage"], e["result"]) == makereview.PROMO_EVENT)
     st = makestate.load(h.root)
     assert st["gates"]["G2"]["status"] == st["gates"]["G3"]["status"] == st["gates"]["G5"]["status"] == "passed"
     if slug in ADAPTERS:   # G1 was passed by the rights file the scripted owner wrote, never by make
@@ -499,7 +518,7 @@ def test_concurrent_make_in_harness(tmp_path):
     finally:
         slow.release.set()
         t.join(30)
-    assert (first["row"]["gate"], first["row"]["waiting_on"]) == (None, "owner") and slow.plans == 1   # exactly one ran
+    assert (first["row"]["gate"], first["row"]["waiting_on"]) == (None, "reviewer") and slow.plans == 1   # exactly one ran
     assert len([e for e in Record.load(h.root).data["events"] if e["stage"] == "make" and e["result"] == "run_started"]) == 1
     h.runs = 0
     rows = h.drive(until_gate="G6")
@@ -509,10 +528,10 @@ def test_concurrent_make_in_harness(tmp_path):
 # ------------------------------------------------------------------------------------------------ Task 8: no idle rows
 # The waits of the P1 goldens (owner, reviewer, root, compute), frozen from the committed goldens before the idle rows
 # were tidied away: (stage, gate, waiting_on) in transcript order. Both titles walk the same gates.
-P1_WAITS = [("quote", "G2", "owner"), ("narration", None, "root"), ("voice_listen", "G3", "owner"),
+P1_WAITS = [("quote", "G2", "owner"), ("narration", None, "root"), ("voice_listen", "G3", "reviewer"),
             ("quote", "G2", "owner"), ("film", "G4", "reviewer"), ("film", "G4", "reviewer"),
-            ("film", None, "compute"), ("film", None, "root"), ("film", None, "owner"), ("film", None, "compute"),
-            ("film", None, "root"), ("film", None, "compute"), ("watch", "G5", "owner"), ("publish", "G6", "owner")]
+            ("film", None, "compute"), ("film", None, "root"), ("film", None, "reviewer"), ("film", None, "compute"),
+            ("film", None, "root"), ("film", None, "compute"), ("watch", "G5", "reviewer"), ("publish", "G6", "owner")]
 
 
 @pytest.mark.parametrize("slug", sorted(GOLDENS))
@@ -572,7 +591,7 @@ def test_text_source_g1_waits_until_owner_evidence(tmp_path):
     h.actors.owner.write_rights()   # the scripted owner supplies the evidence
     assert [x["actor"] for x in h.log] == ["owner"]
     row = h.step()
-    assert (row["stage"], row["gate"], row["waiting_on"]) == ("quote", None, "owner")   # the treatment confirm, then G2
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("quote", None, "reviewer")   # the treatment confirm, then G2
     st = makestate.load(h.root)
     assert st["gates"]["G1"]["status"] == "passed" and st["source"]["rights"]["basis"] == "public_domain"
     assert (h.root / "make" / "src.json").is_file()
@@ -582,9 +601,9 @@ def test_text_giant_transcript_matches_golden(walked):
     h, rows = walked("text-giant")
     assert h.langs == ["en"] and h.kind == "text"
     assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:2]] == [("source", "G1", "owner"),
-                                                                           ("quote", None, "owner")]
+                                                                           ("quote", None, "reviewer")]
     assert_matches_golden(h, rows)
-    assert owner_waits(h, rows) == ["G1"] + OWNER_ORDER
+    assert designed_waits(h, rows) == ["G1"] + DESIGNED_ORDER
     # after G1 the stages are the Selfish Giant's, wait for wait
     giant = [(r["stage"], r["gate"], r["waiting_on"]) for r in load_golden("the-selfish-giant")["transcript"]]
     assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[1:]] == giant
@@ -607,7 +626,7 @@ def test_series_g1_waits_for_factcheck_then_signoff(tmp_path):
     assert not (h.root / "record.json").exists()   # still before init
     h.actors.owner.write_rights()
     third = h.step()
-    assert (third["stage"], third["gate"], third["waiting_on"]) == ("quote", None, "owner")
+    assert (third["stage"], third["gate"], third["waiting_on"]) == ("quote", None, "reviewer")
     assert [x["actor"] for x in h.log] == ["owner", "reviewer", "owner"]
 
 
@@ -615,9 +634,9 @@ def test_series_tides_transcript_matches_golden(walked):
     h, rows = walked("series-tides")
     assert h.langs == ["en"] and h.kind == "series"
     assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:3]] == [
-        ("source", "G1", "reviewer"), ("source", "G1", "owner"), ("quote", None, "owner")]
+        ("source", "G1", "reviewer"), ("source", "G1", "owner"), ("quote", None, "reviewer")]
     assert_matches_golden(h, rows)
-    assert owner_waits(h, rows) == ["G1"] + OWNER_ORDER
+    assert designed_waits(h, rows) == ["G1"] + DESIGNED_ORDER
     assert [x["actor"] for x in h.log][:2] == ["reviewer", "owner"]   # the fact-check before the sign-off
     assert rows[-1]["gate"] == "G6" and rows[-1]["waiting_on"] == "owner"
 
@@ -666,7 +685,7 @@ def test_adapter_drives_spend_nothing(tmp_path, slug):
 
 # ------------------------------------------------------------------------------------------------ Task 12: P3 goldens
 def test_input_waits_sit_immediately_before_the_first_g2():
-    """Three confirm rows (R7: the treatment with its style pack is one owner step), each a wait with no gate on the owner,
+    """Three confirm rows (R7: the treatment with its style pack is one step), each a wait with no gate on the reviewer,
     in CONFIRM_ORDER, immediately before the quote's G2. Nothing else is new in a golden against P2's waits."""
     for slug in sorted(CASES):
         rows = load_golden(slug)["transcript"]
@@ -694,18 +713,19 @@ def test_golden_quote_credits_unchanged(tmp_path, slug):
 
 
 @pytest.mark.parametrize("slug", sorted(CASES))
-def test_owner_confirms_each_input_in_order_once(walked, slug):
-    """The actor log: the scripted owner confirmed the three steps in CONFIRM_ORDER, each right after the run that printed
-    its wait, and the record holds exactly those three events, each by the owner."""
+def test_reviewer_confirms_each_input_in_order_once(walked, slug):
+    """The actor log: the scripted reviewer confirmed the three steps in CONFIRM_ORDER, each right after the run that printed
+    its wait, and the record holds exactly those three events, each by the reviewer under its own name, never the owner."""
     h, rows = walked(slug)
-    acts = [x for x in h.log if x["actor"] == "owner" and x["what"].startswith("confirm")]
+    acts = [x for x in h.log if x["actor"] == "reviewer" and x["what"].startswith("confirm")]
     assert [x["what"] for x in acts] == ["confirm treatment+style_pack", "confirm cast", "confirm score_arc"]
     runs = {r["run"]: r for r in rows}
     for x in acts:
         wait = runs[x["after_run"]]
-        assert wait["waiting_on"] == "owner" and wait["gate"] is None and f"--slot {x['what'].split()[1]} " in wait["next"]
+        assert wait["waiting_on"] == "reviewer" and wait["gate"] is None and f"--slot {x['what'].split()[1]} " in wait["next"]
     ev = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.INPUT_EVENT]
-    assert [d["slot"] for d in ev] == ["treatment", "cast", "score_arc"] and {d["by"] for d in ev} == {OWNER}
+    assert [d["slot"] for d in ev] == ["treatment", "cast", "score_arc"]
+    assert {d["by"] for d in ev} == {"stub-reviewer-agent"} and all(d["independent_review"] and "quote" not in d for d in ev)
 
 
 # ------------------------------------------------------------------------------------------------ one proposal golden per pack
@@ -853,13 +873,13 @@ def test_bnen_golden_is_thakurda_then_the_en_lane(walked):
     assert_matches_golden(h, rows)
     thak = [(t["stage"], t["gate"], t["waiting_on"]) for t in load_golden("thakurda")["transcript"]]
     g5 = next(i for i, r in enumerate(rows) if r["gate"] == "G5")
-    src_g5 = thak.index(("watch", "G5", "owner"))
+    src_g5 = thak.index(("watch", "G5", "reviewer"))
     assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:g5 + 1]] == thak[:src_g5 + 1]
     assert not [r for r in rows[:g5 + 1] if r.get("lang")]
     lane = [(r["stage"], r["gate"], r["waiting_on"], r.get("lang")) for r in rows[g5 + 1:]]
-    assert lane == [("narration", None, "root", "en"), ("voice_listen", "G3", "owner", "en"),
+    assert lane == [("narration", None, "root", "en"), ("voice_listen", "G3", "reviewer", "en"),
                     ("film", "G4", "reviewer", "en"), ("film", "G4", "reviewer", "en"), ("film", None, "operator", "en"),
-                    ("watch", "G5", "owner", "en"), ("publish", "G6", "operator", None),
+                    ("watch", "G5", "reviewer", "en"), ("publish", "G6", "operator", None),
                     ("publish", "G6", "operator", "en"), ("publish", "G6", "owner", None)]
     assert "voices order make/narration/order-001.json" in rows[g5 + 1]["next"]
     assert all(r["next"].startswith("en (AI translation): ") for r in rows[g5 + 1:] if r.get("lang"))
@@ -954,7 +974,7 @@ def test_redo_loop_in_golden_drive(tmp_path):
     rows = h.drive(until_gate="G6", max_runs=80, stop=lambda r: r.get("lang") == "en" and r["gate"] == "G3")
     lane = [(r["stage"], r["gate"], r["waiting_on"], r.get("lang")) for r in rows if r.get("lang")]
     assert lane == [("narration", None, "root", "en"), ("narration", None, "root", "en"),
-                    ("voice_listen", "G3", "owner", "en")]
+                    ("voice_listen", "G3", "reviewer", "en")]
     child = h.root_of("en")
     orders = [d for d, _ in narrorder.read_all(child)]
     assert [o["kind"] for o in orders] == ["first", "redo"]
@@ -1017,7 +1037,7 @@ def walk_p5(tmp_path, name):
 
     def step():
         row = real_step()
-        if row["gate"] == "G5" and row["waiting_on"] == "owner":
+        if row["gate"] == "G5" and row["waiting_on"] == "reviewer":
             at_g5[row.get("lang")] = jobs(row.get("lang"))
         return row
     h.step = step
@@ -1028,14 +1048,14 @@ def walk_p5(tmp_path, name):
     return h, rows, h.p5_drive
 
 
-def assert_p5_owner_waits(h, rows):
-    """A P5 drive's own waits: each G5 carries its rubric report as a proposal; each language's promo review is the
-    owner's own wait, after that language's G5 and in --langs order, met by the owner's make-review on exactly the
+def assert_p5_designed_waits(h, rows):
+    """A P5 drive's own waits: each G5 carries its rubric report as a proposal; each language's promo review is its
+    own wait, after that language's G5 and in --langs order, met by the reviewer's make-review on exactly the
     current manifest, in that language's root; G6 waits last; the rubric's waiver is offered, never taken by make."""
-    g5 = [i for i, r in enumerate(rows) if r["gate"] == "G5" and r["waiting_on"] == "owner"]
+    g5 = [i for i, r in enumerate(rows) if r["gate"] == "G5" and r["waiting_on"] == "reviewer"]
     for i in g5:
         assert "is attached: a proposal, not an approval" in rows[i]["next"]
-    promos = [i for i, r in enumerate(rows) if r["waiting_on"] == "owner" and r["gate"] is None
+    promos = [i for i, r in enumerate(rows) if r["waiting_on"] == "reviewer" and r["gate"] is None
               and "--slot promo" in r["next"]]
     assert [rows[i].get("lang") for i in promos] == [None] + h.langs[1:]   # the source's, then each derived language's
     assert len(promos) == len(g5) and all(a < b for a, b in zip(g5, promos)) and promos[-1] < len(rows) - 1
@@ -1046,7 +1066,7 @@ def assert_p5_owner_waits(h, rows):
         assert doc["status"] == "draft" and sha in rows[i]["next"] and "nothing is uploaded, staged or published" in rows[i]["next"]
         assert [x["what"] for x in h.log if x["after_run"] == rows[i]["run"]] == [f"promo {lang}"]
         reviews = [e["detail"] for e in Record.load(root).data["events"] if (e["stage"], e["result"]) == makereview.PROMO_EVENT]
-        assert [(d["lang"], d["manifest_sha256"], d["by"]) for d in reviews] == [(lang, sha, OWNER)]
+        assert [(d["lang"], d["manifest_sha256"], d["by"]) for d in reviews] == [(lang, sha, "stub-reviewer-agent")]
     for lang in h.langs:
         assert not [e for e in Record.load(h.root_of(lang)).data["events"]
                     if (e["stage"], e["result"]) == makereview.WAIVE_EVENT]   # no waiver: the weak title was fixed
@@ -1093,13 +1113,13 @@ def test_existing_goldens_unchanged_by_p5(walked, slug):
 def test_rubric_blocks_weak_fixture(walked):
     """Design section 5, P5 "done when": the weak title never reaches the owner's G5 while a blocking item fails. Its
     one hold row (watch, no gate, root) attaches the blocked report and names each failing item with its fix; the
-    operator and root fix them; only then does the owner's G5 come, with the ready report attached."""
+    operator and root fix them; only then does the G5 review come, with the ready report attached."""
     h, rows = walked("weak-giant")
     proj = [(r["stage"], r["gate"], r["waiting_on"]) for r in rows]
     assert proj.count(HOLD) == 1
     hold = proj.index(HOLD)
     g5 = [i for i, r in enumerate(rows) if r["gate"] == "G5"]
-    assert g5 and min(g5) == hold + 1 and [rows[i]["waiting_on"] for i in g5] == ["owner"]
+    assert g5 and min(g5) == hold + 1 and [rows[i]["waiting_on"] for i in g5] == ["reviewer"]
     assert not [r for r in rows[:hold] if r["stage"] in ("watch", "publish")]
     plan = json.loads((h.root / "film" / "film-01" / "episodes.plan.json").read_text(encoding="utf-8"))
     assert len(plan["episodes"]) == 2   # the weak title has the second episode whose recap it drops
@@ -1108,7 +1128,7 @@ def test_rubric_blocks_weak_fixture(walked):
     assert (blocked["verdict"], blocked["blocking_fails"]) == ("blocked", WEAK_ITEMS)
     assert (ready["verdict"], ready["blocking_fails"]) == ("ready_for_owner", [])
     nxt = rows[hold]["next"]
-    assert nxt.startswith("The quality rubric holds film-01 before the owner's watch: 3 blocking item(s) are not met")
+    assert nxt.startswith("The quality rubric holds film-01 before its review: 3 blocking item(s) are not met")
     assert f"report {rubric.report_path(h.root, 'film-01')}, sha256 {blocked['sha256']}" in nxt   # the report attached
     assert "never passes G5" in nxt
     rub = {i["id"]: i for i in rubric.load()["items"]}

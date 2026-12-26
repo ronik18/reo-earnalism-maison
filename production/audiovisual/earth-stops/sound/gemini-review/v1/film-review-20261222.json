@@ -1,0 +1,43 @@
+{
+ "schema": "earth-stops.master-gemini-review/1",
+ "at": "2026-12-22T18:40:21Z",
+ "authority": "owner, 22 December 2026, sections AR and AS. Advisory model reading only: not a person's viewing, not rights clearance, not acceptance or release approval.",
+ "master": {
+  "path": "production/audiovisual/earth-stops/master-v7/media/private-master-v7.mp4",
+  "sha256": "b74621fb40b54131daccbf24505f3edecfc90fe7b8e7e78a05602fa2eb8eb064",
+  "seconds": 536.625
+ },
+ "sent": {
+  "sha256": "a7b1ebe7319086da494c86ebaef9cefba8fb0ec8852ebdca733de55ab79607b2",
+  "bytes": 9053858,
+  "encoding": "854x480, 12 fps, x264 two-pass 100k, AAC mono 24 kHz 32k, whole film in one request"
+ },
+ "model": "gemini-3.8-flash",
+ "result": "production/audiovisual/earth-stops/sound/gemini-review/v1/results/es-vc-film/result.json",
+ "result_sha256": "b8205768a1920e23f15e1a4429c21c78669984355b66065f87eda60f3b880d72",
+ "status": "ok",
+ "coverage": {
+  "validated_checks": {
+   "k2": "yes: no blank interval reported",
+   "k3": "yes: no block corruption reported",
+   "k4": "yes: no label or number contradicting the narration reported"
+  },
+  "unvalidated_notes": {
+   "n1": "labels readable, no overlap reported",
+   "n2": "no abrupt transition or mismatch reported"
+  },
+  "meter": {
+   "freeze": "at d=2 the only holds are 335.1-338.2, 404.7-406.8, 407.3-409.5 and 411.0-414.2 s, all under 4 s; blackdetect=d=0.3 found no black interval"
+  },
+  "findings": []
+ },
+ "not_inspected": [
+  "grain, banding, compression artefacts, fine detail, colour and small-text legibility of the 1920x1080 master (854x480, 100 kb/s proxy was sent)",
+  "anything between sampled frames (about one frame a second): flicker, stutter, single-frame faults, motion smoothness",
+  "freezes by the model (its control was missed; the meter covers holds of 4 s or more)",
+  "blank, corruption or contradiction subtler or shorter than the one control of each",
+  "narration, music, mix, sync, emotional delivery and pace (no video control tested hearing)",
+  "scientific accuracy against sources, rights, captions soft track (not sent), real-time human viewing, mobile presentation"
+ ],
+ "usage_usd": "0.040977"
+}

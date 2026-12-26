@@ -1,0 +1,23 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-mix3-a01",
+ "kind": "media",
+ "title": "A short passage of narration from an English science documentary soundtrack",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "1499ae86e9215f5ad77db4ddaca1c305bbc1c4fd7b38bd01554fbd6d8c4a6abd",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [],
+ "checklist": [
+  {
+   "id": "t1",
+   "ask": "Write in the note of this answer, word for word, every word the narrator says in this recording, in order, exactly as you hear it, without correcting, completing or guessing from what would make sense; write [unclear] for a word you cannot make out. Answer yes if all speech was fully intelligible, unclear if any word was not, no if there is no speech. Give a finding only for a word you could not make out, with its time in seconds from the start of this recording."
+  },
+  {
+   "id": "t2",
+   "ask": "Between about 8.5 s and 11.5 s from the start of this recording the narrator speaks a short interrupting clause. Is every word of it clearly intelligible over the music and effects? Answer yes if every word is clear, unclear if some words are only partly intelligible, no if it is not intelligible or not there. In the note list the words you could hear and any you could not."
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Next, the weather. The textbook picture is that, without rotation, air would simply flow back and forth between the equator and the poles. That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year. Today's broad wind belts get their shape partly from the planet's turning, so change the rotation and the pattern changes.

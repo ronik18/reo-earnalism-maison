@@ -1,0 +1,622 @@
+{
+ "schema": "earth-stops.mix6-record/1",
+ "owner_words": "Make the background instrumental very attractive to grab and retain user's interest.",
+ "nobody_has_listened": true,
+ "seconds": 536.625,
+ "inputs": {
+  "timing": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+  "contract": "1c7dd6ffcfef9c2068e9448dab0552158d9c21e5d1c66c1183389bd90e717746",
+  "arc": "7fd67f8395c046c453ce8e61f1f260ac7fa523f079cb6bd4c0857fe6edd7bc77",
+  "build_script": "f343ab7d9ca6519e4d6abca432d054e192f5d05126aac336b2c10f6d59de33f3",
+  "scoreaccents_module": "27c92553f0dda24d8ca66e14c118f60e068323740d7c0aba8534b5ae12f1c2a3",
+  "narration_stem": "f24d9e8cf162ecfaef69b5ceb7a018b29ea82740914d0b646312fc7476c86dbf",
+  "mix5_effects_stem": "f70b28d7786a55eb0b3c39a34de3779f919fc9948de255275454edbf29acb949",
+  "stems": {
+   "still-drone": {
+    "file": "still-drone-2026121700.wav",
+    "sha256": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+    "seconds": 35.944,
+    "gain_to_reference_db": -17.88
+   },
+   "dry-drone": {
+    "file": "dry-drone-2026121710.wav",
+    "sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
+    "seconds": 79.97,
+    "gain_to_reference_db": -16.99
+   },
+   "round-drone": {
+    "file": "round-drone-2026121720.wav",
+    "sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
+    "seconds": 57.957,
+    "gain_to_reference_db": -19.05
+   },
+   "cold-drone": {
+    "file": "cold-drone-2026121730.wav",
+    "sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+    "seconds": 119.908,
+    "gain_to_reference_db": -21.55
+   },
+   "deep-drone": {
+    "file": "deep-drone-2026121740.wav",
+    "sha256": "5c92458fc7ee7bfd3f6506f8384ec3b76c1db7ee37162a64d16817ec0fff85f8",
+    "seconds": 49.969,
+    "gain_to_reference_db": -19.28
+   },
+   "tide-drone": {
+    "file": "tide-drone-2026121750.wav",
+    "sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+    "seconds": 54.985,
+    "gain_to_reference_db": -15.02
+   },
+   "warm-drone": {
+    "file": "warm-drone-2026121760.wav",
+    "sha256": "9cb84597456e2a4baca31cdd114f29900800921328dd2bf3f7d9d159d66627db",
+    "seconds": 53.963,
+    "gain_to_reference_db": -18.93
+   },
+   "still-solo": {
+    "file": "still-solo-2026121701.wav",
+    "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
+    "seconds": 35.944,
+    "gain_to_reference_db": -18.9
+   },
+   "dry-phrase": {
+    "file": "dry-phrase-2026121712.wav",
+    "sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
+    "seconds": 79.97,
+    "gain_to_reference_db": -17.4
+   },
+   "dry-solo": {
+    "file": "dry-solo-2026121711.wav",
+    "sha256": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+    "seconds": 79.97,
+    "gain_to_reference_db": -14.23
+   },
+   "round-solo": {
+    "file": "round-solo-2026121721.wav",
+    "sha256": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+    "seconds": 57.957,
+    "gain_to_reference_db": -17.39
+   },
+   "cold-phrase": {
+    "file": "cold-phrase-2026121732.wav",
+    "sha256": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+    "seconds": 119.908,
+    "gain_to_reference_db": -18.27
+   },
+   "deep-solo": {
+    "file": "deep-solo-2026121741.wav",
+    "sha256": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+    "seconds": 49.969,
+    "gain_to_reference_db": -20.18
+   },
+   "tide-phrase": {
+    "file": "tide-phrase-2026121752.wav",
+    "sha256": "6a0ca17670ebe047ec1ba30c2273456b3ce0b49e56e19002310cf220632c672e",
+    "seconds": 55.0,
+    "gain_to_reference_db": -21.67
+   },
+   "round-phrase": {
+    "file": "round-phrase-2026121722.wav",
+    "sha256": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+    "seconds": 57.957,
+    "gain_to_reference_db": -20.71
+   },
+   "cold-solo": {
+    "file": "cold-solo-2026121731.wav",
+    "sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
+    "seconds": 119.908,
+    "gain_to_reference_db": -17.81
+   },
+   "warm-solo": {
+    "file": "warm-solo-2026121761.wav",
+    "sha256": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+    "seconds": 53.963,
+    "gain_to_reference_db": -19.1
+   },
+   "warm-phrase": {
+    "file": "warm-phrase-2026121762.wav",
+    "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
+    "seconds": 53.963,
+    "gain_to_reference_db": -14.77
+   }
+  }
+ },
+ "accents": [
+  {
+   "id": "hook-impact",
+   "type": "impact",
+   "from_s": 0.0,
+   "to_s": 2.2,
+   "level_lufs_momentary": -24.0
+  },
+  {
+   "id": "hook-motif",
+   "type": "motif",
+   "from_s": 0.05,
+   "to_s": 3.75,
+   "level_lufs_momentary": -28.0
+  },
+  {
+   "id": "hook-shimmer",
+   "type": "shimmer",
+   "from_s": 0.2,
+   "to_s": 5.7,
+   "level_lufs_momentary": -37.0
+  },
+  {
+   "id": "hook-pulse",
+   "type": "pulse",
+   "from_s": 0.0,
+   "to_s": 11.76,
+   "level_lufs_momentary": -32.0
+  },
+  {
+   "id": "stop-riser",
+   "type": "riser",
+   "from_s": 7.26,
+   "to_s": 11.76,
+   "level_lufs_momentary": -26.0
+  },
+  {
+   "id": "air-sea-shimmer",
+   "type": "shimmer",
+   "from_s": 12.43,
+   "to_s": 15.23,
+   "level_lufs_momentary": -32.0
+  },
+  {
+   "id": "cases-1",
+   "type": "motif",
+   "from_s": 25.71,
+   "to_s": 27.31,
+   "level_lufs_momentary": -30.0
+  },
+  {
+   "id": "cases-2",
+   "type": "motif",
+   "from_s": 27.99,
+   "to_s": 29.85,
+   "level_lufs_momentary": -32.0
+  },
+  {
+   "id": "cases-3",
+   "type": "motif",
+   "from_s": 29.483,
+   "to_s": 31.603,
+   "level_lufs_momentary": -34.0
+  },
+  {
+   "id": "case1-riser",
+   "type": "riser",
+   "from_s": 29.84,
+   "to_s": 32.64,
+   "level_lufs_momentary": -30.0
+  },
+  {
+   "id": "case1-impact",
+   "type": "impact",
+   "from_s": 32.64,
+   "to_s": 34.44,
+   "level_lufs_momentary": -28.0
+  },
+  {
+   "id": "case1-chime",
+   "type": "motif",
+   "from_s": 32.64,
+   "to_s": 34.44,
+   "level_lufs_momentary": -32.0
+  },
+  {
+   "id": "case2-riser",
+   "type": "riser",
+   "from_s": 112.5,
+   "to_s": 115.5,
+   "level_lufs_momentary": -30.0
+  },
+  {
+   "id": "case2-impact",
+   "type": "impact",
+   "from_s": 115.5,
+   "to_s": 117.3,
+   "level_lufs_momentary": -28.0
+  },
+  {
+   "id": "case2-chime",
+   "type": "motif",
+   "from_s": 115.5,
+   "to_s": 117.56,
+   "level_lufs_momentary": -32.0
+  },
+  {
+   "id": "case3-riser",
+   "type": "riser",
+   "from_s": 169.32,
+   "to_s": 172.72,
+   "level_lufs_momentary": -30.0
+  },
+  {
+   "id": "case3-impact",
+   "type": "impact",
+   "from_s": 172.72,
+   "to_s": 174.52,
+   "level_lufs_momentary": -28.0
+  },
+  {
+   "id": "case3-chime",
+   "type": "motif",
+   "from_s": 172.72,
+   "to_s": 175.04,
+   "level_lufs_momentary": -33.0
+  },
+  {
+   "id": "sky-riser",
+   "type": "riser",
+   "from_s": 180.24,
+   "to_s": 181.64,
+   "level_lufs_momentary": -37.0
+  },
+  {
+   "id": "sky-impact",
+   "type": "impact",
+   "from_s": 181.64,
+   "to_s": 183.44,
+   "level_lufs_momentary": -35.0
+  },
+  {
+   "id": "sky-shimmer",
+   "type": "shimmer",
+   "from_s": 181.64,
+   "to_s": 185.14,
+   "level_lufs_momentary": -41.0
+  },
+  {
+   "id": "weather-riser",
+   "type": "riser",
+   "from_s": 257.32,
+   "to_s": 259.32,
+   "level_lufs_momentary": -35.0
+  },
+  {
+   "id": "weather-impact",
+   "type": "impact",
+   "from_s": 259.32,
+   "to_s": 261.12,
+   "level_lufs_momentary": -33.0
+  },
+  {
+   "id": "magnetic-riser",
+   "type": "riser",
+   "from_s": 282.03,
+   "to_s": 284.23,
+   "level_lufs_momentary": -31.0
+  },
+  {
+   "id": "magnetic-impact",
+   "type": "impact",
+   "from_s": 284.23,
+   "to_s": 286.03,
+   "level_lufs_momentary": -29.0
+  },
+  {
+   "id": "moon-riser",
+   "type": "riser",
+   "from_s": 337.96,
+   "to_s": 339.96,
+   "level_lufs_momentary": -28.0
+  },
+  {
+   "id": "moon-impact",
+   "type": "impact",
+   "from_s": 339.96,
+   "to_s": 341.76,
+   "level_lufs_momentary": -26.0
+  },
+  {
+   "id": "satellites-riser",
+   "type": "riser",
+   "from_s": 390.08,
+   "to_s": 392.08,
+   "level_lufs_momentary": -36.0
+  },
+  {
+   "id": "satellites-impact",
+   "type": "impact",
+   "from_s": 392.08,
+   "to_s": 393.88,
+   "level_lufs_momentary": -34.0
+  },
+  {
+   "id": "could-riser",
+   "type": "riser",
+   "from_s": 414.51,
+   "to_s": 416.91,
+   "level_lufs_momentary": -28.0
+  },
+  {
+   "id": "could-impact",
+   "type": "impact",
+   "from_s": 416.91,
+   "to_s": 418.71,
+   "level_lufs_momentary": -26.0
+  },
+  {
+   "id": "answer-riser",
+   "type": "riser",
+   "from_s": 440.88,
+   "to_s": 442.28,
+   "level_lufs_momentary": -31.0
+  },
+  {
+   "id": "answer-impact",
+   "type": "impact",
+   "from_s": 442.28,
+   "to_s": 444.08,
+   "level_lufs_momentary": -29.0
+  },
+  {
+   "id": "answer-motif",
+   "type": "motif",
+   "from_s": 442.13,
+   "to_s": 445.83,
+   "level_lufs_momentary": -30.0
+  },
+  {
+   "id": "conserved-shimmer",
+   "type": "shimmer",
+   "from_s": 104.43,
+   "to_s": 107.93,
+   "level_lufs_momentary": -34.0
+  },
+  {
+   "id": "sun-riser",
+   "type": "riser",
+   "from_s": 194.69,
+   "to_s": 196.89,
+   "level_lufs_momentary": -31.0
+  },
+  {
+   "id": "west-impact",
+   "type": "impact",
+   "from_s": 205.41,
+   "to_s": 207.21,
+   "level_lufs_momentary": -27.0
+  },
+  {
+   "id": "west-motif",
+   "type": "motif",
+   "from_s": 205.41,
+   "to_s": 209.11,
+   "level_lufs_momentary": -30.0
+  },
+  {
+   "id": "year-shimmer",
+   "type": "shimmer",
+   "from_s": 218.73,
+   "to_s": 221.73,
+   "level_lufs_momentary": -35.0
+  },
+  {
+   "id": "tides-shimmer",
+   "type": "shimmer",
+   "from_s": 357.47,
+   "to_s": 360.47,
+   "level_lufs_momentary": -35.0
+  },
+  {
+   "id": "backwards-riser",
+   "type": "riser",
+   "from_s": 378.99,
+   "to_s": 381.39,
+   "level_lufs_momentary": -30.0
+  },
+  {
+   "id": "backwards-impact",
+   "type": "impact",
+   "from_s": 381.29,
+   "to_s": 383.09,
+   "level_lufs_momentary": -27.0
+  },
+  {
+   "id": "sweeping-shimmer",
+   "type": "shimmer",
+   "from_s": 412.73,
+   "to_s": 415.33,
+   "level_lufs_momentary": -37.0
+  },
+  {
+   "id": "spinback-shimmer",
+   "type": "shimmer",
+   "from_s": 471.0,
+   "to_s": 474.5,
+   "level_lufs_momentary": -34.0
+  },
+  {
+   "id": "gentler-motif",
+   "type": "motif",
+   "from_s": 482.88,
+   "to_s": 487.18,
+   "level_lufs_momentary": -29.0
+  },
+  {
+   "id": "ending-motif",
+   "type": "motif",
+   "from_s": 520.653,
+   "to_s": 526.453,
+   "level_lufs_momentary": -29.0
+  },
+  {
+   "id": "ending-shimmer",
+   "type": "shimmer",
+   "from_s": 525.373,
+   "to_s": 527.873,
+   "level_lufs_momentary": -37.0
+  },
+  {
+   "id": "p-case1",
+   "type": "pulse",
+   "from_s": 33.39,
+   "to_s": 82.03,
+   "level_lufs_momentary": -41.0
+  },
+  {
+   "id": "p-satellites",
+   "type": "pulse",
+   "from_s": 394.11,
+   "to_s": 416.46,
+   "level_lufs_momentary": -47.0
+  },
+  {
+   "id": "p-energy",
+   "type": "pulse",
+   "from_s": 420.18,
+   "to_s": 438.86,
+   "level_lufs_momentary": -34.0
+  },
+  {
+   "id": "p-answer",
+   "type": "pulse",
+   "from_s": 447.08,
+   "to_s": 481.04,
+   "level_lufs_momentary": -36.0
+  }
+ ],
+ "accent_trims_db": {
+  "hook-impact": -1.0,
+  "hook-motif": -1.0,
+  "hook-shimmer": -1.0,
+  "hook-pulse": -1.0,
+  "cases-2": -2.0,
+  "cases-3": -4.0,
+  "case1-riser": -5.0,
+  "case1-impact": -5.0,
+  "case1-chime": -5.0,
+  "case2-riser": -5.0,
+  "case2-impact": -5.0,
+  "case2-chime": -5.0,
+  "case3-riser": -6.0,
+  "case3-impact": -6.0,
+  "case3-chime": -6.0,
+  "sky-riser": -8.0,
+  "sky-impact": -8.0,
+  "sky-shimmer": -8.0,
+  "weather-riser": -8.0,
+  "weather-impact": -8.0,
+  "magnetic-riser": -4.0,
+  "magnetic-impact": -4.0,
+  "moon-riser": -1.0,
+  "moon-impact": -1.0,
+  "satellites-riser": -9.0,
+  "satellites-impact": -9.0,
+  "could-riser": -3.0,
+  "could-impact": -3.0,
+  "answer-riser": -6.0,
+  "answer-impact": -6.0,
+  "answer-motif": -6.0,
+  "sweeping-shimmer": -3.0,
+  "p-case1": -5.0,
+  "p-satellites": -9.0
+ },
+ "bed": {
+  "gaps_lifted": [
+   {
+    "from_s": 181.09,
+    "to_s": 182.09
+   },
+   {
+    "from_s": 258.87,
+    "to_s": 259.87
+   },
+   {
+    "from_s": 283.78,
+    "to_s": 284.78
+   },
+   {
+    "from_s": 391.63,
+    "to_s": 392.63
+   },
+   {
+    "from_s": 416.46,
+    "to_s": 417.46
+   }
+  ],
+  "guard_passes": 30,
+  "guard_db_max": 13.65,
+  "model_margin_min_lu": 12.98,
+  "model_margin_median_lu": 14.44,
+  "max_step_db_per_50ms": 0.97
+ },
+ "master_measure": {
+  "lufs": -13.9,
+  "true_peak": -2.1,
+  "lra": 2.5
+ },
+ "audio_check": {
+  "exit_code": 0,
+  "stdout": [
+   "word_error_rate: not_run {\"reason\": \"no input given for script, transcript\"}",
+   "master_loudness: pass {\"integrated_lufs\": -13.9, \"true_peak_dbtp\": -2.1}",
+   "narration_short_term: pass {\"min_lufs\": -18.0}",
+   "music_under_speech: pass {\"min_margin_lu\": 12.899999999999999}",
+   "overall: incomplete (judged_by measurement; 3 ran, 0 failed, 1 not run); report mix6-audio-check.json (scratch, not kept)",
+   "Next: record the report beside the measurement record; the owner's listen and the contract's other tests still apply"
+  ],
+  "checks": {
+   "master_loudness": {
+    "integrated_lufs": -13.9,
+    "lra_lu": 2.5,
+    "status": "pass",
+    "threshold_integrated_target": -14.0,
+    "threshold_integrated_tolerance": 1.0,
+    "threshold_max_true_peak": -1.0,
+    "true_peak_dbtp": -2.1
+   },
+   "music_under_speech": {
+    "below_margin_at_s": [],
+    "min_margin_lu": 12.899999999999999,
+    "min_speech_fraction": 0.5,
+    "speech_source": "silence_threshold_-45.0dBFS",
+    "speech_windows": 5169,
+    "status": "pass",
+    "threshold_min_margin_lu": 12.0
+   },
+   "narration_short_term": {
+    "below_floor_at_s": [],
+    "min_lufs": -18.0,
+    "min_speech_fraction": 0.5,
+    "speech_source": "silence_threshold_-45.0dBFS",
+    "speech_windows": 5169,
+    "status": "pass",
+    "threshold_min_lufs": -18.0,
+    "windows_total": 5337
+   },
+   "word_error_rate": {
+    "reason": "no input given for script, transcript",
+    "status": "not_run"
+   }
+  }
+ },
+ "outputs": {
+  "mix6-music-at-master-level.wav": {
+   "sha256": "8f9b9f18c54b58bcd7e2bad533afa4316a5e5271765cfe3d1a0f64c8aaa87c5e",
+   "bytes": 154548044
+  },
+  "mix6-fx-at-master-level.wav": {
+   "sha256": "2f3e5a0971e7a6c84659a7121e3889672df0d2e1a24ea787eada6d65b1198ddd",
+   "bytes": 154548044
+  },
+  "mix6-accents-at-master-level.wav": {
+   "sha256": "1a3c520de2f43f4c0880d2993416d6290478d026b2388db8cb5f216ba98e27bb",
+   "bytes": 154548044
+  },
+  "mix6-bed-at-master-level.wav": {
+   "sha256": "513e9aa67cddd177f17ba2c00aee33d6e45ffbdb00213b8458509456f5a93184",
+   "bytes": 154548044
+  },
+  "mix6-master-24bit.wav": {
+   "sha256": "a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3",
+   "bytes": 154548044
+  }
+ },
+ "wall_s": 164.3
+}

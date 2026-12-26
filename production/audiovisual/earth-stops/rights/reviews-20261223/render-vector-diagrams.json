@@ -1,0 +1,41 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "ef06149a932c041d1e04ed84154e8023f8f1eb2a2f35b81e08fe492d32612674"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. the row pins no asset hash; licence evidence file present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/render-vector-diagrams.checks.json",
+   "sha256": "9ddbec96dfd7fd4773b91aaa2c06e3a4d2dc670657e8be8f4c805f6dfc060b42"
+  }
+ ],
+ "conditions": [
+  "generation record hash is stale or the file is absent",
+  "encoder (GPL ffmpeg/x264) output question and DejaVu licence (older shot) unread",
+  "commercial use and territory not established",
+  "no final per-clip hash inventory"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

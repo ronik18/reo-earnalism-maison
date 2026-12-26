@@ -1,0 +1,72 @@
+{
+ "shot": 51,
+ "clip": "shot-51-finished.mp4",
+ "clip_sha256": "23725b2f19b7d7ec845aa179250c65bdb2e88a612ae90fdc048d9b58f9e5b32c",
+ "bytes": 6715646,
+ "frames": 382,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "replaces": {
+  "lane": "composite",
+  "folder": "composite-master-v22c",
+  "file": "shot-51-finished.mp4",
+  "form": "video",
+  "sha256": "7b24144e0dc906f376c372c483fb04683a82efee4b2a044928f5ed9ec15fed9b",
+  "path": "production/audiovisual/earth-stops/media/composite-master-v22c/shot-51-finished.mp4",
+  "in_frame": 0,
+  "out_frame": 382,
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "codec": "h264",
+   "pix_fmt": "yuv420p",
+   "frames": 382,
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_primaries": "bt709",
+   "color_transfer": "bt709"
+  },
+  "colour": {
+   "range": "tv",
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "missing": [],
+   "conversion": {
+    "in_matrix": "bt709",
+    "in_range": "tv",
+    "basis": "tags"
+   },
+   "basis": "tags",
+   "missing_after_ruling": []
+  },
+  "review": "ACCEPTED",
+  "review_evidence": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md",
+  "ruled_by": {
+   "by": "root (integration owner)",
+   "at": "2026-12-22",
+   "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v7c3-clips-review-20261225.md"
+  }
+ },
+ "inputs": {
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-cloud-cover-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-day-3840.png": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-water-mask.png": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+  "production/audiovisual/earth-stops/media/nasa-night-lights-2012/night_3840-v15.png": "542e00fb74f527fb74a8a1da33cd059b81f35536fa10b638495535793e1b754c",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-Medium.otf": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+  "production/audiovisual/earth-stops/rights/fonts/InterDisplay-Bold.otf": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+ },
+ "footage": null,
+ "code": {
+  "production/audiovisual/earth-stops/master-v22c/scripts/cues_v22c.py": "786df20000a85a8dedd43ca94e75afaab0bbfaef8297f4c4c359506177722235",
+  "production/audiovisual/earth-stops/master-v22c/scripts/look_v22c.py": "04b3749b656c0e435293b7c48732fbb982e1b7a4b4a8666c5d1ee3af751ae09b",
+  "production/audiovisual/earth-stops/master-v22c/scripts/rev2_v22c.py": "f0dc6a0ae355ae89ae470806d552e2142cf916ba195348b4ead5c7663658a06d",
+  "production/audiovisual/earth-stops/master-v22c/code-as-rendered/98036ba48a0e-s_sat.py": "98036ba48a0e89fe30d917be0532423a27c1a8a0a561d260c5b8ce6956d120b6",
+  "production/audiovisual/earth-stops/master-v23d/shot51_v23d.py": "d553a273bff50db65c5674d2ebef9533ca318b4a294c07ff966366dd1f4da4d3"
+ },
+ "state": "maker's build; not accepted"
+}

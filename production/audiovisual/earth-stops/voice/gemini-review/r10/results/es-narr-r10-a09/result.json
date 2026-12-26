@@ -1,0 +1,120 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "6ec4767f496895662ae4c03fc65d439cf6dc0ca2a8f90a4b4513772caaaa159d"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r10-a09#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r10-a09#1",
+ "identity": "cdf74180693c0666a03dd3959d3831f63a356d1bc29ce704e22e6f56c1090a9c",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narrator reads every word of the script in the exact order with no additions, omissions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, numbers, and technical terms such as equatorial, centrifugal, and kilometres are pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "No metallic timbre, glitches, clicks, warbling, swallowed syllables, or abrupt shifts in voice or loudness are present."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a general documentary audience, neither rushed nor dragging."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at sentence and clause boundaries with no excessive silences inside sentences."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged and well-suited to a science documentary, with appropriate emphasis and natural intonation."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean and free of background noise, hiss, hum, distortion, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording starts cleanly at the first word and finishes completely after the last word with nothing cut off."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r10-a09/packet.json",
+  "sha256": "d9f09126148b3e35d86f0213346d55e822ed5a8f5fa1e0b1a7117168479a7205"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "6ec4767f496895662ae4c03fc65d439cf6dc0ca2a8f90a4b4513772caaaa159d",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "b95e5eb89f07cc379548dd48696a1b50e8363ea81eadb3415cec8cc92af66874",
+ "result_sha256": "8c8d7a99783c54e66d66bf4c357d97ff555fc10ecd6c0d52ca780cfc6ff2ee37",
+ "review_id": "es-narr-r10-a09",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1676,
+   "text": 2041
+  },
+  "output_tokens": 1568
+ },
+ "usage_usd": "0.017336",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:45:35Z"
+}

@@ -1,0 +1,22 @@
+{
+ "shot": 37,
+ "clip": "shot-37.mov",
+ "clip_sha256": "41c7fe3ad11c48ab1aea311c6c1c08f83e8d1b79813a59a831941a2e7f2dd25b",
+ "bytes": 9573804,
+ "frames": 191,
+ "source": {
+  "file": "media/composite-master-v17/shot-37.mov",
+  "sha256": "55e11335f75336b15553d312fa865beed1605d0597413ff56f95cc72cb7925ca"
+ },
+ "change": {
+  "V05": "magnetic field at frame 164 as before, 3-frame fade (was 8)",
+  "R-D4": "core shadow ends at 334 px (was 346)",
+  "N12": "notes at 48 px"
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "c15e3e70bea094c296da9559465fbf9b7a39a60085b064f82200cc79b8ce42a2"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}

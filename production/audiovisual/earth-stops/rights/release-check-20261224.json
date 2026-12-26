@@ -1,0 +1,727 @@
+{
+ "schema": "earth-stops.release-check/1",
+ "at": "2026-12-24",
+ "by": "model-reviewer-releasegate-claude (made no part of the film)",
+ "note": "Evidence record only. Not legal advice, not a clearance, not a release decision.",
+ "master_sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
+ "gate_verdict": "HOLD",
+ "terms_fetched": [
+  {
+   "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "sha256": "ee172cbfca31d85b1865410ead856c363f72d128b9e5f7a251eeb8cf82d07e6e",
+   "bytes": 322281,
+   "note": "use, credit and non-endorsement sentences as recorded on 18 December; speaks of United States copyright only"
+  },
+  {
+   "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+   "sha256": "413348e05957e98745ee608ed161650945f8c63f95061a10343df9c08ecc9b88",
+   "bytes": 135392,
+   "note": "equal to the hash the ISS row binds"
+  },
+  {
+   "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+   "sha256": "ad0e6cc516b117d7a6d11b091ed3cd3978ae5e7725a283a8975a2cb79bec56ac",
+   "bytes": 373328,
+   "note": "asks for the credit NASA Earth Observatory; description v5 carries it"
+  },
+  {
+   "url": "https://science.nasa.gov/image-article/apod-2012-january-30-blue-marble-earth-from-suomi-npp/",
+   "sha256": "5f1ac33ebffc6ca0550b8e8ccee2dc33c21b5a62572413e53d460693c53aa749",
+   "bytes": 273070,
+   "note": "credit NASA / NOAA / GSFC / Suomi NPP / VIIRS / Norman Kuring"
+  },
+  {
+   "url": "https://www.nasa.gov/image-detail/iss071e067117/",
+   "sha256": "dfa0915530a620f75a8105eb025432296d164f01df743450f2fd369ada2b6f79",
+   "bytes": 265697,
+   "note": "Image Credit NASA, taken 8 May 2024"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg",
+   "sha256": "bcb57a29c4889df6575dfbf82da37f5543b389f64e7e83e884b21b78ad431c89",
+   "bytes": 88571,
+   "note": "public-domain tag limited to the United States"
+  },
+  {
+   "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/raw/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
+   "sha256": "b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f",
+   "bytes": 3513,
+   "note": "equal to the copy on file"
+  },
+  {
+   "url": "https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell",
+   "sha256": "2447bd77cf5081d67f27c5915e2c613c88555b3bcfd7156f4b07cb38b960a3a4",
+   "bytes": 5491,
+   "note": "licence tag apache-2.0, revision 169573f54945f633efbe126a40a5676b4228363c; the card itself is gated (HTTP 401)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/black-forest-labs/flux/main/model_licenses/LICENSE-FLUX1-schnell",
+   "sha256": "15ec800f93139ec3f09a72d6afafca51496ad40cb3adf5112fd80c28e69d5140",
+   "bytes": 9155,
+   "note": "Apache 2.0 text from the model maker repository; copy at rights/licences/flux1-schnell-github-LICENSE.txt"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/black-forest-labs/flux/main/README.md",
+   "sha256": "d87b208a6a7b4669f08fa1882025c6fe825ee29605b0250d0b9f56b36ce27078",
+   "bytes": 6722,
+   "note": "table lists FLUX.1 schnell as apache-2.0"
+  }
+ ],
+ "terms_excerpt": [
+  {
+   "url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+   "via": "Cloudflare documentation search, 24 December 2026 (an excerpt, not the page or the agreement)",
+   "text": "Your content remains yours: You own, and are responsible for, your Customer Content. (outputs are named as Customer Content)"
+  }
+ ],
+ "terms_not_read": [
+  "elevenlabs.io and help.elevenlabs.io (terms, voice library addendum, publishing help): host not allowed by the session network settings",
+  "www.cloudflare.com (self-serve agreement, developer platform terms) and developers.cloudflare.com model page: host not allowed",
+  "blackforestlabs.ai terms: host not allowed",
+  "support.google.com/youtube/answer/14328491 (synthetic content label): host not allowed",
+  "www.noaa.gov/disclaimer: HTTP 403 from the site"
+ ],
+ "other_checks": [
+  "NASA-host night-lights file 13500x6750 downloaded: sha1 56e946df013b79d2abed501f06d9533b4f75667e, equal to the value on the night-lights row; the film uses the 3840 px Commons reduction, not this file",
+  "interface tick and whoosh rebuilt from sound/sfx/make_sfx.py into scratch: bytes equal to media/sfx (a rebuild check; the creation verification block is left as it was)",
+  "mix 5 cue list: the 18 music stems used are exactly the 18 music rows",
+  "decoded frames of master V14 viewed (not real time, no sound): shot 24 caption, shot 34 caption, shot 39 source line, closing card lines, next-film image labelled AI-generated, emblem not over text in the frames viewed",
+  "release/check_package_v5.py: passed",
+  "description v5 has no line naming the music model ACE-Step, though disclosure.json lists one; it does say the music is AI-generated",
+  "release/synthetic-disclosure-v7.md still says no generative picture model is used; the V14 end sequence shows an AI-generated image"
+ ],
+ "rows_total": 77,
+ "rows_with_no_open_item": 9,
+ "rows": [
+  {
+   "id": "nasa-bmng-jan-5400",
+   "kind": "data",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "nasa-bmng-jan-21600",
+   "kind": "data",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "nasa-bmng-jun-21600",
+   "kind": "data",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "nasa-cloud-2048",
+   "kind": "data",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "derived-cloud-estimate-8192",
+   "kind": "data",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 15,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "nasa-ice-2048",
+   "kind": "data",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "nasa-iss071e067117",
+   "kind": "visual",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "night-lights-commons",
+   "kind": "data",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 12,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "derived-day-8192-jan",
+   "kind": "data",
+   "bytes": "not re-verified: the file is not on this host",
+   "gate_row": "HOLD",
+   "open_items": 14,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "derived-day-8192-jun",
+   "kind": "data",
+   "bytes": "not re-verified: the file is not on this host",
+   "gate_row": "HOLD",
+   "open_items": 14,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "derived-day-8192-jun-ice",
+   "kind": "data",
+   "bytes": "not re-verified: the file is not on this host",
+   "gate_row": "HOLD",
+   "open_items": 14,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "derived-water-mask",
+   "kind": "data",
+   "bytes": "not re-verified: the file is not on this host",
+   "gate_row": "HOLD",
+   "open_items": 14,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "derived-night-soft",
+   "kind": "data",
+   "bytes": "not re-verified: the file is not on this host",
+   "gate_row": "HOLD",
+   "open_items": 11,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "render-earth-views",
+   "kind": "visual",
+   "bytes": "row has no single sha256 (model or set of renders)",
+   "gate_row": "HOLD",
+   "open_items": 11,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "render-vector-diagrams",
+   "kind": "visual",
+   "bytes": "row has no single sha256 (model or set of renders)",
+   "gate_row": "HOLD",
+   "open_items": 11,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "font-inter-regular",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "font-inter-medium",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "font-inter-semibold",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "font-inter-bold",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "font-interdisplay-semibold",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "font-interdisplay-bold",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "p01-t01",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p02-t01",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p03-t02",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p04-t02",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p05-t01",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p06-t03",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p07-t03",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p08-t05",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p09-t02",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p10-t01",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p11-t01",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p12-t02",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 16,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "voice-narration-master-v5",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 11,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p08-s44-t01",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 15,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p12-s71-t02",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 15,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p08-t07",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 10,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "p12-t04",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 10,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "voice-narration-master-v7",
+   "kind": "voice",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 10,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "model-elevenlabs-v4",
+   "kind": "model",
+   "bytes": "row has no single sha256 (model or set of renders)",
+   "gate_row": "HOLD",
+   "open_items": 15,
+   "next": "owner: paid-plan invoice for 17, 18 and 22 December and the Magellan voice conditions; then an independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "script-earth-stops-v7.7",
+   "kind": "script",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 25,
+   "next": "owner: drafting route statement; lawyer: ownership and territories"
+  },
+  {
+   "id": "model-ace-step-v1-3.5b",
+   "kind": "model",
+   "bytes": "row has no single sha256 (model or set of renders)",
+   "gate_row": "HOLD",
+   "open_items": 5,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-still-drone",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-dry-drone",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-round-drone",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-cold-drone",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-deep-drone",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-tide-drone",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-warm-drone",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-still-solo",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-dry-phrase",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-dry-solo",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-round-solo",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-cold-phrase",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-deep-solo",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-tide-phrase",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-round-phrase",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-cold-solo",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-warm-solo",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "music-ace-step-warm-phrase",
+   "kind": "music",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 28,
+   "next": "owner: private upload and platform copyright check; listener: music hearing; independent reviewer: model-output commercial use and similarity"
+  },
+  {
+   "id": "sound-synth-interface-tick",
+   "kind": "sound",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "independent reviewer: creation verification and named reviews; owner: platform copyright check on the private upload"
+  },
+  {
+   "id": "sound-synth-soft-whoosh",
+   "kind": "sound",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "independent reviewer: creation verification and named reviews; owner: platform copyright check on the private upload"
+  },
+  {
+   "id": "nasa-bm2012-west-8000",
+   "kind": "visual",
+   "bytes": "downloaded from the publisher on 24 December 2026; sha256 equal (bytes not kept)",
+   "gate_row": "HOLD",
+   "open_items": 13,
+   "next": "lawyer: use outside the United States; independent reviewer: non-endorsement on the final picture and package; production: source bytes kept under the title so the gate can hash them"
+  },
+  {
+   "id": "derived-day-8192-jun-ice-v2",
+   "kind": "data",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 8,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "render-earth-plate-pl-06b",
+   "kind": "visual",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 3,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "render-earth-plate-pl-14",
+   "kind": "visual",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 3,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "render-earth-plate-pl-15",
+   "kind": "visual",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 3,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "render-earth-plate-pl-16",
+   "kind": "visual",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 3,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "render-earth-plate-pl-17",
+   "kind": "visual",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 3,
+   "next": "production: derivation receipts and the bytes used, under the title; independent reviewer; lawyer through the source rows"
+  },
+  {
+   "id": "font-marcellus-regular",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "font-cormorant-garamond",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "font-dm-sans",
+   "kind": "font",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "no open item",
+   "open_items": 0,
+   "next": "none for this row"
+  },
+  {
+   "id": "logo-video-intro-landscape",
+   "kind": "footage",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 4,
+   "next": "owner: written statement of who made the mark and animation and that Earnalism owns them; then an independent reviewer"
+  },
+  {
+   "id": "logo-video-intro-portrait",
+   "kind": "footage",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 4,
+   "next": "owner: written statement of who made the mark and animation and that Earnalism owns them; then an independent reviewer"
+  },
+  {
+   "id": "sound-synth-end-buttons",
+   "kind": "sound",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 6,
+   "next": "independent reviewer: creation verification and named reviews; owner: platform copyright check on the private upload"
+  },
+  {
+   "id": "ai-still-ocean-first-image",
+   "kind": "image",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 10,
+   "next": "owner: provider terms pages on file; independent reviewer; lawyer for territories"
+  },
+  {
+   "id": "logo-earnalism-lockup",
+   "kind": "image",
+   "bytes": "file on this host re-hashed on 24 December 2026; sha256 equal",
+   "gate_row": "HOLD",
+   "open_items": 3,
+   "next": "owner: written statement of who made the mark and animation and that Earnalism owns them; then an independent reviewer"
+  }
+ ],
+ "update_after_hosts_allowed": {
+  "at": "2026-12-24",
+  "supersedes": "the terms_not_read entries for elevenlabs.io and support.google.com",
+  "read": {
+   "path": "rights/pages/fetch-record-20261224-terms.json",
+   "sha256": "46727f154b7b6f945b99fcbf5beedbfd6164285beba1a7574247a77dce72537f"
+  },
+  "still_not_read": [
+   "help.elevenlabs.io publishing article (HTTP 403 browser challenge)",
+   "the Magellan voice conditions shown inside the service"
+  ],
+  "platform_label": "YouTube label on: owner decision, OWNER_AMENDMENTS_20261223.md section BQ; disclosure row still needs rewording and review",
+  "gate_verdict_after": "HOLD"
+ }
+}

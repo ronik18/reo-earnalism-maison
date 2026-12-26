@@ -1,0 +1,34 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "1c5ea0864983b101307ef3f20bac0387a495b8b8",
+    "dirty": false
+  },
+  "deadline_seconds": 4623,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/edit-kabuliwala-maskfix-round2-rp-20261224",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "c6f95f6b691bbebd03de4eeaea2adf1e568f67aa1a6abb6adf40858ab00f2b41",
+  "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+  "kind": "edit",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "a82f2d335ea66681346fddf1a3cfaf26e4b4ab703ab8b2627929a1b038008f4e",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "kabuliwala"
+}

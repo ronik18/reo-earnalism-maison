@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6473,
+ "body_sha256": "c9afc0cd51060ba3c25ceb0aa36f0b0ba0d409fb4e700e1f4fc9a5552f719f1d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a09#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the script verbatim with no additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, technical terms, and numerical values are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration sounds natural with no synthetic artifacts or audio glitches.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary audience.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without excessive silence.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The tone and inflection are well-matched to the documentary content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean, clear, and free from background noise, distortion, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete, starting at the first word and ending after the last word without cutoff.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 375,
+  "promptTokenCount": 2770,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1374
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1396
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 861,
+  "totalTokenCount": 4006
+ }
+}

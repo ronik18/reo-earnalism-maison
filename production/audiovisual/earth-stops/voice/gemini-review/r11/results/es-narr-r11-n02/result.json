@@ -1,0 +1,97 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "0ff744acd6c0333527a09a1b73011b6c8e191e1e588f8ff73eb1c38b68bba649"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r11-n02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 1,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r11-n02#1",
+ "identity": "ba1c3b0bf16198d98a693342f1edf697f4d123a2f288de1f30ca668a25ec7191",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "Both surnames ('Deguen' at ~00:19-00:20 and 'Lasbleis' at ~00:20-00:21) are spoken fluently as single clear words with no hesitation, stumble, restart, or spelled-out letters."
+   },
+   {
+    "answer": "yes",
+    "id": "n2",
+    "note": "Both surnames match the surrounding narration in pace, loudness, and voice quality, with no audible splice, voice change, or glitch."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "n1",
+    "locator": "00:19-00:21",
+    "observation": "Deguen is spoken fluently as one word at ~00:19-00:20, sounding like DAY-gwen (/ˈdeɪɡwən/); Lasbleis is spoken fluently as one word at ~00:20-00:21, sounding like LASS-blice (/ˈlæsblaɪs/).",
+    "severity": "info"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r11-n02/packet.json",
+  "sha256": "f6eee1f5013d2236d9e31597f6fc68e4392c069769a5510d7e919202c072e8fd"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "0ff744acd6c0333527a09a1b73011b6c8e191e1e588f8ff73eb1c38b68bba649",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "03c313c53d826a429f7b4dea7d5f4ce0ecc9c27ed157dfb06401dfbff49e519d",
+ "result_sha256": "527b2d86a189efaea7841fe5d50704437da488f62fcb588134009c6b1753127b",
+ "review_id": "es-narr-r11-n02",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1567,
+   "text": 1456
+  },
+  "output_tokens": 1547
+ },
+ "usage_usd": "0.016137",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:48:28Z"
+}

@@ -1,0 +1,40 @@
+--- a/production/audiovisual/earth-stops/assembly/plan.py
++++ b/production/audiovisual/earth-stops/assembly/plan.py
+@@ -161,6 +161,8 @@
+         raise PlanError(f"the narration master {wav} is not stored here")
+     rec_path = Path(sound) / f"{name}.json"
+     if not rec_path.is_file():
++        rec_path = Path(sound).parent / "voice" / f"{name}.json"   # from v6 the voice lane keeps the master's record
++    if not rec_path.is_file():
+         raise PlanError(f"no narration record {rec_path}")
+     record = json.loads(rec_path.read_text(encoding="utf-8"))
+     entry = read_media_manifest(wav.parent).get(wav.name)
+@@ -172,17 +174,26 @@
+         if h != actual:
+             raise PlanError(f"narration master {wav.name}: sha256 {actual} but the {who} names {h}")
+     timing_hash = hash_file(timing_file)
+-    if record.get("timing_sha256") != timing_hash:
++    # A record written before its timing file (v7: the timing is derived from it) is bound the other way round:
++    # the timing file names the record's sha256 among its inputs.
++    bound_back = any(k.endswith("/" + rec_path.name) and v == hash_file(rec_path)
++                     for k, v in load_timing_inputs(timing_file).items())
++    if record.get("timing_sha256") != timing_hash and not (record.get("timing_sha256") is None and bound_back):
+         raise PlanError(f"the narration record names timing sha256 {record.get('timing_sha256')}, "
+                         f"but {timing_file.name} is {timing_hash}")
+     return {"file": str(wav), "sha256": actual, "bytes": wav.stat().st_size, "named_by": sorted(named),
+             "record": rec_path.name, "record_sha256": hash_file(rec_path), "timing_sha256": timing_hash}
+ 
+ 
++def load_timing_inputs(timing_file):
++    """The {path: sha256} a timing file says it was built from; {} when it names none."""
++    return json.loads(Path(timing_file).read_text(encoding="utf-8")).get("inputs_sha256") or {}
++
++
+ # ---------------------------------------------------------------------------------------------------------------------
+ # The edit decision list
+ 
+-SHOT_FILE = re.compile(r"^shot-(\d{1,2})(?:-finished)?\.(mov|mp4)$")
++SHOT_FILE = re.compile(r"^shot-(\d{1,2})(?:-finished|-variant|-tide)?\.(mov|mp4)$")   # shots 56 and 57 are stored under suffixed names
+ SEQ_FRAME = re.compile(r"^(mv-\d)_(\d{4})\.png$")
+ SEQ_TAR = re.compile(r"^(mv-\d)-frames-(\d{4})-(\d{4})\.tar$")
+ WANT_SIZE = (1920, 1080)

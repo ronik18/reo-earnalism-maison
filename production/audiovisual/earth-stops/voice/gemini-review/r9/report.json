@@ -1,0 +1,354 @@
+{
+ "schema": "earth-stops.narration-listening-report/1",
+ "round": "r9",
+ "model": "gemini-3.8-flash",
+ "thinking_level": "medium",
+ "rubric_version": "narration-listen/1",
+ "capability": {
+  "w1": {
+   "validated": true,
+   "controls": 4,
+   "caught": 4,
+   "takes_answered_yes": 9,
+   "takes_reviewed": 9
+  },
+  "w2": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w3": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w4": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w5": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w6": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w7": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w8": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  }
+ },
+ "controls": [
+  {
+   "review_id": "es-narr-r9-a03",
+   "role": "control_real",
+   "take": "p03-t01",
+   "defect": "'NASA lists' where the text says 'listed'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:48",
+     "observation": "The narrator says 'NASA lists' instead of the scripted 'listed'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "716328a147418000ad97a0dd05dfd6a81216fd458e9e32ee8e4ab50ba3ba2d3c"
+  },
+  {
+   "review_id": "es-narr-r9-a07",
+   "role": "control_real",
+   "take": "p04-t01",
+   "defect": "one extra word ('only')",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:46",
+     "observation": "Narrator added the word 'Only' before 'a spin-down'.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "d2fc005c852683cb3d2f0a54a85f039f09ca8fcb7388c795db028ec36b013321"
+  },
+  {
+   "review_id": "es-narr-r9-a10",
+   "role": "control_real",
+   "take": "p06-t01",
+   "defect": "four differences, among them the sentence the owner heard as 'of hours'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:33-00:35",
+     "observation": "Narrator says 'NASA's' instead of 'the'.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "00:57-01:00",
+     "observation": "Narrator says 'Its day lasts about 29 and a half of ours' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days'.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "01:00-01:03",
+     "observation": "Narrator says 'and NASA gives its equator a range' instead of 'The Moon's equator swings'.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "2e9d1227699b59af760347e5650dab9e61593137eb70119eaad0feee6827acc5"
+  },
+  {
+   "review_id": "es-narr-r9-a12",
+   "role": "control_real",
+   "take": "p09-t01",
+   "defect": "one extra clause (about Phobos)",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:52 - 00:54",
+     "observation": "Narrator adds words not present in the script at the end: 'the way Phobos is nearing Mars.'",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "d7a1093e6a03b93418541c82d7159d8534c8130bbde6d29cbb865d9ac5489c63"
+  }
+ ],
+ "takes": [
+  {
+   "passage": "p01",
+   "take": "p01-t01",
+   "review_id": "es-narr-r9-a13",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "6d7bf0f9ab434213113161f93f56e3100e3486182efc558015df74030047f81e"
+  },
+  {
+   "passage": "p02",
+   "take": "p02-t01",
+   "review_id": "es-narr-r9-a02",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "aac74c41d9dcb147e4e43e9c12b98540074c3b905216bff1bdce17954454eea8"
+  },
+  {
+   "passage": "p03",
+   "take": "p03-t02",
+   "review_id": "es-narr-r9-a05",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "fb7a5006155bb4237816262314400b488765a7f17bf317a6a4dd5b57f6a618d1"
+  },
+  {
+   "passage": "p04",
+   "take": "p04-t02",
+   "review_id": "es-narr-r9-a09",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "b8afebb90f5ae58abd485ef9c687a3e737bb4625ec2def14a0eeb28a65f4806c"
+  },
+  {
+   "passage": "p05",
+   "take": "p05-t01",
+   "review_id": "es-narr-r9-a08",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "a8fc9b63e94f3fdf3bb84e0c1bf0e6c6192977e40e49049995307026d0595532"
+  },
+  {
+   "passage": "p06",
+   "take": "p06-t03",
+   "review_id": "es-narr-r9-a06",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "da932ef02c3744d809dba799f61be9eff923a555c8d0e3344784a98487dedd11"
+  },
+  {
+   "passage": "p08",
+   "take": "p08-t04",
+   "review_id": "es-narr-r9-a04",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "41fa9d9400ad5f7827686fa6401c40a5e34e5591845e9e5d4e672af8509097ae"
+  },
+  {
+   "passage": "p09",
+   "take": "p09-t02",
+   "review_id": "es-narr-r9-a01",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "215592bbd2a31257bf69c46d8ad2373b94b7848fd01c76e8bd02ce0576efed64"
+  },
+  {
+   "passage": "p12",
+   "take": "p12-t02",
+   "review_id": "es-narr-r9-a11",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "bec0f8f24b182017055e6b904d2c570e441ca04a06abaef7ce9793304eccba2a"
+  }
+ ],
+ "recognisers": {
+  "clean": {
+   "passages": 12,
+   "verdicts": {
+    "CLEAN": 11,
+    "NAME-CHECK": 1,
+    "ONE-RECOGNISER": 0,
+    "DEFECT": 0,
+    "NOT-RECORDED": 0
+   },
+   "overall_wpm": 159.4,
+   "lufs_i_min": -25.7,
+   "lufs_i_max": -23.6
+  }
+ },
+ "authority": "a model's listening, advisory; not the owner's hearing, not rights clearance, not release"
+}

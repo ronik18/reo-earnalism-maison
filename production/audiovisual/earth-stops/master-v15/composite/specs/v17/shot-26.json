@@ -1,0 +1,270 @@
+{
+ "shot": 26,
+ "kind": "pkgb",
+ "template": "T1 Plate + T8 inset",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "26: composite label and caption \"today's lights, for place only\"; observer marker on the lit side; Sun arrow on the lit side; year clock with the upper half lit; label 'about half the year'; slow 2D drift to the left (camera left); cues t / Sun (the plan's t / sun / up / half, kept to two arrivals because the reading tail puts a text cue before its word); the labelled latitude inset is on this clip and on 27 (root's ruling R26-01), the same in both so the cut does not pop.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "t"
+  },
+  {
+   "t": 1.3,
+   "anchor": "stood",
+   "action": "b"
+  },
+  {
+   "t": 2.0,
+   "anchor": "Sun",
+   "action": "sun"
+  }
+ ],
+ "duration": 3.7917,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-9",
+  "path": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-09.png",
+  "sha256": "afcbf2bad7d9916760a9e7747015f4494e91e9a749ba8d51d2d6ed6c81065503",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-09_0001.png",
+  "sha1080_sha256": "2f7fddabf60895d01994f2d121618bf3a0fddb74534276ed24d533a763187d53",
+  "max_zoom": 1.5,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.06,
+     "centre": [
+      0.51,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.06,
+     "centre": [
+      0.49,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   406.1,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   96,
+   713
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   1,
+   2
+  ],
+  "gap_px": 22,
+  "lines": [
+   "composite built from",
+   "satellite data, not a live view",
+   "night side lightened",
+   "today's lights, for place only"
+  ]
+ },
+ "elements": [
+  {
+   "id": "lat",
+   "type": "latinset",
+   "box": [
+    96,
+    164,
+    372,
+    446
+   ],
+   "heading": "schematic",
+   "heading_baseline": 207,
+   "globe": {
+    "diameter": 200,
+    "tilt_deg": 0,
+    "xy": [
+     132,
+     226
+    ]
+   },
+   "labels": [
+    {
+     "text": "rises in the western",
+     "xy": [
+      388,
+      208
+     ],
+     "s": "B"
+    },
+    {
+     "text": "half of the horizon",
+     "xy": [
+      388,
+      260
+     ],
+     "s": "B"
+    },
+    {
+     "text": "at some longitudes, depends",
+     "xy": [
+      139,
+      500
+     ],
+     "s": "A",
+     "swatch": {
+      "x": 97,
+      "w": 30,
+      "h": 36
+     }
+    },
+    {
+     "text": "on how Earth stopped",
+     "xy": [
+      139,
+      557
+     ],
+     "s": "A"
+    }
+   ],
+   "leaders": [
+    {
+     "s": "B",
+     "pts": [
+      [
+       380,
+       214
+      ],
+      [
+       300,
+       292
+      ]
+     ],
+     "start_clear": 8
+    },
+    {
+     "s": "A",
+     "pts": [
+      [
+       234,
+       450
+      ],
+      [
+       234,
+       436
+      ],
+      [
+       234,
+       422
+      ]
+     ]
+    }
+   ],
+   "stage": {
+    "B": {
+     "cue": "b"
+    },
+    "A": {
+     "dim": "b",
+     "dim_colour": "INK2"
+    }
+   },
+   "cap_colour": "#28D6A0",
+   "cap_style": "solid"
+  },
+  {
+   "id": "clock",
+   "type": "clock",
+   "cue": "t",
+   "c": [
+    748,
+    366
+   ],
+   "r": 60,
+   "upper": {
+    "cue": "sun",
+    "done": "w:half",
+    "colour": "#F7D46A",
+    "alpha": 0.9
+   }
+  },
+  {
+   "id": "observer",
+   "type": "marker",
+   "cue": "t",
+   "r": 15,
+   "plate_xy": [
+    1500,
+    900
+   ]
+  },
+  {
+   "id": "sunglyph",
+   "type": "sunglyph",
+   "cue": "sun",
+   "c": [
+    590,
+    625
+   ],
+   "r": 14
+  },
+  {
+   "id": "sunarrow",
+   "type": "arrow",
+   "cue": "sun",
+   "done": "w:up",
+   "from": [
+    630,
+    625
+   ],
+   "to": [
+    770,
+    625
+   ],
+   "colour": "#F7D46A",
+   "width": 10,
+   "head": 36
+  },
+  {
+   "id": "half",
+   "type": "text",
+   "cue": "sun",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "about half",
+    "the year"
+   ],
+   "xy": [
+    650,
+    372
+   ],
+   "colour": "#F7D46A",
+   "lead_k": 1.2,
+   "align": "right"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

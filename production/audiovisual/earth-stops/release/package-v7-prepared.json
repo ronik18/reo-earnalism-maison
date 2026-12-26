@@ -1,0 +1,50 @@
+{
+ "schema": "earth-stops.release-package-prepared/1",
+ "status": "PREPARED_NOT_RELEASED",
+ "made_at": "2026-12-22T15:40:17Z",
+ "note": "Text files prepared for a later exact master. Nothing is uploaded, scheduled or published; this is not the release gate's package and not a release decision.",
+ "master": {
+  "sha256": null,
+  "status": "PENDING: no master is built"
+ },
+ "captions": {
+  "srt": "captions/earth-stops-v7.en.srt",
+  "srt_sha256": "6cc6e8fe4555773feb96cefe1d1f9c1a78e7351cf18276286c6dcf5c7a22c29a",
+  "vtt": "captions/earth-stops-v7.en.vtt",
+  "vtt_sha256": "4c9e40c1a74e093de44d0183e9b448dfa70c91bf74077a8d7058d07d2cac9207"
+ },
+ "files": [
+  {
+   "file": "release/description-youtube-v1.md",
+   "sha256": "d605b8b38cb7cc7e33e9262b4c277c22a909e5a7f88155085502e93a28c32c1e"
+  },
+  {
+   "file": "release/titles-and-thumbnail-v1.md",
+   "sha256": "4d1ed48a4e1673489724776f341c862eedf9ca8b5a9f28c02acca0e79eb77b2e"
+  },
+  {
+   "file": "release/chapters-v2.json",
+   "sha256": "f2085a9e747381c33cc6a43782dac2c5a7008fec5d6c17c24bb03eacb43cfb5d"
+  },
+  {
+   "file": "release/synthetic-disclosure-v7.md",
+   "sha256": "13a1362ca1252d40a9924e8e5bf279c5b9a350f32f90f5cc769b7201e5a12793"
+  },
+  {
+   "file": "release/source-labels-v1.json",
+   "sha256": "d34ad5652f5365f9d50f80c7563f1cb7a972d8b81c8fb07aefb387214515ce4b"
+  },
+  {
+   "file": "release/instagram-adaptation-plan-v1.md",
+   "sha256": "304ec20a6c617010784dc0e3bad5c5aa12549c993de9af1778695191db0daa31"
+  }
+ ],
+ "thumbnail": {
+  "brief": "release/titles-and-thumbnail-v1.md section 2",
+  "image": null
+ },
+ "checker": {
+  "command": "python3 -I release/check_package.py --contract prove/contract-v5.json",
+  "result": "see rights/completion-status-20261222.md"
+ }
+}

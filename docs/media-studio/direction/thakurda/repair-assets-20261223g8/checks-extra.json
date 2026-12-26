@@ -1,0 +1,622 @@
+{
+ "frames": 60,
+ "against_the_cut_per_frame": [
+  {
+   "film_frame": 32289,
+   "mean_abs_outside_the_mouth": 1.536,
+   "signed_outside": -0.575,
+   "pixels_over_24_outside_the_mouth": 940,
+   "pixels_over_24_in_the_mouth_box": 3427,
+   "light_pixels_where_the_long_teeth_were_cut": 2959,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    757,
+    455,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32290,
+   "mean_abs_outside_the_mouth": 1.523,
+   "signed_outside": -0.629,
+   "pixels_over_24_outside_the_mouth": 686,
+   "pixels_over_24_in_the_mouth_box": 3441,
+   "light_pixels_where_the_long_teeth_were_cut": 2970,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    757,
+    455,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32291,
+   "mean_abs_outside_the_mouth": 1.516,
+   "signed_outside": -0.604,
+   "pixels_over_24_outside_the_mouth": 552,
+   "pixels_over_24_in_the_mouth_box": 3446,
+   "light_pixels_where_the_long_teeth_were_cut": 2969,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    757,
+    455,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32292,
+   "mean_abs_outside_the_mouth": 1.559,
+   "signed_outside": -0.776,
+   "pixels_over_24_outside_the_mouth": 578,
+   "pixels_over_24_in_the_mouth_box": 3443,
+   "light_pixels_where_the_long_teeth_were_cut": 2964,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    757,
+    455,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32293,
+   "mean_abs_outside_the_mouth": 1.54,
+   "signed_outside": -0.581,
+   "pixels_over_24_outside_the_mouth": 1042,
+   "pixels_over_24_in_the_mouth_box": 3443,
+   "light_pixels_where_the_long_teeth_were_cut": 2968,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32294,
+   "mean_abs_outside_the_mouth": 1.524,
+   "signed_outside": -0.628,
+   "pixels_over_24_outside_the_mouth": 734,
+   "pixels_over_24_in_the_mouth_box": 3449,
+   "light_pixels_where_the_long_teeth_were_cut": 2975,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32295,
+   "mean_abs_outside_the_mouth": 1.524,
+   "signed_outside": -0.609,
+   "pixels_over_24_outside_the_mouth": 648,
+   "pixels_over_24_in_the_mouth_box": 3452,
+   "light_pixels_where_the_long_teeth_were_cut": 2987,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32296,
+   "mean_abs_outside_the_mouth": 1.558,
+   "signed_outside": -0.79,
+   "pixels_over_24_outside_the_mouth": 558,
+   "pixels_over_24_in_the_mouth_box": 3454,
+   "light_pixels_where_the_long_teeth_were_cut": 2986,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32297,
+   "mean_abs_outside_the_mouth": 1.537,
+   "signed_outside": -0.577,
+   "pixels_over_24_outside_the_mouth": 945,
+   "pixels_over_24_in_the_mouth_box": 3457,
+   "light_pixels_where_the_long_teeth_were_cut": 2988,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1075,
+    607
+   ]
+  },
+  {
+   "film_frame": 32298,
+   "mean_abs_outside_the_mouth": 1.527,
+   "signed_outside": -0.633,
+   "pixels_over_24_outside_the_mouth": 647,
+   "pixels_over_24_in_the_mouth_box": 3467,
+   "light_pixels_where_the_long_teeth_were_cut": 2998,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32299,
+   "mean_abs_outside_the_mouth": 1.523,
+   "signed_outside": -0.613,
+   "pixels_over_24_outside_the_mouth": 621,
+   "pixels_over_24_in_the_mouth_box": 3475,
+   "light_pixels_where_the_long_teeth_were_cut": 2994,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32300,
+   "mean_abs_outside_the_mouth": 1.562,
+   "signed_outside": -0.799,
+   "pixels_over_24_outside_the_mouth": 560,
+   "pixels_over_24_in_the_mouth_box": 3476,
+   "light_pixels_where_the_long_teeth_were_cut": 2995,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32301,
+   "mean_abs_outside_the_mouth": 1.538,
+   "signed_outside": -0.581,
+   "pixels_over_24_outside_the_mouth": 798,
+   "pixels_over_24_in_the_mouth_box": 3477,
+   "light_pixels_where_the_long_teeth_were_cut": 2990,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32302,
+   "mean_abs_outside_the_mouth": 1.533,
+   "signed_outside": -0.646,
+   "pixels_over_24_outside_the_mouth": 618,
+   "pixels_over_24_in_the_mouth_box": 3482,
+   "light_pixels_where_the_long_teeth_were_cut": 3000,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32303,
+   "mean_abs_outside_the_mouth": 1.528,
+   "signed_outside": -0.624,
+   "pixels_over_24_outside_the_mouth": 636,
+   "pixels_over_24_in_the_mouth_box": 3474,
+   "light_pixels_where_the_long_teeth_were_cut": 2996,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32304,
+   "mean_abs_outside_the_mouth": 1.57,
+   "signed_outside": -0.799,
+   "pixels_over_24_outside_the_mouth": 574,
+   "pixels_over_24_in_the_mouth_box": 3478,
+   "light_pixels_where_the_long_teeth_were_cut": 2997,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32305,
+   "mean_abs_outside_the_mouth": 1.546,
+   "signed_outside": -0.605,
+   "pixels_over_24_outside_the_mouth": 820,
+   "pixels_over_24_in_the_mouth_box": 3477,
+   "light_pixels_where_the_long_teeth_were_cut": 3001,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32306,
+   "mean_abs_outside_the_mouth": 1.546,
+   "signed_outside": -0.752,
+   "pixels_over_24_outside_the_mouth": 563,
+   "pixels_over_24_in_the_mouth_box": 3477,
+   "light_pixels_where_the_long_teeth_were_cut": 3002,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    756,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32307,
+   "mean_abs_outside_the_mouth": 1.536,
+   "signed_outside": -0.656,
+   "pixels_over_24_outside_the_mouth": 642,
+   "pixels_over_24_in_the_mouth_box": 3478,
+   "light_pixels_where_the_long_teeth_were_cut": 3005,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32308,
+   "mean_abs_outside_the_mouth": 1.594,
+   "signed_outside": -0.862,
+   "pixels_over_24_outside_the_mouth": 513,
+   "pixels_over_24_in_the_mouth_box": 3473,
+   "light_pixels_where_the_long_teeth_were_cut": 3004,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32309,
+   "mean_abs_outside_the_mouth": 1.555,
+   "signed_outside": -0.643,
+   "pixels_over_24_outside_the_mouth": 786,
+   "pixels_over_24_in_the_mouth_box": 3480,
+   "light_pixels_where_the_long_teeth_were_cut": 3008,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32310,
+   "mean_abs_outside_the_mouth": 1.582,
+   "signed_outside": -0.739,
+   "pixels_over_24_outside_the_mouth": 711,
+   "pixels_over_24_in_the_mouth_box": 3478,
+   "light_pixels_where_the_long_teeth_were_cut": 3006,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32311,
+   "mean_abs_outside_the_mouth": 1.564,
+   "signed_outside": -0.664,
+   "pixels_over_24_outside_the_mouth": 792,
+   "pixels_over_24_in_the_mouth_box": 3480,
+   "light_pixels_where_the_long_teeth_were_cut": 3008,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32312,
+   "mean_abs_outside_the_mouth": 1.617,
+   "signed_outside": -0.831,
+   "pixels_over_24_outside_the_mouth": 732,
+   "pixels_over_24_in_the_mouth_box": 3477,
+   "light_pixels_where_the_long_teeth_were_cut": 3007,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32313,
+   "mean_abs_outside_the_mouth": 1.62,
+   "signed_outside": -0.846,
+   "pixels_over_24_outside_the_mouth": 788,
+   "pixels_over_24_in_the_mouth_box": 3475,
+   "light_pixels_where_the_long_teeth_were_cut": 3006,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32314,
+   "mean_abs_outside_the_mouth": 1.583,
+   "signed_outside": -0.737,
+   "pixels_over_24_outside_the_mouth": 806,
+   "pixels_over_24_in_the_mouth_box": 3478,
+   "light_pixels_where_the_long_teeth_were_cut": 3008,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32315,
+   "mean_abs_outside_the_mouth": 1.646,
+   "signed_outside": -0.884,
+   "pixels_over_24_outside_the_mouth": 827,
+   "pixels_over_24_in_the_mouth_box": 3478,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32316,
+   "mean_abs_outside_the_mouth": 1.622,
+   "signed_outside": -0.815,
+   "pixels_over_24_outside_the_mouth": 869,
+   "pixels_over_24_in_the_mouth_box": 3478,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32317,
+   "mean_abs_outside_the_mouth": 1.659,
+   "signed_outside": -0.899,
+   "pixels_over_24_outside_the_mouth": 889,
+   "pixels_over_24_in_the_mouth_box": 3472,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32318,
+   "mean_abs_outside_the_mouth": 1.647,
+   "signed_outside": -0.861,
+   "pixels_over_24_outside_the_mouth": 934,
+   "pixels_over_24_in_the_mouth_box": 3471,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32319,
+   "mean_abs_outside_the_mouth": 1.669,
+   "signed_outside": -0.919,
+   "pixels_over_24_outside_the_mouth": 934,
+   "pixels_over_24_in_the_mouth_box": 3471,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32320,
+   "mean_abs_outside_the_mouth": 1.662,
+   "signed_outside": -0.901,
+   "pixels_over_24_outside_the_mouth": 935,
+   "pixels_over_24_in_the_mouth_box": 3471,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32321,
+   "mean_abs_outside_the_mouth": 1.668,
+   "signed_outside": -0.915,
+   "pixels_over_24_outside_the_mouth": 933,
+   "pixels_over_24_in_the_mouth_box": 3471,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32322,
+   "mean_abs_outside_the_mouth": 1.663,
+   "signed_outside": -0.901,
+   "pixels_over_24_outside_the_mouth": 937,
+   "pixels_over_24_in_the_mouth_box": 3471,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32323,
+   "mean_abs_outside_the_mouth": 1.669,
+   "signed_outside": -0.918,
+   "pixels_over_24_outside_the_mouth": 934,
+   "pixels_over_24_in_the_mouth_box": 3471,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  },
+  {
+   "film_frame": 32324,
+   "mean_abs_outside_the_mouth": 1.669,
+   "signed_outside": -0.916,
+   "pixels_over_24_outside_the_mouth": 938,
+   "pixels_over_24_in_the_mouth_box": 3471,
+   "light_pixels_where_the_long_teeth_were_cut": 3009,
+   "light_pixels_where_the_long_teeth_were_clip": 0,
+   "mouth_box_in_frame_xyxy": [
+    755,
+    454,
+    1076,
+    608
+   ]
+  }
+ ],
+ "against_the_cut": {
+  "mean_abs_outside_the_mouth_range": [
+   1.516,
+   1.669
+  ],
+  "signed_outside_range": [
+   -0.919,
+   -0.575
+  ],
+  "most_pixels_over_24_outside_the_mouth": 1042,
+  "light_pixels_where_the_long_teeth_were": {
+   "cut": [
+    2959,
+    3009
+   ],
+   "clip": [
+    0,
+    0
+   ]
+  },
+  "masked": "the cut's logo with its glow (frame x 1200 to 1920, y 0 to 400) and its caption (x 520 to 1400, y 820 to 1050)"
+ },
+ "mean_step_between_frames": {
+  "head_handle": [
+   0.487,
+   0.692
+  ],
+  "slot": [
+   0.009,
+   0.534
+  ],
+  "tail_handle": [
+   0.001,
+   0.008
+  ]
+ },
+ "step_between_frames_left_of_the_logo": {
+  "cut_first_mid_last": [
+   0.64,
+   0.332,
+   0.014
+  ],
+  "clip_first_mid_last": [
+   0.599,
+   0.274,
+   0.011
+  ]
+ },
+ "luma": {
+  "cut_32324": 104.44,
+  "clip_32324": 102.67,
+  "cut_32325_next_shot": 51.31
+ },
+ "edge_width_px": {
+  "cut_32324": 2.16,
+  "clip_32324": 2.1
+ },
+ "box_in_the_still_xyxy": {
+  "first_handle_frame": [
+   27.49,
+   20.68,
+   1315.45,
+   745.73
+  ],
+  "at_32289": [
+   32.92,
+   23.74,
+   1310.02,
+   742.67
+  ],
+  "at_32324_and_after": [
+   38.42,
+   26.84,
+   1304.53,
+   739.58
+  ]
+ }
+}

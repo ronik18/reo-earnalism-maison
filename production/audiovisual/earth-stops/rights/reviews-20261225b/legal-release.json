@@ -1,0 +1,39 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "legal_release",
+ "verdict": "PASS",
+ "reviewer": "ai-reviewer-release-records-20261225b",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T20:01:24Z",
+ "basis": "Reviewer: an AI reviewer (a model; not a lawyer, a person or the owner); it wrote none of the script and did not assemble the film. No legal ground was found against releasing the text of script v7.7, or the source and credit lines of description v11, in IN, US, GB, SG, PH or TH: no person, brand or restricted subject in the spoken words, no copied wording on the pages compared, agency names used only as attribution. A judgement for these six regions, not legal advice and no worldwide clearance or guarantee; the statute texts of the six countries were not opened.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225b/legal-release-read.json",
+   "sha256": "c99cde2e2ed8249d53e8aa9d912bde49fd90cd510315fd9a9c4acd8881482064"
+  },
+  {
+   "path": "rights/reviews-20261225b/image-credit-check.json",
+   "sha256": "332f401bb41159b4151dfd9ee739b968fa7918520965fea080115b37680e5a63"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

@@ -1,0 +1,752 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 4,
+  "job": "edit-kabuliwala-maskfix-round2-rp-20261224",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "anchor-mini-default--c1",
+      "file": "anchor-mini-default--c1.png",
+      "sha256": "c43bdab7fd6266ebabd096135920d81ab9e12f7a48b786cea3b3e2886ec23084",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9753,
+        "ref_corr": null,
+        "ref": null
+      },
+      "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb",
+      "source_pixels_sha256": "b38e6b7bb3a7f637ad3bf8bf4d48eb47a816988dd64fc89e9f3942d74914af30",
+      "ref_sha256": [],
+      "ref_pixels_sha256": [],
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              258,
+              995,
+              335,
+              1056
+            ],
+            [
+              595,
+              1009,
+              676,
+              1072
+            ],
+            [
+              474,
+              720,
+              506,
+              764
+            ],
+            [
+              874,
+              0,
+              928,
+              1400
+            ],
+            [
+              0,
+              1256,
+              306,
+              1385
+            ],
+            [
+              616,
+              1256,
+              874,
+              1385
+            ],
+            [
+              12,
+              110,
+              106,
+              370
+            ],
+            [
+              824,
+              78,
+              874,
+              362
+            ],
+            [
+              842,
+              915,
+              874,
+              1110
+            ],
+            [
+              640,
+              1520,
+              928,
+              1664
+            ],
+            [
+              56,
+              1438,
+              284,
+              1532
+            ],
+            [
+              434,
+              1440,
+              496,
+              1524
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            928,
+            1664
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 447276,
+          "sha256": "768f8710cfb000d133d2610baccf16495a5653b208fc99cdae9d89b4cb81f273"
+        }
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 403638,
+          "boundary_pairs": 6313,
+          "seam_excess_p95": 0.0,
+          "core_px": 428535,
+          "source_detail_rms": 4.924901810157655,
+          "candidate_detail_rms": 4.924539309217633,
+          "detail_ratio": 0.9999299501800575
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-mini-default--c2",
+      "file": "anchor-mini-default--c2.png",
+      "sha256": "e4f30490fbaf3625b41bfa9e55da26f7733183c086d63239845b17e936dd350a",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9636,
+        "ref_corr": null,
+        "ref": null
+      },
+      "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb",
+      "source_pixels_sha256": "b38e6b7bb3a7f637ad3bf8bf4d48eb47a816988dd64fc89e9f3942d74914af30",
+      "ref_sha256": [],
+      "ref_pixels_sha256": [],
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              258,
+              995,
+              335,
+              1056
+            ],
+            [
+              595,
+              1009,
+              676,
+              1072
+            ],
+            [
+              474,
+              720,
+              506,
+              764
+            ],
+            [
+              874,
+              0,
+              928,
+              1400
+            ],
+            [
+              0,
+              1256,
+              306,
+              1385
+            ],
+            [
+              616,
+              1256,
+              874,
+              1385
+            ],
+            [
+              12,
+              110,
+              106,
+              370
+            ],
+            [
+              824,
+              78,
+              874,
+              362
+            ],
+            [
+              842,
+              915,
+              874,
+              1110
+            ],
+            [
+              640,
+              1520,
+              928,
+              1664
+            ],
+            [
+              56,
+              1438,
+              284,
+              1532
+            ],
+            [
+              434,
+              1440,
+              496,
+              1524
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            928,
+            1664
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 447276,
+          "sha256": "768f8710cfb000d133d2610baccf16495a5653b208fc99cdae9d89b4cb81f273"
+        }
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 399050,
+          "boundary_pairs": 6313,
+          "seam_excess_p95": 0.0,
+          "core_px": 428535,
+          "source_detail_rms": 4.924901810157655,
+          "candidate_detail_rms": 4.942429998201848,
+          "detail_ratio": 1.0033871537445962
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-mother-default--c1",
+      "file": "anchor-mother-default--c1.png",
+      "sha256": "af64b2d51d1271309a14d011480095210b598d49934cc9e7dad25c9fc2ffd871",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9673,
+        "ref_corr": null,
+        "ref": null
+      },
+      "source_sha256": "eb1d9503f7c16d00fbd60747c0e86b5c5e089d27a49fc67261f68a1f4c6b688f",
+      "source_pixels_sha256": "7322905476fc4374be84f996dfff8f037873cabc90b0dfbc47d377d055940f1c",
+      "ref_sha256": [],
+      "ref_pixels_sha256": [],
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              463,
+              239,
+              481,
+              258
+            ],
+            [
+              0,
+              1335,
+              314,
+              1428
+            ],
+            [
+              592,
+              1332,
+              792,
+              1425
+            ],
+            [
+              0,
+              0,
+              340,
+              300
+            ],
+            [
+              0,
+              300,
+              300,
+              420
+            ],
+            [
+              0,
+              420,
+              190,
+              480
+            ],
+            [
+              0,
+              480,
+              90,
+              536
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            928,
+            1664
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 274404,
+          "sha256": "55bcf424ba21763e5c9c403ab3faf6421183d7b76eb4c65208079dbfd43e7508"
+        }
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 261105,
+          "boundary_pairs": 2873,
+          "seam_excess_p95": 0.0,
+          "core_px": 265884,
+          "source_detail_rms": 4.444206805615003,
+          "candidate_detail_rms": 4.313571853088424,
+          "detail_ratio": 0.9721710274097174
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-mother-default--c2",
+      "file": "anchor-mother-default--c2.png",
+      "sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9958,
+        "ref_corr": null,
+        "ref": null
+      },
+      "source_sha256": "eb1d9503f7c16d00fbd60747c0e86b5c5e089d27a49fc67261f68a1f4c6b688f",
+      "source_pixels_sha256": "7322905476fc4374be84f996dfff8f037873cabc90b0dfbc47d377d055940f1c",
+      "ref_sha256": [],
+      "ref_pixels_sha256": [],
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              463,
+              239,
+              481,
+              258
+            ],
+            [
+              0,
+              1335,
+              314,
+              1428
+            ],
+            [
+              592,
+              1332,
+              792,
+              1425
+            ],
+            [
+              0,
+              0,
+              340,
+              300
+            ],
+            [
+              0,
+              300,
+              300,
+              420
+            ],
+            [
+              0,
+              420,
+              190,
+              480
+            ],
+            [
+              0,
+              480,
+              90,
+              536
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            928,
+            1664
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 274404,
+          "sha256": "55bcf424ba21763e5c9c403ab3faf6421183d7b76eb4c65208079dbfd43e7508"
+        }
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 259525,
+          "boundary_pairs": 2873,
+          "seam_excess_p95": 0.0,
+          "core_px": 265884,
+          "source_detail_rms": 4.444206805615003,
+          "candidate_detail_rms": 4.32926015948524,
+          "detail_ratio": 0.9755130843421154
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-rahamat-after--c1",
+      "file": "anchor-rahamat-after--c1.png",
+      "sha256": "06c3cf6f1585c0b900c41caec5f93ae68f37b904a769a3db6757aa9e6e28be27",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9039,
+        "ref_corr": null,
+        "ref": null
+      },
+      "source_sha256": "4cb4427714f3303e70d9d296c714f6610bbce4548333c1cbf3b0402d02c26801",
+      "source_pixels_sha256": "011b8e1d650788147a8b56951f2d7303fa4f59942b0bebc991fd0f68584143d0",
+      "ref_sha256": [],
+      "ref_pixels_sha256": [],
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              371,
+              215,
+              579,
+              284
+            ],
+            [
+              371,
+              284,
+              432,
+              318
+            ],
+            [
+              371,
+              318,
+              405,
+              346
+            ],
+            [
+              555,
+              284,
+              579,
+              312
+            ],
+            [
+              424,
+              400,
+              450,
+              455
+            ],
+            [
+              436,
+              432,
+              482,
+              478
+            ],
+            [
+              466,
+              450,
+              547,
+              494
+            ],
+            [
+              592,
+              1510,
+              645,
+              1562
+            ],
+            [
+              0,
+              0,
+              190,
+              455
+            ],
+            [
+              190,
+              0,
+              372,
+              378
+            ],
+            [
+              372,
+              0,
+              590,
+              213
+            ],
+            [
+              590,
+              0,
+              822,
+              182
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            928,
+            1664
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 333543,
+          "sha256": "c12c318c07e9dffbfcdad8d25446a3263941e82c9d30662c4bed09b41b07d242"
+        }
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 321504,
+          "boundary_pairs": 2339,
+          "seam_excess_p95": 0.0,
+          "core_px": 326571,
+          "source_detail_rms": 6.646280533662289,
+          "candidate_detail_rms": 6.895917188674964,
+          "detail_ratio": 1.0361987384060354
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-rahamat-after--c2",
+      "file": "anchor-rahamat-after--c2.png",
+      "sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9124,
+        "ref_corr": null,
+        "ref": null
+      },
+      "source_sha256": "4cb4427714f3303e70d9d296c714f6610bbce4548333c1cbf3b0402d02c26801",
+      "source_pixels_sha256": "011b8e1d650788147a8b56951f2d7303fa4f59942b0bebc991fd0f68584143d0",
+      "ref_sha256": [],
+      "ref_pixels_sha256": [],
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              371,
+              215,
+              579,
+              284
+            ],
+            [
+              371,
+              284,
+              432,
+              318
+            ],
+            [
+              371,
+              318,
+              405,
+              346
+            ],
+            [
+              555,
+              284,
+              579,
+              312
+            ],
+            [
+              424,
+              400,
+              450,
+              455
+            ],
+            [
+              436,
+              432,
+              482,
+              478
+            ],
+            [
+              466,
+              450,
+              547,
+              494
+            ],
+            [
+              592,
+              1510,
+              645,
+              1562
+            ],
+            [
+              0,
+              0,
+              190,
+              455
+            ],
+            [
+              190,
+              0,
+              372,
+              378
+            ],
+            [
+              372,
+              0,
+              590,
+              213
+            ],
+            [
+              590,
+              0,
+              822,
+              182
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            928,
+            1664
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 333543,
+          "sha256": "c12c318c07e9dffbfcdad8d25446a3263941e82c9d30662c4bed09b41b07d242"
+        }
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 319692,
+          "boundary_pairs": 2339,
+          "seam_excess_p95": 0.0,
+          "core_px": 326571,
+          "source_detail_rms": 6.646280533662289,
+          "candidate_detail_rms": 6.622302388167325,
+          "detail_ratio": 0.9965230321797495
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

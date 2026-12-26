@@ -1,0 +1,273 @@
+{
+ "schema": "eav.prove-versions/1",
+ "versions": [
+  {
+   "version": "v1",
+   "film_sha256": "4f2313eebf14c6ec5074336f15e5308b31d1d91d8405d8769e3ab49caec6a4aa",
+   "film_path": "master-v15/media/private-master-v15.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-24T16:17:23Z",
+   "by": "root (Claude)",
+   "contract_version": 11,
+   "contract_sha256": "0acfaee391e0910788cb827eef4c566889cbb8159ad15f459b23aec55354decd",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v15/records/v11-baseline-manifest-20261224.json",
+     "sha256": "18d0760fd46ef60727af2c26b0484e5b2997f5a19d0fcb48e2076115102d964b"
+    },
+    {
+     "path": "master-v15/edl/edl-v15-master.json",
+     "sha256": "eb62b45c029707dabd5327fa87705cbaf9ec7bc019b1647fbece646c79f29657"
+    },
+    {
+     "path": "master-v15/inputs/build-inputs.json",
+     "sha256": "e968e613cc883abb99c82adf839b2a643efe4149d2713171329e7a2c741342e1"
+    },
+    {
+     "path": "master-v15/inputs/picture-fixes.json",
+     "sha256": "0fe159cf765de23f9a5577c707f21f524cda285d5c4b78b815cc932fbcdda07e"
+    },
+    {
+     "path": "captions/earth-stops-v7.6.en.srt",
+     "sha256": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+    }
+   ],
+   "spend": {
+    "iterations": 0,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 32
+   },
+   "note": "v11 baseline (R-G1): V16 picture fixes, captions v7.6, end sequence v7; wall_hours 32 is partly estimated"
+  },
+  {
+   "version": "v2",
+   "film_sha256": "b8f9d20deafd64021dafc4d3865709bf8360d8f10d9650b1a2a199d6ae47d499",
+   "film_path": "master-v17/media/private-master-v17.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-24T20:56:48Z",
+   "by": "root (Claude)",
+   "contract_version": 11,
+   "contract_sha256": "0acfaee391e0910788cb827eef4c566889cbb8159ad15f459b23aec55354decd",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v17/records/v2-manifest-20261224.json",
+     "sha256": "86ce36a517462a529fcca1ef025ffc1c7e6847e51f173d4355ad3101a26e3b9d"
+    },
+    {
+     "path": "master-v17/edl/edl-v17-master.json",
+     "sha256": "f3a17d2d73dfc525179a70b0d07af05ce6ee3cf0adf1e7eac2081915774f61d5"
+    },
+    {
+     "path": "master-v17/inputs/build-inputs.json",
+     "sha256": "1bc4fb49a3f3fd9067fab2dffa092a6081b40f9ece4ffbf746086f5167e10bdf"
+    },
+    {
+     "path": "master-v17/inputs/picture-fixes.json",
+     "sha256": "d0872aca8975b6eb6c3770e678fc09e59e695d582e9813cec77a99b85f07d5f6"
+    },
+    {
+     "path": "captions/earth-stops-v7.6.en.srt",
+     "sha256": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+    }
+   ],
+   "spend": {
+    "iterations": 1,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 37
+   },
+   "note": "Revision 2 (first of up to three further no-cost revisions, section CG): picture fixes and end sequence v8; sound identical to v1; no new paid use; wall_hours partly estimated"
+  },
+  {
+   "version": "v3",
+   "film_sha256": "3b5e337fdaaecb9b60240defc1fc4cb1f06dc3a134d6ba7c3b5afd0d7f063fd4",
+   "film_path": "master-v18/media/private-master-v18.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-24T23:23:58Z",
+   "by": "root (Claude)",
+   "contract_version": 11,
+   "contract_sha256": "0acfaee391e0910788cb827eef4c566889cbb8159ad15f459b23aec55354decd",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v18/records/v3-manifest-20261224.json",
+     "sha256": "bd80cfe9ab1546a0bc41111e3ef816150bc34132fb06aa1658a7c39fd2d303cd"
+    },
+    {
+     "path": "master-v18/edl/edl-v18-master.json",
+     "sha256": "fcb224e2e7baa4c54ced614d5242eb6d08c30c802ac6769215cdb535d412d2ec"
+    },
+    {
+     "path": "master-v18/inputs/build-inputs.json",
+     "sha256": "1bc4fb49a3f3fd9067fab2dffa092a6081b40f9ece4ffbf746086f5167e10bdf"
+    },
+    {
+     "path": "master-v18/inputs/picture-fixes.json",
+     "sha256": "0c936af002ba6d8eb13c4ef9318c9bd3807269e217cb2cd6bc36111e99c29041"
+    },
+    {
+     "path": "captions/earth-stops-v7.6.en.srt",
+     "sha256": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+    }
+   ],
+   "spend": {
+    "iterations": 2,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 40
+   },
+   "note": "Revision 3 (second of up to three further no-cost revisions, section CG): fixes for the version 2 review; sound identical to v1; no new paid use; wall_hours partly estimated"
+  },
+  {
+   "version": "v4",
+   "film_sha256": "9609f03306213243d0e0a36cb1331cccc18378162d0f78e372d37be76d2cfe0a",
+   "film_path": "master-v19/media/private-master-v19.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T02:30:56Z",
+   "by": "Claude session (assembler)",
+   "contract_version": 11,
+   "contract_sha256": "0acfaee391e0910788cb827eef4c566889cbb8159ad15f459b23aec55354decd",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v19/records/v4-manifest-20261225.json",
+     "sha256": "3953217874c65dcf4130a66264d41ed8a8d292ef15b5e9e0853c5bc5b7f3d043"
+    },
+    {
+     "path": "master-v19/edl/edl-v19-master.json",
+     "sha256": "7fb46609f3315a7ec786e3688a249062fd17bb379ed6af191f24e04905ccd312"
+    }
+   ],
+   "spend": {
+    "iterations": 3,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 44
+   },
+   "note": ""
+  },
+  {
+   "version": "v5",
+   "film_sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
+   "film_path": "master-v20/media/private-master-v20.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T06:21:11Z",
+   "by": "Claude session (assembler)",
+   "contract_version": 14,
+   "contract_sha256": "88448381a8a3a12dd76a07a2272d3a8cd60181b78593e7f9e14a7a6a80648448",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v20/records/v5-manifest-20261225.json",
+     "sha256": "812adfa9143605bbd1194c9ccb70e208d9798d38590c345199ead66b810bcb9f"
+    },
+    {
+     "path": "master-v20/edl/edl-v20-master.json",
+     "sha256": "4dd833092512ee6a1abc658f956365db141eab19a5910f791edb9415d5bc48bf"
+    }
+   ],
+   "spend": {
+    "iterations": 4,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 48
+   },
+   "note": ""
+  },
+  {
+   "version": "v6",
+   "film_sha256": "d054bd15036935ebda2b1e7f356e19ecfc90287662b4468feec789d2f0576a00",
+   "film_path": "master-v21/media/private-master-v21.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T09:39:36Z",
+   "by": "Claude session (assembler)",
+   "contract_version": 14,
+   "contract_sha256": "88448381a8a3a12dd76a07a2272d3a8cd60181b78593e7f9e14a7a6a80648448",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v21/records/v6-manifest-20261225.json",
+     "sha256": "c1c3649d657358de9c4a1c6b46140bae09c15dc01351b0fe836d7b1eb8bd9bc7"
+    },
+    {
+     "path": "master-v21/edl/edl-v21-master.json",
+     "sha256": "ea61e27fe08c7be4f98d49b49820829327794cddbd3312515ad8b6327aa2aa73"
+    }
+   ],
+   "spend": {
+    "iterations": 5,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 52
+   },
+   "note": ""
+  },
+  {
+   "version": "v7",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "film_path": "production/audiovisual/earth-stops/master-v22/media/private-master-v22.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T20:04:52Z",
+   "by": "Claude session",
+   "contract_version": 17,
+   "contract_sha256": "cfbaa50305fc42568587c712a88efe61f79271319a410406b4e81ca86dd641ee",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v22/records/v7-manifest-20261225.json",
+     "sha256": "2d85fae4d612c00564bd000296d445f8bf6e12f74001851709fac225d1d7d774"
+    },
+    {
+     "path": "master-v22/edl/edl-v22-master.json",
+     "sha256": "e0251e88747cfbe12a4e9daac22d96a3d66f21aeb0d44a523c124b69d0e65310"
+    }
+   ],
+   "spend": {
+    "iterations": 6,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 63
+   },
+   "note": ""
+  },
+  {
+   "version": "v8",
+   "film_sha256": "83351d4e4cf0c7207b544cce9120afcc0ebe686763d5d5bd3b2e4f608e49ec03",
+   "film_path": "production/audiovisual/earth-stops/master-v23/media/private-master-v23.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T23:21:33Z",
+   "by": "Claude session",
+   "contract_version": 18,
+   "contract_sha256": "fc0abacb8c05e9f54d73c2855d8e5be0f01c0fd933d7f14f7e0b03adbc704dcc",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v23/records/v8-manifest-20261225.json",
+     "sha256": "35e1c416733d73fcbd5a350cb7372ca74900a6f1e3a4c915fbd8f83c88c65d4e"
+    },
+    {
+     "path": "master-v23/edl/edl-v23-master.json",
+     "sha256": "e8fd0d2abebf27771f07caf348a69612376024be2532e3e7e2aef293c72e668d"
+    }
+   ],
+   "spend": {
+    "iterations": 7,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 67
+   },
+   "note": ""
+  }
+ ]
+}

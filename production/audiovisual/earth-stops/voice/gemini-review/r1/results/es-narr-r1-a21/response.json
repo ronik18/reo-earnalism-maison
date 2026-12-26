@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2037,
+ "body_sha256": "165f54849596ec3a91a61e9248a4d98a6b870474f53e5a1c87025555bc984e3c",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a21#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator followed the script perfectly word for word.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is free of synthetic artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pausing is natural and appropriate.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and reflects the content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean and free of noise.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 323,
+  "promptTokenCount": 1443,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 188
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1255
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 1766
+ }
+}

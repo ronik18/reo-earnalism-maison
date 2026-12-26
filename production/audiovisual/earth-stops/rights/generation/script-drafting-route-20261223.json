@@ -1,0 +1,36 @@
+{
+ "schema": "earth-stops.script-drafting-route/1",
+ "title": "earth-stops",
+ "established_at": "2026-12-23",
+ "by": "records maker; not a review",
+ "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+ "provider": "Anthropic (as named by the commit trailers)",
+ "tool": "Claude Code sessions committing to this repository",
+ "model_named_in_commits": [
+  "Claude Fable 5.2"
+ ],
+ "account": "\"Personal plan\", the owner's answer of 2026-12-17T15:41:37Z (decisions.jsonl, kind owner_decision)",
+ "first_script_commit": {
+  "commit": "be507032",
+  "at": "2026-12-16T10:04:58+00:00",
+  "file": "script-v0.md"
+ },
+ "last_script_commit": {
+  "commit": "aceb8a3b",
+  "at": "2026-12-22T13:03:06+00:00"
+ },
+ "script_commits": 27,
+ "evidence": [
+  "git history of docs/media-studio/flagship/earth-stops/script-v*.md",
+  "decisions.jsonl",
+  "docs/media-studio/OWNER_AMENDMENTS_20261218.md section G item 2 (commissioned and directed; authority to proceed)",
+  "rights/script-clearance-v2.md section 6 (human contributions on record)"
+ ],
+ "unknown": [
+  "which model wrote each sentence, and whether delegated workers on other models drafted parts (a commit trailer names the committing session's model only)",
+  "model version or snapshot, prompts and settings",
+  "whether any session used an API key or console in place of the personal plan",
+  "the terms in force at each drafting time"
+ ],
+ "ownership": "no exclusive ownership or copyright is claimed here; ownership stays HOLD in rights/script-clearance.json"
+}

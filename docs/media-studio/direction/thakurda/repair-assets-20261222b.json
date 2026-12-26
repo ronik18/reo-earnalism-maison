@@ -1,0 +1,392 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "assets": [
+  {
+   "id": "THK-F1-W1-lane",
+   "repair": "F1",
+   "status": "PROPOSED",
+   "source": "stills/stills-d1178c77/f01s001-15--c1.png",
+   "source_sha256": "fcf1372293882b911b289e8f2bdbe8e44a6b698dbc22cf6c156f3ce8a254286e",
+   "box0": [
+    0.0,
+    0.0,
+    1344.0,
+    756.0
+   ],
+   "box1": [
+    25.85,
+    14.54,
+    1318.15,
+    741.46
+   ],
+   "ease": "both",
+   "j_in": 84,
+   "j_out": 174,
+   "head": 12,
+   "tail": 12,
+   "words": "cue 1-2 (greeting)",
+   "note": "no person; replaces the doorway of the direction, which holds small figures and a hand"
+  },
+  {
+   "id": "THK-F1-W2-elder",
+   "repair": "F1",
+   "status": "PROPOSED",
+   "source": "stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+   "source_sha256": "f6243e941eb532bb1f65185d59357b4c0536646d5bc920ef1619e4527616aaa4",
+   "box0": [
+    344.0,
+    60.06,
+    1126.0,
+    499.94
+   ],
+   "box1": [
+    359.04,
+    68.52,
+    1110.96,
+    491.48
+   ],
+   "ease": "both",
+   "j_in": 175,
+   "j_out": 347,
+   "head": 12,
+   "tail": 12,
+   "words": "title, author, year",
+   "note": "the one elder, chest up; hands below the frame"
+  },
+  {
+   "id": "THK-F1-W3-mansion",
+   "repair": "F1",
+   "status": "PROPOSED",
+   "source": "stills/stills-d1178c77/f01s001-1--c1.png",
+   "source_sha256": "8ac67fb5726a503a4d39f64e0ead6296798abca8172ca2333322f5b50bf9e705",
+   "box0": [
+    0.5,
+    27.44,
+    1266.5,
+    739.56
+   ],
+   "box1": [
+    24.85,
+    41.13,
+    1242.15,
+    725.87
+   ],
+   "ease": "both",
+   "j_in": 348,
+   "j_out": 431,
+   "head": 12,
+   "tail": 12,
+   "words": "Nayanjor debt family",
+   "note": "mansion; one very small distant figure"
+  },
+  {
+   "id": "THK-F1-W4-houses",
+   "repair": "F1",
+   "status": "PROPOSED",
+   "source": "stills/stills-a5edeb91/f01s003-5--c2.png",
+   "source_sha256": "ea6cdf5324fce61dceafd6d0e15ecd939e2483683c36bdbd75be62f23b057a51",
+   "box0": [
+    50.0,
+    45.0,
+    1294.0,
+    744.75
+   ],
+   "box1": [
+    68.12,
+    55.19,
+    1275.88,
+    734.56
+   ],
+   "ease": "both",
+   "j_in": 432,
+   "j_out": 479,
+   "head": 12,
+   "tail": 12,
+   "words": "a Calcutta neighbour",
+   "note": "the still j uses for scene 3 shot 5; no person",
+   "picture_rows": [
+    45,
+    744
+   ]
+  },
+  {
+   "id": "THK-F1-W5-window",
+   "repair": "F1",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c1of4/f01s004-1--c1.png",
+   "source_sha256": "f534486fc73c6638684ef8b30245c18ef824160c6120bd5696dcc9ed5d646b55",
+   "box0": [
+    0.0,
+    0.0,
+    1344.0,
+    756.0
+   ],
+   "box1": [
+    25.85,
+    14.54,
+    1318.15,
+    741.46
+   ],
+   "ease": "both",
+   "j_in": 480,
+   "j_out": 592,
+   "head": 12,
+   "tail": 12,
+   "words": "through his eyes",
+   "note": "no person"
+  },
+  {
+   "id": "THK-F5-S10-kusum-eyes",
+   "repair": "F5,F5-F",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s023-stills-bfc148277a/f01s023-9--c1.png",
+   "source_sha256": "64e2de60a2d2f0550adaa048caa1fd4491cf6593b3910eb14b8cea4803e215ec",
+   "box0": [
+    0.0,
+    0.0,
+    1344.0,
+    756.0
+   ],
+   "box1": [
+    19.57,
+    11.01,
+    1324.43,
+    744.99
+   ],
+   "ease": "both",
+   "j_in": 32828,
+   "j_out": 32917,
+   "head": 12,
+   "tail": 12,
+   "words": "sharp lightning glance, she said",
+   "note": "bytes are those the picks name for the adopted shot-10 still (64e2de60); replaces the rejected animated take; use with K1 then K2a, never with K2b"
+  },
+  {
+   "id": "THK-F6-S3-canon",
+   "repair": "F6",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s028-stills-209f6874da/f01s028-3--c1.png",
+   "source_sha256": "bdf08b10f3ef5ada5201bab554082f4d34a07ded2427418e75656724d909e37d",
+   "box0": [
+    0.0,
+    0.0,
+    1344.0,
+    756.0
+   ],
+   "box1": [
+    32.0,
+    18.0,
+    1312.0,
+    738.0
+   ],
+   "ease": "both",
+   "j_in": 38974,
+   "j_out": 39038,
+   "head": 12,
+   "tail": 12,
+   "words": "as j shot 3",
+   "note": "canon pair condition: shot 3"
+  },
+  {
+   "id": "THK-F6-S8-canon",
+   "repair": "F6,N-BANDS",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s028-stills-209f6874da/f01s028-8--c1.png",
+   "source_sha256": "1ed96d23ac0d646dcb8116af345501552194c338fb08a8dfb69853b723ec4cb1",
+   "box0": [
+    92.27,
+    41.19,
+    1300.04,
+    720.56
+   ],
+   "box1": [
+    43.96,
+    41.19,
+    1251.73,
+    720.56
+   ],
+   "ease": "both",
+   "j_in": 39638,
+   "j_out": 39764,
+   "head": 12,
+   "tail": 12,
+   "words": "as j shot 8",
+   "note": "canon pair condition: shot 8; black bands cropped out",
+   "picture_rows": [
+    31,
+    733
+   ]
+  },
+  {
+   "id": "THK-F6-S15-canon",
+   "repair": "F6",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s028-stills-209f6874da/f01s028-15--c1.png",
+   "source_sha256": "4d159ad478901bcfe7a2918a4cc855c6057a434f74afdb2fcfba916d9d223787",
+   "box0": [
+    301.0,
+    50.22,
+    1006.0,
+    446.78
+   ],
+   "box1": [
+    280.0,
+    39.91,
+    1027.0,
+    460.09
+   ],
+   "ease": "both",
+   "j_in": 40314,
+   "j_out": 40448,
+   "head": 12,
+   "tail": 12,
+   "words": "as j shot 15",
+   "note": "canon pair condition: shot 15; interlaced hands and feet kept out; pull out"
+  },
+  {
+   "id": "THK-RF-0824-elder-hookah",
+   "repair": "R-FACES",
+   "status": "PROPOSED",
+   "source": "stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+   "source_sha256": "f6243e941eb532bb1f65185d59357b4c0536646d5bc920ef1619e4527616aaa4",
+   "box0": [
+    415.0,
+    93.5,
+    1135.0,
+    498.5
+   ],
+   "box1": [
+    439.47,
+    99.4,
+    1138.5,
+    492.6
+   ],
+   "ease": "both",
+   "j_in": 12115,
+   "j_out": 12188,
+   "head": 12,
+   "tail": 12,
+   "words": "বেশ ভাই, বেশ তামাক।",
+   "note": "reaction shot in place of the white-bearded profile (scene 9 shot 2)"
+  },
+  {
+   "id": "THK-F3-R-speaker",
+   "repair": "F3-R",
+   "status": "PROPOSED",
+   "source": "stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+   "source_sha256": "f6243e941eb532bb1f65185d59357b4c0536646d5bc920ef1619e4527616aaa4",
+   "box0": [
+    405.0,
+    45.0,
+    1045.0,
+    405.0
+   ],
+   "box1": [
+    417.31,
+    51.92,
+    1032.69,
+    398.08
+   ],
+   "ease": "both",
+   "j_in": 13895,
+   "j_out": 14001,
+   "head": 12,
+   "tail": 12,
+   "words": "ঠাণ্ডা হোক্‌, নইলে এ গরমে গুরু ভোজনটা কিছু নয়।",
+   "note": "substitute named in F3 answer section 4; the direction recorded a hold on this slot, timeline owner decides"
+  },
+  {
+   "id": "THK-NB-s010-5",
+   "repair": "N-BANDS",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c1of4/f01s010-5--c1.png",
+   "source_sha256": "d51b917f2441cedb926e3204456d43adb802befbae43c34377e23a006db5d33f",
+   "box0": [
+    75.0,
+    42.0,
+    1269.0,
+    713.62
+   ],
+   "box1": [
+    97.96,
+    54.91,
+    1246.04,
+    700.71
+   ],
+   "ease": "both",
+   "j_in": 13765,
+   "j_out": 13894,
+   "head": 12,
+   "tail": 12,
+   "words": "as j",
+   "note": "j camera move, inside the picture rows",
+   "picture_rows": [
+    42,
+    713
+   ]
+  },
+  {
+   "id": "THK-NB-s023-6",
+   "repair": "N-BANDS",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-6--c1.png",
+   "source_sha256": "42673706e1fcbdc1a13243eeff24b34647e145e143ccf6a1273ccdc31adb156a",
+   "box0": [
+    60.5,
+    38.0,
+    1283.5,
+    725.94
+   ],
+   "box1": [
+    89.62,
+    54.38,
+    1254.38,
+    709.56
+   ],
+   "ease": "both",
+   "j_in": 32510,
+   "j_out": 32598,
+   "head": 12,
+   "tail": 12,
+   "words": "as j",
+   "note": "j camera move, inside the picture rows",
+   "picture_rows": [
+    38,
+    725
+   ]
+  },
+  {
+   "id": "THK-NB-s028-13",
+   "repair": "N-BANDS",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s028-13--c1.png",
+   "source_sha256": "b7ccb3590e409badb2fe4371fa05ca4fe64191b02ec62917d402a15141d98907",
+   "box0": [
+    97.8,
+    55.89,
+    1269.64,
+    715.05
+   ],
+   "box1": [
+    74.36,
+    55.89,
+    1246.2,
+    715.05
+   ],
+   "ease": "both",
+   "j_in": 40158,
+   "j_out": 40196,
+   "head": 12,
+   "tail": 12,
+   "words": "as j",
+   "note": "j camera move, inside the picture rows",
+   "picture_rows": [
+    46,
+    724
+   ]
+  }
+ ]
+}

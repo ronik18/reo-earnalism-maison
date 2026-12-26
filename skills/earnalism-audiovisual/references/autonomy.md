@@ -20,6 +20,9 @@ check still passes, every approval still needs its independent review.
 | New sound names, bible consistency edits that follow the book's own text (a missing group, a dress that contradicts a scene) | Never changes the approved design baseline |
 | Redo of a hard-failed still (`anachronism:`, eyes, detached hand) and of an unusable anchor | New `job stills` per scene with positive wording and 3 candidates inside the reserve (`lessons.md`); the owner runs Colab and picks |
 | Tooling: planner options, lint checks, briefs, the lessons file | With tests; mirrored into `.agents/skills/earnalism-audiovisual` |
+| A minor narration refinement (owner, 17 Dec 2026: "where they improve the viewer's experience without altering scientific meaning, source fidelity, attribution or legal compliance") | A numbered change in the script with its reason; only the affected take regenerated; two recognisers, the meters and the Gemini audio review on the new take; names or sources taken out of the spoken line stay in an on-screen citation, the description and the evidence ledger. A fact, a figure, a claim's strength, a credit, a quotation or a frozen contract row is not a refinement: the owner's |
+| Replacing a rendered or generated picture with a real photograph (owner, 18 Dec 2026) | The owner's words: "For future equivalent decisions, autonomously select verified, commercially permitted photographic alternatives when they demonstrably outperform synthetic rendering, provided factual representation, copyright compliance and cinematic quality are preserved." Root does it when all of these hold: the source and its bytes are verified and hashed; the source's published terms permit commercial use; an independent reviewer finds the photograph better than the render against the same contract row; it is captioned as what it is and nothing presents it as something else; it is not altered beyond crop and resampling unless the contract says otherwise; the rights rows are filled truthfully; the decision is logged in the title's `decisions.jsonl`. Still the owner's: terms that are unclear; a purchase, a fee or a signed agreement; a picture of an identifiable person; any lowered threshold. The contract row is re-framed first (see [reference comparison](reference-comparison.md)) |
+| Replacing a rendered or generated picture with a real satellite composite or other verified real imagery; judging a reference row by its named attributes (owner, 18 Dec 2026, second approval) | The owner's words: "Apply the same evidence-backed approach to future equivalent production decisions without reducing cinematic quality, scientific accuracy or legal compliance." The photograph rule above applies, with these added: the picture is named for exactly what it is (a composite is called a composite, with its date; never a single photograph, a live observation or the hypothetical scene); every named attribute of the reference row is judged by an independent reviewer with the threshold unchanged; movement is judged only on moving footage, never from a still; an attribute the framing cannot show is INSUFFICIENT EVIDENCE, never a pass; crop and resampling are documented; the finished shot is reviewed independently, including compression, continuity and a phone's width. Still the owner's: everything the photograph rule keeps, and a change of how a frozen row is compared when the owner has not named that row. The change goes into a new contract version; a frozen one is never edited |
 | Which of several equal fixes to take, ordering, parallel agents | Prefer the cheapest in tokens and time that meets the bar |
 
 ## GPU jobs: Modal and Colab (owner, 5 December 2026: "Yes, also take over Modal and Colab jobs within the caps")
@@ -57,7 +60,8 @@ Spot audit, the first film only (the design spec's default): one in four of its 
 enables it (agreement of at least 0.70 over at least 5 of the owner's own picks). Each autonomous pick is logged in `decisions.jsonl`
 (`decided_by: root-autonomous`) and the owner reverses any one with `choose --revert KEY`. Still owner-only inside this
 hand-over: a certain gate fail and `--override-fail`, deputy-spectacles, and any pick the owner already made (apply never overwrites it).
-The other items of that list below (packaging-pick, review, episodes --approve, make-quote, make-confirm) were not handed over.
+The other items of that list below (review, episodes --approve, make-quote, make-confirm) were not handed over. `packaging-pick` was handed over
+on 23 December 2026 (owner: "Let the skill pick"): titles and thumbnails are picked with `--delegated --reason`, recorded as the skill's, and an owner's pick is never replaced.
 
 ## Still the owner's (stop, say what is needed, carry on with everything else)
 
@@ -65,7 +69,7 @@ The other items of that list below (packaging-pick, review, episodes --approve, 
   a new paid provider or plan, ElevenLabs or any other provider's spend. Caps are ceilings, never targets.
 - Publishing or posting anything, staging on Maison, social accounts, and any provider or account mutation.
 - Rights and clearance: source clearance, the publication policy, `publication_clearance`, narration approval and `--accept-*`.
-- The owner's own watch and taste: `packaging-pick`, `review`, `episodes --approve`, `make-quote` and `make-confirm`
+- The owner's own watch and taste: `review`, `episodes --approve`, `make-quote` and `make-confirm`
   `--record` (the Modal/Colab delegation above covers the film estimate's `--record` only). `pick` was handed over for stills and clip takes
   only (the pick judge row above): a certain gate fail with `--override-fail`, deputy-spectacles and any pick the owner already made stay the owner's.
   (If the owner later hands one of these over, add a row above with their words.)
@@ -81,6 +85,11 @@ taste or cannot be undone, ask; otherwise decide.
 
 1. Before a paper edit, read `lessons.md` and `briefs/paper-edit.md`.
 2. After each batch of independent reviews, add the findings that recurred (twice or more) to `lessons.md`.
+   A review that sends something back, or a build that refuses, gets its lesson recorded before that package is closed.
+   Continuous, at every stage and not at the film's end (owner, 23 Dec 2026): run `eav film-check --stage <stage>` on the
+   stage's files and give the reviewer [the stage brief](review-brief-by-stage.md). The lesson goes into
+   `lessons-registry.json` with a check in `eav/filmcheck.py` where one is testable offline (with a failing and a
+   passing test), else into the brief.
 3. A recurring finding a program can measure becomes a `shotlint` advice code (with a test); one it cannot becomes a brief line.
 4. Log decisions, then log what came of them (`decide.py --kind outcome`): a reversed or regretted decision is a lesson.
 5. Keep the skill and its `.agents` mirror identical in the same commit. Picks root made become evidence: `retro --film N` records what
@@ -104,7 +113,7 @@ taste or cannot be undone, ask; otherwise decide.
   The owner has asked for this repeatedly and rebuked serial execution on 8 Dec.
 - Pilot one scene end to end (anchors, stills with gates, clips, `cue --fx`, `film --scene`, `film-score`, `qc`) before film-wide generation.
 - Decide root's calls without waiting: the table at the top, and the order of fixes. Do not ask the owner for what a lesson already answers.
-  The owner's own stay theirs: review hand-off and verdicts, `episodes --approve`, `packaging-pick`, `make-quote` and `make-confirm` `--record`,
+  The owner's own stay theirs: review hand-off and verdicts, `episodes --approve`, `make-quote` and `make-confirm` `--record`,
   `--override-fail`, spend past a cap, publishing, rights, design-baseline changes. A title's stills picks are root's only when the owner delegates
   them in words for that title (Bharat stills, 8 Dec) or the backtest has enabled them; clip picks go through `choose`.
 - Preflight before long or paid steps: `python3 -m eav.preflight --root R` (disk, stale cut, ungated stills); `scripts/handover_check.py` for Colab.
@@ -150,3 +159,83 @@ autonomously. Root therefore uses every accepted tool, saves and publishes its o
 month cap in `rates.json` where a title needs it, recording the figure and reason in `decisions.jsonl` first. What stays
 outside this: a provider's own workspace spend limit (only the owner can raise it), publishing to the public, rights and
 clearance, and anything that cannot be undone.
+
+## Owner instruction, 18 Dec 2026: disk space is the agents' own work
+
+The owner told both agents to manage disk space themselves instead of stopping and waiting (AGENTS.md; the words are in
+`docs/media-studio/OWNER_AMENDMENTS_20261218B.md`, section P). One owner per host: Codex for the owner's computer, root for
+the cloud container. Root deletes nothing on the owner's computer.
+
+- Before a render, transfer or assembly, forecast its peak (frames, intermediates, archives, the copy made during a transfer,
+  the output) from measured sizes and check it against free space with a margin; never plan a whole-film intermediate on a
+  small disk. A guard's stop level is never lowered.
+- Reclaim only what is provably redundant: a scratch file whose sha256 and size equal an object named in a committed
+  `.media.json`, with a second readable copy, in a folder no running job reads. Dry run first; then record the list, the bytes
+  reclaimed and the free space afterwards in the title's `decisions.jsonl` (kind `storage_reclaim`).
+- A local media-folder copy of a superseded build (its shot has a different accepted build; it is not accepted, not with a
+  reviewer and not read by a maker) may also be released, on three checks made in the same session: its sha256 equals the
+  folder's `.media.json`, `media-check` finds the folder's objects in the private store, and one object has been removed,
+  pulled back with `media-pull` and found equal. The `.media.json` stays, so the file can be restored by name. Accepted,
+  taken and under-review builds keep their local copies until the film is assembled.
+- Never by age or name alone, never recursively over a folder, and never: repositories or worktrees, credentials, models,
+  source media, accepted or frozen assets, manifests, logs, checkpoints, a live job's files, or the last copy of anything.
+  Rendered frames under a preservation ruling are moved by verified copy, not removed.
+- A transfer container is released only after the receiver has verified the manifest, the bytes and the hashes and stored
+  them where they can be read back; the receipt is acknowledged promptly so the sender can release its copy.
+- If space still cannot be made stable: smaller batches, or a qualified other host under the existing ownership, equivalence
+  and budget rules. No host is mixed inside one clip, no completed frame is rendered again, no job is duplicated.
+- Ask the owner only when every safe route is exhausted, a physical action is needed, or the decision touches personal data,
+  rights or spending that cannot be undone; say the blocker, the evidence, what was tried and the smallest action needed.
+
+## Carry each film to the publish button (owner, 24 December 2026)
+
+"I do not want any review to be asked to do explicitly" (OWNER_AMENDMENTS_20261223.md BY). Do not send the owner work to
+review on the way. For every film run the loop yourself until it stops finding things: build, review by a worker that did
+not make it, fix, retest, record the lesson, make it a check where a program can. Hand the owner one finished package: the
+master, its release pack, and a short truthful list of what no one here could judge (hearing, real-time viewing) and what
+a contract row still asks of a person. A gate is green on evidence or it is not green.
+
+## The publish verdict (owner, 24 December 2026)
+
+"only once you approve, i just press publish" (OWNER_AMENDMENTS_20261223.md BZ). Every finished film carries one page:
+
+- **PUBLISH** or **DO NOT PUBLISH**, bound to the master's sha256 and its release pack.
+- One line per attribute (words, numbers, joins, pace and feeling, music against voice, picture, motion, on-screen text,
+  captions, facts, rights, platform checks) naming who covered it: a validated model check, a measurement, frames read,
+  or **nobody**.
+- Any contract row not met, and why.
+
+Never write PUBLISH over an open high or medium finding, an unmet mandatory row, or a rights hold. An attribute marked
+**nobody** is said to the owner in plain words, not buried.
+
+## No person in the review loop (owner, 24 December 2026; all titles)
+
+"Push and override the rules globally for all threads and AV generation skills and pipelines."
+(OWNER_AMENDMENTS_20261223.md CB, CC). This overrides every place in this skill, its tools or a contract (frozen ones
+too) that asks an owner or a person to review, listen, watch, pick or sign off creative work.
+
+- Ask no one. A validated model check, measurements and an independent reviewer that did not make the work stand in.
+- Record who really did it. Never write an owner quote, a person's name or "heard"/"watched" for a model or a meter. A
+  step that only accepts the owner's words is noted as met under section CC; the words are not invented.
+- Give what none of them can do (motion at normal speed, expressive delivery, the mix by ear, listening in a language
+  with no passed controls) the value **nobody** in the publish verdict.
+- Gemini review: every title, inside US$8 soft and US$10 hard a month, one ledger.
+- Still the owner's: publishing, spending and limits, accounts and providers, rights and clearance facts, hard-to-reverse
+  actions. Unchanged: no self-approval, no lowered pass mark or measured rule.
+
+### The record the tools read (`eav.independent-review/1`, `eav/indreview.py`)
+
+One JSON file per review in `<title root>/review/independent/`: `schema`, `reviewer`, `reviewer_kind` (`model` or
+`agent`), `maker`, `at`, `verdict` (`accept` or `reject`), `subjects` [{`kind`, `sha256`}], `checked` [what was
+inspected], `findings` [{`severity`, `detail`}], `listening` (`"nobody"`, or {`model`, `result`, `sha256`} of the check
+that heard), `qc_accepted` (flagged narration units the hearing model accepted).
+
+Subject kinds: `narration_takes` (takes digest), `narration_review_mix`, `film_master`, `scene_film`,
+`reference_sheet`, `promo_manifest`, `make_input`, `split_cut` (the approved plan's sha256).
+
+A review does not stand when the reviewer is the maker or is named as a person or the owner, it carries a quote, it
+says nothing was checked, the same bytes have a rejection or a medium or higher finding, it claims hearing by a model
+with no passing audio control for that language, or it says nobody listened where a validated model exists. The flag
+that uses it is `--independent-review` (`review`, `episodes --approve`, `make-confirm`, `make-review --slot promo`,
+`refpipe-freeze`, `heard`); `prove-gate` reads it for an older contract's "Human viewer acceptance" gate. Never behind
+this flag: a score below a pass mark, a waiver, a quote or cap, a clearance, a release decision, publishing.

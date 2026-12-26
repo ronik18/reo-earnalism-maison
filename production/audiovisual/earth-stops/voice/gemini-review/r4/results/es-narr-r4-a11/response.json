@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6312,
+ "body_sha256": "3bb69742f5098f69525468b3c14b3266a5f6e951025d763b51c58e04681eedfb",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r4-a11#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w5\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:13-00:16\",\n      \"observation\": \"There is an unnaturally long pause of approximately 2.5 to 3 seconds between 'size,' and 'so' inside the sentence, exceeding the 1.5-second threshold.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the text accurately without additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, technical terms, and numbers are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free of synthetic or digital audio artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The speaking pace is comfortable and appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"no\",\n      \"note\": \"There is an extended pause of nearly 3 seconds between 'size,' and 'so' within the second sentence.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is appropriately expressive, well-emphasized, and fits the meaning of the script.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without audible background noise, distortion, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration is complete, with no words cut off at the beginning or end.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 474,
+  "promptTokenCount": 1911,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1240
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 671
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 830,
+  "totalTokenCount": 3215
+ }
+}

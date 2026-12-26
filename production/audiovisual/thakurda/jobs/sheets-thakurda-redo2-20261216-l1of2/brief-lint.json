@@ -1,0 +1,26 @@
+{
+ "schema": "eav.brief-lint/1",
+ "rules_version": "eav.sheet-brief-rules/1#1",
+ "findings": [
+  {
+   "rule": "facial-hair-on-anchor",
+   "level": "advice",
+   "key": "anchor-kailas-everyday",
+   "scope": "anchor",
+   "field": "prompt",
+   "match": "moustache",
+   "predicts": "off_canon",
+   "instead": "State the face positively and once (a bare smooth chin and upper lip; a short black moustache), without 'clean-shaven', 'no beard' or a list of beards to avoid. A missed moustache or beard on an otherwise accepted sheet is corrected by a masked edit, not by another seed."
+  },
+  {
+   "rule": "facial-hair-on-anchor",
+   "level": "advice",
+   "key": "anchor-narrator-default",
+   "scope": "anchor",
+   "field": "prompt",
+   "match": "moustache",
+   "predicts": "off_canon",
+   "instead": "State the face positively and once (a bare smooth chin and upper lip; a short black moustache), without 'clean-shaven', 'no beard' or a list of beards to avoid. A missed moustache or beard on an otherwise accepted sheet is corrected by a masked edit, not by another seed."
+  }
+ ]
+}

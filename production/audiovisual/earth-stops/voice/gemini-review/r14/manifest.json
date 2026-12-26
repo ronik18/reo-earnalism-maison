@@ -1,0 +1,76 @@
+{
+ "schema": "earth-stops.narration-listening-manifest/1",
+ "round": "r14",
+ "rubric_version": "narration-whole/1",
+ "thinking_level": "medium",
+ "script": {
+  "reading_copy": "script-v7.4-reading.md",
+  "passages": "passages-v5.json"
+ },
+ "note": "the whole narration in one request (521 s), so that the joins, the order and the evenness across passages are heard; a check is relied on for a model only where that model answered no on the control's planted defect for it (h1, h3, h4); h2 and h5 have no planted defect in this control",
+ "checks": {
+  "h1": "Across the whole recording, does the narrator say the words of the text in order, with no word added, left out, repeated or changed? For every difference give a finding with the time and the words heard against the words of the text.",
+  "h2": "Is each of the twelve passages spoken once, complete and in the order of the text, with none missing, repeated or out of order?",
+  "h3": "Listen to the silences. A pause of about one second separates passages. Is every silence in the recording shorter than about 2.5 seconds, and is every join between passages free of a click, a pop, a cut-off word or two voices overlapping? For each fault give a finding with its time.",
+  "h4": "Is it the same voice at about the same loudness and about the same pace from start to end, with no passage clearly louder, quieter, faster or slower than the rest? For a passage that differs give a finding with its time.",
+  "h5": "Is the recording free of synthetic-speech faults: stutters, repeated syllables, garbled or metallic sounds, a word that dissolves into noise, or a sudden change of voice? For each fault give a finding with its time."
+ },
+ "items": [
+  {
+   "review_id": "es-narr-r14-h01",
+   "role": "control_whole",
+   "model": "gemini-3.8-flash",
+   "expect": {
+    "h1": "no",
+    "h2": "yes",
+    "h3": "no",
+    "h4": "no",
+    "h5": "yes"
+   },
+   "candidate_sha256": "61fc968a8ceafd89b993a9f52f401ffc497f06d152ae3f5722c0aef5685d633d",
+   "what": "known-defect control: p06-t01 in place of p06-t03 (wording differences), p09 raised 8 dB, a 4.0 s gap after p10"
+  },
+  {
+   "review_id": "es-narr-r14-h02",
+   "role": "control_whole",
+   "model": "gemini-4-hydrogen",
+   "expect": {
+    "h1": "no",
+    "h2": "yes",
+    "h3": "no",
+    "h4": "no",
+    "h5": "yes"
+   },
+   "candidate_sha256": "61fc968a8ceafd89b993a9f52f401ffc497f06d152ae3f5722c0aef5685d633d",
+   "what": "known-defect control: p06-t01 in place of p06-t03 (wording differences), p09 raised 8 dB, a 4.0 s gap after p10"
+  },
+  {
+   "review_id": "es-narr-r14-h03",
+   "role": "take",
+   "model": "gemini-3.8-flash",
+   "expect": {
+    "h1": "yes",
+    "h2": "yes",
+    "h3": "yes",
+    "h4": "yes",
+    "h5": "yes"
+   },
+   "candidate_sha256": "56708e685e67d78471978507b1073df6b590809678af6bdfad0d105fab889160",
+   "what": "narration-preview-v4.mp3 (takes of takes-v4.json, 0.8 s gaps)"
+  },
+  {
+   "review_id": "es-narr-r14-h04",
+   "role": "take",
+   "model": "gemini-4-hydrogen",
+   "expect": {
+    "h1": "yes",
+    "h2": "yes",
+    "h3": "yes",
+    "h4": "yes",
+    "h5": "yes"
+   },
+   "candidate_sha256": "56708e685e67d78471978507b1073df6b590809678af6bdfad0d105fab889160",
+   "what": "narration-preview-v4.mp3 (takes of takes-v4.json, 0.8 s gaps)"
+  }
+ ]
+}

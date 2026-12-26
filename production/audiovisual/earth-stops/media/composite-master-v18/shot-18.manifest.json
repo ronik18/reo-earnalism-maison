@@ -1,0 +1,67 @@
+{
+ "shot": 18,
+ "clip": "shot-18.mov",
+ "clip_sha256": "c861a5db271f2f5e60074ec8fcf04fc584e3078eb277dbcc7b6c794852adfb06",
+ "bytes": 40274722,
+ "frames": 288,
+ "source": {
+  "file": "media/composite-master-v15b/shot-18.mov",
+  "sha256": "95ce721e7aeda36d882a7a7dccfb00dc499c79cea487c065e765fcdb8e096fed"
+ },
+ "change": [
+  {
+   "op": "retype",
+   "box": [
+    1370,
+    866,
+    1750,
+    938
+   ],
+   "lines": [
+    [
+     "night side lightened",
+     1557,
+     912,
+     "centre"
+    ]
+   ],
+   "fs": 43,
+   "colour": "#D6DEE8"
+  },
+  {
+   "op": "follow",
+   "box": [
+    1480,
+    180,
+    1640,
+    326
+   ],
+   "lines": [
+    [
+     "spin",
+     1472,
+     266,
+     "right"
+    ]
+   ],
+   "fs": 44,
+   "colour": "#F3EFE6",
+   "weight": "Medium",
+   "delay": 0,
+   "ramp": 1,
+   "start": 0
+  }
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 8,
+  "pix_fmt": "yuv420p10le"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
+   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+  }
+ ],
+ "state": "maker's build; not accepted"
+}

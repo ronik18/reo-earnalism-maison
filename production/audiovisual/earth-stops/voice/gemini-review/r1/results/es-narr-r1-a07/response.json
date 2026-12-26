@@ -1,0 +1,27 @@
+{
+ "body_bytes": 3002,
+ "body_sha256": "740793bb9d2c1fd6800d9ff6bdc26ded39e960b562ad45f6686c7348e371b91d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a07#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"0:57\",\n      \"observation\": \"Narrator says 'Its day lasts' instead of 'Its day lasts'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"0:58\",\n      \"observation\": \"Narrator says '29 and a half' instead of 'twenty-nine and a half'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"1:01\",\n      \"observation\": \"Narrator adds 'a' in 'a range' where the text reads 'a range'. Wait, the text says 'a range'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"1:07\",\n      \"observation\": \"Narrator says 'minus 178 to plus 117 degrees' while the text says 'minus 178 to plus 117 degrees Celsius' - narrator missed the word 'Celsius'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"Several minor word deviations from the provided text script.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"The pronunciation is clear and professional.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is perfectly suited for a documentary style narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are well-placed and natural.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator delivers the content with appropriate engagement.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording quality is high and free of noise.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording captures the full text provided.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 609,
+  "promptTokenCount": 3389,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1922
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1467
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 3998
+ }
+}

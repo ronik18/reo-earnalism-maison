@@ -1,0 +1,85 @@
+{
+ "schema": "earth-stops.narration-joins/1",
+ "written_at": "2026-12-22T09:04:44Z",
+ "method": "Each source mp3 is decoded once to 48 kHz float (the skill's `retime.read`, as the master builder does), spliced in the\nsilences before and after the old sentence, and written as 24-bit wav: no second lossy encode, no gain. The splice is a 10 ms\ncrossfade that lies wholly in silence on both sides. The pickup's first sound falls where the old sentence's first sound was, so\nthe gap before is the take's own; the gap after is the take's own, from its last sound to the next.\nWrites takes-20261217/{p08-t07,p12-t04}.wav and .scribe.json, passages-v8.json, takes-20261217/takes-v7.json, joins-v7.json.\n",
+ "joins": {
+  "p08-t07": {
+   "file": "voice/takes-20261217/p08-t07.wav",
+   "sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+   "samples": 2629253,
+   "seconds": 54.776104,
+   "base": "p08-t05",
+   "base_sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+   "pickup": "p08-s44-t01",
+   "pickup_sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+   "sample_rate_hz": 48000,
+   "crossfade_samples": 480,
+   "gain_db": 0.0,
+   "base_samples_kept": [
+    [
+     0,
+     317722
+    ],
+    [
+     582869,
+     2526720
+    ]
+   ],
+   "pickup_samples": 368640,
+   "join_1_samples": [
+    317242,
+    317722
+   ],
+   "join_2_samples": [
+    685402,
+    685882
+   ],
+   "new_sentence_sound_samples": [
+    320362,
+    676234
+   ],
+   "samples_against_base": 102533,
+   "new_sentence": "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field.",
+   "old_sentence": "Earth's field comes from its fast spin together with a core of molten iron and nickel."
+  },
+  "p12-t04": {
+   "file": "voice/takes-20261217/p12-t04.wav",
+   "sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
+   "samples": 4001914,
+   "seconds": 83.373208,
+   "base": "p12-t02",
+   "base_sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77",
+   "pickup": "p12-s71-t02",
+   "pickup_sha256": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de",
+   "sample_rate_hz": 48000,
+   "crossfade_samples": 480,
+   "gain_db": 0.0,
+   "base_samples_kept": [
+    [
+     0,
+     2035618
+    ],
+    [
+     2686824,
+     4055040
+    ]
+   ],
+   "pickup_samples": 599040,
+   "join_1_samples": [
+    2035138,
+    2035618
+   ],
+   "join_2_samples": [
+    2633698,
+    2634178
+   ],
+   "new_sentence_sound_samples": [
+    2036914,
+    2627746
+   ],
+   "samples_against_base": -53126,
+   "new_sentence": "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then it has averaged slightly shorter than that.",
+   "old_sentence": "By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not been exactly 86,400 seconds since around 1820."
+  }
+ }
+}

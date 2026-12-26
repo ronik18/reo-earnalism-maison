@@ -1,5 +1,7 @@
 # Improvement loop
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 How the skill learns from its own work without repeating a mistake and without turning one bad day into a rule. This
 page is the map of the loop as it is implemented: each step names the command or file that does it. It adds no
 mechanism. Scope of decisions is in [autonomy](autonomy.md); the prose lessons people read are in
@@ -71,7 +73,7 @@ Every loop that changes something is bounded, and its stop is named before it st
 | A speed or cost method | the protocol in [speed and cost benchmarks](speed-cost-benchmarks.md) | adopted only if gate pass rate and reviewer acceptance are not worse on the fixed set |
 
 The loops that spend run inside the caps and the recorded reserve, and all of them stop for the owner at spend past a
-cap, rights, the owner's own picks, and the watch.
+cap, rights and publishing.
 
 ## 4. Verification
 
@@ -104,7 +106,8 @@ The ladder. Each rung needs the one below it, and nothing skips a rung.
 | 7 | A rule of the skill for every title: a shotlint code with a test, a brief line, a SKILL.md gate | yes | recurrence across the evidence, a test, and, where it changes the approved design, spend or rights, the owner | `eav/shotlint.py`, `references/briefs/`, `lessons.md`, SKILL.md |
 
 Every promotion carries four things, or it is not made. This is root's procedure: the code records the fields named
-below, and it does not refuse a promotion that lacks one (section 8 lists the fields that do not exist yet).
+below, and it does not refuse a promotion that lacks one (section 8 lists the registry's optional fields, section 9 what
+does not exist yet).
 
 - **Scope.** Title, series or global, stated. `learn --root R` learns from one title's ledger;
   `learn --root R --global-root G` merges a shared ledger. A kind seen only on reference sheets has not been seen in a
@@ -152,12 +155,24 @@ A rule that is wrong, superseded or no longer needed is retired on the record, n
 7. `decide.py --kind outcome` and `retro` record what came of it. A rule that stops paying its way is retired on the
    record.
 
-## 8. PROPOSED (not implemented)
+## 8. Reach, attribution and retirement of a registry entry
+
+A lessons-registry entry may carry these fields (`eav/lessons_registry.py`, 15 Dec 2026). All are optional and are
+checked when given; the 29 entries written before them carry none, and nobody's name was filled in afterwards.
+
+| Field | Meaning | Rule |
+|---|---|---|
+| `scope` | Where the lesson holds: `title`, `series` or `global` | An entry without one is read as `global` (the registry ships with the skill). `title` and `series` name which one in `scope_ref`; `global` names none |
+| `reviewed_by` | Who reviewed the evidence | A name, never empty |
+| `promoted_by` | Who made it a lesson | A name, never empty |
+| `status: "retired"` with `retired: {date, reason, by}` | The lesson is withdrawn | The entry stays in the file as the record. A retired lesson covers no critique expectation and pays no hold. `retired` on a lesson that is not retired is a fault; the day is `YYYY-MM-DD` and not before the lesson's own date |
+
+Reach is recorded, not yet enforced: no check reads `scope` to skip a title-only lesson on another title. PROPOSED (not
+implemented).
+
+## 9. PROPOSED (not implemented)
 
 | Proposal | What is missing |
 |---|---|
-| A `scope` field (title, series, global) on a lessons-registry entry. PROPOSED (not implemented) | Today scope is carried by which ledger was read and by the rules' `basis` scopes; the registry entry has no field for it |
-| A recorded reviewer and promoter on a registry entry. PROPOSED (not implemented) | Attribution is in the ledger rows and the decisions log, not on the entry |
-| A retirement date and reason on a registry entry. PROPOSED (not implemented) | A lesson is reopened by editing the entry; the reason is in the decisions log only |
 | A promotion from published performance. PROPOSED (not implemented) | No route reads `analytics`; it would need many more videos than exist and the owner's decision |
 | A series-level or global ledger that is written automatically. PROPOSED (not implemented) | `--global-root` reads one if root maintains it; nothing fills it |

@@ -1,0 +1,2614 @@
+{
+ "schema": "eav.sheet-lint-backtest/1",
+ "rules_version": "eav.sheet-brief-rules/1#1",
+ "reading": "The rules were written after these reviews were read, so this is a fit check of the rules against the records they were drawn from, not a validation. The validation is the predictions file of the same date, recorded before the next jobs ran, and it is pending.",
+ "how": "One subject is one key of one job. Per rule, over the subjects of the rule's scope: `fired` is the subjects whose brief the rule matched; a true positive is a fired subject where the review recorded a HIGH defect of the predicted kind on any candidate (the reviewer's kind word through eav/defectmap.py); `missed` lists the subjects with such a defect where the rule did not fire; `base_rate_not_fired` is their share of the subjects it did not fire on, to set beside the precision. `named` is the narrower count each rule's evidence block is filled from: the review, at any severity, names the rule's own defect (a defect whose detail matches the rule's `detail`; without one, a defect of the predicted kind), and `titles` is the number of titles with such a true positive.",
+ "titles": [
+  "thakurda",
+  "bharat-crossroads/series-ch01",
+  "kabuliwala",
+  "selfish-giant-ref"
+ ],
+ "jobs": 34,
+ "jobs_without_a_spec": [],
+ "subjects_reviewed": 122,
+ "candidates_reviewed": 366,
+ "style_line": {
+  "subjects_with_the_built_line": 32,
+  "subjects_without": 90,
+  "note": "the style line is read from jobs/<job>/inputs.zip (job.json) where that file is on disk; it is not kept in git, so for the other subjects only the prompt was checked and a rule that reads the style line could not fire on it"
+ },
+ "rules": {
+  "back-view-on-sheet": {
+   "level": "advice",
+   "predicts": "off_canon",
+   "fired": 16,
+   "true_positive": 16,
+   "false_positive": 0,
+   "not_fired": 68,
+   "missed": [
+    "thakurda/sheets-thakurda-redo-20261215-l1of4/anchor-deputy-default",
+    "thakurda/sheets-thakurda-redo-20261215-l1of4/anchor-father-default",
+    "thakurda/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default",
+    "thakurda/sheets-thakurda-redo-20261215-l2of4/anchor-suppliants-default",
+    "thakurda/sheets-thakurda-redo-20261215-l2of4/anchor-nayanjorbabus-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l2of5/anchor-koreasoldier-padded",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l3of5/anchor-guard-ceremonial",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l3of5/anchor-trader-wool",
+    "kabuliwala/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l2of5/anchor-narrator-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l2of5/anchor-narrator-later",
+    "kabuliwala/sheets-kabuliwala-20261215-l2of5/anchor-mother-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l2of5/anchor-constables-default",
+    "kabuliwala/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default",
+    "kabuliwala/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l1/anchor-boy-default",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l1/anchor-children-default",
+    "selfish-giant-ref/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default"
+   ],
+   "precision": 1.0,
+   "recall": 0.444,
+   "base_rate_not_fired": 0.294,
+   "named": {
+    "true_positive": 16,
+    "false_positive": 0,
+    "missed": 17,
+    "precision": 1.0,
+    "recall": 0.485,
+    "titles": 1
+   },
+   "by_title": {
+    "bharat-crossroads/series-ch01": {
+     "fired": 16,
+     "true_positive": 16,
+     "false_positive": 0,
+     "missed": 5,
+     "precision": 1.0,
+     "recall": 0.762
+    },
+    "kabuliwala": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 7,
+     "precision": null,
+     "recall": 0.0
+    },
+    "selfish-giant-ref": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 3,
+     "precision": null,
+     "recall": 0.0
+    },
+    "thakurda": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 5,
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  },
+  "weapon-on-anchor": {
+   "level": "advice",
+   "predicts": "prop_object",
+   "fired": 10,
+   "true_positive": 5,
+   "false_positive": 5,
+   "not_fired": 74,
+   "missed": [
+    "kabuliwala/sheets-kabuliwala-20261215-l1of5/anchor-mini-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default"
+   ],
+   "precision": 0.5,
+   "recall": 0.714,
+   "base_rate_not_fired": 0.027,
+   "named": {
+    "true_positive": 10,
+    "false_positive": 0,
+    "missed": 11,
+    "precision": 1.0,
+    "recall": 0.476,
+    "titles": 2
+   },
+   "by_title": {
+    "bharat-crossroads/series-ch01": {
+     "fired": 8,
+     "true_positive": 4,
+     "false_positive": 4,
+     "missed": 0,
+     "precision": 0.5,
+     "recall": 1.0
+    },
+    "kabuliwala": {
+     "fired": 2,
+     "true_positive": 1,
+     "false_positive": 1,
+     "missed": 2,
+     "precision": 0.5,
+     "recall": 0.333
+    },
+    "selfish-giant-ref": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 0,
+     "precision": null,
+     "recall": null
+    },
+    "thakurda": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 0,
+     "precision": null,
+     "recall": null
+    }
+   }
+  },
+  "light-source-word": {
+   "level": "advice",
+   "predicts": "prop_object",
+   "fired": 4,
+   "true_positive": 3,
+   "false_positive": 1,
+   "not_fired": 118,
+   "missed": [
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l1of5/anchor-soldier-y1962",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1962",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-unhelmet",
+    "kabuliwala/sheets-kabuliwala-20261215-l1of5/anchor-mini-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l2of5/anchor-constables-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l3of5/plate-lane-day",
+    "kabuliwala/sheets-kabuliwala-20261215-l3of5/plate-inner-courtyard-day",
+    "kabuliwala/sheets-kabuliwala-20261215-l4of5/plate-lane-winter",
+    "kabuliwala/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day",
+    "kabuliwala/sheets-kabuliwala-20261215-l5of5/plate-homeland-vision-day",
+    "selfish-giant-ref/sheets-selfish-giant-redo-20261215-l3of3/plate-castle-day"
+   ],
+   "precision": 0.75,
+   "recall": 0.188,
+   "base_rate_not_fired": 0.11,
+   "named": {
+    "true_positive": 4,
+    "false_positive": 0,
+    "missed": 32,
+    "precision": 1.0,
+    "recall": 0.111,
+    "titles": 1
+   },
+   "by_title": {
+    "bharat-crossroads/series-ch01": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 4,
+     "precision": null,
+     "recall": 0.0
+    },
+    "kabuliwala": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 8,
+     "precision": null,
+     "recall": 0.0
+    },
+    "selfish-giant-ref": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 1,
+     "precision": null,
+     "recall": 0.0
+    },
+    "thakurda": {
+     "fired": 4,
+     "true_positive": 3,
+     "false_positive": 1,
+     "missed": 0,
+     "precision": 0.75,
+     "recall": 1.0
+    }
+   }
+  },
+  "meta-word": {
+   "level": "advice",
+   "predicts": "lettering",
+   "fired": 19,
+   "true_positive": 19,
+   "false_positive": 0,
+   "not_fired": 103,
+   "missed": [
+    "thakurda/sheets-thakurda-20261214-l3of5/anchor-neighbours-default",
+    "thakurda/sheets-thakurda-20261214-l4of5/plate-kailas-room-day",
+    "thakurda/sheets-thakurda-20261214-l5of5/plate-lane-day",
+    "thakurda/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default",
+    "thakurda/sheets-thakurda-redo-20261215-l3of4/plate-kailas-room-day",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l2/plate-garden-spring-day"
+   ],
+   "precision": 1.0,
+   "recall": 0.731,
+   "base_rate_not_fired": 0.068,
+   "named": {
+    "true_positive": 19,
+    "false_positive": 0,
+    "missed": 16,
+    "precision": 1.0,
+    "recall": 0.543,
+    "titles": 1
+   },
+   "by_title": {
+    "bharat-crossroads/series-ch01": {
+     "fired": 19,
+     "true_positive": 19,
+     "false_positive": 0,
+     "missed": 1,
+     "precision": 1.0,
+     "recall": 0.95
+    },
+    "kabuliwala": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 0,
+     "precision": null,
+     "recall": null
+    },
+    "selfish-giant-ref": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 1,
+     "precision": null,
+     "recall": 0.0
+    },
+    "thakurda": {
+     "fired": 0,
+     "true_positive": 0,
+     "false_positive": 0,
+     "missed": 5,
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  },
+  "being-word-on-plate": {
+   "level": "advice",
+   "predicts": "extra_figure",
+   "fired": 31,
+   "true_positive": 17,
+   "false_positive": 14,
+   "not_fired": 7,
+   "missed": [
+    "thakurda/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night",
+    "thakurda/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day",
+    "kabuliwala/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l2/plate-garden-spring-day",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l2/plate-garden-winter-day",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l2/plate-garden-autumn-day",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l3/plate-castle-day"
+   ],
+   "precision": 0.548,
+   "recall": 0.708,
+   "base_rate_not_fired": 1.0,
+   "named": {
+    "true_positive": 18,
+    "false_positive": 13,
+    "missed": 7,
+    "precision": 0.581,
+    "recall": 0.72,
+    "titles": 3
+   },
+   "by_title": {
+    "kabuliwala": {
+     "fired": 15,
+     "true_positive": 6,
+     "false_positive": 9,
+     "missed": 1,
+     "precision": 0.4,
+     "recall": 0.857
+    },
+    "selfish-giant-ref": {
+     "fired": 4,
+     "true_positive": 2,
+     "false_positive": 2,
+     "missed": 4,
+     "precision": 0.5,
+     "recall": 0.333
+    },
+    "thakurda": {
+     "fired": 12,
+     "true_positive": 9,
+     "false_positive": 3,
+     "missed": 2,
+     "precision": 0.75,
+     "recall": 0.818
+    }
+   }
+  },
+  "facial-hair-on-anchor": {
+   "level": "advice",
+   "predicts": "off_canon",
+   "fired": 40,
+   "true_positive": 14,
+   "false_positive": 26,
+   "not_fired": 44,
+   "missed": [
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l1of5/anchor-fighter-y1947",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l2of5/anchor-troops-far",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l2of5/anchor-member-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l3of5/anchor-crowd-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l3of5/anchor-refugee-y1947",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l4of5/anchor-rider-wool",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l4of5/anchor-storyteller-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-l4of5/anchor-villager-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l2of5/anchor-troops-far",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l2of5/anchor-member-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l3of5/anchor-refugee-y1947",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l4of5/anchor-rider-wool",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l4of5/anchor-storyteller-default",
+    "bharat-crossroads/series-ch01/bharat-ch01-sheets-redo-20261215-l4of5/anchor-villager-default",
+    "kabuliwala/sheets-kabuliwala-20261215-l2of5/anchor-mother-default",
+    "kabuliwala/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l1/anchor-boy-default",
+    "selfish-giant-ref/sheets-selfish-giant-20261214-l1/anchor-children-default",
+    "selfish-giant-ref/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default"
+   ],
+   "precision": 0.35,
+   "recall": 0.389,
+   "base_rate_not_fired": 0.5,
+   "named": {
+    "true_positive": 29,
+    "false_positive": 11,
+    "missed": 12,
+    "precision": 0.725,
+    "recall": 0.707,
+    "titles": 4
+   },
+   "by_title": {
+    "bharat-crossroads/series-ch01": {
+     "fired": 7,
+     "true_positive": 4,
+     "false_positive": 3,
+     "missed": 17,
+     "precision": 0.571,
+     "recall": 0.19
+    },
+    "kabuliwala": {
+     "fired": 10,
+     "true_positive": 5,
+     "false_positive": 5,
+     "missed": 2,
+     "precision": 0.5,
+     "recall": 0.714
+    },
+    "selfish-giant-ref": {
+     "fired": 4,
+     "true_positive": 0,
+     "false_positive": 4,
+     "missed": 3,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "thakurda": {
+     "fired": 19,
+     "true_positive": 5,
+     "false_positive": 14,
+     "missed": 0,
+     "precision": 0.263,
+     "recall": 1.0
+    }
+   }
+  }
+ },
+ "subjects": [
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l1of5",
+   "key": "anchor-kailas-everyday",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l1of5",
+   "key": "anchor-kailas-formal",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "weapon-on-anchor",
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l1of5",
+   "key": "anchor-kusum-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l1of5",
+   "key": "anchor-narrator-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l2of5",
+   "key": "anchor-ganesh-everyday",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l2of5",
+   "key": "anchor-ganesh-formal",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": []
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l2of5",
+   "key": "anchor-deputy-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "identity"
+   ],
+   "named": [
+    "weapon-on-anchor",
+    "light-source-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l2of5",
+   "key": "anchor-friend-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l3of5",
+   "key": "anchor-father-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "identity"
+   ],
+   "named": [
+    "weapon-on-anchor",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l3of5",
+   "key": "anchor-neighbours-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "identity",
+    "lettering"
+   ],
+   "named": [
+    "weapon-on-anchor",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l3of5",
+   "key": "anchor-suppliants-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "identity"
+   ],
+   "named": [
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l3of5",
+   "key": "anchor-nayanjorbabus-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l4of5",
+   "key": "anchor-chaprasi-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "identity"
+   ],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l4of5",
+   "key": "plate-kailas-room-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "lettering"
+   ],
+   "named": [
+    "light-source-word",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l4of5",
+   "key": "plate-kailas-roof-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "composition",
+    "extra_figure"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l4of5",
+   "key": "plate-inner-room-night",
+   "scope": "plate",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l5of5",
+   "key": "plate-lane-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure",
+    "lettering"
+   ],
+   "named": [
+    "light-source-word",
+    "meta-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l5of5",
+   "key": "plate-narrator-house-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "meta-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l5of5",
+   "key": "plate-nayanjor-glory-night",
+   "scope": "plate",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-20261214-l5of5",
+   "key": "plate-nayanjor-ruin-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l1of4",
+   "key": "anchor-narrator-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "light-source-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l1of4",
+   "key": "anchor-deputy-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "light-source-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l1of4",
+   "key": "anchor-father-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l1of4",
+   "key": "anchor-neighbours-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "light-source-word",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l2of4",
+   "key": "anchor-suppliants-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l2of4",
+   "key": "anchor-nayanjorbabus-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l2of4",
+   "key": "anchor-chaprasi-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l3of4",
+   "key": "plate-kailas-room-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of4.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "light-source-word",
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "lettering",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l3of4",
+   "key": "plate-kailas-roof-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of4.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "light-source-word",
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l3of4",
+   "key": "plate-inner-room-night",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of4.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "light-source-word",
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l3of4",
+   "key": "plate-lane-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of4.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "light-source-word",
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l4of4",
+   "key": "plate-narrator-house-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l4of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l4of4",
+   "key": "plate-nayanjor-glory-night",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l4of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "thakurda",
+   "job": "sheets-thakurda-redo-20261215-l4of4",
+   "key": "plate-nayanjor-ruin-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l4of4.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "extra_figure",
+    "off_canon"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l1of5",
+   "key": "anchor-soldier-y1962",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "prop_object"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l1of5",
+   "key": "anchor-soldier-y1948",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l1of5",
+   "key": "anchor-soldier-unhelmet",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l1of5",
+   "key": "anchor-fighter-y1947",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l2of5",
+   "key": "anchor-troops-far",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l2of5",
+   "key": "anchor-koreasoldier-padded",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l2of5",
+   "key": "anchor-delegate-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l2of5",
+   "key": "anchor-member-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l3of5",
+   "key": "anchor-crowd-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l3of5",
+   "key": "anchor-refugee-y1947",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l3of5",
+   "key": "anchor-guard-ceremonial",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l3of5",
+   "key": "anchor-trader-wool",
+   "scope": "anchor",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l4of5",
+   "key": "anchor-rider-wool",
+   "scope": "anchor",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "composition",
+    "lettering",
+    "limbs",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l4of5",
+   "key": "anchor-storyteller-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "composition",
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l4of5",
+   "key": "anchor-villager-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l4of5",
+   "key": "anchor-bullock-cart",
+   "scope": "anchor",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "limbs"
+   ],
+   "named": [
+    "weapon-on-anchor",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l5of5",
+   "key": "anchor-yak-pack",
+   "scope": "anchor",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "limbs"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l5of5",
+   "key": "anchor-mule-pack",
+   "scope": "anchor",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering",
+    "limbs"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-l5of5",
+   "key": "anchor-pigeon-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "meta-word"
+   ],
+   "high_kinds": [
+    "lettering"
+   ],
+   "named": [
+    "meta-word"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l1of5",
+   "key": "anchor-soldier-y1962",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "prop_object"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l1of5",
+   "key": "anchor-soldier-y1948",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "lettering",
+    "prop_object"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l1of5",
+   "key": "anchor-soldier-unhelmet",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "prop_object"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l1of5",
+   "key": "anchor-fighter-y1947",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet",
+    "weapon-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l2of5",
+   "key": "anchor-troops-far",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l2of5",
+   "key": "anchor-koreasoldier-padded",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l2of5",
+   "key": "anchor-delegate-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l2of5",
+   "key": "anchor-member-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l3of5",
+   "key": "anchor-crowd-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l3of5",
+   "key": "anchor-refugee-y1947",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l3of5",
+   "key": "anchor-guard-ceremonial",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l3of5",
+   "key": "anchor-trader-wool",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l4of5",
+   "key": "anchor-rider-wool",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l4of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet"
+   ],
+   "high_kinds": [
+    "limbs",
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l4of5",
+   "key": "anchor-storyteller-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l4of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l4of5",
+   "key": "anchor-villager-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l4of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "back-view-on-sheet"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l4of5",
+   "key": "anchor-bullock-cart",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l4of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "limbs"
+   ],
+   "named": []
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l5of5",
+   "key": "anchor-yak-pack",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l5of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l5of5",
+   "key": "anchor-mule-pack",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l5of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo-20261215-l5of5",
+   "key": "anchor-pigeon-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l5of5.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l1of5",
+   "key": "anchor-mini-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "prop_object"
+   ],
+   "named": [
+    "back-view-on-sheet",
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l1of5",
+   "key": "anchor-mini-bride",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": [
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l1of5",
+   "key": "anchor-rahamat-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon",
+    "prop_object"
+   ],
+   "named": [
+    "weapon-on-anchor",
+    "light-source-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l1of5",
+   "key": "anchor-rahamat-after",
+   "scope": "anchor",
+   "spec": "specs/sheets-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "identity"
+   ],
+   "named": [
+    "light-source-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l2of5",
+   "key": "anchor-narrator-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "light-source-word",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l2of5",
+   "key": "anchor-narrator-later",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "light-source-word",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l2of5",
+   "key": "anchor-mother-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "weapon-on-anchor",
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l2of5",
+   "key": "anchor-constables-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "limbs",
+    "off_canon",
+    "prop_object"
+   ],
+   "named": [
+    "weapon-on-anchor",
+    "light-source-word",
+    "meta-word",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l3of5",
+   "key": "plate-study-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "composition",
+    "off_canon"
+   ],
+   "named": [
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l3of5",
+   "key": "plate-street-door-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure",
+    "off_canon"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l3of5",
+   "key": "plate-lane-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "off_canon",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l3of5",
+   "key": "plate-inner-courtyard-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "face_in_object",
+    "off_canon",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l4of5",
+   "key": "plate-lane-winter",
+   "scope": "plate",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l4of5",
+   "key": "plate-wedding-courtyard-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "face_in_object"
+   ],
+   "named": [
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l4of5",
+   "key": "plate-gate-platform-dawn",
+   "scope": "plate",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [],
+   "named": [
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l4of5",
+   "key": "plate-pass-vision-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l4of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "composition",
+    "extra_figure",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l5of5",
+   "key": "plate-homeland-vision-day",
+   "scope": "plate",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure",
+    "face_in_object",
+    "prop_object"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-20261215-l5of5",
+   "key": "plate-novel-vision-night",
+   "scope": "plate",
+   "spec": "specs/sheets-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "composition",
+    "extra_figure",
+    "face_in_object"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l1of5",
+   "key": "anchor-mini-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l1of5",
+   "key": "anchor-mini-bride",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l1of5",
+   "key": "anchor-rahamat-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": [
+    "weapon-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l1of5",
+   "key": "anchor-rahamat-after",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l2of5",
+   "key": "anchor-narrator-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l2of5",
+   "key": "anchor-narrator-later",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l2of5",
+   "key": "anchor-mother-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": []
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l2of5",
+   "key": "anchor-constables-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "weapon-on-anchor",
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "weapon-on-anchor"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l3of5",
+   "key": "plate-study-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [],
+   "named": [
+    "meta-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l3of5",
+   "key": "plate-street-door-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [],
+   "named": [
+    "meta-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l3of5",
+   "key": "plate-lane-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [],
+   "named": [
+    "light-source-word"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l3of5",
+   "key": "plate-inner-courtyard-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l5of5",
+   "key": "plate-homeland-vision-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo-20261215-l5of5",
+   "key": "plate-novel-vision-night",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l5of5.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "light-source-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l1",
+   "key": "anchor-giant-prime",
+   "scope": "anchor",
+   "spec": "specs/sheets-leg1.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": [
+    "facial-hair-on-anchor"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l1",
+   "key": "anchor-giant-old",
+   "scope": "anchor",
+   "spec": "specs/sheets-leg1.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l1",
+   "key": "anchor-boy-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-leg1.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l1",
+   "key": "anchor-children-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-leg1.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l2",
+   "key": "anchor-frost-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-leg2.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l2",
+   "key": "plate-garden-spring-day",
+   "scope": "plate",
+   "spec": "specs/sheets-leg2.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "extra_figure",
+    "lettering"
+   ],
+   "named": [
+    "meta-word",
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l2",
+   "key": "plate-garden-winter-day",
+   "scope": "plate",
+   "spec": "specs/sheets-leg2.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l2",
+   "key": "plate-garden-autumn-day",
+   "scope": "plate",
+   "spec": "specs/sheets-leg2.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-20261214-l3",
+   "key": "plate-castle-day",
+   "scope": "plate",
+   "spec": "specs/sheets-leg3.json",
+   "style_line_known": false,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l1of3",
+   "key": "anchor-giant-prime",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [
+    "hands"
+   ],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l1of3",
+   "key": "anchor-giant-old",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "facial-hair-on-anchor"
+   ],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l1of3",
+   "key": "anchor-boy-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l1of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l2of3",
+   "key": "anchor-children-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [
+    "off_canon"
+   ],
+   "named": []
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l2of3",
+   "key": "anchor-frost-default",
+   "scope": "anchor",
+   "spec": "specs/sheets-redo-l2of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [],
+   "high_kinds": [],
+   "named": [
+    "weapon-on-anchor"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l2of3",
+   "key": "plate-garden-spring-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l2of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l3of3",
+   "key": "plate-garden-winter-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l3of3",
+   "key": "plate-garden-autumn-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "extra_figure"
+   ],
+   "named": [
+    "being-word-on-plate"
+   ]
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo-20261215-l3of3",
+   "key": "plate-castle-day",
+   "scope": "plate",
+   "spec": "specs/sheets-redo-l3of3.json",
+   "style_line_known": true,
+   "candidates": 3,
+   "fired": [
+    "being-word-on-plate"
+   ],
+   "high_kinds": [
+    "prop_object"
+   ],
+   "named": []
+  }
+ ]
+}

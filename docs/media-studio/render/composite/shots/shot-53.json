@@ -1,0 +1,135 @@
+{
+ "shot": 53,
+ "kind": "pkgd-still",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "53: caption and question [t]; words 'Earth stopped rotating' appear [earth]; slow 2D push in toward the equator.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "open"
+  },
+  {
+   "t": 2.022,
+   "anchor": "Earth",
+   "action": "earth"
+  }
+ ],
+ "duration": 3.7917,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-1",
+  "file_first": 358,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "PL-2 = MV-1 file 358, the last frame of shot 02 (sha256 computed; the plate is held still, the cloud layer frozen)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1490,
+   548
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   3
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "move": {
+  "from": {
+   "zoom": 0.965,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "to": {
+   "zoom": 1.0,
+   "shift": [
+    0,
+    0
+   ]
+  }
+ },
+ "notes": [
+  "Maker's state, not accepted.",
+  "Contract v4 es13 must_show, quoted: caption 'Earth held still for the question' and the question 'What would happen if Earth stopped rotating?'; tag 'Today'.",
+  "Plate PL-2 held still; Basis credit alone.",
+  "The push-in runs from zoom 0.965 to 1.0 (a window below 1.0 shows the plate's own black border; a rendered pixel is never enlarged)."
+ ],
+ "elements": [
+  {
+   "id": "caption",
+   "type": "text",
+   "cue": "open",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Earth held still",
+    "for the question"
+   ],
+   "xy": [
+    112,
+    790
+   ],
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "pad": 15,
+   "lead_k": 1.2
+  },
+  {
+   "id": "q1",
+   "type": "text",
+   "cue": "open",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "What would happen if"
+   ],
+   "xy": [
+    112,
+    215
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "q2",
+   "type": "text",
+   "cue": "earth",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Earth stopped rotating?"
+   ],
+   "xy": [
+    112,
+    268
+   ],
+   "colour": "#F3EFE6"
+  }
+ ]
+}

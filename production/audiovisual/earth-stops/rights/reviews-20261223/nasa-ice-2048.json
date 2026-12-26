@@ -1,0 +1,39 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. source file downloaded by this review; sha256 equals the row; licence evidence file present, hash equals the row; NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition; credit wording on the row equals the Credits block of NASA's 2002 Blue Marble page (fetched 2026-12-23)",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/nasa-ice-2048.checks.json",
+   "sha256": "c6707b8cb5b20bdba739dfcc82c44e3330204201dc18f65c4858025bd912a2af"
+  }
+ ],
+ "conditions": [
+  "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+  "no non-endorsement review of the final picture and publication package"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

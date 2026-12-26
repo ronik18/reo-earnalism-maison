@@ -1,0 +1,1212 @@
+{
+ "schema": "earth-stops.captions-chapters-check/1",
+ "written_at": "2026-12-22T15:50:34Z",
+ "status": "CHECK ONLY: nothing was changed; the captions are not human-reviewed (R-F1) and no chapter was read on a master",
+ "checker": "the narration engineer, who made narration master v7 and its word times for the two new sentences but not the caption files, the timing plan, the chapter list or the assembly",
+ "inputs": {
+  "production/audiovisual/earth-stops/captions/earth-stops-v7.en.srt": "6cc6e8fe4555773feb96cefe1d1f9c1a78e7351cf18276286c6dcf5c7a22c29a",
+  "production/audiovisual/earth-stops/captions/earth-stops-v7.en.vtt": "4c9e40c1a74e093de44d0183e9b448dfa70c91bf74077a8d7058d07d2cac9207",
+  "production/audiovisual/earth-stops/timing/timing-v7.json": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+  "production/audiovisual/earth-stops/release/chapters-v2.json": "f2085a9e747381c33cc6a43782dac2c5a7008fec5d6c17c24bb03eacb43cfb5d",
+  "production/audiovisual/earth-stops/release/description-youtube-v1.md": "d605b8b38cb7cc7e33e9262b4c277c22a909e5a7f88155085502e93a28c32c1e",
+  "production/audiovisual/earth-stops/prove/contract-v5.json": "12b132833698353c2e6e5d0914d6a4b19c93a14ab56f36b798bca16076b2811b",
+  "production/audiovisual/earth-stops/media/narration-master-v7/narration-master-v7.wav": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+  "production/audiovisual/earth-stops/master-v7/shot-list-v7.json": "f61fd261f1f7249ba54343b093251db3fe560d4958b0c1d21de66fb7127083ea",
+  "docs/media-studio/flagship/earth-stops/script-v7.7.md": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "captions": {
+  "verdict": "PASS on every machine rule; 23 cues over 17 characters a second, allowed by the rule because the speech there is faster; human review OPEN",
+  "cues": 135,
+  "words": {
+   "captions": 1362,
+   "script": 1362,
+   "differences": 0,
+   "method": "the script body of v7.7 with its source tags removed, compared word for word and mark for mark"
+  },
+  "corrected_sentences": {
+   "day_length": {
+    "text": "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then it has averaged slightly shorter than that.",
+    "cues": [
+     124,
+     125,
+     126
+    ],
+    "result": "word for word"
+   },
+   "field_origin": {
+    "text": "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field.",
+    "cues": [
+     75,
+     76
+    ],
+    "result": "word for word"
+   }
+  },
+  "numbers_and_units": "as the script writes them; the two recognisers heard the same numbers and units in narration master v7 (voice/takes-20261217/narration-verification-v7.json)",
+  "srt_equals_vtt": true,
+  "rehearsal_used_this_file": true,
+  "agency_names_in_captions": [],
+  "limits": {
+   "shortest_s": 1.03,
+   "longest_s": 7.0,
+   "most_lines": 2,
+   "longest_line_characters": 42,
+   "smallest_gap_ms": 40,
+   "overlaps": 0
+  },
+  "timing_against_word_times": {
+   "worst_start_ms": 0,
+   "worst_end_ms": 150,
+   "limit_ms": 200,
+   "note": "the word times are the voice generator's own, so this alone is circular"
+  },
+  "timing_against_the_sound": {
+   "method": "one recogniser's word starts (Parakeet, steps of 0.08 s) for all 135 cues, and the end of the silence before a cue (-45 dBFS, 5 ms windows) where there is one",
+   "median_start_offset_s": -0.08,
+   "most_early_s": -0.31,
+   "most_late_s": 0.2,
+   "reading": "negative: the voice starts before the caption",
+   "voice_over_200_ms_before_the_caption_on_both_measures": [
+    {
+     "cue": 56,
+     "at": "00:03:38,730",
+     "recogniser_s": -0.28,
+     "silence_ends_s": -0.225
+    },
+    {
+     "cue": 59,
+     "at": "00:03:49,770",
+     "recogniser_s": -0.31,
+     "silence_ends_s": -0.21
+    },
+    {
+     "cue": 128,
+     "at": "00:08:22,933",
+     "recogniser_s": -0.273,
+     "silence_ends_s": -0.228
+    }
+   ],
+   "over_200_ms_on_the_recogniser_only": [
+    {
+     "cue": 24,
+     "at": "00:01:38,550",
+     "recogniser_s": -0.22
+    },
+    {
+     "cue": 35,
+     "at": "00:02:22,730",
+     "recogniser_s": -0.22
+    },
+    {
+     "cue": 63,
+     "at": "00:04:09,850",
+     "recogniser_s": -0.23
+    },
+    {
+     "cue": 118,
+     "at": "00:07:48,360",
+     "recogniser_s": -0.27
+    }
+   ]
+  },
+  "reading_speed": {
+   "limit": 17,
+   "limit_source": "house rule in captions/make_captions.py; contract R-F1 sets no reading speed",
+   "count_now": 23,
+   "fastest_now": 18.75,
+   "cues": [
+    {
+     "cue": 11,
+     "from": "00:00:48,470",
+     "to": "00:00:53,150",
+     "text": "Over the stopped ground they start out / moving east at the ground's old speed: up",
+     "cps_now": 17.09,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:00:48,441",
+       "to": "00:00:53,150",
+       "cps": 16.99,
+       "lines": [
+        "Over the stopped ground they start out",
+        "moving east at the ground's old speed: up"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 20,
+     "from": "00:01:25,070",
+     "to": "00:01:26,990",
+     "text": "Nothing would be flung into space,",
+     "cps_now": 17.71,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:01:24,875",
+       "to": "00:01:26,876",
+       "cps": 16.99,
+       "lines": [
+        "Nothing would be flung into space,"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 21,
+     "from": "00:01:27,030",
+     "to": "00:01:31,580",
+     "text": "because escape speed is twenty-four times / the speed of the ground at the equator.",
+     "cps_now": 17.8,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:01:26,916",
+       "to": "00:01:31,490",
+       "cps": 17.71,
+       "lines": [
+        "because escape speed is twenty-four times",
+        "the speed of the ground at the equator."
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 22,
+     "from": "00:01:31,630",
+     "to": "00:01:34,230",
+     "text": "For anything held still / on the stopped ground,",
+     "cps_now": 17.69,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:01:31,530",
+       "to": "00:01:34,230",
+       "cps": 17.04,
+       "lines": [
+        "For anything held still",
+        "on the stopped ground,"
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 24,
+     "from": "00:01:38,550",
+     "to": "00:01:39,830",
+     "text": "No model we could open",
+     "cps_now": 17.19,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:01:38,535",
+       "to": "00:01:39,830",
+       "cps": 16.99,
+       "lines": [
+        "No model we could open"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 41,
+     "from": "00:02:41,930",
+     "to": "00:02:45,690",
+     "text": "A spin-down faster than rock / can flow would leave the sea heaped",
+     "cps_now": 17.02,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:02:41,922",
+       "to": "00:02:45,689",
+       "cps": 16.99,
+       "lines": [
+        "A spin-down faster than rock",
+        "can flow would leave the sea heaped"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 43,
+     "from": "00:02:48,250",
+     "to": "00:02:52,220",
+     "text": "and then it would tend to move toward / the poles, relative to the land.",
+     "cps_now": 17.63,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:02:48,241",
+       "to": "00:02:52,270",
+       "cps": 17.37,
+       "lines": [
+        "and then it would tend to move toward",
+        "the poles, relative to the land."
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 56,
+     "from": "00:03:38,730",
+     "to": "00:03:42,770",
+     "text": "Almost anywhere you stood, the Sun / would be up for about half the year and",
+     "cps_now": 18.32,
+     "proposal": "regroup and retime",
+     "proposed_cues": [
+      {
+       "from": "00:03:38,542",
+       "to": "00:03:40,072",
+       "cps": 16.99,
+       "lines": [
+        "Almost anywhere you stood,"
+       ]
+      },
+      {
+       "from": "00:03:40,112",
+       "to": "00:03:44,210",
+       "cps": 17.57,
+       "lines": [
+        "the Sun would be up for about half",
+        "the year and down for the other half."
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 57,
+     "from": "00:03:42,810",
+     "to": "00:03:44,210",
+     "text": "down for the other half.",
+     "cps_now": 17.14,
+     "proposal": "regroup and retime",
+     "proposed_cues": [
+      {
+       "from": "00:03:40,112",
+       "to": "00:03:44,210",
+       "cps": 17.57,
+       "lines": [
+        "the Sun would be up for about half",
+        "the year and down for the other half."
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 59,
+     "from": "00:03:49,770",
+     "to": "00:03:53,970",
+     "text": "Nothing we could open tells us how hot / and how cold that world would get.",
+     "cps_now": 17.38,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:03:49,610",
+       "to": "00:03:53,970",
+       "cps": 16.74,
+       "lines": [
+        "Nothing we could open tells us how hot",
+        "and how cold that world would get."
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 64,
+     "from": "00:04:12,930",
+     "to": "00:04:16,450",
+     "text": "And its day would be about twelve / times as long as the Moon's.",
+     "cps_now": 17.61,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:04:12,801",
+       "to": "00:04:16,450",
+       "cps": 16.99,
+       "lines": [
+        "And its day would be about twelve",
+        "times as long as the Moon's."
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 76,
+     "from": "00:04:56,029",
+     "to": "00:04:59,018",
+     "text": "and those currents make / most of our magnetic field.",
+     "cps_now": 17.06,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:04:56,029",
+       "to": "00:04:59,031",
+       "cps": 16.99,
+       "lines": [
+        "and those currents make",
+        "most of our magnetic field."
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 104,
+     "from": "00:06:53,030",
+     "to": "00:06:56,610",
+     "text": "sweeping past every place on the equator / instead of hovering.",
+     "cps_now": 17.04,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:06:53,030",
+       "to": "00:06:56,620",
+       "cps": 16.99,
+       "lines": [
+        "sweeping past every place on the equator",
+        "instead of hovering."
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 116,
+     "from": "00:07:42,000",
+     "to": "00:07:45,360",
+     "text": "If the spin faded slowly enough / for the rock to keep pace,",
+     "cps_now": 17.26,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:07:41,864",
+       "to": "00:07:45,278",
+       "cps": 16.99,
+       "lines": [
+        "If the spin faded slowly enough",
+        "for the rock to keep pace,"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 117,
+     "from": "00:07:45,400",
+     "to": "00:07:48,310",
+     "text": "it would round out along with the sea, / and a faster",
+     "cps_now": 17.53,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:07:45,318",
+       "to": "00:07:48,320",
+       "cps": 16.99,
+       "lines": [
+        "it would round out along with the sea,",
+        "and a faster"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 119,
+     "from": "00:07:51,000",
+     "to": "00:07:55,080",
+     "text": "If nothing at all were left spinning, / the Sun would rise in the west almost",
+     "cps_now": 18.38,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:07:50,931",
+       "to": "00:07:55,080",
+       "cps": 18.08,
+       "lines": [
+        "If nothing at all were left spinning,",
+        "the Sun would rise in the west almost"
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 123,
+     "from": "00:08:02,880",
+     "to": "00:08:05,386",
+     "text": "The real Earth is doing / something much gentler.",
+     "cps_now": 18.75,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:08:02,680",
+       "to": "00:08:05,436",
+       "cps": 17.05,
+       "lines": [
+        "The real Earth is doing",
+        "something much gentler."
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 126,
+     "from": "00:08:13,919",
+     "to": "00:08:18,175",
+     "text": "but in several years since then it has / averaged slightly shorter than that.",
+     "cps_now": 17.62,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:08:13,811",
+       "to": "00:08:18,225",
+       "cps": 16.99,
+       "lines": [
+        "but in several years since then it has",
+        "averaged slightly shorter than that."
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 127,
+     "from": "00:08:18,493",
+     "to": "00:08:22,883",
+     "text": "And although Earth's spin is slowing / on average, the length of any single day",
+     "cps_now": 17.54,
+     "proposal": "regroup and retime",
+     "proposed_cues": [
+      {
+       "from": "00:08:18,360",
+       "to": "00:08:21,120",
+       "cps": 17.39,
+       "lines": [
+        "And although Earth's spin",
+        "is slowing on average,"
+       ]
+      },
+      {
+       "from": "00:08:21,160",
+       "to": "00:08:24,756",
+       "cps": 15.57,
+       "lines": [
+        "the length of any single day",
+        "cannot be forecast exactly."
+       ]
+      }
+     ],
+     "result": "better, still over 17: the voice itself is faster than the limit here"
+    },
+    {
+     "cue": 129,
+     "from": "00:08:24,893",
+     "to": "00:08:27,466",
+     "text": "Tidal flows in the oceans / are the main brake,",
+     "cps_now": 17.49,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:08:24,796",
+       "to": "00:08:27,445",
+       "cps": 16.99,
+       "lines": [
+        "Tidal flows in the oceans",
+        "are the main brake,"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 131,
+     "from": "00:08:30,733",
+     "to": "00:08:33,360",
+     "text": "In records reaching back / to ancient eclipses,",
+     "cps_now": 17.13,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:08:30,645",
+       "to": "00:08:33,293",
+       "cps": 16.99,
+       "lines": [
+        "In records reaching back",
+        "to ancient eclipses,"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 132,
+     "from": "00:08:33,400",
+     "to": "00:08:38,133",
+     "text": "the day has grown longer by a little under / two thousandths of a second a century,",
+     "cps_now": 17.11,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:08:33,333",
+       "to": "00:08:38,101",
+       "cps": 16.99,
+       "lines": [
+        "the day has grown longer by a little under",
+        "two thousandths of a second a century,"
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    },
+    {
+     "cue": 133,
+     "from": "00:08:38,173",
+     "to": "00:08:40,613",
+     "text": "though a shorter modern record gives less.",
+     "cps_now": 17.21,
+     "proposal": "retime only",
+     "proposed_cues": [
+      {
+       "from": "00:08:38,141",
+       "to": "00:08:40,613",
+       "cps": 16.99,
+       "lines": [
+        "though a shorter modern record gives less."
+       ]
+      }
+     ],
+     "result": "at or under 17"
+    }
+   ]
+  },
+  "proposal": {
+   "what": "move cue starts and ends by at most 200 ms from the word times, into silence that is really there, and move three cue boundaries (56/57, 113/114, 127/128). No word, mark or number changes; still 135 cues.",
+   "cured": [
+    11,
+    20,
+    24,
+    41,
+    59,
+    64,
+    76,
+    104,
+    116,
+    117,
+    126,
+    129,
+    131,
+    132,
+    133
+   ],
+   "better_but_still_over": [
+    21,
+    22,
+    43,
+    56,
+    57,
+    119,
+    123,
+    127
+   ],
+   "their_speed_after": [
+    17.71,
+    17.04,
+    17.37,
+    17.57,
+    18.08,
+    17.05,
+    17.39
+   ],
+   "why_not_all": "no grouping of neighbouring cues within the line, length and timing rules brings these under 17: the narrator says them faster. Curing them needs a changed word or a slower take; neither is proposed.",
+   "checked": "the proposed text passes captions/check_captions.py for version 7 with no problem; worst offsets 200 ms",
+   "cues_touched": 39,
+   "changed_cues": [
+    {
+     "from": "00:00:43,150",
+     "to": "00:00:48,401",
+     "lines": [
+      "so the air and the sea carry on east,",
+      "like passengers when a bus brakes."
+     ],
+     "cps": 13.71
+    },
+    {
+     "from": "00:00:48,441",
+     "to": "00:00:53,150",
+     "lines": [
+      "Over the stopped ground they start out",
+      "moving east at the ground's old speed: up"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:01:21,790",
+     "to": "00:01:24,835",
+     "lines": [
+      "That is a starting speed, not a forecast."
+     ],
+     "cps": 13.46
+    },
+    {
+     "from": "00:01:24,875",
+     "to": "00:01:26,876",
+     "lines": [
+      "Nothing would be flung into space,"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:01:26,916",
+     "to": "00:01:31,490",
+     "lines": [
+      "because escape speed is twenty-four times",
+      "the speed of the ground at the equator."
+     ],
+     "cps": 17.71
+    },
+    {
+     "from": "00:01:31,530",
+     "to": "00:01:34,230",
+     "lines": [
+      "For anything held still",
+      "on the stopped ground,"
+     ],
+     "cps": 17.04
+    },
+    {
+     "from": "00:01:34,270",
+     "to": "00:01:38,495",
+     "lines": [
+      "weight at the equator would rise",
+      "by only about a third of a percent."
+     ],
+     "cps": 16.09
+    },
+    {
+     "from": "00:01:38,535",
+     "to": "00:01:39,830",
+     "lines": [
+      "No model we could open"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:02:39,530",
+     "to": "00:02:41,882",
+     "lines": [
+      "it would round out along with the sea."
+     ],
+     "cps": 16.16
+    },
+    {
+     "from": "00:02:41,922",
+     "to": "00:02:45,689",
+     "lines": [
+      "A spin-down faster than rock",
+      "can flow would leave the sea heaped"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:02:45,729",
+     "to": "00:02:48,201",
+     "lines": [
+      "at the equator with less to hold it there,"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:02:48,241",
+     "to": "00:02:52,270",
+     "lines": [
+      "and then it would tend to move toward",
+      "the poles, relative to the land."
+     ],
+     "cps": 17.37
+    },
+    {
+     "from": "00:03:35,010",
+     "to": "00:03:38,502",
+     "lines": [
+      "and you get the 24-hour day almost",
+      "to the second."
+     ],
+     "cps": 14.03
+    },
+    {
+     "from": "00:03:38,542",
+     "to": "00:03:40,072",
+     "lines": [
+      "Almost anywhere you stood,"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:03:40,112",
+     "to": "00:03:44,210",
+     "lines": [
+      "the Sun would be up for about half",
+      "the year and down for the other half."
+     ],
+     "cps": 17.57
+    },
+    {
+     "from": "00:03:44,250",
+     "to": "00:03:49,570",
+     "lines": [
+      "The Moon would race ahead of the Sun,",
+      "round the sky once in about 27 days."
+     ],
+     "cps": 13.91
+    },
+    {
+     "from": "00:03:49,610",
+     "to": "00:03:53,970",
+     "lines": [
+      "Nothing we could open tells us how hot",
+      "and how cold that world would get."
+     ],
+     "cps": 16.74
+    },
+    {
+     "from": "00:04:09,850",
+     "to": "00:04:12,761",
+     "lines": [
+      "Unlike the Moon,",
+      "Earth has an atmosphere today."
+     ],
+     "cps": 16.15
+    },
+    {
+     "from": "00:04:12,801",
+     "to": "00:04:16,450",
+     "lines": [
+      "And its day would be about twelve",
+      "times as long as the Moon's."
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:04:56,029",
+     "to": "00:04:59,031",
+     "lines": [
+      "and those currents make",
+      "most of our magnetic field."
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:06:53,030",
+     "to": "00:06:56,620",
+     "lines": [
+      "sweeping past every place on the equator",
+      "instead of hovering."
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:07:27,080",
+     "to": "00:07:30,400",
+     "lines": [
+      "If only the ground stopped,",
+      "everything not fastened down"
+     ],
+     "cps": 16.87
+    },
+    {
+     "from": "00:07:30,440",
+     "to": "00:07:36,360",
+     "lines": [
+      "would start out moving east",
+      "at up to 1,674 kilometres an hour,"
+     ],
+     "cps": 10.47
+    },
+    {
+     "from": "00:07:36,400",
+     "to": "00:07:41,824",
+     "lines": [
+      "and the spin still held by the air, sea",
+      "and core would pass some back to the rock."
+     ],
+     "cps": 15.12
+    },
+    {
+     "from": "00:07:41,864",
+     "to": "00:07:45,278",
+     "lines": [
+      "If the spin faded slowly enough",
+      "for the rock to keep pace,"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:07:45,318",
+     "to": "00:07:48,320",
+     "lines": [
+      "it would round out along with the sea,",
+      "and a faster"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:07:48,360",
+     "to": "00:07:50,891",
+     "lines": [
+      "collapse would send",
+      "water toward the poles."
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:07:50,931",
+     "to": "00:07:55,080",
+     "lines": [
+      "If nothing at all were left spinning,",
+      "the Sun would rise in the west almost"
+     ],
+     "cps": 18.08
+    },
+    {
+     "from": "00:08:01,040",
+     "to": "00:08:02,640",
+     "lines": [
+      "None of this is a forecast."
+     ],
+     "cps": 16.88
+    },
+    {
+     "from": "00:08:02,680",
+     "to": "00:08:05,436",
+     "lines": [
+      "The real Earth is doing",
+      "something much gentler."
+     ],
+     "cps": 17.05
+    },
+    {
+     "from": "00:08:10,959",
+     "to": "00:08:13,771",
+     "lines": [
+      "than 86,400 seconds,"
+     ],
+     "cps": 7.11
+    },
+    {
+     "from": "00:08:13,811",
+     "to": "00:08:18,225",
+     "lines": [
+      "but in several years since then it has",
+      "averaged slightly shorter than that."
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:08:18,360",
+     "to": "00:08:21,120",
+     "lines": [
+      "And although Earth's spin",
+      "is slowing on average,"
+     ],
+     "cps": 17.39
+    },
+    {
+     "from": "00:08:21,160",
+     "to": "00:08:24,756",
+     "lines": [
+      "the length of any single day",
+      "cannot be forecast exactly."
+     ],
+     "cps": 15.57
+    },
+    {
+     "from": "00:08:24,796",
+     "to": "00:08:27,445",
+     "lines": [
+      "Tidal flows in the oceans",
+      "are the main brake,"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:08:27,485",
+     "to": "00:08:30,604",
+     "lines": [
+      "and the Moon is the biggest",
+      "influence on those tides."
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:08:30,645",
+     "to": "00:08:33,293",
+     "lines": [
+      "In records reaching back",
+      "to ancient eclipses,"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:08:33,333",
+     "to": "00:08:38,101",
+     "lines": [
+      "the day has grown longer by a little under",
+      "two thousandths of a second a century,"
+     ],
+     "cps": 16.99
+    },
+    {
+     "from": "00:08:38,141",
+     "to": "00:08:40,613",
+     "lines": [
+      "though a shorter modern record gives less."
+     ],
+     "cps": 16.99
+    }
+   ],
+   "proposed_srt_sha256": "4430d9b6de5839d4166cf3224f1cf17316da54a2027bd8dd80011e3fb74744d5",
+   "proposed_srt": "1\n00:00:00,000 --> 00:00:06,830\nStand on the equator and you are moving\neast at about 1,674 kilometres an hour.\n\n2\n00:00:06,960 --> 00:00:10,230\nCalm air and calm sea are moving with you.\n\n3\n00:00:10,640 --> 00:00:15,070\nNow imagine the ground stops dead\nand the air and sea do not.\n\n4\n00:00:15,110 --> 00:00:20,510\nPrecisely: stop Earth turning\nagainst the distant stars, not the Sun,\n\n5\n00:00:20,550 --> 00:00:24,140\nand leave gravity,\nthe Moon and our orbit alone.\n\n6\n00:00:24,310 --> 00:00:29,310\nThree cases: the solid ground\nstopping dead, a slow fade,\n\n7\n00:00:29,350 --> 00:00:32,040\nand a planet with no spin left anywhere.\n\n8\n00:00:33,390 --> 00:00:37,540\nCase one.\nThe ground stops, and only the ground.\n\n9\n00:00:37,710 --> 00:00:43,110\nNewton's first law says a body keeps\nmoving as it was unless a force acts,\n\n10\n00:00:43,150 --> 00:00:48,401\nso the air and the sea carry on east,\nlike passengers when a bus brakes.\n\n11\n00:00:48,441 --> 00:00:53,150\nOver the stopped ground they start out\nmoving east at the ground's old speed: up\n\n12\n00:00:53,190 --> 00:00:57,830\nto 1,674 kilometres\nan hour at the equator.\n\n13\n00:00:57,870 --> 00:01:03,670\nThat speed shrinks with the cosine\nof latitude, to about 1,184 kilometres\n\n14\n00:01:03,710 --> 00:01:07,540\nan hour at forty-five degrees\nand nothing at the poles.\n\n15\n00:01:07,630 --> 00:01:10,190\nAnything not fastened down, a car,\n\n16\n00:01:10,230 --> 00:01:15,220\na boulder, a person, would start out\nmoving east over the ground at that speed.\n\n17\n00:01:15,310 --> 00:01:20,150\nFor scale, the equator's figure is more\nthan four times the fastest wind speed\n\n18\n00:01:20,190 --> 00:01:21,740\nlisted for today's Earth.\n\n19\n00:01:21,790 --> 00:01:24,835\nThat is a starting speed, not a forecast.\n\n20\n00:01:24,875 --> 00:01:26,876\nNothing would be flung into space,\n\n21\n00:01:26,916 --> 00:01:31,490\nbecause escape speed is twenty-four times\nthe speed of the ground at the equator.\n\n22\n00:01:31,530 --> 00:01:34,230\nFor anything held still\non the stopped ground,\n\n23\n00:01:34,270 --> 00:01:38,495\nweight at the equator would rise\nby only about a third of a percent.\n\n24\n00:01:38,535 --> 00:01:39,830\nNo model we could open\n\n25\n00:01:39,870 --> 00:01:44,390\nsays what friction and coastlines\nwould then do to that moving air and sea.\n\n26\n00:01:44,430 --> 00:01:48,790\nAnd the stop would not be final,\nbecause spin cannot simply vanish:\n\n27\n00:01:48,830 --> 00:01:53,510\nthe air, the sea and the core would still\ncarry theirs, and would hand some of\n\n28\n00:01:53,550 --> 00:01:54,900\nit back to the ground.\n\n29\n00:01:56,250 --> 00:02:00,330\nCase two.\nSpin the planet down slowly instead,\n\n30\n00:02:00,370 --> 00:02:03,160\nand the answer depends on how slowly.\n\n31\n00:02:03,290 --> 00:02:10,160\nEarth is not a perfect sphere:\nits equatorial radius is 6,378 kilometres\n\n32\n00:02:10,250 --> 00:02:14,130\nand its polar radius 6,357,\n\n33\n00:02:14,170 --> 00:02:18,330\nso the equator bulges out\nby about twenty-one kilometres.\n\n34\n00:02:18,370 --> 00:02:22,690\nThat bulge is due to the centrifugal\nforce of Earth's rotation.\n\n35\n00:02:22,730 --> 00:02:24,970\nSome six hundred million years ago,\n\n36\n00:02:25,010 --> 00:02:29,890\nby one estimate, a day lasted\nabout twenty-two of today's hours.\n\n37\n00:02:29,930 --> 00:02:33,863\nRock in Earth's mantle can flow,\nso as the spin eased,\n\n38\n00:02:33,903 --> 00:02:35,970\nthe bulge could have eased with it.\n\n39\n00:02:36,010 --> 00:02:39,490\nIf the spin faded slowly enough\nfor the rock to keep pace,\n\n40\n00:02:39,530 --> 00:02:41,882\nit would round out along with the sea.\n\n41\n00:02:41,922 --> 00:02:45,689\nA spin-down faster than rock\ncan flow would leave the sea heaped\n\n42\n00:02:45,729 --> 00:02:48,201\nat the equator with less to hold it there,\n\n43\n00:02:48,241 --> 00:02:52,270\nand then it would tend to move toward\nthe poles, relative to the land.\n\n44\n00:02:53,570 --> 00:02:54,600\nCase three.\n\n45\n00:02:55,010 --> 00:03:01,240\nSuppose the whole planet, core,\nsea and air included, has no spin left.\n\n46\n00:03:02,090 --> 00:03:03,680\nFirst, the sky.\n\n47\n00:03:03,810 --> 00:03:09,330\nToday one turn against the stars\ntakes 23 hours 56 minutes,\n\n48\n00:03:09,370 --> 00:03:12,960\nyet the Sun needs 24 hours\nto come back round.\n\n49\n00:03:13,050 --> 00:03:16,760\nWith no turning,\nthe stars would stand still in the sky.\n\n50\n00:03:16,890 --> 00:03:21,370\nStop the turning, and the Sun would still\nmove, because we still circle it:\n\n51\n00:03:21,410 --> 00:03:25,560\na little less than one degree eastward\na day against the fixed stars.\n\n52\n00:03:25,610 --> 00:03:29,810\nSo almost everywhere it would rise\nin the west, set in the east,\n\n53\n00:03:29,850 --> 00:03:32,280\nand come back round only once a year.\n\n54\n00:03:32,410 --> 00:03:34,970\nCombine that same drift with today's spin,\n\n55\n00:03:35,010 --> 00:03:38,502\nand you get the 24-hour day almost\nto the second.\n\n56\n00:03:38,542 --> 00:03:40,072\nAlmost anywhere you stood,\n\n57\n00:03:40,112 --> 00:03:44,210\nthe Sun would be up for about half\nthe year and down for the other half.\n\n58\n00:03:44,250 --> 00:03:49,570\nThe Moon would race ahead of the Sun,\nround the sky once in about 27 days.\n\n59\n00:03:49,610 --> 00:03:53,970\nNothing we could open tells us how hot\nand how cold that world would get.\n\n60\n00:03:54,010 --> 00:03:58,450\nA real example of a long day is the Moon,\nwhich has almost no air.\n\n61\n00:03:58,490 --> 00:04:02,810\nA lunar solar day lasts\nabout twenty-nine and a half Earth days.\n\n62\n00:04:02,850 --> 00:04:09,810\nThe Moon's equator swings from about\nminus 178 to plus 117 degrees Celsius.\n\n63\n00:04:09,850 --> 00:04:12,761\nUnlike the Moon,\nEarth has an atmosphere today.\n\n64\n00:04:12,801 --> 00:04:16,450\nAnd its day would be about twelve\ntimes as long as the Moon's.\n\n65\n00:04:16,490 --> 00:04:19,020\nSo take the Moon only as a sense of scale.\n\n66\n00:04:19,870 --> 00:04:21,380\nNext, the weather.\n\n67\n00:04:21,510 --> 00:04:24,950\nThe textbook picture is that,\nwithout rotation,\n\n68\n00:04:24,990 --> 00:04:29,500\nair would simply flow back and forth\nbetween the equator and the poles.\n\n69\n00:04:29,630 --> 00:04:33,190\nThat is a picture of a planet\nheated as ours is today,\n\n70\n00:04:33,230 --> 00:04:35,980\nnot of a planet whose day lasts a year.\n\n71\n00:04:36,110 --> 00:04:40,630\nToday's broad wind belts get their shape\npartly from the planet's turning,\n\n72\n00:04:40,670 --> 00:04:43,930\nso change the rotation\nand the pattern changes.\n\n73\n00:04:44,780 --> 00:04:46,610\nThen the magnetic field.\n\n74\n00:04:47,020 --> 00:04:50,998\nYou may have heard that without\nspin the magnetic field vanishes.\n\n75\n00:04:51,389 --> 00:04:55,989\nLiquid iron flowing in Earth's\nouter core drives electric currents,\n\n76\n00:04:56,029 --> 00:04:59,031\nand those currents make\nmost of our magnetic field.\n\n77\n00:04:59,396 --> 00:05:04,666\nRotation also helps organise the liquid\niron into columns along the axis.\n\n78\n00:05:04,836 --> 00:05:09,916\nA calculation in scientific lecture notes\nsuggests that, if all motion in Earth's\n\n79\n00:05:09,956 --> 00:05:16,066\ncore ceased, its magnetic field would fade\nthrough diffusion over about 30,000 years.\n\n80\n00:05:16,196 --> 00:05:22,076\nThat is a limiting case with no flow,\nnot a forecast for a planet without spin.\n\n81\n00:05:22,116 --> 00:05:27,916\nVenus turns once in 243 Earth days\nand has no field of its own.\n\n82\n00:05:27,956 --> 00:05:32,956\nMercury turns once in 59 Earth days\nand still has a magnetic field,\n\n83\n00:05:32,996 --> 00:05:34,396\nweaker than ours.\n\n84\n00:05:34,436 --> 00:05:39,660\nFor a core with no spin, the pages\nwe read give no answer about the field.\n\n85\n00:05:40,510 --> 00:05:43,060\nThen the sea and the Moon.\n\n86\n00:05:43,230 --> 00:05:46,230\nThe Moon would still\nraise two bulges of water,\n\n87\n00:05:46,270 --> 00:05:49,140\none on the near side and one on the far.\n\n88\n00:05:49,310 --> 00:05:52,870\nToday the spinning Earth carries\nmost coasts through them,\n\n89\n00:05:52,910 --> 00:05:57,340\nso high tide arrives about every 12 hours\nand 25 minutes.\n\n90\n00:05:57,470 --> 00:06:00,750\nOn a stopped Earth the bulges\nwould follow the Moon,\n\n91\n00:06:00,790 --> 00:06:04,710\nand a coast would meet\none only as the Moon moves round the sky:\n\n92\n00:06:04,750 --> 00:06:08,460\na high tide about every 13.7 days.\n\n93\n00:06:08,590 --> 00:06:12,980\nThat assumes the water follows the Moon,\nand it ignores the Sun's tides.\n\n94\n00:06:13,390 --> 00:06:16,790\nToday the Moon also brakes our spin\nand drifts away\n\n95\n00:06:16,830 --> 00:06:19,740\nby about 3.8 centimetres a year.\n\n96\n00:06:19,870 --> 00:06:24,390\nOn a stopped Earth that would run\nbackwards: the Moon would circle faster\n\n97\n00:06:24,430 --> 00:06:28,750\nthan the ground turns, so the tides\nit raises would trail behind it,\n\n98\n00:06:28,790 --> 00:06:31,780\ndrag it inward and begin to spin Earth up.\n\n99\n00:06:32,630 --> 00:06:33,980\nAnd the satellites.\n\n100\n00:06:34,110 --> 00:06:39,270\nToday a satellite 35,786 kilometres above\n\n101\n00:06:39,310 --> 00:06:42,220\nthe equator hovers over one spot.\n\n102\n00:06:42,390 --> 00:06:47,900\nKepler's third law ties an orbit's period\nto its size, so over a stopped Earth\n\n103\n00:06:48,070 --> 00:06:52,990\nthat satellite would still circle\nonce in 23 hours 56 minutes,\n\n104\n00:06:53,030 --> 00:06:56,620\nsweeping past every place on the equator\ninstead of hovering.\n\n105\n00:06:57,460 --> 00:06:59,970\nCould anything really do this?\n\n106\n00:07:00,180 --> 00:07:05,980\nThe energy in Earth's spin, about 2.14\ntimes ten to the twenty-ninth joules,\n\n107\n00:07:06,020 --> 00:07:11,340\nequals roughly 360 million years\nof the world's total energy supply\n\n108\n00:07:11,380 --> 00:07:13,340\nat the 2024 rate.\n\n109\n00:07:13,380 --> 00:07:15,100\nTo stop the whole planet,\n\n110\n00:07:15,140 --> 00:07:18,820\nsomething outside Earth would have to take\nthat spin away.\n\n111\n00:07:18,860 --> 00:07:21,930\nThis film does not claim any way\nto make it happen.\n\n112\n00:07:23,280 --> 00:07:27,040\nSo, what would happen\nif Earth stopped rotating?\n\n113\n00:07:27,080 --> 00:07:30,400\nIf only the ground stopped,\neverything not fastened down\n\n114\n00:07:30,440 --> 00:07:36,360\nwould start out moving east\nat up to 1,674 kilometres an hour,\n\n115\n00:07:36,400 --> 00:07:41,824\nand the spin still held by the air, sea\nand core would pass some back to the rock.\n\n116\n00:07:41,864 --> 00:07:45,278\nIf the spin faded slowly enough\nfor the rock to keep pace,\n\n117\n00:07:45,318 --> 00:07:48,320\nit would round out along with the sea,\nand a faster\n\n118\n00:07:48,360 --> 00:07:50,891\ncollapse would send\nwater toward the poles.\n\n119\n00:07:50,931 --> 00:07:55,080\nIf nothing at all were left spinning,\nthe Sun would rise in the west almost\n\n120\n00:07:55,120 --> 00:07:57,600\neverywhere, a day would last a year,\n\n121\n00:07:57,640 --> 00:08:01,000\nand the Moon's tides would begin\nto spin Earth back up.\n\n122\n00:08:01,040 --> 00:08:02,640\nNone of this is a forecast.\n\n123\n00:08:02,680 --> 00:08:05,436\nThe real Earth is doing\nsomething much gentler.\n\n124\n00:08:05,679 --> 00:08:10,919\nIn 2015 the average day\nwas about 1.3 milliseconds longer\n\n125\n00:08:10,959 --> 00:08:13,771\nthan 86,400 seconds,\n\n126\n00:08:13,811 --> 00:08:18,225\nbut in several years since then it has\naveraged slightly shorter than that.\n\n127\n00:08:18,360 --> 00:08:21,120\nAnd although Earth's spin\nis slowing on average,\n\n128\n00:08:21,160 --> 00:08:24,756\nthe length of any single day\ncannot be forecast exactly.\n\n129\n00:08:24,796 --> 00:08:27,445\nTidal flows in the oceans\nare the main brake,\n\n130\n00:08:27,485 --> 00:08:30,604\nand the Moon is the biggest\ninfluence on those tides.\n\n131\n00:08:30,645 --> 00:08:33,293\nIn records reaching back\nto ancient eclipses,\n\n132\n00:08:33,333 --> 00:08:38,101\nthe day has grown longer by a little under\ntwo thousandths of a second a century,\n\n133\n00:08:38,141 --> 00:08:40,613\nthough a shorter modern record gives less.\n\n134\n00:08:40,653 --> 00:08:45,333\nLeft alone, that braking would end only\nwhen a day matched a lengthened month,\n\n135\n00:08:45,373 --> 00:08:46,780\nnot at a standstill.\n\n"
+  },
+  "findings": [
+   {
+    "id": "E6R-15",
+    "state": "FIXED",
+    "scope": "captions only",
+    "detail": "the five cues of the two new sentences start within 0.08 s of the recogniser's word starts. Inside the day-length sentence the generator's times still differ from the sound (\"the\" by 0.82 s, \"1.3\" by 0.14 s); that matters for shot 60's cues, not for the captions, and is UNTESTED here for the picture."
+   },
+   {
+    "id": "E6R-16",
+    "state": "FIXED",
+    "detail": "cue 126 ends the day-length sentence at 00:08:18,175, before the cut at 498.292 s; cue 127 starts after it. The comparison is still split over cues 124 and 125 (\"longer\" / \"than 86,400 seconds\")."
+   },
+   {
+    "id": "CC7-01",
+    "severity": "low",
+    "state": "OPEN",
+    "at": [
+     "00:03:38,730",
+     "00:03:49,770",
+     "00:08:22,933"
+    ],
+    "detail": "three captions come up 0.21 to 0.31 s after the voice, over the 200 ms of R-F1 if it is read against the sound; within it against the word times. The proposal cures all three."
+   },
+   {
+    "id": "CC7-02",
+    "severity": "low",
+    "state": "OPEN",
+    "detail": "23 cues over 17 characters a second; the proposal cures 15 and lowers the other 8."
+   },
+   {
+    "id": "CC7-03",
+    "severity": "low",
+    "state": "OPEN",
+    "at": [
+     "00:00:48,470",
+     "00:01:48,830",
+     "00:03:38,730",
+     "00:07:27,080",
+     "00:07:45,400",
+     "00:07:51,000"
+    ],
+    "detail": "six cues break inside a phrase (\"speed: up\", \"some of\", \"year and\", \"everything\", \"and a faster\", \"almost\"). The proposal mends 56 and 113; mending the others makes a cue faster."
+   },
+   {
+    "id": "CC7-04",
+    "severity": "low",
+    "state": "OPEN",
+    "cues": [
+     52,
+     56
+    ],
+    "detail": "cues that stay up across a picture cut with more than 0.25 s on both sides; one sentence each, none in the two corrected sentences."
+   },
+   {
+    "id": "R-F1-human",
+    "state": "OPEN",
+    "detail": "a person has not read the captions against the film."
+   }
+  ]
+ },
+ "chapters": {
+  "verdict": "PASS against timing v7; to be read again on the master",
+  "count": 14,
+  "rows": [
+   {
+    "label": "0:00",
+    "title": "Standing on the equator",
+    "start_frame": 0,
+    "exact_start_s": 0.0,
+    "on_first_frame_of_shot": 1,
+    "length_s": 14,
+    "label_earlier_than_section_by_s": 0.0
+   },
+   {
+    "label": "0:14",
+    "title": "The question, exactly",
+    "start_frame": 358,
+    "exact_start_s": 14.916667,
+    "on_first_frame_of_shot": 3,
+    "length_s": 19,
+    "label_earlier_than_section_by_s": 0.917
+   },
+   {
+    "label": "0:33",
+    "title": "Case one: the ground stops",
+    "start_frame": 797,
+    "exact_start_s": 33.208333,
+    "on_first_frame_of_shot": 5,
+    "length_s": 83,
+    "label_earlier_than_section_by_s": 0.208
+   },
+   {
+    "label": "1:56",
+    "title": "Case two: a slow fade",
+    "start_frame": 2785,
+    "exact_start_s": 116.041667,
+    "on_first_frame_of_shot": 15,
+    "length_s": 57,
+    "label_earlier_than_section_by_s": 0.042
+   },
+   {
+    "label": "2:53",
+    "title": "Case three: no spin left",
+    "start_frame": 4161,
+    "exact_start_s": 173.375,
+    "on_first_frame_of_shot": 20,
+    "length_s": 56,
+    "label_earlier_than_section_by_s": 0.375
+   },
+   {
+    "label": "3:49",
+    "title": "Case three: how hot and how cold",
+    "start_frame": 5510,
+    "exact_start_s": 229.583333,
+    "on_first_frame_of_shot": 29,
+    "length_s": 30,
+    "label_earlier_than_section_by_s": 0.583
+   },
+   {
+    "label": "4:19",
+    "title": "Case three: the weather",
+    "start_frame": 6232,
+    "exact_start_s": 259.666667,
+    "on_first_frame_of_shot": 33,
+    "length_s": 25,
+    "label_earlier_than_section_by_s": 0.667
+   },
+   {
+    "label": "4:44",
+    "title": "Case three: the magnetic field",
+    "start_frame": 6830,
+    "exact_start_s": 284.583333,
+    "on_first_frame_of_shot": 36,
+    "length_s": 56,
+    "label_earlier_than_section_by_s": 0.583
+   },
+   {
+    "label": "5:40",
+    "title": "Case three: the sea and the Moon",
+    "start_frame": 8167,
+    "exact_start_s": 340.291667,
+    "on_first_frame_of_shot": 43,
+    "length_s": 52,
+    "label_earlier_than_section_by_s": 0.292
+   },
+   {
+    "label": "6:32",
+    "title": "Case three: the satellites",
+    "start_frame": 9418,
+    "exact_start_s": 392.416667,
+    "on_first_frame_of_shot": 49,
+    "length_s": 25,
+    "label_earlier_than_section_by_s": 0.417
+   },
+   {
+    "label": "6:57",
+    "title": "Could anything do this?",
+    "start_frame": 10014,
+    "exact_start_s": 417.25,
+    "on_first_frame_of_shot": 51,
+    "length_s": 26,
+    "label_earlier_than_section_by_s": 0.25
+   },
+   {
+    "label": "7:23",
+    "title": "The answer",
+    "start_frame": 10634,
+    "exact_start_s": 443.083333,
+    "on_first_frame_of_shot": 53,
+    "length_s": 39,
+    "label_earlier_than_section_by_s": 0.083
+   },
+   {
+    "label": "8:02",
+    "title": "The real Earth today",
+    "start_frame": 11584,
+    "exact_start_s": 482.666667,
+    "on_first_frame_of_shot": 59,
+    "length_s": 38,
+    "label_earlier_than_section_by_s": 0.667
+   },
+   {
+    "label": "8:40",
+    "title": "The ending",
+    "start_frame": 12491,
+    "exact_start_s": 520.458333,
+    "on_first_frame_of_shot": 64,
+    "length_s": 16,
+    "label_earlier_than_section_by_s": 0.458
+   }
+  ],
+  "checks": {
+   "first_at_0_00": true,
+   "every_start_is_the_first_frame_of_its_section": true,
+   "shot_list_of_the_rehearsal_has_the_same_starts": true,
+   "shortest_s": 14,
+   "minimum_s": 10,
+   "order_and_gaps": "in order, no overlap",
+   "description_lines_equal": true,
+   "titles_against_script_headings": "match in sense; the opening and the three later parts have no heading of their own in the script",
+   "stopped_earth_as_observed_fact": "none: every such chapter is named as a case"
+  },
+  "findings": [
+   {
+    "id": "CH7-01",
+    "severity": "low",
+    "state": "OPEN",
+    "at": "3:49",
+    "detail": "the title \"Case three: how hot and how cold\" promises an answer; the film says nothing it could open gives one. Proposed: \"Case three: how hot or cold? Unknown\"."
+   },
+   {
+    "id": "CH7-02",
+    "severity": "info",
+    "state": "OPEN",
+    "detail": "YouTube takes whole seconds, rounded down, so a chapter opens up to 0.92 s before its section (worst at 0:14, which shows the last 22 frames of shot 2). Rounding up would cut the first word; keep it."
+   },
+   {
+    "id": "CH7-03",
+    "severity": "info",
+    "state": "OPEN",
+    "detail": "the file names contract v3 as its input; contract v5 gives the same fourteen chapters. Rebuild it with v5 on the master."
+   }
+  ]
+ },
+ "not_checked": [
+  "the captions over the picture, on a phone or against labels",
+  "the captions by a person",
+  "chapters on a finished master",
+  "the ends of cues against the sound, except where the proposal uses the silence"
+ ]
+}

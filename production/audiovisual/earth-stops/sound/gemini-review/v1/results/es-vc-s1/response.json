@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5934,
+ "body_sha256": "bbe89e9165360d61a5d5bcd3498d09643cb898efb507e22f1f9fec8b714899c2",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-vc-s1#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"k1\",\n      \"answer\": \"yes\",\n      \"note\": \"All animated views and planetary rotations maintain continuous motion without unexpected freezes or stalls.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"There are no sudden blank or black intervals interrupting scenes.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"No digital corruption, macroblocking, tearing, or glitching is observed in the video.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All visible labels, text callouts, temperatures, and numbers correspond directly with the spoken narration.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 206,
+  "promptTokenCount": 4965,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4095
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 870
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 956,
+  "totalTokenCount": 6127
+ }
+}

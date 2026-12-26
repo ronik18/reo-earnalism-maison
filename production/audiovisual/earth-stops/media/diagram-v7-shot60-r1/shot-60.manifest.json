@@ -1,0 +1,317 @@
+{
+ "revision": "shot-60-v7r1",
+ "shot": 60,
+ "clip": "shot-60-finished.mp4",
+ "clip_sha256": "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7",
+ "frames": 306,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "spec": "docs/media-studio/render/vector/shots-v7/shot-60.json",
+ "spec_sha256": "9e9e2d491f55a9b3d9bb86e551e43869f5ccb3f4d1de8f504ddd0872d04751b9",
+ "timing": "production/audiovisual/earth-stops/timing/timing-v7.json",
+ "timing_sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+ "heard_word_starts": {
+  "file": "production/audiovisual/earth-stops/voice/pickups-20261222-v7.json",
+  "sha256": "2c662aa29e7db0eb4e63d94487ad86bd84453564676185df0bbdb28523c3db6a",
+  "cues": {
+   "2015": 485.94,
+   "average": 487.22,
+   "1.3": 488.58,
+   "86,400": 491.14,
+   "but": 493.86,
+   "slightly": 496.74
+  }
+ },
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "state": "maker's revision for timing v7 (proposed); not accepted; the accepted build stands by hash",
+ "cues": [
+  {
+   "action": "axis_and_note",
+   "anchor": "t",
+   "t": 0.0
+  },
+  {
+   "action": "mark",
+   "anchor": "2015",
+   "t": 0.3983
+  },
+  {
+   "action": "bar_grow",
+   "anchor": "average",
+   "t": 1.6783,
+   "dur": 1.2
+  },
+  {
+   "action": "bar_label",
+   "anchor": "1.3",
+   "t": 3.0383
+  },
+  {
+   "action": "note_pulse",
+   "anchor": "86,400",
+   "t": 5.5983
+  },
+  {
+   "action": "note",
+   "anchor": "but",
+   "t": 8.3183
+  },
+  {
+   "action": "note",
+   "anchor": "slightly",
+   "t": 10.55,
+   "dur": 0.6
+  }
+ ],
+ "retime_log": [
+  "cue 6 (note) moved from 11.1983 to 10.55: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+ ],
+ "cue_table": [
+  {
+   "element": "case_tag",
+   "first_shown_frame": 0,
+   "whole_from_frame": 0,
+   "whole_frames_to_the_cut": 306
+  },
+  {
+   "element": "axis",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "tick",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "tick_0",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "tick_1",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "tick_2",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "tick_3",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "axis_title",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "seam",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "zoom_note",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "day-ring",
+   "first_shown_frame": 3,
+   "whole_from_frame": 147,
+   "whole_frames_to_the_cut": 159
+  },
+  {
+   "element": "feed",
+   "first_shown_frame": 3,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 294
+  },
+  {
+   "element": "year",
+   "first_shown_frame": 8,
+   "whole_from_frame": 15,
+   "whole_frames_to_the_cut": 291
+  },
+  {
+   "element": "bar",
+   "first_shown_frame": 41,
+   "whole_from_frame": 69,
+   "whole_frames_to_the_cut": 237
+  },
+  {
+   "element": "bar_label",
+   "first_shown_frame": 71,
+   "whole_from_frame": 78,
+   "whole_frames_to_the_cut": 228
+  },
+  {
+   "element": "source",
+   "first_shown_frame": 71,
+   "whole_from_frame": 78,
+   "whole_frames_to_the_cut": 228
+  },
+  {
+   "element": "zero-row",
+   "first_shown_frame": 197,
+   "whole_from_frame": 203,
+   "whole_frames_to_the_cut": 103
+  },
+  {
+   "element": "year-tick",
+   "first_shown_frame": 198,
+   "whole_from_frame": 205,
+   "whole_frames_to_the_cut": 101
+  },
+  {
+   "element": "later_years",
+   "first_shown_frame": 198,
+   "whole_from_frame": 205,
+   "whole_frames_to_the_cut": 101
+  },
+  {
+   "element": "zero-row-years",
+   "first_shown_frame": 203,
+   "whole_from_frame": 208,
+   "whole_frames_to_the_cut": 98
+  },
+  {
+   "element": "later_label",
+   "first_shown_frame": 251,
+   "whole_from_frame": 258,
+   "whole_frames_to_the_cut": 48
+  },
+  {
+   "element": "later-bar",
+   "first_shown_frame": 254,
+   "whole_from_frame": 268,
+   "whole_frames_to_the_cut": 38
+  }
+ ],
+ "still_stretches": {
+  "longest_frames": 57,
+  "longest_s": 2.375,
+  "from_frame": 78,
+  "to_frame": 134,
+  "still_runs": [
+   [
+    15,
+    40
+   ],
+   [
+    78,
+    134
+   ],
+   [
+    146,
+    196
+   ],
+   [
+    208,
+    249
+   ],
+   [
+    268,
+    305
+   ]
+  ],
+  "by_counted_cues_s": 2.72
+ },
+ "later_bars": [
+  {
+   "year": "2020",
+   "ms": -0.005,
+   "x": 1068.0,
+   "depth_px": 0.8166666666666668,
+   "drawn": false
+  },
+  {
+   "year": "2021",
+   "ms": -0.18,
+   "x": 1118.0,
+   "depth_px": 29.400000000000002,
+   "drawn": true
+  },
+  {
+   "year": "2022",
+   "ms": -0.25,
+   "x": 1168.0,
+   "depth_px": 40.833333333333336,
+   "drawn": true
+  },
+  {
+   "year": "2023",
+   "ms": -0.08,
+   "x": 1218.0,
+   "depth_px": 13.066666666666668,
+   "drawn": true
+  },
+  {
+   "year": "2024",
+   "ms": -0.1,
+   "x": 1268.0,
+   "depth_px": 16.333333333333336,
+   "drawn": true
+  },
+  {
+   "year": "2025",
+   "ms": -0.08,
+   "x": 1318.0,
+   "depth_px": 13.066666666666668,
+   "drawn": true
+  }
+ ],
+ "px_per_ms": 163.33333333333334,
+ "rendered_strings": [
+  "In 2015",
+  "0",
+  "1",
+  "2",
+  "3",
+  "excess over 86,400 s, milliseconds",
+  "zoomed: only",
+  "the excess is plotted,",
+  "the whole day",
+  "is ",
+  "86,400 s",
+  "2015",
+  "about 1.3 ms",
+  "source: measured record of Earth's rotation, Delta T series;",
+  "full reference in the description",
+  "2020 to 2025",
+  "slightly shorter"
+ ],
+ "code": {
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/rev6.py": "69c024611950455169a874d3bba061574d9959f2d594f145557c7cd9fb18cd13",
+  "docs/media-studio/render/vector/rev7.py": "58a0f073e7d5b88a04486f77350a4096df19f4030227dd03b71d3df18d136035",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ }
+}

@@ -168,7 +168,7 @@ It stops with exactly one of these, printed with a `Next:` line. Exit code 0 onl
 
 | Stop | Meaning | Who acts |
 | --- | --- | --- |
-| `met` | the critique verdict is met, no open blocker or major finding, and the film score is at or above 80 (`FILM_QUALITY_MIN`) | the owner watches the film (G5); `met` approves nothing |
+| `met` | the critique verdict is met, no open blocker or major finding, and the film score is at or above 80 (`FILM_QUALITY_MIN`) | an independent reviewer accepts the film (G5); `met` approves nothing |
 | `round_limit` | `--max-rounds` judged rounds done, counted across restarts | root reviews the rounds; a higher `--max-rounds` continues |
 | `no_progress` | two judged rounds in a row without gain (fewer open blocker and major findings; the film score breaks a tie) | root reads the critique report: the fix route is not working |
 | `over_reserve_or_cap` | orchestrate exited 3, or the critique stopped on a cap | the owner decides the spend; nothing was built |
@@ -197,8 +197,8 @@ copies it. Copy it by hand to `.agents/skills/earnalism-audiovisual/references/c
 
 ## What stays with the owner
 
-A certain gate fail and `--override-fail`; deputy-spectacles; `packaging-pick`, `review`, `episodes --approve`, `make-quote`,
-`make-confirm`; and any pick the owner already made: apply never overwrites it (a pick with no author, as in older pick files,
+A certain gate fail and `--override-fail`; deputy-spectacles; `review`, `episodes --approve`, `make-quote`,
+`make-confirm`; and any pick the owner already made (`packaging-pick` is delegated since 23 December 2026): apply never overwrites it (a pick with no author, as in older pick files,
 counts as the owner's). A `needs_owner` result is the owner's to decide from the sheets. Spend, publishing, rights and clearance are
 unchanged by this command.
 

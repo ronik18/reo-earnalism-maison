@@ -1,0 +1,63 @@
+{
+ "requirement": "R-ref-R02",
+ "reference": {
+  "id": "R02",
+  "sha256": "70c84755d7ffb1d6f9998219a573495ff997ba6377b5239268acfa63783083ed"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "media/limb-round12/pl07-3840-r12.png",
+   "sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+   "shots": [
+    23,
+    56
+   ]
+  }
+ ],
+ "framing": "Shots 23 and 56 as direction-manifest-v4.md with amendment 7 frames them: plate PL-7 full frame, the view from a point 400 km above 5 N 40 E looking west along the horizon at the just-risen Sun, held still, with the plan's slow 2D move; the lens is the plan's; judged on the plate and again on the finished shots.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the plates)",
+  "independent": true,
+  "maker": false
+ },
+ "at": "2026-12-18T07:03:00Z",
+ "attributes": [
+  {
+   "name": "realistic sunrise",
+   "verdict": "COMPARABLE",
+   "evidence": "3840x2160 plate, same spec as the 1080 plate. Linear half-maximum core 106 x 38 px (2x the 1080 core, flattening about 0.35), centre (2733,1129). Clipping only on the Sun: 13,993 px all channels at 250 or above, 25,600 any channel (exactly 4x the 1080 counts). Halo in the disc's own colour (flux-weighted core G/R 0.53, B/R 0.23; glow 1.1 to 3 deg away G/R 0.52, B/R 0.22). At native pixels the core is a smooth white ellipse with a cream halo and orange horizon lines either side; no ringing or stepping. Reads as an orbital sunrise at full frame and at a 2x native window."
+  },
+  {
+   "name": "atmospheric layering",
+   "verdict": "COMPARABLE",
+   "evidence": "Scale-free measure as round 10. 4K: H 35 to 38 px (6.5 to 7.1 km at 5.36 px per km); 1 extremum per column (1.42 to 1.55 per 10 H); band 6.4 to 7.0 H; steepest rise above the peak 1.56 to 1.77 per H. Reduced to 1080: 1 extremum, 1.42 to 1.56 per 10 H, top steepness 1.56 to 1.76. Identical to the 1080 plate; R02 at its own scale 0 to 1 extremum, 0 to 1.4 per 10 H, top steepness 1.19 to 1.38, band 6.8 to 7.1 H."
+  },
+  {
+   "name": "physically accurate light scattering",
+   "verdict": "COMPARABLE",
+   "evidence": "Linear colour down the disc centre: top G/R 0.69, B/R 0.50; centre 0.50 to 0.59 and 0.19 to 0.30; bloom-dominated lower rim 0.38 to 0.39 and 0.08. The same as the 1080 plate and inside my spectral pass numbers (10 to 12 km: 0.43 to 0.63, 0.06 to 0.23). The air reddens toward the horizon and brightens toward the Sun."
+  },
+  {
+   "name": "limb thickness",
+   "verdict": "COMPARABLE",
+   "evidence": "Hard edge (20 % of column peak) traced across x 200 to 1900 at sub-pixel precision: residual from a smooth fit 0.44 px rms, largest adjacent-column step 0.89 px, no short-period residual (stair-steps would sit near the 70 px period of the edge slope; the largest residual periods are 285 to 400 px, the lit cloud deck). Band height 6.4 to 7.0 H, R02 6.8 to 7.1."
+  },
+  {
+   "name": "sunrise edge-on at the limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Disc centre about 60 px (0.28 deg) above the hard horizon at its column, flattened to about 0.35, straddling the band: the same geometry as the 1080 plate at 2x."
+  },
+  {
+   "name": "light direction agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Band peak L (display) by column: 175 at x 80, 195 at 1040, 212 at 2000, 254 at the Sun (2640), 222 at 2960, 209 at 3600. Glow and column centred on the Sun."
+  },
+  {
+   "name": "limb scale agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Edge rows 1208.7 at x 400 and 1191.9 at x 1400 (1080 plate 603 and 597 at x 200 and 400 doubled: within 1 to 3 px at 4K, under 0.6 km); 5.36 px per km at 4K consistent with the 400 km geometry and the same 10 deg field as the 1080 plate."
+  }
+ ],
+ "verdict": "COMPARABLE"
+}

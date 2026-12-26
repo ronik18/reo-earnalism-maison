@@ -14,7 +14,7 @@ from unittest import mock
 
 from PIL import Image
 
-from eav import cli, mix, voice
+from eav import cli, indreview, mix, voice
 from eav.record import Record, sha256_file
 from eav.text import sentences
 
@@ -2329,6 +2329,31 @@ class StorytellerCliTests(unittest.TestCase):
         ev = [e for e in Record.load(self.root).data["events"] if e["result"] == "job_target"][-1]
         self.assertEqual(ev["detail"]["voice"], "mary::storyteller")
 
+    def test_an_independent_review_selects_a_storyteller_preset(self):
+        self.init_and_plan()
+        mary = cli._storyteller("en", "mary::storyteller")[0]
+        code, out = self.job("--voice", "mary::storyteller", "--expressive")
+        self.assertNotEqual(code, 0)
+        self.assertIn("an independent review selects", out)
+        heard = self.root / "review" / "listening" / "mary.json"
+        heard.parent.mkdir(parents=True)
+        heard.write_text(json.dumps({"stub": True}), encoding="utf-8")
+        record = self.root / indreview.DIR / "mary.json"
+        record.parent.mkdir(parents=True)
+        doc = {"schema": indreview.SCHEMA, "reviewer": "stub-reviewer-agent", "reviewer_kind": "agent",
+               "maker": "scripted", "at": "2026-12-24T00:00:00+00:00", "verdict": "accept",
+               "subjects": [{"kind": "voice_preset", "sha256": cli._preset_digest(mary)}],
+               "checked": ["stub"], "findings": [], "listening": "nobody"}
+        record.write_text(json.dumps(doc), encoding="utf-8")
+        with mock.patch.object(indreview, "hearers", return_value=["stub-hearer"]):
+            code, out = self.job("--voice", "mary::storyteller", "--expressive")   # nobody listened: not enough
+            self.assertNotEqual(code, 0, out)
+            doc["listening"] = {"model": "stub-hearer", "result": "review/listening/mary.json",
+                                "sha256": sha256_file(heard)}
+            record.write_text(json.dumps(doc), encoding="utf-8")
+            code, out = self.job("--voice", "mary::storyteller", "--expressive")
+        self.assertEqual(code, 0, out)
+
     def test_storyteller_roster_candidates(self):
         roster = json.loads(cli.STORYTELLER_ROSTER.read_text(encoding="utf-8"))
         keys = {lang: [p["preset_key"] for p in roster["presets"][lang]] for lang in ("bn", "en")}
@@ -2891,8 +2916,8 @@ class ImportPassagesCliTests(unittest.TestCase):
             outs.append(out)
         self.assertIn("attempt 1 of 3", outs[0])
         self.assertIn("attempt 2 of 3", outs[1])
-        self.assertIn("HELD for the owner", outs[2])
-        self.assertIn("ask the owner", outs[2])
+        self.assertIn("HELD for review", outs[2])
+        self.assertIn("an independent review reads", outs[2])
         self.assertNotIn("Regenerate only", outs[2])
         with mock.patch.object(cli.voicecheck, "check", side_effect=check):   # the same take again: no new attempt
             code, out = self.import_passages()

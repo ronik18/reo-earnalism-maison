@@ -1,0 +1,143 @@
+{
+ "name": "ref-r01",
+ "seed": 101,
+ "notes": "Full disc, Afro-Eurasia, centred, about 82 percent of frame height. Attribute: geometry, geography, colour, cloud cover (R01).",
+ "camera": {
+  "position": [
+   7.388008,
+   7.124044,
+   -0.869095
+  ],
+  "target": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 85,
+  "up": [
+   0.397789,
+   0.0,
+   0.917477
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   0.429718,
+   0.899643,
+   0.07737
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 45.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ },
+ "exposure": -0.4,
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.2,
+  "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
+  "night_side_floor": 0.0,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "clouds": {
+  "density": 0.0,
+  "opacity": 1.0,
+  "gamma": 1.0,
+  "contrast_lo": 0.03,
+  "contrast_hi": 0.85,
+  "detail_strength": 0.0,
+  "interpolation": "catmull_rom",
+  "shell_radius": 1.0015
+ },
+ "maps": {
+  "day": "day_8k",
+  "clouds": "clouds"
+ }
+}

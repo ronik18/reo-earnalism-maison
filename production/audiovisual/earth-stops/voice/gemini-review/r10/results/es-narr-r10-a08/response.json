@@ -1,0 +1,34 @@
+{
+ "body_bytes": 9688,
+ "body_sha256": "ecd333cb831644e577cd545cfda41654dfc92c61b39e1579a8069e049e5960f9",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a08#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [{\"check_id\": \"w1\", \"severity\": \"medium\", \"locator\": \"00:46\", \"observation\": \"Narrator adds the word 'Only' before 'a spin down faster than rock can flow', whereas the script reads 'A spin-down faster than rock can flow'.\"}], \"answers\": [{\"id\": \"w1\", \"answer\": \"no\", \"note\": \"At 00:46, the narrator adds the word 'Only' at the start of the final sentence.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All words, numbers, and technical terms are pronounced clearly and accurately.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"The voice sounds natural with no synthetic artefacts, glitches, or abrupt volume changes.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"The pacing is steady and comfortable for a documentary listener.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Pauses fall naturally at clause and sentence boundaries with no overly long silences.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"The delivery is engaged with appropriate emphasis and natural intonation.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"The recording is clean with no audible noise, hiss, distortion, or echo.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"The recording begins at the first word and finishes cleanly after the last word.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 351,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 351
+   }
+  ],
+  "promptTokenCount": 3706,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1999
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1707
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1510,
+  "totalTokenCount": 5567
+ }
+}

@@ -1,0 +1,229 @@
+--- a/production/audiovisual/earth-stops/assembly/review-state.json
++++ b/production/audiovisual/earth-stops/assembly/review-state.json
+@@ -1,7 +1,7 @@
+ {
+  "schema": "earth-stops.clip-review-state/2",
+- "as_of_utc": "2026-12-19T02:24Z",
+- "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
++ "as_of_utc": "2026-12-22T13:00Z",
++ "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it. PROPOSED v7 copy (master-v7/inputs): the eight revised clips of 22 December replace the older accepted builds; not the assembly folder record.",
+  "statuses": {
+   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
+   "ACCEPTED_AS_CLIP": "the listed build(s) were accepted as clips",
+@@ -14,9 +14,9 @@
+   "1": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "8a018dcb664fa0b6f1ec81b1c86e5f5df28d1723917f70fc2f2bf328f29c50b2"
++    "65a0a7a38c794b896bddb676ea3a8933fad0d7d9db1c5c55c745ff6e2ce64b01"
+    ],
+-   "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
++   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+    "builds": {
+     "cfca4cfe64c94883b983fe55035866f46368f429b6f3e8ceaaf734bfa22d1f20": {
+      "disposition": "SENT_BACK",
+@@ -24,9 +24,14 @@
+      "note": "first moving-plate set: FIX NEEDED. R01-01 Medium: 'air moves with you' arrives at 8.08 s instead of 6.96 s, so es01 must_show 3 is not met for the air tag. Lows: title shrink earlier than timing v5's cue; three-frame cross-over of the title; spaced hyphen; lit planet smaller than the geometric disc."
+     },
+     "8a018dcb664fa0b6f1ec81b1c86e5f5df28d1723917f70fc2f2bf328f29c50b2": {
+-     "disposition": "ACCEPTED_AS_CLIP",
++     "disposition": "SUPERSEDED",
+      "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
+-     "note": "round 2: ACCEPT AS A CLIP. R01-01 closed (air tag first ink 6.875 s, full 7.21 s; es01 must_show 3 met), R01-03 and R01-04 closed; R01-02, R01-05, R01-06 stand as ruled; new Low R01-r2-01 (1.0 s at the limit of five items, for a person's viewing)."
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "65a0a7a38c794b896bddb676ea3a8933fad0d7d9db1c5c55c745ff6e2ce64b01": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
++     "note": "revised clip of 22 December; a clip acceptance only"
+     }
+    }
+   },
+@@ -432,9 +437,9 @@
+   "37": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "9b0e500c7555589bd81fef315a115e5633008231000d1961b16294dddf294ea3"
++    "f32c4497dfc8c85ce41f3eb43ec391f283d615fb138bfd990569054764daf792"
+    ],
+-   "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
++   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
+    "builds": {
+     "50069e19bb920e86ee25da8e96888c467677493df707cc9a66633828c5f42b79": {
+      "disposition": "SENT_BACK",
+@@ -442,18 +447,23 @@
+      "note": "first moving-plate set: FIX NEEDED. R37-01 Medium: the inset's colours and fill state contradict shot 38 across the direct cut. Lows: leader ends off the limb; crop near-centred where the plan asks upper-left; spin arrow faint at 390 px. es09 parts met; R04 movement COMPARABLE on this shot."
+     },
+     "9b0e500c7555589bd81fef315a115e5633008231000d1961b16294dddf294ea3": {
+-     "disposition": "ACCEPTED_AS_CLIP",
++     "disposition": "SUPERSEDED",
+      "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
+-     "note": "round 2: ACCEPT AS A CLIP. R37-01 (cut to 38), R37-02 (leader) and R37-05 (spin arrow at 390 px) closed; R37-03 and R37-04 stand as ruled. R04 movement on this footage: COMPARABLE (2.56 px a frame at the disc centre, steady; no swimming)."
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "f32c4497dfc8c85ce41f3eb43ec391f283d615fb138bfd990569054764daf792": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
++     "note": "revised clip of 22 December; a clip acceptance only"
+     }
+    }
+   },
+   "38": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "30f32963240119eeb86ec53eed47b67e6f35681332b17d56daf30e51bea112c4"
++    "8a52e0fcbbd7bb01712129916bfe09a63ff80d5b21182251f86684c5779f5736"
+    ],
+-   "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
++   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+    "builds": {
+     "37d754e9d02066c75bede341d280a6d62079e77b0558a96f523473ceb85c2219": {
+      "disposition": "SENT_BACK",
+@@ -461,9 +471,14 @@
+      "note": "roll-out 2 review: FIX NEEDED"
+     },
+     "30f32963240119eeb86ec53eed47b67e6f35681332b17d56daf30e51bea112c4": {
+-     "disposition": "ACCEPTED_AS_CLIP",
++     "disposition": "SUPERSEDED",
+      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
+-     "note": "fix pass 5: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 14:36Z)"
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "8a52e0fcbbd7bb01712129916bfe09a63ff80d5b21182251f86684c5779f5736": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
++     "note": "revised clip of 22 December; a clip acceptance only"
+     }
+    }
+   },
+@@ -754,9 +769,20 @@
+   "60": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73"
++    "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7"
+    ],
+-   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
++   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
++   "builds": {
++    "72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73": {
++     "disposition": "SUPERSEDED",
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
++     "note": "revised clip of 22 December; a clip acceptance only"
++    }
++   }
+   },
+   "62": {
+    "status": "ACCEPTED_AS_CLIP",
+@@ -799,9 +825,9 @@
+   "65": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "818ba26863eaf578027e4de225df83d22beeb4b749407965209938ff16a812bf"
++    "dd8477ee61910f1b402ebf8d4060cd71b76e84aee00ae6482536250294ddad6f"
+    ],
+-   "evidence": "docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md",
++   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+    "builds": {
+     "d463532883102d80395093c38e0c4d4d2dacda42281108c64579f8d678f720ca": {
+      "disposition": "SENT_BACK",
+@@ -814,18 +840,23 @@
+      "note": "first build; lacks the 2012 composite's credit"
+     },
+     "818ba26863eaf578027e4de225df83d22beeb4b749407965209938ff16a812bf": {
+-     "disposition": "ACCEPTED_AS_CLIP",
++     "disposition": "SUPERSEDED",
+      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md",
+-     "note": "fix pass 5: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 14:36Z)"
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "dd8477ee61910f1b402ebf8d4060cd71b76e84aee00ae6482536250294ddad6f": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
++     "note": "revised clip of 22 December; a clip acceptance only"
+     }
+    }
+   },
+   "2": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "0fa17223878cc2cf48e46eb5b646f5ae9d0fc56ec29374431db3c2cf9f6b2aad"
++    "c01c4799347fc091102e8702e352b80bcd80640451d999959fc4ff66950c2442"
+    ],
+-   "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
++   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
+    "builds": {
+     "c80f6150f8d00b4597a777ec9a61a709c3d82eccecfac23c57207362759d3b29": {
+      "disposition": "SENT_BACK",
+@@ -838,18 +869,23 @@
+      "note": "rebuild against the final shot 01: ACCEPT AS A CLIP. R02-01, R02-02, R02-04 closed; R02-03 met by a 'schematic' tag on the sea arrows; R02-05 stands as ruled. Lows: R02-r2-01 (the tag stacks above the inset's own 'schematic'), R02-r2-02 (tag leader up 0.25 s before the arrows), R02-r2-03 (shaft visible through the half-transparent head on one frame). es01 rows for shot 02 met. Superseded by the tidy-pass build 0fa17223...2aad after its narrow re-check."
+     },
+     "0fa17223878cc2cf48e46eb5b646f5ae9d0fc56ec29374431db3c2cf9f6b2aad": {
+-     "disposition": "ACCEPTED_AS_CLIP",
++     "disposition": "SUPERSEDED",
+      "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
+-     "note": "tidy pass (package D r4): the narrow independent re-check finds the four ordered Lows closed (R02-r2-01, -02, -03) and nothing changed outside the ordered regions; 67 of 107 frames bit-identical to the earlier accepted build and the cut to 03 unchanged. One new Low, R02-r4-01: the tag 'arrows: schematic' is up for 0.96 s before the cut; root accepts it pending a person's real-time viewing. R02-05 and the record note R02-r2-04 stand."
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "c01c4799347fc091102e8702e352b80bcd80640451d999959fc4ff66950c2442": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
++     "note": "revised clip of 22 December; a clip acceptance only"
+     }
+    }
+   },
+   "3": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "86c06c1c5e7efaf98dd85a6bf48fc6586a891506f649e963829fb7bd833a13fb"
++    "4ec416dd41d62a05f799c63898c606117b404fc86d54edc297a1fef36d029637"
+    ],
+-   "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
++   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+    "builds": {
+     "c355dcbe636c2252e9be978117319738ddd838d64708d051d45c9812b33c3489": {
+      "disposition": "SUPERSEDED",
+@@ -862,23 +898,33 @@
+      "note": "tidied package D build: ACCEPT AS A CLIP on a narrow re-check. Frames 0-51 and 176-220 bit-identical to the first build; differences confined to the dial area. R03-01 and R03-02 closed; R03-03 and R03-04 stand as ruled. New Low R03r2-01: the dial shaft's end shows through the half-transparent head for about 0.3 s at fade in and out (on the real-time viewing list). Superseded by the tidy-pass build 86c06c1c...13fb after its narrow re-check."
+     },
+     "86c06c1c5e7efaf98dd85a6bf48fc6586a891506f649e963829fb7bd833a13fb": {
+-     "disposition": "ACCEPTED_AS_CLIP",
++     "disposition": "SUPERSEDED",
+      "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
+-     "note": "tidy pass (package D r4): the narrow independent re-check finds R03r2-01 closed (dial arc and head fade as one tone); 207 of 221 frames bit-identical to the earlier accepted build, both cut frames among them. R03-03 and R03-04 stand."
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "4ec416dd41d62a05f799c63898c606117b404fc86d54edc297a1fef36d029637": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
++     "note": "revised clip of 22 December; a clip acceptance only"
+     }
+    }
+   },
+   "4": {
+    "status": "ACCEPTED_AS_CLIP",
+    "accepted_sha256": [
+-    "fe711c87464b697de2943010ac82b870173ada0c12b9a9e247c0a2800e25de0f"
++    "e2288605ce672b2baaac9e709dfe76c363330105dc0cce6a9fdfced55f07f455"
+    ],
+-   "evidence": "docs/media-studio/render/composite/evidence/review-packageD-20261218.md",
++   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
+    "builds": {
+     "fe711c87464b697de2943010ac82b870173ada0c12b9a9e247c0a2800e25de0f": {
+-     "disposition": "ACCEPTED_AS_CLIP",
++     "disposition": "SUPERSEDED",
+      "evidence": "docs/media-studio/render/composite/evidence/review-packageD-20261218.md",
+-     "note": "package D review: ACCEPT AS A CLIP, Lows only (tiles set under the tag's size; 3.4 s without visible change, inside R-D1). es02 met. A tidied build (tiles at the tag's size) may replace it after a narrow re-check."
++     "note": "replaced by the revised clip of 22 December"
++    },
++    "e2288605ce672b2baaac9e709dfe76c363330105dc0cce6a9fdfced55f07f455": {
++     "disposition": "ACCEPTED_AS_CLIP",
++     "evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
++     "note": "revised clip of 22 December; a clip acceptance only"
+     }
+    }
+   },

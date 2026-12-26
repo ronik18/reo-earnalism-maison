@@ -1,0 +1,199 @@
+{
+  "shot": 60,
+  "template": "T4",
+  "duration": 12.75,
+  "case_tag": "In 2015",
+  "plan_row": "shot 60 (T4 Chart), revision shot-60-v7r1 for timing v7 (proposed) and the owner's longer line of 22 December 2026 (OWNER_AMENDMENTS_20261222.md section AI): 'In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then it has averaged slightly shorter than that.'; values F-42 with arithmetic A2.21 (2015) and F-44 with arithmetic A2.22 (2020 to 2025); first beat per contract v5 draft es14. MAKER'S PROPOSAL: no plan amendment lists 'about 1.3 ms', '2020 to 2025', 'slightly shorter' or the source line yet, and the corner tag departs from es14.",
+  "plan_text": [
+    "In 2015",
+    "excess over 86,400 s, milliseconds",
+    "0",
+    "1",
+    "2",
+    "3",
+    "about 1.3 ms",
+    "zoomed: only the excess is plotted, the whole day is 86,400 s",
+    "2015",
+    "2020 to 2025",
+    "slightly shorter",
+    "source: measured record of Earth's rotation, Delta T series; full reference in the description"
+  ],
+  "strings": {
+    "case_tag": "In 2015",
+    "axis_title": "excess over 86,400 s, milliseconds",
+    "tick_0": "0",
+    "tick_1": "1",
+    "tick_2": "2",
+    "tick_3": "3",
+    "bar_label": "about 1.3 ms",
+    "zoom_note": "zoomed: only the excess is plotted, the whole day is 86,400 s",
+    "year": "2015",
+    "later_years": "2020 to 2025",
+    "later_label": "slightly shorter",
+    "source": "source: measured record of Earth's rotation, Delta T series; full reference in the description"
+  },
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 3,
+    "orientation": "vertical",
+    "colour": "amber",
+    "unit_key": "axis_title",
+    "zoomed_label": "zoom_note",
+    "data_row": "F-42, A2.21",
+    "bars": [
+      {
+        "id": "excess",
+        "value": 1.3,
+        "label": "bar_label"
+      }
+    ]
+  },
+  "cues": [
+    {
+      "anchor": "t",
+      "action": "axis_and_note",
+      "text": [
+        "axis_title",
+        "tick_0",
+        "tick_1",
+        "tick_2",
+        "tick_3",
+        "zoom_note"
+      ],
+      "t": 0.0,
+      "t_plan": 0.0
+    },
+    {
+      "anchor": "2015",
+      "action": "mark",
+      "text": "year",
+      "t": 0.3983,
+      "args": {
+        "heard_s": 485.94
+      },
+      "t_plan": 0.4
+    },
+    {
+      "anchor": "average",
+      "action": "bar_grow",
+      "dur": 1.2,
+      "t": 1.6783,
+      "args": {
+        "heard_s": 487.22
+      },
+      "t_plan": 1.6,
+      "dur_plan": 1.2
+    },
+    {
+      "anchor": "1.3",
+      "action": "bar_label",
+      "text": [
+        "bar_label",
+        "source"
+      ],
+      "t": 3.0383,
+      "args": {
+        "heard_s": 488.58
+      },
+      "t_plan": 3.2
+    },
+    {
+      "anchor": "86,400",
+      "action": "note_pulse",
+      "args": {
+        "substring": "86,400 s",
+        "heard_s": 491.14
+      },
+      "t": 5.5983,
+      "t_plan": 4.8
+    },
+    {
+      "t": 8.3183,
+      "anchor": "but",
+      "action": "note",
+      "text": "later_years",
+      "args": {
+        "heard_s": 493.86
+      },
+      "t_plan": 5.2
+    },
+    {
+      "t": 10.55,
+      "anchor": "slightly",
+      "action": "note",
+      "text": "later_label",
+      "dur": 0.6,
+      "args": {
+        "heard_s": 496.74,
+        "data_row": "F-44, A2.22",
+        "unit": "ms over 86,400 s, annual mean",
+        "values_ms": [
+          [
+            "2020",
+            -0.005
+          ],
+          [
+            "2021",
+            -0.18
+          ],
+          [
+            "2022",
+            -0.25
+          ],
+          [
+            "2023",
+            -0.08
+          ],
+          [
+            "2024",
+            -0.1
+          ],
+          [
+            "2025",
+            -0.08
+          ]
+        ]
+      },
+      "t_plan": 8.8,
+      "dur_plan": 0.6
+    }
+  ],
+  "notes": "Revision shot-60-v7r1 (22 December 2026, maker's state, not accepted; the accepted build 72356bda stands by hash; the timing v6 revisions shot-60-v6r1 and shot-60-v6r2 in shots-v6/ are kept and are for the short line only). Built by rev7.py from this file against timing-v7.json (proposed), 306 frames. First beat, as revision shot-60-v6r2: the bar is drawn to 1.3 on the axis 0 to 3 ms and labelled 'about 1.3 ms', the rounded figure the narration speaks (A2.21 gives 1.2562 ms); the axis starts at zero and the note says only the excess is plotted; the mark '2015' stands under the bar's place from its word to the last frame; the bar grows from 'average' and is whole before the figure is spoken; '86,400 s' in the note turns amber and the day ring brightens on '86,400'. Second beat, required by the longer line: on 'but' the zero row runs on to the right, six year ticks stand on it and the label '2020 to 2025' comes in; for 'slightly shorter' one bar per year hangs under the row and the label 'slightly shorter' comes in. The bars are drawn to the same scale as the 2015 bar (163.33 px per ms, no magnification) from the annual means of ledger row F-44 (arithmetic A2.22): 2020 -0.005, 2021 -0.18, 2022 -0.25, 2023 -0.08, 2024 -0.10, 2025 -0.08 ms, that is 0.8, 29.4, 40.8, 13.1, 16.3 and 13.1 px. 2020 is not drawn as an amount: 0.8 px is less than the zero row's own 2.2 px stroke, so its tick stands on the row and nothing hangs under it. Nothing is drawn for 2016 to 2019, whose days were longer than 86,400 s, and 242 px of empty zero row keep the later group apart from the 2015 bar; no word on screen means the present. The later bars are in the data colour, never amber. Word times: the spoken cues stand on the recogniser's word starts on narration master v7 (args.heard_s, from voice/pickups-20261222-v7.json), not on the generator's, which are not acoustic after '2015' in this take (review finding E6R-15). The last cue is anchored on 'slightly' (heard at 11.198 s of the shot) and is moved by the lane's reading-time rule to 10.55 s, so that its label is whole for 1.5 s before the cut; its bars are whole one frame before the word is heard. The source line is the brief's exact string, names no agency, is set at the credit size and fixed to the screen. Corner tag 'In 2015': a maker's proposal, one declared exception to the lane's list of tags (rev6.TAG_EXCEPTIONS); contract v4 and the v5 draft (es14 must_show, 'Today' on shots 59 to 63) ask for 'Today', which 2015 is not; the owner decides at the freeze.",
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 2,
+        "scale": 1.0,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.02,
+        "look": [
+          0.1,
+          -0.05
+        ]
+      }
+    ]
+  },
+  "duration_plan": 12.0,
+  "frames": 306,
+  "timing_sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+  "timing": "measured: duration and cue times from timing-v7.json (frames 306 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 6 (note) moved from 11.1983 to 10.55: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}

@@ -332,6 +332,11 @@ def test_promo_modules_have_no_route_out():
     for path in mods:
         tree = ast.parse(path.read_text(encoding="utf-8"))
         docs = _docstrings(tree)
+        # Only the final manual-export boundary may delegate to the canonical
+        # readiness helper. Draft/render functions retain the no-route-out rule.
+        final_imports = {id(n) for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "manual_export"
+                         for n in ast.walk(f) if isinstance(n, ast.ImportFrom) and n.level == 1
+                         and n.module is None and [a.name for a in n.names] == ["social"]}
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 names = [a.name for a in node.names]
@@ -341,7 +346,10 @@ def test_promo_modules_have_no_route_out():
                 names = []
             for n in names:
                 parts = set(n.replace("eav.", "").split("."))
-                assert not parts & FORBIDDEN_IMPORTS, f"{path.name} imports {n}"
+                blocked = parts & FORBIDDEN_IMPORTS
+                if id(node) in final_imports:
+                    blocked -= {"social"}
+                assert not blocked, f"{path.name} imports {n}"
             if isinstance(node, ast.Call):
                 fn = node.func
                 full = ast.unparse(fn)
@@ -513,7 +521,7 @@ def test_one_review_binds_the_whole_set_and_lapses_when_any_film_changes(two, tm
     doc, sha = promo.current(root, "en")
     with mock.patch.object(promo, "SPEC_PATH", spec_file):
         v = make._promo_view(root, rec, "en", root, "CMD")
-        assert v["on"] == make.OWNER and v["block"] == {"promo": {"path": "make/promo/en/draft-001/promo.json",
+        assert v["on"] == make.REVIEWER and v["block"] == {"promo": {"path": "make/promo/en/draft-001/promo.json",
                                                                     "sha256": sha, "status": "draft"}}
         assert f"--slot promo --lang en --record --sha {sha}" in v["text"]   # one review for both films' drafts
         makereview.record_promo(rec, root, "en", sha, "the owner", "watched both films' drafts")
@@ -567,3 +575,59 @@ def test_derived_language_drafts_of_every_film_carry_the_label(tmp_path):
         assert (d / "reel.vtt").read_text(encoding="utf-8").split("\n")[2] == f"NOTE {line}"
         assert (d / "reel-post.txt").read_text(encoding="utf-8").rstrip("\n").endswith(line)
         assert json.loads((d / "thumbnail.json").read_text(encoding="utf-8"))["label"] == line
+
+
+import tempfile
+import unittest
+from unittest import mock
+
+
+class ManualExportTests(unittest.TestCase):
+    """Boundary orchestration only: mocked PASS is not real title acceptance."""
+    def test_exact_payload_account_and_candidate_reach_canonical_verifier(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            decision = root / "release" / "decision.json"
+            film = root / "candidate.mp4"
+            metadata = {"title": "Reviewed exact text", "selfDeclaredMadeForKids": False}
+            result = {"ok": True, "film_sha256": "a" * 64,
+                      "publication": {"artifacts": {"title": {"path": "title.txt", "sha256": "b" * 64}}}}
+            with mock.patch.object(releasegate, "verify_publication", return_value=result, create=True) as verify:
+                got = promo.manual_export(root, film, decision_path=decision, metadata=metadata, account_id="actual-account")
+            verify.assert_called_once_with(decision.resolve(), film.resolve(), metadata, channel_id="actual-account", platform="youtube")
+            self.assertEqual(got["status"], "READY_FOR_OWNER_RELEASE")
+            self.assertEqual(got["publication"], result["publication"])
+
+    def test_missing_review_payload_or_account_refuses_before_verification(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            good = dict(decision_path=root / "release" / "decision.json", metadata={"title": "Reviewed"}, account_id="account")
+            with mock.patch.object(releasegate, "verify_publication", create=True) as verify:
+                for field in good:
+                    with self.subTest(field=field), self.assertRaises(releasegate.Refused):
+                        promo.manual_export(root, root / "candidate.mp4", **{**good, field: None})
+                verify.assert_not_called()
+
+    def test_changed_or_unreviewed_package_and_other_title_refuse(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            args = dict(decision_path=root / "release" / "decision.json", metadata={"title": "Changed"}, account_id="account")
+            with mock.patch.object(releasegate, "verify_publication", return_value={"ok": False, "reasons": ["stale metadata or master"]}, create=True):
+                with self.assertRaisesRegex(releasegate.Refused, "stale metadata or master"):
+                    promo.manual_export(root, root / "candidate.mp4", **args)
+            with mock.patch.object(releasegate, "verify_publication", create=True) as verify:
+                with self.assertRaises(releasegate.Refused):
+                    promo.manual_export(root, root / "candidate.mp4", **{**args, "decision_path": root / "other-title" / "release" / "decision.json"})
+                verify.assert_not_called()
+
+    def test_child_directed_selection_holds_for_owner_disposition(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with mock.patch.object(releasegate, "verify_publication", return_value={"ok": True}, create=True):
+                with self.assertRaisesRegex(releasegate.Refused, "audience-policy disposition"):
+                    promo.manual_export(root, root / "candidate.mp4", decision_path=root / "release" / "decision.json",
+                                         metadata={"selfDeclaredMadeForKids": True}, account_id="account")

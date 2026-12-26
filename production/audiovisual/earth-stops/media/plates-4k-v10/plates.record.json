@@ -1,0 +1,212 @@
+{
+ "schema": "earth-stops.plates-v10/1",
+ "state": "maker's state: not accepted; judged by an independent reviewer on the finished shots",
+ "renderer": {
+  "path": "docs/media-studio/render/earth_scene.py",
+  "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e",
+  "command": "earth_scene.py PLATE.json OUT --data DATA --still 1 --res 3840 2160"
+ },
+ "day_map": {
+  "name_in_shot_file": "day_8k_june_ice",
+  "file": "day_8192_june_ice.png",
+  "sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+  "bytes": 20822547,
+  "made_by": {
+   "path": "docs/media-studio/render/derive_sea_ice_v2.py",
+   "sha256": "d5c7a50e7d84accfb97be9ef7fcd40a3bb8a21b72a6e54e638b7f4a534a6dd07"
+  },
+  "mend_report": {
+   "schema": "earth-stops.sea-ice-mend/1",
+   "out": "day_8192_june_ice.png",
+   "out_sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+   "out_bytes": 20822547,
+   "inputs": {
+    "land_ocean_ice_2048.tif": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+    "day_8192_june.png": "c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd",
+    "water_mask.png": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38"
+   },
+   "params": {
+    "POLAR_N": 4096,
+    "POLAR_COLAT": 42.0,
+    "SIGMA_KM": 22.0,
+    "EDGE_KM": 9.0,
+    "SEAM_AT": [
+     69.9,
+     180.0
+    ],
+    "SEAM_RADIUS_KM": 330.0,
+    "SEAM_SIGMA_KM": 75.0,
+    "RAMP_N": [
+     50.0,
+     52.0
+    ],
+    "COLOUR_SIGMA_KM": 40.0,
+    "km_per_polar_px": 2.28
+   },
+   "cover_above_half": {
+    "first_file": 2310604,
+    "mended": 2316440
+   },
+   "pole_rows_mean": {
+    "first_file": 0.98,
+    "mended": 0.98
+   },
+   "measured_on": "the ice cover before the water rule (the coast's own edge is not the ice's)",
+   "edge_axis_share_within_5deg": {
+    "first_file": [
+     0.46985541765132766,
+     107482
+    ],
+    "mended": [
+     0.09966986794717887,
+     33320
+    ]
+   },
+   "seam_180_longest_jump_km": {
+    "first_file": 156.4,
+    "mended": 4.9
+   },
+   "texels_changed_by_half_or_more": 30681,
+   "max_abs_change_outside_seam_zone_note": "an edge moves by up to about SIGMA_KM; inside the seam zone the edge is interpolated, not data"
+  },
+  "note": "a derived file: the ice of one Blue Marble composite laid over water on the June 2004 day map; not a measured ice extent"
+ },
+ "plates": {
+  "PL-6b": {
+   "file": "pl-06b.png",
+   "sha256": "71e4fb7610eb55c69b57712df05eb2d61751d4d088bdecdd2e83fc39d5b89004",
+   "bytes": 2850811,
+   "size": [
+    3840,
+    2160
+   ],
+   "file_1080": "pl-06b-1080.png",
+   "sha1080_sha256": "08759a0e5e2ed7fce0b23beff00ab6b4e71825a716909bf00e7a1c943b96bdb3",
+   "file_1080_is": "a Lanczos downscale of the 4K plate (no separate 1080 render was made)",
+   "shot_file": {
+    "path": "docs/media-studio/render/composite/shots-v7/v10/plates/pl-06b.json",
+    "sha256": "57de2e7a6f03c74f407d973a747c4a55aae104a6a762ceb99c2130b487262d82"
+   },
+   "sky_exactly_black_on_every_edge": {
+    "left": true,
+    "right": true,
+    "top": true,
+    "bottom": true
+   },
+   "geometry_from_the_coverage_pass": {
+    "disc_centre_px": [
+     1919.5,
+     1079.5
+    ],
+    "disc_radius_px_from_area": 984.01,
+    "disc_width_px": 1968,
+    "disc_height_px": 1968
+   },
+   "credit_record_declared_by_the_maker": {
+    "sea_ice_line": true
+   }
+  },
+  "PL-14": {
+   "file": "pl-14.png",
+   "sha256": "2f821d1ad14f9778a6b04b27ef34d2f25759c9cf77afb696a6593f83e07e12e9",
+   "bytes": 2959288,
+   "size": [
+    3840,
+    2160
+   ],
+   "file_1080": "pl-14-1080.png",
+   "sha1080_sha256": "4b5223c88bce3f8ec054638a8b8e7e125998cd3eae6a210a01bb2230d69bd791",
+   "file_1080_is": "a Lanczos downscale of the 4K plate (no separate 1080 render was made)",
+   "shot_file": {
+    "path": "docs/media-studio/render/composite/shots-v7/v10/plates/pl-14.json",
+    "sha256": "606abfab02805660fc2bfd11506c442c5e4021501f8e750379bcad40e000a98f"
+   },
+   "sky_exactly_black_on_every_edge": {
+    "left": true,
+    "right": true,
+    "top": true,
+    "bottom": true
+   },
+   "geometry_from_the_coverage_pass": {
+    "disc_centre_px": [
+     1919.35,
+     1080.23
+    ],
+    "disc_radius_px_from_area": 983.76,
+    "disc_width_px": 1968,
+    "disc_height_px": 1967
+   },
+   "credit_record_declared_by_the_maker": {
+    "sea_ice_line": true
+   }
+  },
+  "PL-15": {
+   "file": "pl-15.png",
+   "sha256": "63c326f1d298962b488d73d695ee46360eac1fcfc915042c9c141b4184dbc32c",
+   "bytes": 2844589,
+   "size": [
+    3840,
+    2160
+   ],
+   "file_1080": "pl-15-1080.png",
+   "sha1080_sha256": "2b10abba53030c336e99052d959a6a40c01e64efd0a33c15db74d7f844880b60",
+   "file_1080_is": "a Lanczos downscale of the 4K plate (no separate 1080 render was made)",
+   "shot_file": {
+    "path": "docs/media-studio/render/composite/shots-v7/v10/plates/pl-15.json",
+    "sha256": "6513623419618c883b20acbf866dca1739bc837b83f90da81161c4f7239ff2eb"
+   },
+   "sky_exactly_black_on_every_edge": {
+    "left": true,
+    "right": true,
+    "top": true,
+    "bottom": true
+   },
+   "geometry_from_the_coverage_pass": {
+    "disc_centre_px": [
+     1919.5,
+     1080.1
+    ],
+    "disc_radius_px_from_area": 983.82,
+    "disc_width_px": 1968,
+    "disc_height_px": 1967
+   },
+   "credit_record_declared_by_the_maker": {
+    "sea_ice_line": true
+   }
+  },
+  "PL-16": {
+   "file": "pl-16.png",
+   "sha256": "b21de44a3fcc55601c5a6fcc358fa071bb8497d04e11f04931dccb459a148fcd",
+   "bytes": 2425154,
+   "size": [
+    3840,
+    2160
+   ],
+   "file_1080": "pl-16-1080.png",
+   "sha1080_sha256": "d1cdd30d9901a095deafe9bac80ff2739cbd81bb6b8c8e0681cff89bebd48c15",
+   "file_1080_is": "a Lanczos downscale of the 4K plate (no separate 1080 render was made)",
+   "shot_file": {
+    "path": "docs/media-studio/render/composite/shots-v7/v10/plates/pl-16.json",
+    "sha256": "a89fab6679d1ae7fdb675d696410f389fe84b02380362f67085b5df49aadb5c7"
+   },
+   "sky_exactly_black_on_every_edge": {
+    "left": true,
+    "right": true,
+    "top": true,
+    "bottom": true
+   },
+   "geometry_from_the_coverage_pass": {
+    "disc_centre_px": [
+     1919.5,
+     1079.5
+    ],
+    "disc_radius_px_from_area": 984.29,
+    "disc_width_px": 1968,
+    "disc_height_px": 1968
+   },
+   "credit_record_declared_by_the_maker": {
+    "sea_ice_line": true
+   }
+  }
+ }
+}

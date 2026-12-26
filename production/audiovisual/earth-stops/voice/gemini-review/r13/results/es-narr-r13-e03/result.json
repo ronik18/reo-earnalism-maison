@@ -1,0 +1,97 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "a7fef4d2986f8fa700669748a69fd7c2b456767b77a1ec22dbeaf6b845709da6"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r13-e03#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 1,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r13-e03#1",
+ "identity": "1afd17f023fb727fef8d44be04301da39d07bdc9fdbf47b85f91a5ca784a81db",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "e1",
+    "note": "The voice demonstrates natural pitch modulation, rising on emphasized words and dropping at clause and sentence endings."
+   },
+   {
+    "answer": "yes",
+    "id": "e2",
+    "note": "The narration sounds engaged and natural, conveying comprehension of the text without sounding mechanical or theatrical."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "e2",
+    "locator": "00:00-00:23",
+    "observation": "Clear, natural, and well-paced documentary narration with thoughtful emphasis.",
+    "severity": "info"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r13-e03/packet.json",
+  "sha256": "1d874901818c6ef27b70a85fa67dc9249612ddb6f6de4ce05bc997f683e01016"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "a7fef4d2986f8fa700669748a69fd7c2b456767b77a1ec22dbeaf6b845709da6",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "f96b7a5cd5ce1b5525864a2fa806032f11a44b3711a98d188146f86a956843ef",
+ "result_sha256": "7b30e823c35468b781447bbfec3715744b814ee908de18834a6aa007e1172c2a",
+ "review_id": "es-narr-r13-e03",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 564,
+   "text": 779
+  },
+  "output_tokens": 659
+ },
+ "usage_usd": "0.003479",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T19:25:58Z"
+}

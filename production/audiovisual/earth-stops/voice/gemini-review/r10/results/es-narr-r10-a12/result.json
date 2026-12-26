@@ -1,0 +1,120 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "a2e5a22a945399a6236c9a9f3050ed24b738d41965eb22db7b9103f1ef0b933c"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r10-a12#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r10-a12#1",
+ "identity": "d03ea5a3e4a97ff7f9852bd31c6f0c950fe4f06c9decb0c679c776f0d5fd9885",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "All words in the audio match the script word for word in the exact order."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Every word, including numbers and terms like 12 hours and 25 minutes, 13.7 days, and 3.8 centimetres, is pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural and consistent throughout, with no metallic timbre, glitches, clicks, warbling, or abrupt loudness changes."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The narration pace is steady and comfortable for a documentary listener, neither rushed nor dragging."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries with no overly long silences inside sentences."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged and well-modulated, placing appropriate emphasis on key terms and contrasts."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean with no audible background noise, hiss, hum, distortion, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording begins cleanly at the first word 'Then' and ends completely after the final word 'up'."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r10-a12/packet.json",
+  "sha256": "5e4b818c47e8889405feef9f38155a49f51acdc422219b9573c4cb1560a09502"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "a2e5a22a945399a6236c9a9f3050ed24b738d41965eb22db7b9103f1ef0b933c",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "1516f6ee50e754eed701c599fa45eeb6e057b3cbb25f41786549a4ec6510a26e",
+ "result_sha256": "c7260ca0c23421f52c7dd868cf7642f4d7789f993bff97e0e96f107e58095eeb",
+ "review_id": "es-narr-r10-a12",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1538,
+   "text": 1976
+  },
+  "output_tokens": 1721
+ },
+ "usage_usd": "0.018179",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:46:47Z"
+}

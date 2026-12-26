@@ -1,0 +1,107 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "a4522c857811ceca581e3b896f8e95a0ea981a69d8b83002c9c8d17bacd737f6"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-end-a02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "cd3dec07e44e33823965059f94ad3329022f9e02feca5f3e2a57f677038bd0ad"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-end-a02#1",
+ "identity": "85e4b51bab435a1175123793c996b7e5f4222de3ff65a5ba1bebc104c61c9a2c",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "tail",
+    "note": "Following the last spoken word at 00:49.8, the music sustains and decays, becoming inaudible by approximately 00:53. From 00:53 to 01:00, only faint ambient floor/silence remains, free of any pulsing, fluttering, throbbing, or repeating pattern."
+   },
+   {
+    "answer": "no",
+    "id": "compete",
+    "note": "Between 00:14 and 00:16, a dramatic musical whoosh/riser competes noticeably with the narration."
+   },
+   {
+    "answer": "yes",
+    "id": "final",
+    "note": "The sentence begins at 00:44.2 and concludes at 00:49.8. It is spoken completely and is fully intelligible."
+   },
+   {
+    "answer": "yes",
+    "id": "ending",
+    "note": "The narration concludes the thought cleanly at 00:49.8, and the music harmonically resolves on a final chord that fades out naturally around 00:53-00:54 rather than cutting abruptly or trailing off mid-phrase."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "compete",
+    "locator": "00:14 - 00:16",
+    "observation": "A prominent musical riser and sound-effect swell surges significantly in volume, competing with the voice over 'seconds. And scientists estimate'.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-end-a02/packet.json",
+  "sha256": "3c3871aea1e9a9579e876a1429cfd81fb5e5bc10201b7089d32e7f2cd4e160b7"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "a4522c857811ceca581e3b896f8e95a0ea981a69d8b83002c9c8d17bacd737f6",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "81baa87366e6dbffa78097fbe9bd720ddb33498968285bb302a695c8fd736deb",
+ "result_sha256": "17be71b5ab76aa1dbd76ddf275524927011282432cb32a3ca342dbddbae267a0",
+ "review_id": "es-end-a02",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "6664db711b8c61c342f8f5dda9e738081b13405d03be3e2adf1d9fe2add52b8e",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1500,
+   "text": 902
+  },
+  "output_tokens": 1750
+ },
+ "usage_usd": "0.008364",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:40:06Z"
+}

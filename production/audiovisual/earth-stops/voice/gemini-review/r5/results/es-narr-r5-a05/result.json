@@ -1,0 +1,127 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r5-a05#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 1,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-narr-r5-a05#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "Matches script except final word 'hovering' is cut off as 'hover'."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, numbers, and names are pronounced clearly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Natural voice with no synthetic artefacts or glitches."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Comfortable, steady documentary pace."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Natural pauses at boundaries, none overly long."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Engaged delivery with appropriate emphasis."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Clean audio without noise, distortion, or echo."
+   },
+   {
+    "answer": "no",
+    "id": "w8",
+    "note": "Cuts off mid-word at the end on 'hovering'."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:22-00:23",
+    "observation": "Final word 'hovering' is cut off as 'hover'.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w8",
+    "locator": "00:22-00:23",
+    "observation": "Recording ends abruptly mid-word on 'hovering'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r5-a05/packet.json",
+  "sha256": "124254c94ecb5418292f7b8664ebdceba5296c6d2b9784ccf61dfb8f6bd02139"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "804979d342a601e19403caae3d5d0047ce7164f42727e55f8dca19510a5e46d6",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "2152409c0f01bdf1c79175193c361365899cf350d919c5932820ebc35e6a6e05",
+ "result_sha256": "1dab8ad031db14c4fcc6148bc74d64da651350f86049f79a53b40a00e4c2bc13",
+ "review_id": "es-narr-r5-a05",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 706,
+   "text": 1993
+  },
+  "output_tokens": 1686
+ },
+ "usage_usd": "0.016694",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:13:22Z"
+}

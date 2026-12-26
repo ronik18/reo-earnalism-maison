@@ -1,0 +1,286 @@
+{
+ "shot": 2,
+ "kind": "pkgd-moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "02: same render continues, the ground brakes and stops dead at 'stops'; the cloud layer keeps moving east over the stopped ground (air) and the schematic ocean arrows keep pointing east (sea); labels 'ground: stopped' [stops] and 'air and sea: still moving east' [air]; a human-scale schematic inset in the lower-left corner labelled 'schematic' [ground]: a figure on a ground bar at the equator, the bar stops dead [stops] and the figure keeps moving east over it; schematic ocean arrows carry on east [sea]; an arrow from the label to the moving cloud layer [not]; the question bar stays; no label points at a glint (direction-manifest-v4.md row 02, amendment 1 item 2-03, contract v4 es01). MV-1 file numbers 252-358 (timing v5: 107 frames), the render used 1:1; the stop is in the render itself (spin 6 deg/s to 11.76 s, linear to rest at 11.96 s, the cloud shell keeps 6 deg/s).",
+ "cues": [
+  {
+   "t": 0.182,
+   "anchor": "Now",
+   "action": "now"
+  },
+  {
+   "t": 0.902,
+   "anchor": "ground",
+   "action": "ground"
+  },
+  {
+   "t": 1.302,
+   "anchor": "stops",
+   "action": "stops"
+  },
+  {
+   "t": 2.742,
+   "anchor": "air",
+   "action": "air"
+  },
+  {
+   "t": 3.302,
+   "anchor": "sea",
+   "action": "sea"
+  },
+  {
+   "t": 3.942,
+   "anchor": "not",
+   "action": "not"
+  }
+ ],
+ "duration": 4.4583,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-1",
+  "file_first": 252,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "MV-1 frames as rendered (no batch manifest for this range; sha256 computed)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph",
+  "cloud drift: time-lapse illustration, not a model"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1490,
+   548
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   3
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph",
+   "cloud drift:",
+   "time-lapse",
+   "illustration,",
+   "not a model"
+  ]
+ },
+ "cloud_rate_deg_per_s": 6.0,
+ "elements": [
+  {
+   "id": "bar",
+   "type": "text",
+   "text_cue": false,
+   "role": "credit",
+   "lines": [
+    "What Would Happen If",
+    "Earth Stopped Rotating?"
+   ],
+   "xy": [
+    112,
+    212
+   ],
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "pad": 15,
+   "lead_k": 1.2
+  },
+  {
+   "id": "air",
+   "type": "text",
+   "cue": "air",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "air and sea:",
+    "still moving east"
+   ],
+   "xy": [
+    110,
+    380
+   ],
+   "colour": "#F3EFE6",
+   "attached": "leader",
+   "lead_k": 1.2
+  },
+  {
+   "id": "airleader",
+   "type": "cloudleader",
+   "cue": "air",
+   "from": [
+    506,
+    408
+   ],
+   "cloud": {
+    "file": 350,
+    "px": [
+     1000,
+     575
+    ]
+   }
+  },
+  {
+   "id": "ground",
+   "type": "text",
+   "cue": "stops",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "ground: stopped"
+   ],
+   "xy": [
+    110,
+    570
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "groundleader",
+   "type": "leader",
+   "cue": "stops",
+   "from": [
+    506,
+    562
+   ],
+   "to_geo": {
+    "lon": -45.77,
+    "lat": -12.22
+   }
+  },
+  {
+   "id": "sea1",
+   "type": "geoarrow",
+   "cue": "sea",
+   "done": "w:not",
+   "lat": -12.0,
+   "lon0": -30.0,
+   "lon1": -8.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "sea2",
+   "type": "geoarrow",
+   "cue": "sea",
+   "done": "w:not",
+   "lat": -19.0,
+   "lon0": -30.0,
+   "lon1": -8.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "sea3",
+   "type": "geoarrow",
+   "cue": "sea",
+   "done": "w:not",
+   "lat": -26.0,
+   "lon0": -26.0,
+   "lon1": -6.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "stake",
+   "type": "stake",
+   "cue": "ground",
+   "stop": "stops",
+   "box": [
+    110,
+    715,
+    530,
+    905
+   ],
+   "bar": [
+    126,
+    850,
+    514,
+    872
+   ],
+   "figure": {
+    "x0": 190,
+    "speed_px_s": 60,
+    "feet_y": 850,
+    "height": 60
+   },
+   "tick_px": 40,
+   "brake_s": 0.2,
+   "colour_bar": "#6F7B8D",
+   "colour_tick": "#AEB8C6",
+   "arrow_px": 44
+  },
+  {
+   "id": "schem",
+   "type": "text",
+   "cue": "ground",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "schematic"
+   ],
+   "xy": [
+    126,
+    762
+   ],
+   "colour": "#AEB8C6",
+   "tag_label": true
+  },
+  {
+   "id": "seaschem",
+   "type": "text",
+   "text_cue": false,
+   "role": "inset",
+   "lines": [
+    "arrows: schematic"
+   ],
+   "xy": [
+    110,
+    680
+   ],
+   "colour": "#AEB8C6",
+   "tag_label": true,
+   "start_t": 3.6
+  },
+  {
+   "id": "seaschemleader",
+   "type": "leader",
+   "from": [
+    540,
+    666
+   ],
+   "to_geo": {
+    "lon": -30.0,
+    "lat": -19.0
+   },
+   "start_t": 3.6
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "R02-03: the unit's lower block cannot be widened to cover the sea arrows (every split of 'cloud drift and arrows: time-lapse illustration, not a model' needs a fifth line below title-safe or a line wider than x 1824), so the new sea arrows carry a 'schematic' tag with a leader at 'sea'.",
+  "The sea arrows' tag reads 'arrows: schematic' and arrives with the arrows' first ink (start_t 3.6 s, first ink at frame 84)."
+ ],
+ "plain_hyphen": true
+}

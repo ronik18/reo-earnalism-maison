@@ -1,0 +1,119 @@
+{
+ "what": "Longest run of consecutive words shared between the whole narration (reading copy of script v7.7) and each page, fetched by this AI reviewer on 25 December 2026.",
+ "reading_copy_sha256": "69f5ad3dd22797f31a7d5d886be5cce7fa1046214bdd63d6244968676b2d2a62",
+ "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+ "pages_compared": 18,
+ "longest_shared_run_words": 7,
+ "results": [
+  {
+   "source": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+   "page_sha256": "398b14ff877ff634deb2ac2a2be0e5a7ff359dfb32cc9519652add0d1392edcd",
+   "longest_shared_run_words": 4,
+   "run": "at the equator would"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+   "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b",
+   "longest_shared_run_words": 5,
+   "run": "due to the centrifugal force"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+   "page_sha256": "233b4a51dddbb3658b049efe1ea2c9eec5bded312933c3571217484def795231",
+   "longest_shared_run_words": 4,
+   "run": "the speed of the"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+   "page_sha256": "649f83c73dace587954d6ef21ec505a0651ca53f250add404b8be0bf835e2e37",
+   "longest_shared_run_words": 4,
+   "run": "earth is not a"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/Dynamo_theory",
+   "page_sha256": "9add894f949e83c7b31a9c5b9de35d21f52f9b6ae30cd689d4102a45b35c5874",
+   "longest_shared_run_words": 4,
+   "run": "earth s outer core"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/Atmospheric_circulation",
+   "page_sha256": "e468592d979462229820c8bd1059cfdb27cfb372beaadd4ae32732003fb573b2",
+   "longest_shared_run_words": 3,
+   "run": "the sun and"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/Rotational_energy",
+   "page_sha256": "2500646c6fd012c4135e8b281d12976b449d66743d349c13c5120fe27dc5c911",
+   "longest_shared_run_words": 3,
+   "run": "due to the"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/World_energy_supply_and_consumption",
+   "page_sha256": "786652b5d14e934cababc4e6929a94f4e1b60f2f6601f07681919ee2427025fb",
+   "longest_shared_run_words": 3,
+   "run": "is due to"
+  },
+  {
+   "source": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+   "page_sha256": "f92fff92d992ad103d5c4d552aa8b1bcd79c1520c886a9cabd570d974a710721",
+   "longest_shared_run_words": 4,
+   "run": "is due to the"
+  },
+  {
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef",
+   "longest_shared_run_words": 3,
+   "run": "0 00 0"
+  },
+  {
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1",
+   "longest_shared_run_words": 0,
+   "run": ""
+  },
+  {
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "page_sha256": "473c61da0bf7188764ec8ae5b12c0fdc9f922bccd9e3f6b47c885fef0723541c",
+   "longest_shared_run_words": 0,
+   "run": ""
+  },
+  {
+   "source": "https://science.nasa.gov/mercury/facts/",
+   "page_sha256": "93afc68baf546a53ed6d403249f2f36430b6b123978c480c382dfe6336d2c455",
+   "longest_shared_run_words": 3,
+   "run": "the sun and"
+  },
+  {
+   "source": "https://science.nasa.gov/venus/facts/",
+   "page_sha256": "4fe4604dd8e70dc73595bda1659094c502544c4dc51eb2826e8b4fdfb626c589",
+   "longest_shared_run_words": 7,
+   "run": "the sun would rise in the west"
+  },
+  {
+   "source": "https://science.nasa.gov/moon/top-moon-questions/",
+   "page_sha256": "535ea493dd2680dd22abc2b1d0de5dc4f203e0092f9a0c2fdea0781db510d2c4",
+   "longest_shared_run_words": 4,
+   "run": "the moon the moon"
+  },
+  {
+   "source": "https://science.nasa.gov/moon/tides/",
+   "page_sha256": "cd9c096dd4c38aa7b137e64eb852474bc29f5125bdb2469ec01879980f481984",
+   "longest_shared_run_words": 7,
+   "run": "the moon is the biggest influence on"
+  },
+  {
+   "source": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+   "page_sha256": "20d2d0ef5f521e4944a3ae324de5833a6299cd3087f98c3ced2c4707cc05c5f8",
+   "longest_shared_run_words": 3,
+   "run": "a perfect sphere"
+  },
+  {
+   "source": "https://arxiv.org/pdf/1905.10416",
+   "page_sha256": "5b369f847a843f6f4e9ed0ad4f69bcf0589ddf7e9420aee06ffb5f96728b5a79",
+   "longest_shared_run_words": 4,
+   "run": "in earth s mantle"
+  }
+ ],
+ "web_search": "Five narration sentences searched by this reviewer on 25 December 2026; no identical sentence was shown.",
+ "coverage_limit": "Popular treatments of the same question (the Esri article, explainer sites, video transcripts) were not compared: the hosts refused the request."
+}

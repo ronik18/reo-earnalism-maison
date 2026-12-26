@@ -1,0 +1,656 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "anchor-deputy-default--c1",
+      "file": "anchor-deputy-default--c1.png",
+      "sha256": "a4752dce78708268e0474ff6c73d5b8228ec2c1e3eaca88422253bf4c8411832",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9979,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              745,
+              262,
+              872,
+              324
+            ],
+            [
+              668,
+              212,
+              762,
+              342
+            ],
+            [
+              843,
+              212,
+              902,
+              342
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 52240,
+          "sha256": "1968576864ee7634436893bb5920d250a541307b8244282af1c506e6f9f6e1cb"
+        }
+      },
+      "source_sha256": "67346f7c077d72662cd780502524b999422c0be7a4fac7264928eef208d77c9d",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-deputy-default--c2",
+      "file": "anchor-deputy-default--c2.png",
+      "sha256": "92511c7518592a74879c3116b6f16c2f1388c6d94c35b5525bb60a6bac764eef",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9954,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              745,
+              262,
+              872,
+              324
+            ],
+            [
+              668,
+              212,
+              762,
+              342
+            ],
+            [
+              843,
+              212,
+              902,
+              342
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 52240,
+          "sha256": "1968576864ee7634436893bb5920d250a541307b8244282af1c506e6f9f6e1cb"
+        }
+      },
+      "source_sha256": "67346f7c077d72662cd780502524b999422c0be7a4fac7264928eef208d77c9d",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-father-default--c1",
+      "file": "anchor-father-default--c1.png",
+      "sha256": "e0474ac67549b2d983fee42cb9f2bc43da9eea522e97342a947e23fd6168a762",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9996,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              672,
+              365,
+              775,
+              420
+            ],
+            [
+              598,
+              628,
+              738,
+              718
+            ],
+            [
+              598,
+              440,
+              862,
+              890
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 173845,
+          "sha256": "21127fb5b95314d074b01c4ed42675dd388e92a71b9d7e5aabd853eb56358d12"
+        }
+      },
+      "source_sha256": "847b38a7cde1150c01261993f60700f2a2abb76eeadb8ca9381309c5f220e98a",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-father-default--c2",
+      "file": "anchor-father-default--c2.png",
+      "sha256": "aedb8eec22c8d710b6cd64c93c56e059a0dc0e8aeeb7037c8a027664084dfc5b",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9975,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              672,
+              365,
+              775,
+              420
+            ],
+            [
+              598,
+              628,
+              738,
+              718
+            ],
+            [
+              598,
+              440,
+              862,
+              890
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 173845,
+          "sha256": "21127fb5b95314d074b01c4ed42675dd388e92a71b9d7e5aabd853eb56358d12"
+        }
+      },
+      "source_sha256": "847b38a7cde1150c01261993f60700f2a2abb76eeadb8ca9381309c5f220e98a",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-narrator-default--c1",
+      "file": "anchor-narrator-default--c1.png",
+      "sha256": "e4c1f7eb5f2f5bc008d842abd995404cea6ee209fb1815a46cbbcfe86f1b096c",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9966,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              612,
+              288,
+              712,
+              352
+            ],
+            [
+              592,
+              180,
+              770,
+              265
+            ],
+            [
+              540,
+              540,
+              632,
+              985
+            ],
+            [
+              778,
+              555,
+              882,
+              992
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 199594,
+          "sha256": "1f5018128cc348858c601b9822dcced1cfd89ef426cf295ff47e09a424e8fe2b"
+        }
+      },
+      "source_sha256": "97eafd032a9d0f20f7dc25823158abcbb94c491c2fca677e6ea968b8bc286225",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-narrator-default--c2",
+      "file": "anchor-narrator-default--c2.png",
+      "sha256": "98db1d3b8ca0790424fd12faf800f2ea5de2a90c02b42b6c8673ee821d1fc455",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9987,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              612,
+              288,
+              712,
+              352
+            ],
+            [
+              592,
+              180,
+              770,
+              265
+            ],
+            [
+              540,
+              540,
+              632,
+              985
+            ],
+            [
+              778,
+              555,
+              882,
+              992
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 199594,
+          "sha256": "1f5018128cc348858c601b9822dcced1cfd89ef426cf295ff47e09a424e8fe2b"
+        }
+      },
+      "source_sha256": "97eafd032a9d0f20f7dc25823158abcbb94c491c2fca677e6ea968b8bc286225",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-nayanjorbabus-default--c1",
+      "file": "anchor-nayanjorbabus-default--c1.png",
+      "sha256": "6200e9d04266f2bb72d0f88ce341cd407075172f042ee0723041aad8cb21683d",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9884,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              878,
+              268,
+              1022,
+              402
+            ],
+            [
+              58,
+              298,
+              282,
+              722
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 172400,
+          "sha256": "a34332d7b7817f6089efa674a2ad302eeb58c7fe997434e5f6044737a526a8f8"
+        }
+      },
+      "source_sha256": "595507200799d4f66eba7865b00c13da1258153238e3bc447bf0693a760c2ef0",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-nayanjorbabus-default--c2",
+      "file": "anchor-nayanjorbabus-default--c2.png",
+      "sha256": "6235c04d29369eeb8a8b5b3293732d8a5e3578d2d4fbd380eff84386c96f16ce",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9956,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              878,
+              268,
+              1022,
+              402
+            ],
+            [
+              58,
+              298,
+              282,
+              722
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 172400,
+          "sha256": "a34332d7b7817f6089efa674a2ad302eeb58c7fe997434e5f6044737a526a8f8"
+        }
+      },
+      "source_sha256": "595507200799d4f66eba7865b00c13da1258153238e3bc447bf0693a760c2ef0",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-neighbours-default--c1",
+      "file": "anchor-neighbours-default--c1.png",
+      "sha256": "c31d001533efa0ffc04f15ee8b2adafabb15913bd8a32f4eefc06b12bf503247",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9961,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              78,
+              615,
+              448,
+              1012
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 192978,
+          "sha256": "9963e027b3259b8ee73995b02de9f4bd0ae9bd6d3670d0c87421c202fada3c35"
+        }
+      },
+      "source_sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-neighbours-default--c2",
+      "file": "anchor-neighbours-default--c2.png",
+      "sha256": "29eaa192392bef4af681eae74806b3165ff291e3a983838223adbdeee2d80852",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.995,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              78,
+              615,
+              448,
+              1012
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 192978,
+          "sha256": "9963e027b3259b8ee73995b02de9f4bd0ae9bd6d3670d0c87421c202fada3c35"
+        }
+      },
+      "source_sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-suppliants-default--c1",
+      "file": "anchor-suppliants-default--c1.png",
+      "sha256": "92c93e2560a78d54984e227a05f6fab22c3622ec1f63b7cd80bb8bea769b165d",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9999,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              425,
+              466,
+              535,
+              492
+            ],
+            [
+              530,
+              412,
+              548,
+              450
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 18128,
+          "sha256": "fdbb8ae853695fb0fc607f681e977048c83aa3ace76464c52c518f7fee16c028"
+        }
+      },
+      "source_sha256": "317e85267fae3d455c437bbbe5c2fc61cb2e390cf46eb529bad312ce7a2a0194",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "anchor-suppliants-default--c2",
+      "file": "anchor-suppliants-default--c2.png",
+      "sha256": "46759271e27fe34e1d1da15651b1eeece595bc86736e3daaa928d787992a6f6d",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9997,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              425,
+              466,
+              535,
+              492
+            ],
+            [
+              530,
+              412,
+              548,
+              450
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 18128,
+          "sha256": "fdbb8ae853695fb0fc607f681e977048c83aa3ace76464c52c518f7fee16c028"
+        }
+      },
+      "source_sha256": "317e85267fae3d455c437bbbe5c2fc61cb2e390cf46eb529bad312ce7a2a0194",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

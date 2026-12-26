@@ -1,0 +1,39 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "66eeff3f492acd2479e92dd9924f6e2014ad364d",
+    "dirty": false
+  },
+  "deadline_seconds": 3587,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/the-selfish-giant/sheets-selfish-giant-redo2-frost-20261216",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "4cdd654376c3e9b8bb8f667198c66f96264156bc10fc7fe45e670c714b5d9a5e",
+  "job_id": "sheets-selfish-giant-redo2-frost-20261216",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "2bae4ed89a718c4cf661e4540b915edf5589c8a47b9e3f72b68064915b38c73a",
+  "rate_basis": {
+    "basis": "forecast",
+    "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "the-selfish-giant"
+}

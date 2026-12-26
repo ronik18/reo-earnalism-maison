@@ -26,8 +26,9 @@ for this page. `rates.json` is `production/audiovisual/rates.json`.
 | The same stage, a second figure | about 130 s per candidate after a model load of about 10 minutes per pod | [GPU cost routing](gpu-cost-routing.md) (runs 13b, 13f, 13n) | repo-recorded; it disagrees with the row above and the difference is not explained in the repository |
 | Qwen-Image-Edit, 40 steps, L4 with NF4 and offload | about 400 s per image | `rates.json` `edit` (26 Nov 2026); the forecast reserves 10 s a step | repo-recorded |
 | Qwen-Image-Edit on a Colab A100 80GB | not measured | – | not measured |
-| Qwen-Image-Edit peak VRAM, any GPU | not measured (no run has recorded it) | – | not measured |
-| Qwen-Image sheets and plates (50 steps, bf16) | forecast only | `rates.json` `sheets` (FORECAST) | not measured |
+| Qwen-Image-Edit masked edit, 40 steps, bf16 with offload, Colab G4 (RTX PRO 6000 Blackwell, 95.6 GiB) | mean 68.8 s and 70.1 s per image over 12 and 6 images (max 78.6 s); 1024 s for the first job with install and download, 427 s for the second on the same VM; 4.12 CU for 18 candidates | thakurda `decisions.jsonl` and `record.json`, 15 Dec 2026; [Colab profiles](colab-profiles.md) section 5 | measured, one batch |
+| Qwen-Image-Edit peak VRAM | 39.16 GiB at bf16 with model CPU offload on the G4 (18 of 18 candidates) | the same run's outputs manifests | measured, one batch; no other GPU or setting has recorded it |
+| Qwen-Image sheets and plates (50 steps, bf16), Colab G4 | mean 49.6 s per image over 12 images (max 50.8 s); 795 s for the job; 3.28 CU with allocation and Drive mount | thakurda job `sheets-thakurda-redo-20261215-l3of4`, 15 Dec 2026 | measured, one job; `rates.json` `sheets` is still the FORECAST and is not changed here |
 | FLUX stills (legacy) | about 3.0 s a step, 11.9 s a still, on a Modal L40S; set-up about 300 s of a session | `rates.json` `stills` (27 Nov 2026); [Colab operations](colab-operations.md) | repo-recorded; the gate seconds are an estimate |
 | A stills chunk on Modal | about US$0.19 and 5 minutes actual; about US$2.87 reserved until it settles | [efficiency playbook](efficiency-playbook.md) | repo-recorded |
 | Narration | about 8.2 s a unit on a Modal L4 | `rates.json` `narration` (26 Nov 2026) | repo-recorded |
@@ -76,7 +77,7 @@ the **same** items, seeds, GPU model and library versions, with one thing change
 | Metric | How it is read | Recorded by code today |
 |---|---|---|
 | Seconds per candidate | `manifest.json` `model.seconds_per_image`, per key | yes |
-| Model load time | wall time from the model cell's start to the first item, read from the notebook's cell output | no (read by hand) |
+| Model load time | edit and retouch notebooks built from 15 Dec 2026: `manifest.json` `model.model_load_s` (this session's load, with any download of the weights). Measured once, 16 Dec 2026, edit bf16 on an RTX PRO 6000 Blackwell: 175.2 s in a fresh session with the download (first pass, from the log), 1.2 s in the second pass on the same VM (`edit-thakurda-reffix-resume-20261216`). Other kinds and older notebooks: wall time from the model cell's start to the first item, read by hand from the cell output | edit and retouch only |
 | Peak VRAM | `manifest.json` `model.peak_vram_gib`, per key (`torch.cuda.max_memory_allocated`, so torch's own allocations only) | only by an edit notebook built from the current template; the queued batch's notebooks were built before that and do not (section 3, note) |
 | GPU, precision, library versions | `manifest.json` `gpu`, `model.transformer_precision`, `model.diffusers`, `packages` | yes |
 | Out-of-mask equality | `review/import-check-<job>.json`, `mask_outside` must pass for every candidate (added 15 Dec 2026) | yes |
@@ -107,7 +108,7 @@ anything is adopted. No expected gain is stated because none was measured on thi
 | # | Candidate | Mechanism | Quality risk | Licence | Approval needed first | Status |
 |---|---|---|---|---|---|---|
 | 1 | Crop-and-stitch for masked items | Edit a crop around the mask at native resolution instead of the whole still at about 1 MP, then paste it back | Less scene context for the model; a seam at the crop edge | Existing model (Apache-2.0); no new dependency | root, after the benchmark | BENCHMARK-FIRST (not measured) |
-| 2 | Full GPU placement on a large card | `pipe.to("cuda")` instead of CPU offload when VRAM is 70 GiB or more (the sheets cell already does this) | Out-of-memory with two references and the float32 decode | None | root, after the benchmark | BENCHMARK-FIRST (not measured) |
+| 2 | Full GPU placement on a large card | `pipe.to("cuda")` instead of CPU offload when VRAM is 70 GiB or more (the sheets cell already does this) | Out-of-memory with two references and the float32 decode | None | root, after the benchmark | BENCHMARK-FIRST (not measured). The knob exists since 16 Dec 2026: an edit spec's `"placement": "gpu"` (default `offload`, unchanged); benchmark job `edit-thakurda-reffix-gpu-20261216` is built on the fixed plates leg and waits for a card First GPU attempt, 16 Dec 2026 (`edit-thakurda-reffix-gpu-20261216`): out of memory on a 95 GiB card, made nothing, 1.03 CU. It ran in a session that still held 38.55 GiB from a stopped run (colab-profiles.md section 7), so it measures nothing about placement; queued again in a clean session. |
 | 3 | A few-step Lightning adapter for Qwen-Image-Edit-2511 | A distilled LoRA at about 8 steps and CFG 1.0 | CFG 1.0 ignores negative prompts, which the learned guards use; its authors report blurred hair and weak small text; loading on the pinned diffusers is not verified | Apache-2.0 as reported | owner (a new model artefact; the design allows it as a trial only) | BENCHMARK-FIRST (not measured) |
 | 4 | A mask-aware heal-artefact gate | CPU measures of the patch against its surrounding ring (sharpness ratio, noise ratio, boundary step) to reject a bad patch before a person sees it | Thresholds are uncalibrated; a wrong threshold rejects good patches or passes bad ones | Uses existing dependencies; one measure would need scikit-image (BSD-3 as reported) | root; calibrate on labelled candidates first | BENCHMARK-FIRST (not measured) |
 | 5 | `torch.compile`, then step caching | Compile the transformer; reuse block outputs between steps | Recompiles when the edit size changes; caching changes pixels; only meaningful after candidate 2 | None | root, after candidates 1 and 2 | BENCHMARK-FIRST (not measured) |
@@ -171,12 +172,28 @@ as [improvement loop](improvement-loop.md) describes.
 | Seconds per candidate | about 185 s on RunPod (repo-recorded, a different batch); on the fixed set: not measured | not measured |
 | Model load time | about 200 s per job on RunPod (repo-recorded); on Colab: not measured | not measured |
 | Peak VRAM | not measured | not measured |
-| Out-of-mask equality | on an A100: not measured. On an L4 at NF4 (table below): 18 of 18 exact | not measured |
+| Out-of-mask equality | on an A100: not measured. On an L4 at NF4 and on a G4 at bf16 (tables below): 18 of 18 exact each | not measured |
 | Gate pass rate | not measured | not measured |
 | Reviewer acceptance | not measured | not measured |
 | Cost per accepted candidate | not measured | not measured |
 
-The "before" column is filled by a bf16 GPU validation run; the "after" column only by a benchmark run under section 3.
+The "before" column is filled by a bf16 GPU validation run on an A100 80GB; the "after" column only by a benchmark run
+under section 3. No A100 was available on 15 Dec 2026, so the bf16 baseline below is on another 80 GB-class card and
+the A100 column stays as it is.
+
+Measured, the fixed set on an NVIDIA RTX PRO 6000 Blackwell at bf16 (Colab G4, 15 Dec 2026, one batch, the present
+method; source: the title's `decisions.jsonl` rows and [Colab profiles](colab-profiles.md) section 5):
+
+| Measure (fixed set, G4 95.6 GiB, bf16) | Measured |
+|---|---|
+| Seconds per candidate | mean 68.8 (12 anchors' candidates), mean 70.1 (6 plates' candidates); max 78.6 |
+| Model load time | not recorded as its own figure; the first job took 1024 s for about 826 s of image time |
+| Peak VRAM | 39.16 GiB (model CPU offload) |
+| Out-of-mask equality | 18 of 18 exact (0 pixels, tolerance 0) |
+| Gate pass rate (clean on the check line) | 0 of 18 (detectors that need OpenCV or OCR were unreviewed where the check ran) |
+| Reviewer acceptance (independent still review) | 2 of 18 (0 of 12 anchors, 2 of 6 plates) |
+| Compute units | 4.12 for the batch (3.09 and 1.03, from the balance) |
+| Cost per accepted candidate | 2.06 CU on these 2; one batch, not a rate |
 
 Measured, the fixed set on an NVIDIA L4 at NF4 (15 Dec 2026, one batch, the present method; source: the title's
 `decisions.jsonl` compute rows and [Colab profiles](colab-profiles.md) section 5). This is not the A100 baseline and is

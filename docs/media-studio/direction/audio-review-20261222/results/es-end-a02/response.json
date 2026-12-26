@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8689,
+ "body_sha256": "7279d0856d8f438b18ae5984033abb6a9cebb3cb3d4ef162e7ae7878e67cf2fd",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-end-a02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"compete\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:14 - 00:16\",\n      \"observation\": \"A prominent musical riser and sound-effect swell surges significantly in volume, competing with the voice over 'seconds. And scientists estimate'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"tail\",\n      \"answer\": \"yes\",\n      \"note\": \"Following the last spoken word at 00:49.8, the music sustains and decays, becoming inaudible by approximately 00:53. From 00:53 to 01:00, only faint ambient floor/silence remains, free of any pulsing, fluttering, throbbing, or repeating pattern.\"\n    },\n    {\n      \"id\": \"compete\",\n      \"answer\": \"no\",\n      \"note\": \"Between 00:14 and 00:16, a dramatic musical whoosh/riser competes noticeably with the narration.\"\n    },\n    {\n      \"id\": \"final\",\n      \"answer\": \"yes\",\n      \"note\": \"The sentence begins at 00:44.2 and concludes at 00:49.8. It is spoken completely and is fully intelligible.\"\n    },\n    {\n      \"id\": \"ending\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration concludes the thought cleanly at 00:49.8, and the music harmonically resolves on a final chord that fades out naturally around 00:53-00:54 rather than cutting abruptly or trailing off mid-phrase.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 407,
+  "promptTokenCount": 2402,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1500
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 902
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1343,
+  "totalTokenCount": 4152
+ }
+}

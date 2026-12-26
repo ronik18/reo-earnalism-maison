@@ -1,0 +1,18 @@
+{
+ "dispositions": [
+  {
+   "shot": 49,
+   "lane_sha256": "bd9065f2f1f7f6a9e6093344d7facec445d336e79001d1fcc0ad4bb53b3fa6cc",
+   "keep_sha256": "1954700eb23072f1c3ce0f33a4a9389a99a5980bc4c7a0bc5db14de9247f1bbe",
+   "reason": "Kept with shot 50: the new shot 49 and the previous shot 50 would not share geometry at their hard cut.",
+   "by": "root (assembler), 25 December 2026"
+  },
+  {
+   "shot": 50,
+   "lane_sha256": "9b79eeaecdb3bc1f0f36f1c0e800ee27e1abea7de69c453fcbce652732e6503d",
+   "keep_sha256": "4c947cc67489cd5861d6045ac0ab62b4b662d0aa6240a97d222ad111951b6259",
+   "reason": "The rebuild was sent back twice (tag collision, then a jump at the cut) and was not finished in time; the previously accepted clip is used.",
+   "by": "root (assembler), 25 December 2026"
+  }
+ ]
+}

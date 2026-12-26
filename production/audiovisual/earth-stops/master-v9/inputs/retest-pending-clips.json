@@ -1,0 +1,9 @@
+{
+ "schema": "earth-stops.master-v9.retest-pending-clips/1",
+ "note": "Changed by the direction docs/media-studio/direction/earth/v9-creative-20261223.md. NOT accepted by anyone: the maker built them and an independent retest on the built master is owed. A clip that fails is removed from this list and master v8's accepted clip returns.",
+ "rows": [
+  {"shot": 29, "folder": "composite-master-v9", "file": "shot-29.mov", "sha256": "39c996eb38df0f87da969f3b40c8da461834bfa28aff1257c7488e54ad0a1046"},
+  {"shot": 40, "folder": "composite-master-v9", "file": "shot-40.mov", "sha256": "0f1ab732d8aded51aa6851b10bdd6bf0bc4f33d29a2823e7c75fce8a860c6b8e"},
+  {"shot": 63, "folder": "diagram-master-v9", "file": "shot-63-finished.mp4", "sha256": "f8e74b9eb91da5730ba326712d36edcabf5007f79472082899641288002957c8"}
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "5e50ccfc29c367f00d5a57290d402aac2bd1a6fbdad453a47f1e170c81d4b6fd"
+ },
+ "attempts": [
+  {
+   "key": "gr.th-end-d03#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "e1eb5b8a5863b5f86c2515e4319a6909c9edf95a141fdd219ad949f05dfc4442"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.th-end-d03#1",
+ "identity": "4bc775605caaf2f9d4bb07c7f4c0742c9488052db04b33c479fa4e947e99dfea",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "hear",
+    "note": "แต่การกระทำมันคนละเรื่อง"
+   },
+   {
+    "answer": "yes",
+    "id": "last",
+    "note": "เรื่อง (1 syllable: เรื่อง / rueang), fully pronounced with its final velar nasal consonant, ending at approximately 3.1 seconds."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/th-end-d03/packet.json",
+  "sha256": "d3e37d9cef97811fcec60f8f8a3e744163d5d87f60e31c95f7abfa3b4f7e678f"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "5e50ccfc29c367f00d5a57290d402aac2bd1a6fbdad453a47f1e170c81d4b6fd",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "86b93ca9a3955212ba76f0730ab8dd7f6c09a7ac1e963e50f48b7bc7dbbb767f",
+ "result_sha256": "28f14e92e594f890b091c8671c4fbc7808c31daf69207dee6688a4903cd69a6d",
+ "review_id": "th-end-d03",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 175,
+   "text": 580
+  },
+  "output_tokens": 1486
+ },
+ "usage_usd": "0.006139",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:50:29Z"
+}

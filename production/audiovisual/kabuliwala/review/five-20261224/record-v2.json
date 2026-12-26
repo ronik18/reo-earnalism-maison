@@ -1,0 +1,66 @@
+{
+ "made": "2026-12-24",
+ "generator": null,
+ "cut_out_model": {
+  "repo": "skytnt/anime-seg",
+  "file": "isnetis.onnx",
+  "sha256": "f15622d853e8260172812b657053460e20806f04b9e05147d49af7bed31a6e99"
+ },
+ "pictures": {
+  "anchor-rahamat-default": {
+   "sources": {
+    "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+   },
+   "file": "anchor-rahamat-default--v2.png",
+   "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0",
+   "size": [
+    928,
+    1664
+   ]
+  },
+  "anchor-narrator-default": {
+   "sources": {
+    "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c1.png": "03134414891dc7991f978c259c15022406b341699ec438920aefb89a69630d3a"
+   },
+   "file": "anchor-narrator-default--v2.png",
+   "sha256": "e2e6fbe6dfb2a36bc8fae8938a558dab00655f0ad0f9539851d86f71308df7c5",
+   "size": [
+    928,
+    1664
+   ]
+  },
+  "anchor-narrator-later": {
+   "sources": {
+    "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c1.png": "03134414891dc7991f978c259c15022406b341699ec438920aefb89a69630d3a"
+   },
+   "file": "anchor-narrator-later--v2.png",
+   "sha256": "50835dbdd5fca7e9f2fc400c7f9cc8757e9881f9e12b966425ab20db13c1a61c",
+   "size": [
+    928,
+    1664
+   ]
+  },
+  "anchor-constables-default": {
+   "sources": {
+    "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+   },
+   "file": "anchor-constables-default--v2.png",
+   "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b",
+   "size": [
+    1136,
+    1472
+   ]
+  },
+  "anchor-mini-bride": {
+   "sources": {
+    "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c1.png": "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a"
+   },
+   "file": "anchor-mini-bride--v2.png",
+   "sha256": "6f913df4089b168ff66ddef0206ae98620bd5e73b5d1b56374ed2e216887e85d",
+   "size": [
+    1328,
+    1328
+   ]
+  }
+ }
+}

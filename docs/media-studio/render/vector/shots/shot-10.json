@@ -1,0 +1,133 @@
+{
+  "shot": 10,
+  "template": "T7",
+  "duration": 9.75,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 10; table 1 duration 10.8 s (S11-S12, 27 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 234 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "0",
+    "m/s",
+    "equator speed 465 m/s = 1,674 km/h",
+    "fastest wind listed: 100 m/s",
+    "fastest wind speed listed for today's Earth: 100 m/s",
+    "more than 4x",
+    "A starting speed, not a forecast"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "zero": "0",
+    "unit": "m/s",
+    "equator": "equator speed 465 m/s = 1,674 km/h",
+    "wind": "fastest wind speed listed for today's Earth: 100 m/s",
+    "ratio": "more than 4x",
+    "card": "A starting speed, not a forecast"
+  },
+  "params": {
+    "variant": "speeds"
+  },
+  "cues": [
+    {
+      "t": 0.425,
+      "anchor": "scale",
+      "action": "axis",
+      "text": [
+        "zero",
+        "unit"
+      ],
+      "t_plan": 0.4
+    },
+    {
+      "t": 1.265,
+      "anchor": "equator's",
+      "action": "bar",
+      "text": "equator",
+      "args": {
+        "bar": "equator"
+      },
+      "t_plan": 1.2
+    },
+    {
+      "t": 2.905,
+      "anchor": "four",
+      "action": "bracket",
+      "text": "ratio",
+      "t_plan": 3.2
+    },
+    {
+      "t": 3.945,
+      "anchor": "fastest",
+      "action": "bar",
+      "text": "wind",
+      "args": {
+        "bar": "wind"
+      },
+      "t_plan": 4.4
+    },
+    {
+      "t": 6.665,
+      "anchor": "that",
+      "action": "card",
+      "text": "card",
+      "t_plan": 7.6
+    },
+    {
+      "t": 8.745,
+      "anchor": "forecast",
+      "action": "emphasis",
+      "t_plan": 10.4
+    }
+  ],
+  "notes": "Both bars start on one zero rule in m/s and are drawn in the true ratio 465 : 100. The wind label is the long form of plan v4 amendment 2 ('fastest wind speed listed for today's Earth: 100 m/s'; no agency is named as the speaker); the amendment's short form is 'fastest wind listed: 100 m/s'. The plan puts the bracket (3.2) before the wind bar (4.4): the bracket spans the equator bar and a short dashed mark shows the length the wind bar will have. At 7.6 the card replaces the bracket; at the word 'forecast' (plan: struck out) it is emphasised instead: the word turns amber and a rule is drawn under it. A strike line over the word read as an error in the first render, so the plan's strike treatment is replaced by an emphasis that cannot be read as a mistake; the plan's strings are unchanged.",
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 465,
+    "orientation": "horizontal",
+    "unit_key": "unit",
+    "data_row": "A2.1, F-04.3, A2.10",
+    "bars": [
+      {
+        "id": "equator",
+        "value": 465
+      },
+      {
+        "id": "wind",
+        "value": 100
+      }
+    ]
+  },
+  "duration_plan": 10.8,
+  "frames": 234,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.0,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.02,
+        "look": [
+          0.1,
+          -0.05
+        ]
+      }
+    ]
+  }
+}

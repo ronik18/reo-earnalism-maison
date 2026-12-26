@@ -1,0 +1,56 @@
+{
+ "shot": 29,
+ "clip": "shot-29.mov",
+ "clip_sha256": "eb354c19c6c59b975757cc5a17e33f7a484ec5125432a450185b5cb4133b2b10",
+ "bytes": 6478155,
+ "frames": 101,
+ "source": {
+  "file": "media/composite-master-v17/shot-29.mov",
+  "sha256": "96d50f3211c73c771cda76f442a552a01afa5c90dc754b33b6fc338b0ed00ffd"
+ },
+ "change": [
+  {
+   "op": "retype",
+   "box": [
+    84,
+    208,
+    860,
+    372
+   ],
+   "lines": [
+    [
+     "composite built from satellite data,",
+     96,
+     248,
+     "left"
+    ],
+    [
+     "not a live view",
+     96,
+     298,
+     "left"
+    ],
+    [
+     "today's lights, for place only",
+     96,
+     358,
+     "left"
+    ]
+   ],
+   "fs": 42,
+   "colour": "#D6DEE8"
+  }
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 8,
+  "pix_fmt": "yuv422p10le"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
+   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+  }
+ ],
+ "state": "maker's build; not accepted"
+}

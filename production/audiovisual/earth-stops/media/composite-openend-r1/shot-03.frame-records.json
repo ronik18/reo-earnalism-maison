@@ -1,0 +1,5301 @@
+[
+ {
+  "frame": 0,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "cc1f6f85c1bf0db557a6aac353d9128aeb008e597510fd8685bd673ae852667e",
+  "tags": [],
+  "plate_region_sha256": "1bc1f53a94849863e3ef275d0eb77b491bad3f69003ac9637c61dec39c5d6e4f",
+  "composite_region_sha256": "1bc1f53a94849863e3ef275d0eb77b491bad3f69003ac9637c61dec39c5d6e4f",
+  "free_pixels": 2055884,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 1,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "097c569f1549c7fcf79a0e8a53e295338495a45f0613e260861621d71b5107b3",
+  "tags": [
+   [
+    "The question",
+    0.0525
+   ]
+  ],
+  "plate_region_sha256": "5992c67967e46b5446313aa57c49fa9dea6da75a2e808df59cc47fc568ba677b",
+  "composite_region_sha256": "5992c67967e46b5446313aa57c49fa9dea6da75a2e808df59cc47fc568ba677b",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 2,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "bb77f2268f7631c2338f14038017d850a0bcc498abf247833e7cfcbaf80790ba",
+  "tags": [
+   [
+    "The question",
+    0.1886
+   ]
+  ],
+  "plate_region_sha256": "a09f99e78d3aaf2c308d8ef676af1c3c54c83e5dd1ec7cbf4c48898f1bb85dac",
+  "composite_region_sha256": "a09f99e78d3aaf2c308d8ef676af1c3c54c83e5dd1ec7cbf4c48898f1bb85dac",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 3,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d4de0c37d463c0547b26c647b0e0697f28d3959de7974bb738543532565ef6b4",
+  "tags": [
+   [
+    "The question",
+    0.3762
+   ]
+  ],
+  "plate_region_sha256": "2071a7abf5d5557418e004891370134598ef63b05b33658dc74c458eb1fbdf99",
+  "composite_region_sha256": "2071a7abf5d5557418e004891370134598ef63b05b33658dc74c458eb1fbdf99",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 4,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f34bdafbc8b1b457e65c29140cc03c9b9c17c4c2102af4ebe191b2322dbd4094",
+  "tags": [
+   [
+    "The question",
+    0.583
+   ]
+  ],
+  "plate_region_sha256": "487220671597e8568e4db575608971a63230d31e4b880f3787b37995dd69cefd",
+  "composite_region_sha256": "487220671597e8568e4db575608971a63230d31e4b880f3787b37995dd69cefd",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 5,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f8c70fcb39f822e401de280b96e1bb7f75a8c71ccedf2b43beb9333c6d8a6660",
+  "tags": [
+   [
+    "The question",
+    0.777
+   ]
+  ],
+  "plate_region_sha256": "2834c7fda18582d78b4d06ce695103721743afccdf8df4297c768a808c6f9f0f",
+  "composite_region_sha256": "2834c7fda18582d78b4d06ce695103721743afccdf8df4297c768a808c6f9f0f",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 6,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f950223bb8dc4f5b69c13b1c2a5a48146b4db7316edf556a6a888948ecf27d9c",
+  "tags": [
+   [
+    "The question",
+    0.9259
+   ]
+  ],
+  "plate_region_sha256": "b9d161d7e5f505f549c7a6d6d8668214b38462a53e80baeba655ef2c7422b5a9",
+  "composite_region_sha256": "b9d161d7e5f505f549c7a6d6d8668214b38462a53e80baeba655ef2c7422b5a9",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 7,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "912000047dc4af7f3c874d400cbb34c7ed9e17008e7436e8a12b3972c53750aa",
+  "tags": [
+   [
+    "The question",
+    0.9977
+   ]
+  ],
+  "plate_region_sha256": "9d21a11c2eb1fe22ef78e357dc222c53177618c72c0b76401c3ab3ad27a9a0e8",
+  "composite_region_sha256": "9d21a11c2eb1fe22ef78e357dc222c53177618c72c0b76401c3ab3ad27a9a0e8",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 8,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c82d0008cc554176ee02ed9c12fb3748c5c9d6fcc1056b495512bc3655032168",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e4b27eaa261358150d87610091f3d744537964758e5b5ef9c181750b3acb3765",
+  "composite_region_sha256": "e4b27eaa261358150d87610091f3d744537964758e5b5ef9c181750b3acb3765",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 9,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "cadb30575d4d6967a73f339eeec194b88f2e53937aefc48e78d9de722c0dc5f5",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "0469b39d69a250106f45c3a093dd699d3dfb3121328d18f7a9311c3568757597",
+  "composite_region_sha256": "0469b39d69a250106f45c3a093dd699d3dfb3121328d18f7a9311c3568757597",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 10,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "43c9da90e10e8543e501d7e4555572b78c7d2cc533ee687c8fb421c9b56436b1",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8f5c0b7f20edd2fdc7dc5d545fa379bf781e04d0b5791153bbec1f4b2571ffe6",
+  "composite_region_sha256": "8f5c0b7f20edd2fdc7dc5d545fa379bf781e04d0b5791153bbec1f4b2571ffe6",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 11,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "db3df7dc3f1e5f26ebfe1f08178eb5ee8348d5b208ecd24d07213c3390f693cf",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "c7ee2d7b1a20459179d7882ef6447ed4e77634766145c25055641a77fb38a493",
+  "composite_region_sha256": "c7ee2d7b1a20459179d7882ef6447ed4e77634766145c25055641a77fb38a493",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 12,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "85afa475186720a0372467ce130ec056a8984c6209b19c71a0f4e8e65fc5bab4",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "bb2e7b3e4be234353c110c43eca366f7a8605aeb41a4742c61cab00517d54942",
+  "composite_region_sha256": "bb2e7b3e4be234353c110c43eca366f7a8605aeb41a4742c61cab00517d54942",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 13,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "105e0d6bdf3a4d14dcf2e77e9acd669fa3f175ece9dd6c90fbe7827ac46ad1c0",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "bc53d2a30040e135c31424812d481b2915b09a88f2f82a9001ee750b905fc1aa",
+  "composite_region_sha256": "bc53d2a30040e135c31424812d481b2915b09a88f2f82a9001ee750b905fc1aa",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 14,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8b7677966ac2b08fb04d5999b4b5d00cdbe3e222f062a18e0ea718c934e60116",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "80491d2a6e38aa670d815758af5ad66d9c0acd5d66327e462b1a1a43921bc83f",
+  "composite_region_sha256": "80491d2a6e38aa670d815758af5ad66d9c0acd5d66327e462b1a1a43921bc83f",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 15,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "71a9a4ae4dfd81dd5c56fdc384e9ed6101d6cca69b6f39d5a4c5af5d03a5a503",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "1918b8baf229e9b2ecf8ca5e4b36bb3288469cf7789254773299a4345bb99b1f",
+  "composite_region_sha256": "1918b8baf229e9b2ecf8ca5e4b36bb3288469cf7789254773299a4345bb99b1f",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 16,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6545859b50fbee685dc86cb59b4f771e10f7e4b195da742477fce4979b0df6ef",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "475e1fbfe0fb97ec749a5880b66b5dcdebd47b18551f6258ebd0964b21465b5f",
+  "composite_region_sha256": "475e1fbfe0fb97ec749a5880b66b5dcdebd47b18551f6258ebd0964b21465b5f",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 17,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "19d32f6892681e793b60c95629c04b179d1c43697ac85ac814c2d3222113044c",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b493d02d23e889688c516f757c471c1436b6ace74406184e41fd2c0a912b5a6f",
+  "composite_region_sha256": "b493d02d23e889688c516f757c471c1436b6ace74406184e41fd2c0a912b5a6f",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 18,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "40ee73ca821668c43de8cc2a4e077e34e90328a2715bbdf277ba8ad850703345",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a9b936138b4670fb4fc2aa977550e7379374a9a1c88c3f699c5eda4d65140c68",
+  "composite_region_sha256": "a9b936138b4670fb4fc2aa977550e7379374a9a1c88c3f699c5eda4d65140c68",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 19,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ca9acb1aff28c1f4cf0d4e4aab2ba6efd96b1530c9c6a8cf1dddcae02ef4420e",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "db97662af88a150bb057b4739bcd48524128e7d96dcc934610435b4f469d839e",
+  "composite_region_sha256": "db97662af88a150bb057b4739bcd48524128e7d96dcc934610435b4f469d839e",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 20,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "37f350a6cbc21a4c6e869ecf45f0d46f6c373c957054016d1ef42c3c07a42c8a",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "c2edbb159b8673a2ae0b961058f1a8021d78bcaf47f3b117a08c14f3675a27ae",
+  "composite_region_sha256": "c2edbb159b8673a2ae0b961058f1a8021d78bcaf47f3b117a08c14f3675a27ae",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 21,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "683fb2b6713c021cb31b9f029e9cf323cd32cf489afc1334a323e5ecd71cb54e",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "cf650a5ee2b2b328804bef92498cfb7799a9e3e5b48c254a1a702ff2f4cce3ee",
+  "composite_region_sha256": "cf650a5ee2b2b328804bef92498cfb7799a9e3e5b48c254a1a702ff2f4cce3ee",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 22,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f25e8706a27490137eac1b6fbf3b1ac95238013f742f23720458726872a4475f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "3883b879a5d016702dfcb28197d7bc68f4b466f8f9044f2d129fbf5cb48ade4a",
+  "composite_region_sha256": "3883b879a5d016702dfcb28197d7bc68f4b466f8f9044f2d129fbf5cb48ade4a",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 23,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6b475de768517ba93733fa38359515cff72bc00caea9eded23bbac77666cf98c",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "423c364ab74a7b9fb85eb7e1b5933acc845bf4fdbbbd06f7b81b327021da16b2",
+  "composite_region_sha256": "423c364ab74a7b9fb85eb7e1b5933acc845bf4fdbbbd06f7b81b327021da16b2",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 24,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fdfd8b1623edd416c32c08166c2a223404ba29bbe1b6c4560a6e678d304fce5e",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4415db5a11bc5991250edaf12600891aaaddd644a7a8aaf4eac143698e033ce1",
+  "composite_region_sha256": "4415db5a11bc5991250edaf12600891aaaddd644a7a8aaf4eac143698e033ce1",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 25,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d3389fc933dc38d18a2dcedf54df288fe7f9a61ba0bf2536ef09651517b60d46",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2d9ab5373e0b7abebe215c8610beca7639c81d052107f26ae947e8ed4b917aa6",
+  "composite_region_sha256": "2d9ab5373e0b7abebe215c8610beca7639c81d052107f26ae947e8ed4b917aa6",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 26,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "10ec5dd8e83a15fd736bbb533a6bc15f5a4fa8e282d06c7a33129088d09e8074",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "496a0d602a0da48ec1e4f461453b4c64a7a02806ba51f59ea694d58c4cf837a7",
+  "composite_region_sha256": "496a0d602a0da48ec1e4f461453b4c64a7a02806ba51f59ea694d58c4cf837a7",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 27,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d1d6d0a2037a2076750ea4491ae318aec881ed1ec27827b3e78a48921ad3fdb3",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7ea8d9917aef513aa7c70278006fc20a5abf21dd8b6669e04e7eae432107500c",
+  "composite_region_sha256": "7ea8d9917aef513aa7c70278006fc20a5abf21dd8b6669e04e7eae432107500c",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 28,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "411413ad16b59cc65289f0a0b6849cf19bbeb7a263878f6a46bbd8dda8dcc103",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "225e005bdefc4570f8a9009d3974cb0f52f17ced497eb8a1187390082a6e184a",
+  "composite_region_sha256": "225e005bdefc4570f8a9009d3974cb0f52f17ced497eb8a1187390082a6e184a",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 29,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0ed43feb5392c163d113786353f992a46267944b5d6882921b597a2101085837",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "c4bb95b62250b04bc1035b7cd3dec205f8611d00b600c674a5565e5c1182d690",
+  "composite_region_sha256": "c4bb95b62250b04bc1035b7cd3dec205f8611d00b600c674a5565e5c1182d690",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 30,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "63a5591497a940df5ca504e38777f2b16cf614a5a943e14fe2a8cd6aba7809b5",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e7adbb17757a62f2735f5039d878bfaf9de0623438be821b7609b8161ad4f556",
+  "composite_region_sha256": "e7adbb17757a62f2735f5039d878bfaf9de0623438be821b7609b8161ad4f556",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 31,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "23679f0463700cf93139bced666bf33430eecc7b0a46f315b88ce80ccac6e076",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e954aa293370150cd148f0e0fc3d99a9403592fe86659e199992eef1954b370d",
+  "composite_region_sha256": "e954aa293370150cd148f0e0fc3d99a9403592fe86659e199992eef1954b370d",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 32,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "052f8f87617e7649c16ccdf76f641e49b59cafce3152a78522da0f8308bcb07b",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "722d2b20db572cf2cb1fb13c0658ca8a08d375e82099ff8ff8017bf109d2f640",
+  "composite_region_sha256": "722d2b20db572cf2cb1fb13c0658ca8a08d375e82099ff8ff8017bf109d2f640",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 33,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "17d8488c2302b28f37848347ca8fa17e5959887631710d59d106f7f6825138c0",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "c250090fc6bbe71db2bc6b15e5c31ea78ee2f53aae336562a9233b62e37c9279",
+  "composite_region_sha256": "c250090fc6bbe71db2bc6b15e5c31ea78ee2f53aae336562a9233b62e37c9279",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 34,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1bff89d7a6813bfea8d394d1e23c7d7d752154110083934ff19f713507c7ee99",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8559440e54607cd3fa9bbec65a31bb69269dd274e0763b43037410f8fb6a9818",
+  "composite_region_sha256": "8559440e54607cd3fa9bbec65a31bb69269dd274e0763b43037410f8fb6a9818",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 35,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e21a034d0ce7c44821de447e616ad8c62ee787596a37a14775eaf811e5608e69",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2638c9244675f7e7a47d2bb3b2bb38bebb430d6c4ef36903894ebd10e47a3baf",
+  "composite_region_sha256": "2638c9244675f7e7a47d2bb3b2bb38bebb430d6c4ef36903894ebd10e47a3baf",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 36,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2547bf3b6edcd9c1cca003d24ac252531b36e50d11c3b8ec75afd98481a94c74",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "00e887982d82d7d7047b30e1eaa17970c063dd895365f11d5c577981a2a7c5c4",
+  "composite_region_sha256": "00e887982d82d7d7047b30e1eaa17970c063dd895365f11d5c577981a2a7c5c4",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 37,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "80490d75d8c343b8e144281287eb2f827196438c675dfa5bb5f66da74eb2263a",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e4a411781bcd5b0362ff5ad56aa4245cb4d1e57d74c471e7d8b432a96b046501",
+  "composite_region_sha256": "e4a411781bcd5b0362ff5ad56aa4245cb4d1e57d74c471e7d8b432a96b046501",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 38,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5a917e74808cb28accd412284639b62a8a711fcf80356ad4a6544aa7ffd7e236",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "094060ccfb960796680d06e4050ebcc407969c86083e18ccde14b0de59248069",
+  "composite_region_sha256": "094060ccfb960796680d06e4050ebcc407969c86083e18ccde14b0de59248069",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 39,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "94abd9a97385f207f1fbd5e881232c4aa09fb04468fcff1a024cea82949018f3",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "bf719b1f9cb5645e7f725103f87e23d944b98863677fdbea7bce2f99fa40b12e",
+  "composite_region_sha256": "bf719b1f9cb5645e7f725103f87e23d944b98863677fdbea7bce2f99fa40b12e",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 40,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fde1a24f1695c36944d1ab0a6408def8e7efe9b536671d0c00c54982c61e7214",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "3b3b39b0760fc0f6edd546d3f2ac973c21fb1094d1bd7d41caec7a3da983b21a",
+  "composite_region_sha256": "3b3b39b0760fc0f6edd546d3f2ac973c21fb1094d1bd7d41caec7a3da983b21a",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 41,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8de7a5d72f4887ad7b7b14fbe114d0628d21ccb0f14d46c4dae588344d74ad92",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7899eb7ac708bf37e209d8a3ffaf361529c4306378520156a2559f5358b28f5c",
+  "composite_region_sha256": "7899eb7ac708bf37e209d8a3ffaf361529c4306378520156a2559f5358b28f5c",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 42,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "05279842815cb977287280bc422d47187c144f6da8fc59d813e188c016563c06",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7253c4b5b03a15513e455837a17ec9f922cf689d89bd33a38c648d2940753c02",
+  "composite_region_sha256": "7253c4b5b03a15513e455837a17ec9f922cf689d89bd33a38c648d2940753c02",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 43,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ebbeeb05f11aef865fa9f062a70f16ea225054f0c83db723de390c0b340ea991",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8f1a9c8f4275c318632d8b6ce2f41fbd8097452cf82909cf2e09a152fe683720",
+  "composite_region_sha256": "8f1a9c8f4275c318632d8b6ce2f41fbd8097452cf82909cf2e09a152fe683720",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 44,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d6ea434291d6b164c84758dcc7ea58563ca8989a1d24eea1b87f89e692eebadd",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4784d5f457c0530e301053743de761b7b724c292c4e831c7f53b4a3ae43a4994",
+  "composite_region_sha256": "4784d5f457c0530e301053743de761b7b724c292c4e831c7f53b4a3ae43a4994",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 45,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "34cee3befa292d52a5a1b8766894798612ea0825076eb996460601a08faa2830",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "760b0fee81821f17998a57c147bb94985295c5dd3939c91e6fed5493cdd6448d",
+  "composite_region_sha256": "760b0fee81821f17998a57c147bb94985295c5dd3939c91e6fed5493cdd6448d",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 46,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7ede71414ebb9cfeab1800475109b0af9e8a11c08e0b37371be02e64179c9ac6",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7c844fb3ee354a1f105d0ecb6a78422935362891bbdbac6695d8fcff69242467",
+  "composite_region_sha256": "7c844fb3ee354a1f105d0ecb6a78422935362891bbdbac6695d8fcff69242467",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 47,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "327ec1b82e114e75f170b4312ea097c8170f71dd7a5589d41c3e5b11a4e795b0",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "ae913b3bee5fdc20f26e6d6d7816307b39d11dcf9537fb82e378d28d9b7fcd38",
+  "composite_region_sha256": "ae913b3bee5fdc20f26e6d6d7816307b39d11dcf9537fb82e378d28d9b7fcd38",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 48,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e4e74bf30ebc870af74e00c297754c9c3ba8ffaf6d7eb0c12c0b4570d33b1b7f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4e2819f34915532ffe442df972d732171c59480efb2c15e303d36df399e98a87",
+  "composite_region_sha256": "4e2819f34915532ffe442df972d732171c59480efb2c15e303d36df399e98a87",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 49,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "db74da6d18364fc60b0c92b7041e465f4451dc5e6246c55b7faba18c3cce23b4",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b3b6a584d61c2ed3ae6b357af45f2da7cfaf918aba84d432e554d8e809ea9db1",
+  "composite_region_sha256": "b3b6a584d61c2ed3ae6b357af45f2da7cfaf918aba84d432e554d8e809ea9db1",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 50,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "473bc7da25f2bd63bba23922cac9019789b0ab99eabe2d89ff79791c7ac782a0",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b4980b0c24518a0f8a833afd9da73bbf3ceee0940028ad991c3fe3b24536888a",
+  "composite_region_sha256": "b4980b0c24518a0f8a833afd9da73bbf3ceee0940028ad991c3fe3b24536888a",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 51,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d15d481dd1023bd8434d88ff50f12f73441df0c2d2e95037d69ac5b071bb1237",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "ed8f583be5331829edd8a8daa6e61d9e51dac7b1d12007197b6543faabe2b425",
+  "composite_region_sha256": "ed8f583be5331829edd8a8daa6e61d9e51dac7b1d12007197b6543faabe2b425",
+  "free_pixels": 2021597,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 52,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "40612e546550678fe4c3df017b1bc68ae8027e442359f827b28c480a6d8ff876",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "d8875e0c3eefe783a7f7570902ea3270940d6321917fe92a475d7cfe34f998b9",
+  "composite_region_sha256": "d8875e0c3eefe783a7f7570902ea3270940d6321917fe92a475d7cfe34f998b9",
+  "free_pixels": 2002451,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 53,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c8c86fa07cb4831181dfdc9da14a85666f9c8e7c191c3f0af2b920349f26641f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "bb88f16239daa1d636965eee2591b68492deb9daed0bee95f83f6ceb3d96aaee",
+  "composite_region_sha256": "bb88f16239daa1d636965eee2591b68492deb9daed0bee95f83f6ceb3d96aaee",
+  "free_pixels": 2002364,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 54,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "da5bb703fe3d67372be70a1a5cd36dc7b49b47d102fa8fb8ba30bd1bc9591846",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e33f22998ac263575efa422d965a4034794d015812bfaa295d95c5635b3d2aba",
+  "composite_region_sha256": "e33f22998ac263575efa422d965a4034794d015812bfaa295d95c5635b3d2aba",
+  "free_pixels": 2002335,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 55,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d389f54dcc21bc9aabbeaf153d6f36a3bcdf789e0a003da4e4126fcda5d3fc62",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "c7104e4fa558443292ecf2a429e27318e091edc3f592361e149abbfe3f5b10b6",
+  "composite_region_sha256": "c7104e4fa558443292ecf2a429e27318e091edc3f592361e149abbfe3f5b10b6",
+  "free_pixels": 2002324,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 56,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "36905f4dd7cb979c1d6c2c9d80f8e4e1c43d03ba6b9f2cd428b28d1dfda8e4ba",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "28c531ed19a439b69cf9ed08602d476adcecb7c0fc9ce9805298348115919909",
+  "composite_region_sha256": "28c531ed19a439b69cf9ed08602d476adcecb7c0fc9ce9805298348115919909",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 57,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e291a5fe9f7e2548fc65ad00c86e07acfdab4659cde2ad6eb7bbd69a379f3a49",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a3582519fcc528a0c10c616c1f584ea56909a6c22e574415b862a9de97ddf824",
+  "composite_region_sha256": "a3582519fcc528a0c10c616c1f584ea56909a6c22e574415b862a9de97ddf824",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 58,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2c6005d79d3960c6f16e62eb2905ce1e1f67535f052c841e61fc5e1ebe29ba13",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "807f35725af05b390f8940235c5704abc88329014b89394cea1cbb1c839140b2",
+  "composite_region_sha256": "807f35725af05b390f8940235c5704abc88329014b89394cea1cbb1c839140b2",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 59,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8cc60523bc705705633e5439f2d93f9f35eabf13828567bb86b0545925ae9e15",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "ffa631ec572f0652d3006994f8c63219b0e931ffd1ffd45041aeb77a33768fde",
+  "composite_region_sha256": "ffa631ec572f0652d3006994f8c63219b0e931ffd1ffd45041aeb77a33768fde",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 60,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7e05344eb0d5e0594b4162d37ffb4d90112a32556fa55a86ed157b37117c7ae8",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "42c0eb4ceba55f57a676d4068f6428fccc53f6647004e7b9e0664fcc643b30ab",
+  "composite_region_sha256": "42c0eb4ceba55f57a676d4068f6428fccc53f6647004e7b9e0664fcc643b30ab",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 61,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1d037413ef6b92f7be76e9dd1d4c7351a2d615795a5fd6e08c9b9e61a3eec59c",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2cd55f0eea19d1d0820635dc7bd9b78840a622ce1e2e8eff80a8c004533120d8",
+  "composite_region_sha256": "2cd55f0eea19d1d0820635dc7bd9b78840a622ce1e2e8eff80a8c004533120d8",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 62,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4cd38c6b9790d98014af54cf80b2de5a159acfee267c6734636bb6ee335d5b2d",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4f6763b8994c250c8ad01be2e257bbef072a8b0631a53214fedb6e4c530480c1",
+  "composite_region_sha256": "4f6763b8994c250c8ad01be2e257bbef072a8b0631a53214fedb6e4c530480c1",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 63,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4117da16a505081eaafa7db3ca80b761de291cb4f8bee816532b17a2d86c0c2a",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "f3457126c4e4864aa57d9322117fdaee197340ab0e304ad5f232307015824869",
+  "composite_region_sha256": "f3457126c4e4864aa57d9322117fdaee197340ab0e304ad5f232307015824869",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 64,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e858a4cc250912a676e79f95edd06b39996294bc57d0b229f16d90f85b5dc5ed",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6727676b96a99289febd49de4932fba2826f79801508d8b9279d442e4802c33f",
+  "composite_region_sha256": "6727676b96a99289febd49de4932fba2826f79801508d8b9279d442e4802c33f",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 65,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "61527677898e486b99f363587ad2b84934f3f172c027cdd51ba3e8efdce7e029",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "3cf2bb78fdd30e83d8ae0544894f9900132710338ce5fd76e70acf1d575f5362",
+  "composite_region_sha256": "3cf2bb78fdd30e83d8ae0544894f9900132710338ce5fd76e70acf1d575f5362",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 66,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7a5c64abb961d868a515dc3b0a8d8008333c9c975fb3e3d1097a2fb4ef5ec852",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "67722eccd4d64f7e40f9ed0927f4e8524d75937689e231c78552f26c95b1c3f3",
+  "composite_region_sha256": "67722eccd4d64f7e40f9ed0927f4e8524d75937689e231c78552f26c95b1c3f3",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 67,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "dbf8615da6e4dba9474635605063b7055cdc923d93dfffab306dec69961c20e5",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "042a76b3d7666d50176e759380e0fc02f45e841ff0746c84b15835a4470d1b13",
+  "composite_region_sha256": "042a76b3d7666d50176e759380e0fc02f45e841ff0746c84b15835a4470d1b13",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 68,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d2722f5a29c360f5be5dfa301a5ecee374b9d0350423ffe0836eb3a5ed6332a2",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "c0b714bf19ffe7d2a45cfd9f4a3c947b9c5bee6e61fbd37b90655edbc038be86",
+  "composite_region_sha256": "c0b714bf19ffe7d2a45cfd9f4a3c947b9c5bee6e61fbd37b90655edbc038be86",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 69,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f1b8908b2d6c4643d6934d7410ee2cc96a6903890428790f0cc1364a837da65f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "9d8fd95611f310f221ead40c1fe1d689c32e8c4e61fe14affff520aea41b88f4",
+  "composite_region_sha256": "9d8fd95611f310f221ead40c1fe1d689c32e8c4e61fe14affff520aea41b88f4",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 70,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e672cec0f9bb50396164ad33e09ff2c4ce166be20501dc60bec924d9fad2a1f7",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2a71724a62b6d9f9abffbd1f43965d7c1c094eddf7fd1a72fb6b15b50f27abaa",
+  "composite_region_sha256": "2a71724a62b6d9f9abffbd1f43965d7c1c094eddf7fd1a72fb6b15b50f27abaa",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 71,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c54fc1dc20ecf076d354112f64ea750cf8116455e21bde4f7a940df0256afa2b",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "9c91b62ed9435a4059e7df2db04c4298888417dd9b138e15b98048ee474dcc94",
+  "composite_region_sha256": "9c91b62ed9435a4059e7df2db04c4298888417dd9b138e15b98048ee474dcc94",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 72,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d25fdcb7681ee2e3d9d2afc61a0ef9d532acb8de244ddca7843057f6a3080939",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4cad597f0beaf2120e298e33685063c4e89af7368ff497490b648cf80d093c73",
+  "composite_region_sha256": "4cad597f0beaf2120e298e33685063c4e89af7368ff497490b648cf80d093c73",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 73,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "eb99c3fa65704d1951668618838bc6759680a4ab63d93b32b43f34f06ba88edf",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "ce692cc6202431288773333f08b82ea7752c31287b1d75d54aff598552f566eb",
+  "composite_region_sha256": "ce692cc6202431288773333f08b82ea7752c31287b1d75d54aff598552f566eb",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 74,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5e5ea2281a833ad3ab45b352065f1c96ca70df3505b0a562902b56a5e45951ae",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a777ce60f6c7b64945dde890580a2ed307c6ac4be569f2bace74bc98ecaea42a",
+  "composite_region_sha256": "a777ce60f6c7b64945dde890580a2ed307c6ac4be569f2bace74bc98ecaea42a",
+  "free_pixels": 2002311,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 75,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7d818e59999ace1b18aa0ff50dad5af8570091d1570e54fedffbfc72ec19a360",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "40ebe8003c26a610fe1d52860c3bb5b702578e160331889d1eb154fe57d90646",
+  "composite_region_sha256": "40ebe8003c26a610fe1d52860c3bb5b702578e160331889d1eb154fe57d90646",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 76,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "966838ed3479ad64e916fe2510b6ae0b8c8b2fb605d29aedea2e7ffbe0f2b068",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "05b67da974560bafc56be2e91e9d3c7fbdcb73c19875bf29e1e165ad36d49169",
+  "composite_region_sha256": "05b67da974560bafc56be2e91e9d3c7fbdcb73c19875bf29e1e165ad36d49169",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 77,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c884540623d4d912a8ad0361e640ce6c11d92f1595d4278a79262e9d6cdf48a9",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "0f27b22e79a9f68866d1f8be3e601c69d9fd92230467beb24d6f208a754fb798",
+  "composite_region_sha256": "0f27b22e79a9f68866d1f8be3e601c69d9fd92230467beb24d6f208a754fb798",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 78,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "efc926f4107ea86697f57428938305d79e2e6f24f0a24e071cf9b07f0fec8050",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6540514f43112a31e397f8ef41f02e866d8d26ca6c3af05a758fd32952272066",
+  "composite_region_sha256": "6540514f43112a31e397f8ef41f02e866d8d26ca6c3af05a758fd32952272066",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 79,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b2f5c75df85527e7bf537bece1563f4c89d90d9c7312efbec72f1e04b702b01d",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b60728c0dceae1f66aab5733223fb6974131b9a9f38327bd6ef1a6e9f8786ca6",
+  "composite_region_sha256": "b60728c0dceae1f66aab5733223fb6974131b9a9f38327bd6ef1a6e9f8786ca6",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 80,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b65b08f1644b9d8e0a35b5fd154f6124710599550175f6bab056f66a620a51dd",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "14b767a28a0d86b24934bb02a38133845b452bd1136da7c2ea553fa91b2f1611",
+  "composite_region_sha256": "14b767a28a0d86b24934bb02a38133845b452bd1136da7c2ea553fa91b2f1611",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 81,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3e3793624dfdb9dce176eb1e823d1b616661abb52a236616d3208560847d259d",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "12cf775f7f7c1a3851180661da567d65113603fad825547bbbf304d0f2070831",
+  "composite_region_sha256": "12cf775f7f7c1a3851180661da567d65113603fad825547bbbf304d0f2070831",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 82,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fb4113f96b11a387f83687e75fa21438942bdae223b66730ff5e9739ea1672ce",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "aacccd862728a6411f1bcb930014f0944ecb82ca0e0fd4f0e8482b88bafdf1a0",
+  "composite_region_sha256": "aacccd862728a6411f1bcb930014f0944ecb82ca0e0fd4f0e8482b88bafdf1a0",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 83,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f16581c35ccaeb7ffe2c72b796638e7a910a8e8f1eebd5eac994508a3c88468f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a61f1835f44c801d5cdf97ddf7d9ff14e043ebdd8ec7d8b458a21aa594e85098",
+  "composite_region_sha256": "a61f1835f44c801d5cdf97ddf7d9ff14e043ebdd8ec7d8b458a21aa594e85098",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 84,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0657123317f679c44b7882ac7d5d1808c96b15a464fcbba61b9111c0e96cb652",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "52e432a2f8d4a68f31e6154dba41483bf628b64eff095b7d743551ccde80a707",
+  "composite_region_sha256": "52e432a2f8d4a68f31e6154dba41483bf628b64eff095b7d743551ccde80a707",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 85,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "60125796bfb85662593871051cd7d9ce67ba77eb46d6b768138d5630286956d6",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "f46c1dd30fd9dcb3956b110dd52aefdeeb125fdf0a1f90cf33a51cd1d371accb",
+  "composite_region_sha256": "f46c1dd30fd9dcb3956b110dd52aefdeeb125fdf0a1f90cf33a51cd1d371accb",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 86,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e3ed22f0e75061e9b9e4f4b7a83f098a86a3b311555570db462ecd1719b45e9d",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "44a1d107a07c22c9fcf8f3eccb238e98529def6f5711aae96941da776dbe832c",
+  "composite_region_sha256": "44a1d107a07c22c9fcf8f3eccb238e98529def6f5711aae96941da776dbe832c",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 87,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "be6d08b75162cbd41d47829f33ddd92c181192f86675a646272ecc842a40aea7",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41a9b55e1508d3c13b835f3a6c4080a16ec5eace088bce9cd0df9ac39c253a67",
+  "composite_region_sha256": "41a9b55e1508d3c13b835f3a6c4080a16ec5eace088bce9cd0df9ac39c253a67",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 88,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "aa6abd017ef4538c354a2241a7b09b7d45de2d5d6049241f02fc946f7dcf4c61",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "9789508eb5582f15c7e5b7ac58fa4a0c167ed516e496894954bcc6683ca128af",
+  "composite_region_sha256": "9789508eb5582f15c7e5b7ac58fa4a0c167ed516e496894954bcc6683ca128af",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 89,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "745342d3bd140bf4e3b6b822f6b5f562f64fdc5e7a694288ed31229bb8422ad9",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "3315a282b90e63715ad9eeaae8a756253ef8dfc581956b293cd4f54402221347",
+  "composite_region_sha256": "3315a282b90e63715ad9eeaae8a756253ef8dfc581956b293cd4f54402221347",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 90,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "26c80778789d3f976692907d976be503625c007434552ec64963de7d4cb06658",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85aa87ac6c3c0fd33b02ab4b4d24fd549880188ec8b13baad075b906f3153b20",
+  "composite_region_sha256": "85aa87ac6c3c0fd33b02ab4b4d24fd549880188ec8b13baad075b906f3153b20",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 91,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8d84b75ce7059f3179d3742842d05365c5f70ce31c53583815000722a3126f86",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "06f44faab6ef5f9276f1eba3aec10860614e81d647723c952cbca5c6e8e130fb",
+  "composite_region_sha256": "06f44faab6ef5f9276f1eba3aec10860614e81d647723c952cbca5c6e8e130fb",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 92,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fe0c9d4b684f1ab2c2990c92ee5d7f26ee7aa39e81923234590354119c5fe2cb",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "99963ab606002d7903f1d3639e052c42f50e41d86218ec9bff170439a2ec6723",
+  "composite_region_sha256": "99963ab606002d7903f1d3639e052c42f50e41d86218ec9bff170439a2ec6723",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 93,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "929f48fee9b15b02f0ccb748e90b062ed40c0e68d9b994cb88c2a3b7c8e0641c",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "87c132366b7d48c686d1b86e860f149d3eea843c37ab5239f84fe81616d29d3b",
+  "composite_region_sha256": "87c132366b7d48c686d1b86e860f149d3eea843c37ab5239f84fe81616d29d3b",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 94,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e4e91c763ad81eb49a8cc66fb62aaf39faab9aa6285a9c55ed50c71630601b18",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b922ffacbb5d900c8a435704e81f60469d722e906cf4e45378f55f00091fd0a6",
+  "composite_region_sha256": "b922ffacbb5d900c8a435704e81f60469d722e906cf4e45378f55f00091fd0a6",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 95,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9880703ebf88309762abf167817db9912e8cd959cd8bcc4225654015faeb0df6",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "ee7044ecb0247d30b5ac9423d2e71ca0f5a1a58c6c0d220a496865c14f38e90d",
+  "composite_region_sha256": "ee7044ecb0247d30b5ac9423d2e71ca0f5a1a58c6c0d220a496865c14f38e90d",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 96,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e1bb4f872b9019b895db4748063c6fa53ac3bcca35b2f0a955234b5d6f1e99f9",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "72f1b31069461acf2bb9818bda308163cb90c44421b972dc355f487117a7682f",
+  "composite_region_sha256": "72f1b31069461acf2bb9818bda308163cb90c44421b972dc355f487117a7682f",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 97,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e0f190cf8a469401788df7157bd17d73c152daa7e459a47eaf94ca2da1ef4bf8",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "87967317f378912ea158283902a718ff0a108ee434aa904bfeafffdacb33b552",
+  "composite_region_sha256": "87967317f378912ea158283902a718ff0a108ee434aa904bfeafffdacb33b552",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 98,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f4a7e61b2af887882f3518b02abf1800ede0f6055f5de927268f91e175512d40",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "0809487556ae63e76c1d2c1f16475789fe3415bd4c7dbeb760fc9b493783dace",
+  "composite_region_sha256": "0809487556ae63e76c1d2c1f16475789fe3415bd4c7dbeb760fc9b493783dace",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 99,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "16cd22648094fe9efd9592fa72d168b71f6106d68df13bc39273006e5e2e3f0b",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6dc9ceb86e6ff9350af46a62084a6cd2f3f45a1c66366f022df199b3254f360e",
+  "composite_region_sha256": "6dc9ceb86e6ff9350af46a62084a6cd2f3f45a1c66366f022df199b3254f360e",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 100,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e629de4cf98f4ed8780007c79ccbfd067ff8a6cfe8b5ff79c709e9acd7f1a71c",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e91ccd8e14de44b121817dcc33472d842ade89b3061772ef8447210d88870ad2",
+  "composite_region_sha256": "e91ccd8e14de44b121817dcc33472d842ade89b3061772ef8447210d88870ad2",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 101,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "376a6e436bd966827153e711db125b90debdcd31997ce1f5503048e005ae4b7e",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2e7677dbba11f97c6013131cac63232414229fd66535032b06775cc6853533ea",
+  "composite_region_sha256": "2e7677dbba11f97c6013131cac63232414229fd66535032b06775cc6853533ea",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 102,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5b5eee73bfe38af7e344628a638afc503c3fc15a97221182384f5e34a049354e",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "9c43073d4ee1e25c68cbc3c55d7bac553ebfa4f8928850f0974754c08476e32c",
+  "composite_region_sha256": "9c43073d4ee1e25c68cbc3c55d7bac553ebfa4f8928850f0974754c08476e32c",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 103,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e011a52a71602b7f1d41f81201d6ad9672756c2ea4b4175255072b1422afa04a",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "d0579834d22f2489e6399ed856152667adee77d3178126fe888cdcb07d6f63d9",
+  "composite_region_sha256": "d0579834d22f2489e6399ed856152667adee77d3178126fe888cdcb07d6f63d9",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 104,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "51aa90ac5209ad1f42158578c154385036f653d40d4d25b4c9ca0a6cf850a94c",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "12f2c253550c783041929dcc4676b8e52a7d34370b31f7c4a66b83a2a26a8b07",
+  "composite_region_sha256": "12f2c253550c783041929dcc4676b8e52a7d34370b31f7c4a66b83a2a26a8b07",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 105,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "394fdb9cb46d5b39025ba3e2c4691f9db43e09adf98e1af009bda1391231f75f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "889bc066073ab1ae1581e47bb8c9f2fef28663fce4e9afdcd1ad6128c2fc396c",
+  "composite_region_sha256": "889bc066073ab1ae1581e47bb8c9f2fef28663fce4e9afdcd1ad6128c2fc396c",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 106,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "95032965da2ddd16fb0faed3fd9cd3fdecb2c7e8de6fcb667a792d55d1e7d71e",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "755b38da169d8dec9853663e91e0c9bfb9b627a9418f977c62f8b16d0be98c4d",
+  "composite_region_sha256": "755b38da169d8dec9853663e91e0c9bfb9b627a9418f977c62f8b16d0be98c4d",
+  "free_pixels": 2002135,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 107,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d2d7c4cf7903667a9c945b0bd25b851c419c7116ea3989c697601be1c5f7eaaa",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "586582ee37ddf43a0e3a56ca65e25386810e6d7c3ae728b2fe9f403c98ee5262",
+  "composite_region_sha256": "586582ee37ddf43a0e3a56ca65e25386810e6d7c3ae728b2fe9f403c98ee5262",
+  "free_pixels": 1996649,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 108,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "07c373f4922e4dd6e2fe2133c9fd0507ec13cfe5cb7f8d199e5be94c7ef42b37",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "1c7c947e5d92a4e59007411b04bf1f883123a435c52f36f0bf97f97ad72ab9e0",
+  "composite_region_sha256": "1c7c947e5d92a4e59007411b04bf1f883123a435c52f36f0bf97f97ad72ab9e0",
+  "free_pixels": 1996347,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 109,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "34dba0f98ff4a704f6e8110c1dc50bc967cf88b7c0b1053d127802226a08066b",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "d6e5ec2098682f7421c6a75886c67e84ec1eb90de103f8e488a05f46c3f3d95a",
+  "composite_region_sha256": "d6e5ec2098682f7421c6a75886c67e84ec1eb90de103f8e488a05f46c3f3d95a",
+  "free_pixels": 1996328,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 110,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "dcd21c40eb1639ae3789af42f4bcb9fef8f4947d33fc7373a80e696aa4d1011a",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "36b91f1c6ce0d10fc288a9888a430bff02c68cf03e7bc4e2e7f586825b050ad5",
+  "composite_region_sha256": "36b91f1c6ce0d10fc288a9888a430bff02c68cf03e7bc4e2e7f586825b050ad5",
+  "free_pixels": 1996322,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 111,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "60509aa7a8c1204854e27a9adbb5672726aa611d3c2e00d8bf1d0193b964162f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7ad74a762dba0887074232c3b75b9f19f3fb7355c693bba2462f0f03e507ca47",
+  "composite_region_sha256": "7ad74a762dba0887074232c3b75b9f19f3fb7355c693bba2462f0f03e507ca47",
+  "free_pixels": 1996269,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 112,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3070637d4f61cb8d9ca7a40071be48e52df1d8f82980e7d43fe4c2ae0f68aa71",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7e10e245f1911ffdb71dc5a0b63b4a2466c8fa3831bd165497d79723568daed3",
+  "composite_region_sha256": "7e10e245f1911ffdb71dc5a0b63b4a2466c8fa3831bd165497d79723568daed3",
+  "free_pixels": 1996222,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 113,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "66e041e133470feef29a00470d6882b8e3b247e05f15d1b0c4c686d974122b43",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "0bcff00b518366d373647c22f882ee0902ad0fd1aa307386706d057608bc2a94",
+  "composite_region_sha256": "0bcff00b518366d373647c22f882ee0902ad0fd1aa307386706d057608bc2a94",
+  "free_pixels": 1996200,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 114,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "295b4ef7e401cac409c8d0cdc0ad13f4dcf2cd7e98afa3fb41ad60aaef88a6c7",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b50713d3e5bf970bd1ddfe797072bf3024bf2f8bb025fc7183f7de36231261ee",
+  "composite_region_sha256": "b50713d3e5bf970bd1ddfe797072bf3024bf2f8bb025fc7183f7de36231261ee",
+  "free_pixels": 1996164,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 115,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "973d316688b15abd28103aa52c9a06956ee0f7700322724eed6f4421d3aed944",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b490848a533372b7cb1d39badae6cf0cd69655da356544c85cde19d03cbe7530",
+  "composite_region_sha256": "b490848a533372b7cb1d39badae6cf0cd69655da356544c85cde19d03cbe7530",
+  "free_pixels": 1996158,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 116,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f568c8e5829ed9a32a411ea98f4fa84f1daa6c1391c6c4291887bd6a4f1d260d",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "00a4fd8ab89f5d3a809c420ff293f311fb8de124f43fbdcfab94971a9007b5a3",
+  "composite_region_sha256": "00a4fd8ab89f5d3a809c420ff293f311fb8de124f43fbdcfab94971a9007b5a3",
+  "free_pixels": 1996156,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 117,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5d3979ebaf2aedcbf47ab1d95bc1edfafdb1916fbd99cb39a009012a845a8d59",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "af423c67d384f0b16d374ab2a8460d070c8add016d4040f415b801eaddad8eb2",
+  "composite_region_sha256": "af423c67d384f0b16d374ab2a8460d070c8add016d4040f415b801eaddad8eb2",
+  "free_pixels": 1996122,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 118,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c0db78ba1cc912452d4357cfd9b7bb3a2d374bb8215811127653c4f9a27d450f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7d1bcf955866776028ffdb396e4a945eaf573c71a3b467df6a21ae2233ca7328",
+  "composite_region_sha256": "7d1bcf955866776028ffdb396e4a945eaf573c71a3b467df6a21ae2233ca7328",
+  "free_pixels": 1996083,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 119,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4248ccdad1d9e718717d43c834f8a15374f9799e7860528fd817447dc715e397",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "0f7f6d76ca98b5437fa0bb51929a7bd7d81c1de0ce2cf87fc3b42e348eff339c",
+  "composite_region_sha256": "0f7f6d76ca98b5437fa0bb51929a7bd7d81c1de0ce2cf87fc3b42e348eff339c",
+  "free_pixels": 1996029,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 120,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e06ba7c95af3caeac182bd5e40ecac77baa6c730f1afd9d7467ea484f48039c7",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5349de4443e4238c791c071991d2fa5ada9ebb78ec687739c9465b9b215f3509",
+  "composite_region_sha256": "5349de4443e4238c791c071991d2fa5ada9ebb78ec687739c9465b9b215f3509",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 121,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "40fc9677a788f98cb0aabd5b613d3dfabd6ef4d6b26b0a49dc056453cbc2b89c",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "749b5f11f2f451031ea60046ef592c96229031601df10eb66c2b9b481cca79dc",
+  "composite_region_sha256": "749b5f11f2f451031ea60046ef592c96229031601df10eb66c2b9b481cca79dc",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 122,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b1a000f444b9007e21444790c306b41a614c8128e30fbc104c357ab5c195ddda",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "042cd0d381fd528d34c2c0cb39e44ce4601a94b546290f227b863307733a91df",
+  "composite_region_sha256": "042cd0d381fd528d34c2c0cb39e44ce4601a94b546290f227b863307733a91df",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 123,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a9bdac3635791e68386d2b678817733ace6bc1757104299e5ba58bbcdbc79562",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "d6d1bdfe887e87ecf9d900df5dddd128ade20ae0b2774129413b7306ab01c1c2",
+  "composite_region_sha256": "d6d1bdfe887e87ecf9d900df5dddd128ade20ae0b2774129413b7306ab01c1c2",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 124,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "596a8a11c5c348073d8b5800ef697b840d4d454bf4cf3134d7f1c8991e4b201b",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "188de3c4937ee7cbf4f72cb3396b3fb368788a20e8d895dba88e5264b10c44f3",
+  "composite_region_sha256": "188de3c4937ee7cbf4f72cb3396b3fb368788a20e8d895dba88e5264b10c44f3",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 125,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "20d4dbf5316695dcff64f420b8087048d358c84f77c3c055dc4b9c80f1362764",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "82eba61e30af35661b71ac1257d4dd5e9244fb5d997ed3dfb45cd8e9347c2130",
+  "composite_region_sha256": "82eba61e30af35661b71ac1257d4dd5e9244fb5d997ed3dfb45cd8e9347c2130",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 126,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8e9cfb60ca9cf62c6a37df9945bc24444b216e18dc96ad5bbcb366df977cd7f2",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5e5249901511bbf037fced3561bf8a4cf0d1de2de6e97ed77cbf120d008cbdab",
+  "composite_region_sha256": "5e5249901511bbf037fced3561bf8a4cf0d1de2de6e97ed77cbf120d008cbdab",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 127,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7830359879cdd6b3200287dd37e436ad5e1a0105a4be18065979a03f75e24b14",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8e3878b8efabfabb761c0bc9d7a0c5b8d0a888968a5e8707cb78f1c5da93b5da",
+  "composite_region_sha256": "8e3878b8efabfabb761c0bc9d7a0c5b8d0a888968a5e8707cb78f1c5da93b5da",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 128,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "464d57cda8fa38cffdfbb4eeb77f381045886fd7f7cad967984a63a7ef7122bf",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a030341a801eb88f7cbaa3491c2d53568e0c7bc14d69057e059f585d441c4512",
+  "composite_region_sha256": "a030341a801eb88f7cbaa3491c2d53568e0c7bc14d69057e059f585d441c4512",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 129,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "66cb2056900b1d064fc6d735714e8bd0ce5fa710c001d269e1ece09c87448190",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "40cfa596e18eb0977a915fd13e1cd3e31ad0e11501c83197b9b777dddae349d9",
+  "composite_region_sha256": "40cfa596e18eb0977a915fd13e1cd3e31ad0e11501c83197b9b777dddae349d9",
+  "free_pixels": 1995993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 130,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "43c1c658250dc9ef41f1cb324ac4762d728d733c7808335025dbefe14066092a",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4d323b0cb451dadc95a522713914c3192d86423231591f3c3612da78ea7afab3",
+  "composite_region_sha256": "4d323b0cb451dadc95a522713914c3192d86423231591f3c3612da78ea7afab3",
+  "free_pixels": 1996006,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 131,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ed635e76cbabc2663d56ee34ca4c2fad4467cc7a80e31f89080bb3cc2dd9ae99",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2a8940fdb53c1240f73fe36834d2dd1d019862be329d7e31f16da700c521e58f",
+  "composite_region_sha256": "2a8940fdb53c1240f73fe36834d2dd1d019862be329d7e31f16da700c521e58f",
+  "free_pixels": 1996098,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 132,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e1684c892b1af17d49b86fe2b78a1f6c8e77a276f32681356fd94a8dba7505c3",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 133,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "feed8ebbe3baf859cac6afc2a4c4dbb7603bb6d4d7454a9c550f3a1aba7916a9",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 134,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e87eeead5bccd63669d8e404fb0ad562168945a976f735e6ff7fa3e84a3df6e6",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 135,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "994d131b1eac824a897ecba2fc68df1625d0a14df837f2f77d5e98dccfc42505",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 136,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "254cbdc548463652cda6b10d05194ffd39f84369ed3b33c9395b927756d57081",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 137,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9e2486d64abbcc747bd27c974ca65daae6a73429b08c22affb8d7e1e972b7d15",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 138,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f12a602854455a08c8e85350bda4ce848a97d611ffbf270a6229d916edfbdd50",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 139,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "67b45591e3fc0b8b406408d491699132c06c894bf9ce76fad85e42e5606ef783",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 140,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ce09333963d944da9a7cd1b964c3fd83d020d4ad1f49d7ef2d43416cb3221f95",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 141,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c112ed5c3ab2cc671c914df46682a48a9514d0c74e8b2989e926ecc7d1153f5f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "composite_region_sha256": "85569f82905552991f56eb94950b0bf15c222da8d075c6b214e10b83722da385",
+  "free_pixels": 1966388,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 142,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "af0b8bc39319eeb8e646b333816b86c49c1898e2b65f12ba790be86be080ad3b",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 143,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7bbf2d58f157a1da659965fc87685fad891187a49e929e600d07a5eb1a7f1390",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 144,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "bda09625221afd48fb9175e2d7fcd7234d4f4a5a6f4f71b64efe06e55a998fc8",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 145,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "903601e80b58013e910d0e888c2d3541e666e27b549d2cf69d98d885fdaf8c22",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 146,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d80ebf7c7d34c9d18244a115d973139d7a3332951707a4ad0e9fb6c388ee3b9f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 147,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c42e0576236d3bb6fe37cf7f692f57041619dc6914a2a50b3b89ce2248e39e96",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 148,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ad76444cf7b66c8f2c2eb65bd3fd0aad42766a3666bcfaa0762050fe8b3202cf",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 149,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "843ac451eaba2d6a5845e64962197b67d8fb0f4d2355d4bd53f8714ade597feb",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 150,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5fe6ae5f82a2064de3ce133b536392f60dfb3045517f2fffd808a0e725454e73",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 151,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 152,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 153,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 154,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 155,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 156,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 157,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 158,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 159,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7f0731e1372996b0c2c2ebdd473dfc89cd6f2e276c74d0cde7277fe7854ec633",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "composite_region_sha256": "353d71ad721693be2d9a6a63d8db99666749983a8940ef263968ae0148cd3005",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 160,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8c156111e93ece9ea946ad32e07501634bb36d21cc530cbadc8cec3b04febfb6",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4d8e91ed5bc179f2aa259ec34ac9ea41f168d8e138813eb9f115ee94eb943607",
+  "composite_region_sha256": "4d8e91ed5bc179f2aa259ec34ac9ea41f168d8e138813eb9f115ee94eb943607",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 161,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7c98f4a0e320b1eb58a134356c3540845e5011c8d275f3fc73da7061666f3ded",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "892bec57d5b948eef6033fb66273e020115dcfdd21c4e753104ef2a35a11dbe7",
+  "composite_region_sha256": "892bec57d5b948eef6033fb66273e020115dcfdd21c4e753104ef2a35a11dbe7",
+  "free_pixels": 1927152,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 162,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4b3a3dc61418ab03aa9e87b96db4270f0bafd9a6db9e6cc013fde95c6c03392a",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4c4c65eefcdeedfdddfc03da2fea175ba32349adea951831c029e43cc0db97e2",
+  "composite_region_sha256": "4c4c65eefcdeedfdddfc03da2fea175ba32349adea951831c029e43cc0db97e2",
+  "free_pixels": 1927155,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 163,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "eb103b59755a641e32c90f7e4f2660595d6ff0c2e62b0b5127f8c172f02e0411",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "08b9f5eb7f59fbc1c4f9dc6abf1c5a7407b8fdc2044b21b3d162a6b7b88e063b",
+  "composite_region_sha256": "08b9f5eb7f59fbc1c4f9dc6abf1c5a7407b8fdc2044b21b3d162a6b7b88e063b",
+  "free_pixels": 1927161,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 164,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5b5776f612c48c2781beab584eee3437a0cbbb1779261a91dbdf066aaad5f540",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5e4d273a152177225f00a28c25c2b2b2596b00d9209ddcc4f972c414f976638f",
+  "composite_region_sha256": "5e4d273a152177225f00a28c25c2b2b2596b00d9209ddcc4f972c414f976638f",
+  "free_pixels": 1927357,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 165,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "502e98f74ae9a75bda4d812bc6204a288fe4168f284cac57c631c015079f8044",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 166,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4fbb9a53778c26afcfa4f43c2557905e22ae481d2b99148cef469f72349f71e9",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 167,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5df668454c22b60992ef79d0f401ffbb57ee680e50090debf2998045bd142f39",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 168,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "daaa75edfb8a001969752b671f691a977c27d9f17dcee2841afabb6a29ef01eb",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 169,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d2061a4260e6e8844d940270d268ee7e4d3bff53eecf02c0ad1df2d61704b175",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 170,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "08c6c4d9feebd27e023cd8d3fd05149b088c33c0ac6ba7bb6ba169d7101b4a94",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 171,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5f4405512462637dfd6f5fa8cda4b94372f6244587ba91adf8700ca551ff67f3",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 172,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3ce36a154853cace98dbf7ba653647130595fe4fc03a1ee51a0aee9dbe491d85",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 173,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d72ae3a5a52746ea9ca366842acb97463d1c8cbcf02ceae1a96e1eb66e49245f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 174,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "31a44c83ff8b1ee38f3690dfa785072152d5ff5a52f3c9815c102b4d51be6f53",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 175,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "31a44c83ff8b1ee38f3690dfa785072152d5ff5a52f3c9815c102b4d51be6f53",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "composite_region_sha256": "8752a7973b332247fd01d3adbbedec066af66898e5791f63d33fde801fd06e4f",
+  "free_pixels": 1898709,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 176,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6950aa3dca073c43490b56f178c83e06501e640de92eb2e521476307736b5481",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 177,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "04536b28bd89f9370b29584a8b11c3aeaf7f5d0de1eef725ada1ee52d47dd6fc",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 178,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7598e4eb45e1343a5541685882690f8f2d775fa7a462016e5dcccaa5b9a92b5e",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 179,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "415c4e32e0f530be4c1efe7710e02f7c7ee530d2a0f8e14d9def4caa74427b4f",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 180,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9b3d12a6a8beeba2affc9bcd53c37ec549cdb21a956f33920d6cfb37ae0423b7",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 181,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5452848d90fdc06742e9008f006da1c640c54112e5a9ed6f4d95f7983bdb2134",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 182,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "56a5da19358eaa0d122cb50e9ef196b43dd69b8ac85fdf94393aa895f05ba9a6",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 183,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "50a9551b65188830903b01950b46f866fa3983f75987d5c12904371d372ef0c1",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 184,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "947b35ae5782c48dd46314fd49def9ed3d3d31ca3d3d40bd67212e2b2e2bbaa3",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 185,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 186,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 187,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 188,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 189,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 190,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 191,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 192,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 193,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 194,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 195,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 196,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 197,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 198,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 199,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 200,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 201,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 202,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 203,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 204,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 205,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 206,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 207,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 208,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 209,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 210,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 211,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 212,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 213,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 214,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 215,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 216,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 217,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 218,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 219,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 220,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "59c115ff7b9d3e5e5d960a6432446cad4bfff4346e760dd8811f61d0c9a7c357",
+  "tags": [
+   [
+    "The question",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "composite_region_sha256": "41de09bb5eb57090e60f7b4599bc1e47abc115be88c29d2b569404573a1259f1",
+  "free_pixels": 1871275,
+  "differing_pixels": 0
+ }
+]

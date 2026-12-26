@@ -1,0 +1,34 @@
+{
+ "body_bytes": 10423,
+ "body_sha256": "281997547061072be2a67e597f5ea21966fdf0571a6a59aa2d0fe16a95302621",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r8-a06#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\":[{\"check_id\":\"w2\",\"severity\":\"medium\",\"locator\":\"00:02-00:03\",\"observation\":\"\\\"satellite\\\" is mispronounced as \\\"satellade\\\".\"},{\"check_id\":\"w2\",\"severity\":\"medium\",\"locator\":\"00:15-00:16\",\"observation\":\"\\\"satellite\\\" is mispronounced as \\\"satellady\\\".\"},{\"check_id\":\"w3\",\"severity\":\"medium\",\"locator\":\"00:02-00:03, 00:15-00:16\",\"observation\":\"Synthetic pronunciation glitches on \\\"satellite\\\" in both instances.\"}],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"All script words appear in order with no additions or omissions.\"},{\"id\":\"w2\",\"answer\":\"no\",\"note\":\"\\\"satellite\\\" is mispronounced twice (00:02-00:03 and 00:15-00:16).\"},{\"id\":\"w3\",\"answer\":\"no\",\"note\":\"Synthetic glitches distort \\\"satellite\\\" at 00:02-00:03 and 00:15-00:16.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"Comfortable documentary pace throughout.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Natural pauses at clause and sentence boundaries, all under 1.5s.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Engaged documentary delivery with appropriate emphasis.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Clean recording free of noise, hiss, hum, distortion, or echo.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"Complete from first word to last with no cutoffs.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 388,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 388
+   }
+  ],
+  "promptTokenCount": 2750,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2017
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 733
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1785,
+  "totalTokenCount": 4923
+ }
+}

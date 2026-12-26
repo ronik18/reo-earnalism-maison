@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7494,
+ "body_sha256": "64aaf8776ae7b677c81da7654588904821f553a69d53d23f6f3644dfc7a2aee3",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-v22-video-01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"The video is free of any sudden blank or black intervals within scenes.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"There is no digital corruption, torn patches, scrambling, or mosaic artifacts present.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen text, labels, directions, and numerical data precisely match the spoken narration.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"All text and labels are sharp, readable, and properly placed without overlap.\"\n    },\n    {\n      \"id\": \"n2\",\n      \"answer\": \"yes\",\n      \"note\": \"Transitions between scenes and diagrams are smooth and align well with the spoken content.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 252,
+  "promptTokenCount": 51441,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 50506
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 935
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1423,
+  "totalTokenCount": 53116
+ }
+}

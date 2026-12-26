@@ -249,8 +249,11 @@ class NarrationResumeTests(unittest.TestCase):
         already charged its elapsed time, so the next session gets less than the full deadline."""
         self.session(deadline=1000, manifest=False, generate=False, heartbeat_s=0.02,
                      keep_alive=True)
-        time.sleep(0.3)
-        seconds = max(r["seconds"] for r in self.lines("sessions.jsonl"))
+        seconds, waited = 0.0, 0.0
+        while seconds <= 0.1 and waited < 20:  # a loaded runner ticks late (CI, 16 Dec 2026): wait for the tick itself
+            time.sleep(0.1)
+            waited += 0.1
+            seconds = max(r["seconds"] for r in self.lines("sessions.jsonl"))
         self.assertGreater(seconds, 0.1)  # still ticking with no finished item
         self.g["HEARTBEAT_STOP"].set()  # "killed": the globals are abandoned
         time.sleep(0.1)

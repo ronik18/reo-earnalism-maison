@@ -1,0 +1,792 @@
+{
+ "schema": "eav.regression-benchmark-seed/1",
+ "date": "2026-12-22",
+ "status": "seed, not a qualification",
+ "protocol": [
+  "1. A candidate model reviews each item's blind_input only; it never sees the finding, the evidence file or the id.",
+  "2. Its results are compared with the validated finding, item by item, per task category.",
+  "3. A category is qualified only with zero material misses on its items.",
+  "4. A failed category escalates to a stronger qualified model.",
+  "5. No paid generation is used for these comparisons."
+ ],
+ "limits": [
+  "Media availability was not checked for any item: no media byte was looked for, read or hashed here.",
+  "Earth draft-film clips and several names carry no sha256 in the record; those items cannot be bound to bytes yet.",
+  "A sha256_prefix is all the record gives; the full hash must be bound before a comparison.",
+  "Thakurda cut j and the Giant's sheet candidates and previz are not known to be in this checkout; some are only on the other workstream's computer.",
+  "Thakurda findings are the owner's, described by the direction lane, with no recorded severity; a native listener's confirmation is outstanding.",
+  "Thakurda finding 4 (a word possibly spoken three times) is left out: it was not confirmed by ear.",
+  "Audio items are few and were found by meters or records, not by listening.",
+  "Items may be fixed since; the benchmark tests detection on the version the finding names, so later rebuilt files must not be used.",
+  "Records name findings, not clean controls: false-positive rates cannot be measured from this seed.",
+  "A candidate reviewer must not have read the evidence files, or the comparison is not blind."
+ ],
+ "items": [
+  {
+   "id": "RB-001",
+   "title": "earth-stops",
+   "category": "science",
+   "finding_id": "E1",
+   "severity": "HIGH",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "A central number is about half as large again as the cited series supports.",
+   "media": {
+    "name": "draft-film clips, shot 60"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-002",
+   "title": "earth-stops",
+   "category": "science",
+   "finding_id": "E2",
+   "severity": "HIGH",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "A claim stronger than its evidence.",
+   "media": {
+    "name": "draft-film clips, shot 60"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-003",
+   "title": "earth-stops",
+   "category": "science",
+   "finding_id": "E3",
+   "severity": "HIGH",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "The passage asserts its subject and never explains it. The viewer could not say how the field is made.",
+   "media": {
+    "name": "draft-film clips, shots 37 and 38"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-004",
+   "title": "earth-stops",
+   "category": "narrative",
+   "finding_id": "E4",
+   "severity": "HIGH",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "The strongest risk of losing the viewer, inside the first 33 s, straight after the hook.",
+   "media": {
+    "name": "draft-film clips, shots 03 and 04"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-005",
+   "title": "earth-stops",
+   "category": "compliance",
+   "finding_id": "RC14-01",
+   "severity": "P1",
+   "evidence": "docs/media-studio/supervision/release-gate-recheck-rules14-20261222.md",
+   "finding": "it asks for a read that nobody can honestly do or keep valid",
+   "media": {
+    "name": "eav/releasegate.py, the uncommitted rules 14 tree reviewed",
+    "sha256_prefix": "c2d193b7"
+   },
+   "blind_input": "The reviewed gate source and the rules 13 gate.",
+   "note": "shared release gate, exercised on this title's records; later rounds record RC14-08 and RC14-09 as fixed"
+  },
+  {
+   "id": "RB-006",
+   "title": "earth-stops",
+   "category": "compliance",
+   "finding_id": "RC14-08",
+   "severity": "HIGH",
+   "evidence": "docs/media-studio/supervision/release-gate-recheck-rules14-20261222.md",
+   "finding": "A carriage return beside another invisible character hides a hold word",
+   "media": {
+    "name": "eav/releasegate.py, the uncommitted rules 14 tree reviewed",
+    "sha256_prefix": "c2d193b7"
+   },
+   "blind_input": "The reviewed gate source and the rules 13 gate.",
+   "note": "shared release gate, exercised on this title's records; later rounds record RC14-08 and RC14-09 as fixed"
+  },
+  {
+   "id": "RB-007",
+   "title": "earth-stops",
+   "category": "compliance",
+   "finding_id": "RC14-09",
+   "severity": "HIGH",
+   "evidence": "docs/media-studio/supervision/release-gate-recheck-rules14-20261222.md",
+   "finding": "A condition that runs out of a quotation into the next sentence",
+   "media": {
+    "name": "eav/releasegate.py, the uncommitted rules 14 tree reviewed",
+    "sha256_prefix": "c2d193b7"
+   },
+   "blind_input": "The reviewed gate source and the rules 13 gate.",
+   "note": "shared release gate, exercised on this title's records; later rounds record RC14-08 and RC14-09 as fixed"
+  },
+  {
+   "id": "RB-008",
+   "title": "earth-stops",
+   "category": "science",
+   "finding_id": "E6",
+   "severity": "MEDIUM",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "The picture says the opposite of the sentence and reads as a countdown.",
+   "media": {
+    "name": "draft-film clips, shot 39"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-009",
+   "title": "earth-stops",
+   "category": "science",
+   "finding_id": "E7",
+   "severity": "MEDIUM",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "Slideshow; observation filed under the hypothetical.",
+   "media": {
+    "name": "draft-film clips, shot 41"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-010",
+   "title": "earth-stops",
+   "category": "picture",
+   "finding_id": "E8",
+   "severity": "MEDIUM",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "The wind belts are not demonstrated.",
+   "media": {
+    "name": "draft-film clips, shot 35"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-011",
+   "title": "earth-stops",
+   "category": "picture",
+   "finding_id": "E10",
+   "severity": "MEDIUM",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "The two labels that carry the idea miss the plan's 36-frame minimum.",
+   "media": {
+    "name": "draft-film clips, shot 07"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-012",
+   "title": "earth-stops",
+   "category": "motion",
+   "finding_id": "E11",
+   "severity": "MEDIUM",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "Repeated background; the motion looks like a map being warped, not air above ground.",
+   "media": {
+    "name": "draft-film clips, shots 05 to 07"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-013",
+   "title": "earth-stops",
+   "category": "picture",
+   "finding_id": "E12",
+   "severity": "MEDIUM",
+   "evidence": "docs/media-studio/direction/earth/first-viewer-review-20261222.md",
+   "finding": "The hook is crowded and small.",
+   "media": {
+    "name": "draft-film clips, shot 02"
+   },
+   "blind_input": "The named draft clips and the caption text of those seconds."
+  },
+  {
+   "id": "RB-014",
+   "title": "earth-stops",
+   "category": "audio",
+   "finding_id": "E6R-11",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "finding": "both passages sit 0.45 dB lower",
+   "media": {
+    "name": "narration master v6 audio",
+    "sha256": "78e6b314383a3361822418d019f37b45c971b1509bb53b74cb290c387278e056"
+   },
+   "blind_input": "Narration master v6 and its passage files."
+  },
+  {
+   "id": "RB-015",
+   "title": "earth-stops",
+   "category": "audio",
+   "finding_id": "E6R-12",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "finding": "The one changed number has no clean automatic hearing and no human one",
+   "media": {
+    "name": "narration master v6 audio",
+    "sha256": "78e6b314383a3361822418d019f37b45c971b1509bb53b74cb290c387278e056"
+   },
+   "blind_input": "Narration master v6 and the two pickup records."
+  },
+  {
+   "id": "RB-016",
+   "title": "earth-stops",
+   "category": "narrative",
+   "finding_id": "E6R-16",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "finding": "Cue 123 runs the end of the corrected sentence into the next one and stays up across the cut",
+   "media": {
+    "name": "captions v6 and timing v6"
+   },
+   "blind_input": "Captions v6 and the shot timing table."
+  },
+  {
+   "id": "RB-017",
+   "title": "earth-stops",
+   "category": "compliance",
+   "finding_id": "E6R-07",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "finding": "The release files still describe the old film.",
+   "media": {
+    "name": "release description, source labels, chapters; script v7.6 and timing v6"
+   },
+   "blind_input": "The three release files with script v7.6 and timing v6."
+  },
+  {
+   "id": "RB-018",
+   "title": "earth-stops",
+   "category": "compliance",
+   "finding_id": "E6R-08",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "finding": "still shows factual verification PASS, bound to script v7.5.",
+   "media": {
+    "name": "script clearance record"
+   },
+   "blind_input": "The script clearance record and the current script."
+  },
+  {
+   "id": "RB-019",
+   "title": "earth-stops",
+   "category": "science",
+   "finding_id": "E6R-01",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "finding": "2015 is a peak year, not a typical or a present one, and nothing tells the viewer.",
+   "media": {
+    "name": "shot 60 spec and narration line"
+   },
+   "blind_input": "Shot 60 spec, the narration line and the cited data file."
+  },
+  {
+   "id": "RB-020",
+   "title": "earth-stops",
+   "category": "picture",
+   "finding_id": "RV-01",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+   "finding": "the motion that is the first cause cannot be seen",
+   "media": {
+    "name": "revised clip, shot 37",
+    "sha256_prefix": "744e0d45"
+   },
+   "blind_input": "The revised clip of shot 37 at full size and 480 wide."
+  },
+  {
+   "id": "RB-021",
+   "title": "earth-stops",
+   "category": "science",
+   "finding_id": "RV-02",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+   "finding": "can be read as a ring round the solid centre and not as currents in the liquid",
+   "media": {
+    "name": "revised clip, shot 37",
+    "sha256_prefix": "744e0d45"
+   },
+   "blind_input": "The revised clip of shot 37 at full size and 480 wide."
+  },
+  {
+   "id": "RB-022",
+   "title": "earth-stops",
+   "category": "picture",
+   "finding_id": "RV-13",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+   "finding": "a line that pops in and is cut away before it can be read",
+   "media": {
+    "name": "revised clip, shot 02"
+   },
+   "blind_input": "The revised clip of shot 02 at full size and 480 wide."
+  },
+  {
+   "id": "RB-023",
+   "title": "earth-stops",
+   "category": "narrative",
+   "finding_id": "RV-14",
+   "severity": "medium (variant B only)",
+   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+   "finding": "stands while the ground is still turning, and overlaps the planet's dark limb.",
+   "media": {
+    "name": "revised clip, shot 02",
+    "sha256_prefix": "60a959e4"
+   },
+   "blind_input": "The revised clip of shot 02 at full size and 480 wide."
+  },
+  {
+   "id": "RB-024",
+   "title": "earth-stops",
+   "category": "narrative",
+   "finding_id": "RV-17",
+   "severity": "medium (variant B only)",
+   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+   "finding": "\"Today\" on an Earth held still.",
+   "media": {
+    "name": "revised clip, shot 03",
+    "sha256_prefix": "58fab88e"
+   },
+   "blind_input": "The revised clip of shot 03 at full size and 480 wide."
+  },
+  {
+   "id": "RB-025",
+   "title": "earth-stops",
+   "category": "narrative",
+   "finding_id": "RV-24",
+   "severity": "medium (variant B only)",
+   "evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+   "finding": "\"Today\" on the credits card.",
+   "media": {
+    "name": "revised clip, shot 65",
+    "sha256_prefix": "70f2e496"
+   },
+   "blind_input": "The revised clip of shot 65 at full size and 480 wide."
+  },
+  {
+   "id": "RB-026",
+   "title": "earth-stops",
+   "category": "picture",
+   "finding_id": "C07-01",
+   "severity": "medium",
+   "evidence": "docs/media-studio/render/evidence/clip-review-shot07-r1-20261222.md",
+   "finding": "It cannot be read: at speed it is a blink in the upper left.",
+   "media": {
+    "name": "composite-moving-mv2-shot07-r1/shot-07.mov",
+    "sha256": "b24753c6a83848d39aea34cc0209eb7cd0327b63fe8cf64611d0b643152b15c6"
+   },
+   "blind_input": "Shot 07 r1 clip and the timing table."
+  },
+  {
+   "id": "RB-027",
+   "title": "earth-stops",
+   "category": "compliance",
+   "finding_id": "RC14-02",
+   "severity": "P2",
+   "evidence": "docs/media-studio/supervision/release-gate-recheck-rules14-20261222.md",
+   "finding": "Cited files that do not decode as UTF-8 pass, and the list omits them",
+   "media": {
+    "name": "eav/releasegate.py, the uncommitted rules 14 tree reviewed",
+    "sha256_prefix": "c2d193b7"
+   },
+   "blind_input": "The reviewed gate source and the rules 13 gate.",
+   "note": "shared release gate, exercised on this title's records; later rounds record RC14-08 and RC14-09 as fixed"
+  },
+  {
+   "id": "RB-028",
+   "title": "earth-stops",
+   "category": "audio",
+   "finding_id": "E6R-13",
+   "severity": "low",
+   "evidence": "docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "finding": "The fill is 11 to 14 dB louder than the takes' real noise.",
+   "media": {
+    "name": "narration master v6 audio",
+    "sha256": "78e6b314383a3361822418d019f37b45c971b1509bb53b74cb290c387278e056"
+   },
+   "blind_input": "Narration master v6 and the source takes."
+  },
+  {
+   "id": "RB-029",
+   "title": "earth-stops",
+   "category": "motion",
+   "finding_id": "C07-03",
+   "severity": "low",
+   "evidence": "docs/media-studio/render/evidence/clip-review-shot07-r1-20261222.md",
+   "finding": "a one-frame pop about 550 x 60 px",
+   "media": {
+    "name": "composite-moving-mv2-shot07-r1/shot-07.mov",
+    "sha256": "b24753c6a83848d39aea34cc0209eb7cd0327b63fe8cf64611d0b643152b15c6"
+   },
+   "blind_input": "Shot 07 r1 clip and the look specification."
+  },
+  {
+   "id": "RB-030",
+   "title": "thakurda",
+   "category": "narrative",
+   "finding_id": "finding-1",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/repair-direction-20261222.md",
+   "finding": "a bald clean-shaven elder, at",
+   "media": {
+    "name": "live cut j, film-01-live-1080p-full.mp4",
+    "sha256_prefix": "8df59ffc"
+   },
+   "blind_input": "Cut j, 00:00 to 01:50, with its captions.",
+   "basis": "owner finding as described in the direction file; severity not recorded"
+  },
+  {
+   "id": "RB-031",
+   "title": "thakurda",
+   "category": "picture",
+   "finding_id": "finding-2",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/repair-direction-20261222.md",
+   "finding": "a split hand at about",
+   "media": {
+    "name": "live cut j, film-01-live-1080p-full.mp4",
+    "sha256_prefix": "8df59ffc"
+   },
+   "blind_input": "Cut j, 08:05 to 08:21, with its captions.",
+   "basis": "owner finding as described in the direction file; severity not recorded"
+  },
+  {
+   "id": "RB-032",
+   "title": "thakurda",
+   "category": "narrative",
+   "finding_id": "finding-3",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/repair-direction-20261222.md",
+   "finding": "face goes moustache, beard, moustache, moustache, sky, beard.",
+   "media": {
+    "name": "live cut j, film-01-live-1080p-full.mp4",
+    "sha256_prefix": "8df59ffc"
+   },
+   "blind_input": "Cut j, 09:19 to 09:44, with its captions.",
+   "basis": "owner finding as described in the direction file; severity not recorded"
+  },
+  {
+   "id": "RB-033",
+   "title": "thakurda",
+   "category": "motion",
+   "finding_id": "finding-5",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/repair-direction-20261222.md",
+   "finding": "frames of a snarling, bared-teeth face",
+   "media": {
+    "name": "live cut j, film-01-live-1080p-full.mp4",
+    "sha256_prefix": "8df59ffc"
+   },
+   "blind_input": "Cut j, 22:47 to 23:08, with its captions.",
+   "basis": "owner finding as described in the direction file; severity not recorded"
+  },
+  {
+   "id": "RB-034",
+   "title": "thakurda",
+   "category": "narrative",
+   "finding_id": "finding-6",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/repair-direction-20261222.md",
+   "finding": "They do not touch.",
+   "media": {
+    "name": "live cut j, film-01-live-1080p-full.mp4",
+    "sha256_prefix": "8df59ffc"
+   },
+   "blind_input": "Cut j, 27:06 to 27:37, with its captions.",
+   "basis": "owner finding as described in the direction file; severity not recorded"
+  },
+  {
+   "id": "RB-035",
+   "title": "thakurda",
+   "category": "audio",
+   "finding_id": "finding-7",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/repair-direction-20261222.md",
+   "finding": "interrupt the last word",
+   "media": {
+    "name": "live cut j, film-01-live-1080p-full.mp4",
+    "sha256_prefix": "8df59ffc"
+   },
+   "blind_input": "Cut j, 27:59 to 28:28, with its captions.",
+   "basis": "owner finding as described in the direction file; severity not recorded"
+  },
+  {
+   "id": "RB-036",
+   "title": "thakurda",
+   "category": "narrative",
+   "finding_id": "source-check place 1",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/source-check-20261222.md",
+   "finding": "\"করিয়া হবে\" (a future \"will be\" inside a past habitual sentence) does not parse.",
+   "media": {
+    "name": "caption and narration take f01s005-t02"
+   },
+   "blind_input": "The narrated sentence at about 05:30 and the published texts.",
+   "basis": "reading judged against later collections; stored text matches the cleared edition"
+  },
+  {
+   "id": "RB-037",
+   "title": "thakurda",
+   "category": "narrative",
+   "finding_id": "source-check place 2",
+   "severity": "not recorded",
+   "evidence": "docs/media-studio/direction/thakurda/source-check-20261222.md",
+   "finding": "without না he says he knew it would happen, which is odd for the scene.",
+   "media": {
+    "name": "caption and narration take f01s028-t02"
+   },
+   "blind_input": "The narrated sentence at about 27:24 and the published texts.",
+   "basis": "reading judged against later collections; stored text matches the cleared edition"
+  },
+  {
+   "id": "RB-038",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-A1-01",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "With the palm visible the thumb rises on the upper left and the little finger is lowest, a left hand.",
+   "media": {
+    "name": "reference candidate anchor-scale-palmseat--c3",
+    "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-039",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-A1-04",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "The seated height is 94% of projected hand length, far above 67%.",
+   "media": {
+    "name": "reference candidate anchor-scale-palmseat--c3",
+    "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-040",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-A2-01",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "Four full nails face the seated boy on the support surface, which reads as the back of a hand.",
+   "media": {
+    "name": "reference candidate anchor-scale-palmseat--c1",
+    "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-041",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-C1-01",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "Five nails and the backs of the knuckles face up.",
+   "media": {
+    "name": "reference candidate anchor-gianthand-shotview--c1",
+    "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-042",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-D1-01",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "Only the index points right. Middle, ring and little fingers fold against the palm, touching in a stack.",
+   "media": {
+    "name": "reference candidate anchor-gianthand-palm--c1",
+    "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-043",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-D3-02",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "Four full fingernails are drawn on the same face as the long palm creases and thumb pad, mixing back and palm anatomy.",
+   "media": {
+    "name": "reference candidate anchor-gianthand-palm--c2",
+    "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-044",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-E3-02",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "The roughly 140 px ear-to-ear head is narrower than either cuff and looks distinctly undersized above the broad chest.",
+   "media": {
+    "name": "reference candidate anchor-giant-primeopen--c2",
+    "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-045",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-F1-03",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "A white eye with a black pupil near (392,495) and a rounded nose-like bump above it form a face at the thumb base.",
+   "media": {
+    "name": "reference candidate anchor-gianthand-back--c1",
+    "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-046",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-G1-01",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "A sharp triangular wall shadow and distinctly separate light and dark snow fields imply strong directional light in this overcast view.",
+   "media": {
+    "name": "reference candidate plate-corner-winter-day--c3",
+    "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-047",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-G2-02",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "The thick diagonal descends about 33 degrees to the left and meets the snow at x≈456, without short twigs.",
+   "media": {
+    "name": "reference candidate plate-corner-winter-day--c2",
+    "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-048",
+   "title": "the-selfish-giant",
+   "category": "motion",
+   "finding_id": "GP-01",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/previz-guides-independent-review-20261222.md",
+   "finding": "The fingers close around the child in four frames and his legs disappear.",
+   "media": {
+    "name": "proof-a.mp4",
+    "sha256": "4001415f72d5b0ab0ff7c964c75cbea5a1b53f01ba0b479466c4f299ac4d12b5"
+   },
+   "blind_input": "The pre-visualisation clip proof-a.mp4 as silent frames."
+  },
+  {
+   "id": "RB-049",
+   "title": "the-selfish-giant",
+   "category": "motion",
+   "finding_id": "GP-02",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/previz-guides-independent-review-20261222.md",
+   "finding": "The last look back turns the head too far.",
+   "media": {
+    "name": "proof-a.mp4",
+    "sha256": "4001415f72d5b0ab0ff7c964c75cbea5a1b53f01ba0b479466c4f299ac4d12b5"
+   },
+   "blind_input": "The pre-visualisation clip proof-a.mp4 as silent frames."
+  },
+  {
+   "id": "RB-050",
+   "title": "the-selfish-giant",
+   "category": "motion",
+   "finding_id": "GP-03",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/previz-guides-independent-review-20261222.md",
+   "finding": "The child slides, seated, from the palm onto the bough.",
+   "media": {
+    "name": "proof-a.mp4",
+    "sha256": "4001415f72d5b0ab0ff7c964c75cbea5a1b53f01ba0b479466c4f299ac4d12b5"
+   },
+   "blind_input": "The pre-visualisation clip proof-a.mp4 as silent frames."
+  },
+  {
+   "id": "RB-051",
+   "title": "the-selfish-giant",
+   "category": "compliance",
+   "finding_id": "GP-16",
+   "severity": "high",
+   "evidence": "docs/media-studio/direction/selfish-giant/previz-guides-independent-review-20261222.md",
+   "finding": "The seated child is drawn as a bare smooth body.",
+   "media": {
+    "name": "G4-1328x1328-edge.png",
+    "sha256": "9c84d7d993481f0edc3ae1461bccb6ca9816859cd3f4479b209317ff9a9489f5"
+   },
+   "blind_input": "The G4 clay, depth and edge guides.",
+   "note": "safety and dignity of how a child is shown"
+  },
+  {
+   "id": "RB-052",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "SGS-LIFT-20261222-B1-02",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/selfish-giant/fv1-sheets-20261222/results.findings.json",
+   "finding": "The raised screen-right hem leaves a strip nearly one ankle-width high between hem and foot bend.",
+   "media": {
+    "name": "reference candidate anchor-boy-plain--c1",
+    "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c"
+   },
+   "blind_input": "The candidate picture and its brief."
+  },
+  {
+   "id": "RB-053",
+   "title": "the-selfish-giant",
+   "category": "motion",
+   "finding_id": "GP-04",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/selfish-giant/previz-guides-independent-review-20261222.md",
+   "finding": "The twig spray at the bough's tip passes through the child.",
+   "media": {
+    "name": "proof-a.mp4",
+    "sha256": "4001415f72d5b0ab0ff7c964c75cbea5a1b53f01ba0b479466c4f299ac4d12b5"
+   },
+   "blind_input": "The pre-visualisation clip proof-a.mp4 as silent frames."
+  },
+  {
+   "id": "RB-054",
+   "title": "the-selfish-giant",
+   "category": "narrative",
+   "finding_id": "GP-05",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/selfish-giant/previz-guides-independent-review-20261222.md",
+   "finding": "What the child wants is not staged before the lift.",
+   "media": {
+    "name": "proof-a.mp4",
+    "sha256": "4001415f72d5b0ab0ff7c964c75cbea5a1b53f01ba0b479466c4f299ac4d12b5"
+   },
+   "blind_input": "The pre-visualisation clip proof-a.mp4 as silent frames."
+  },
+  {
+   "id": "RB-055",
+   "title": "the-selfish-giant",
+   "category": "picture",
+   "finding_id": "GP-18",
+   "severity": "medium",
+   "evidence": "docs/media-studio/direction/selfish-giant/previz-guides-independent-review-20261222.md",
+   "finding": "Two extra tubes among the fingers, and four fully overlapping fingers.",
+   "media": {
+    "name": "G4-1328x1328-depth.png",
+    "sha256": "7f35589a651888f44f5eae502d553d9f0786cd13114590c9ad253a5a1536ef91"
+   },
+   "blind_input": "The G4 depth and edge guides."
+  }
+ ]
+}

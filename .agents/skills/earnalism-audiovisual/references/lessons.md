@@ -309,7 +309,7 @@ transcript, and the orchestrating session's retrospective. Tags: **verified** (s
   Modal rather than retry. Modal's estimate then was 5.5 to 6 hours for the first takes; say such a timing to the owner at once.
 - **Say the correction when a figure was wrong** (verified: the "one of three takes" claim was corrected to 0 failures in takes 5-8): put the right numbers in
   the retro entry the same turn.
-- **Owner-only reminders**, so no round waits on a question root may answer: review hand-off and verdicts, `episodes --approve`, `packaging-pick`, a certain
+- **Owner-only reminders**, so no round waits on a question root may answer: review hand-off and verdicts, `episodes --approve` (`packaging-pick` left this list on 23 December 2026), a certain
   gate fail's `--override-fail`, spend past a cap, publishing and rights stay with the owner; root decides the judgement calls of `autonomy.md` without waiting
   and logs them. Stills picks stay a recommendation until the backtest passes, unless the owner delegates them in words.
 
@@ -450,3 +450,123 @@ Root answered round 2 of the critique on the finished cut and it failed three ju
 - **15 Dec 2026: a fill is judged by the ground around it, before it is drawn.** The same day's three plate heals were all rejected at full size: a blurred ramp across a sunlight edge, grainy rectangles over a doorway, soft pillars where a lamp's glow was wider than its box. A harmonic fill is fixed by its boundary, so it can only reproduce flat or evenly graded ground. Measured on 89 recorded fills and the 5 rejected boxes, numbers taken from the finished patch (sharpness, grain, contrast lost at the boundary) flag kept and rejected fills alike; numbers taken from the band outside the selection separate them. `touchup` now measures that band (flatness, boundary contrast, texture) and refuses an unsuitable heal before drawing, with one `heal_patch` ledger row and the route to a masked edit; the check line replays recorded ops, so an older heal is caught too (`eav/patchgate.py`, `references/calibration/heal-eligibility.json`). Choose the route from the ground, not from the size of the object.
 - **15 Dec 2026: "outside the mask is the source" is checked on the file that is used, at every stage that uses it.** The first cut checked it once, at import, after converting both pictures to RGB, and only `pick` read the result; reference candidates never pass through `pick`, so a leaked anchor could have been frozen, and a report written before the check existed read as a pass. Now the comparison is exact on the decoded files (size, mode, bit depth and PNG included), a masked item always has a verdict and only "pass" passes, `pick` and `refpipe-freeze` refuse anything else without an override, and each leak is one `mask_leak` row. The same review found the check line judging `--mask.png` files as candidates; a job folder is now listed in one place that never returns a review-only file.
 - **15 Dec 2026: a guarantee that holds is not a picture that is good; measure both, and never run canon quantized.** The first masked batch ran on an L4 because larger GPUs had no capacity, so the notebook loaded the edit model 4-bit. All 18 candidates kept every pixel outside their masks, and all 18 were mottled inside them: 5.7 compute units for nothing usable. The repository already said an NF4 edit is grainy and that editing runs bf16; the build did not enforce it for a reference fix. Now `job edit` with target `refs` refuses a spec below 70 GiB and `refpipe-freeze` refuses a quantized job. One box also lay on a wall beside the chin it was written for: `mask-preview` shows every mask on its source before any GPU time. When capacity is short, wait for the right GPU; a wrong-precision run proves the plumbing and wastes the pictures.
+- **16 Dec 2026: ask for the GPU before staging the job.** The first job under the owner's rule (six Colab attempts, then RunPod) was staged for the Colab exchange before any GPU was asked for; Colab answered six times with no capacity, and the staged job could not go to RunPod because the route guard refuses a job that may already be running elsewhere. Both legs were superseded unrun and rebuilt. The guard was right and was not bypassed; the order was wrong. Allocation comes first, staging after a session exists (`colab-operations.md` section 13). Also: two attempts were cut before Colab had answered and were not counted, because an unanswered attempt is no evidence of capacity.
+- **17 Dec 2026: a composed shot must name its place, its characters by what they look like, and the sky in a window.** Three GPU rounds on one Thakurda scene (36 candidates, each reviewed on its own) measured four things. (1) The old template wording did not hold the place: 7 high place defects in 10 candidates (a blank background or a rooftop); after the instruction opened with "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight." there were 0 in 10. (2) With two sheets, naming a character by name alone drew the wrong man in 4 of 4 candidates; describing each by visible traits drew the right man in 4 of 4. (3) A window came out black in a daytime shot until the instruction named the sky ("with bright blue daytime sky between its bars"). (4) Seen once or twice only, so guidance and not a rule: "over his shoulder" and "smiles down" drew an outdoor rooftop; "close-up" came out as a medium shot in one round and as a true close-up in a later one. The compose template now opens with the place and uses `shot_traits` per character; that wording itself has not yet been run on a GPU (the measurements used hand-edited instructions of the same shape).
+- **18 Dec 2026: a reference is a benchmark for qualities, and a film's own shot is not always the reference's view.** Matched-view comparison asked a shot framed for a scientific reason to be read against a differently framed reference, so a sound shot could only fail or be waved through. The owner approved judging the named attributes at the film's own framing, with the same threshold. A reference requirement now carries `comparison`: `matched_view` (default) or `attributes` (named attributes, a framing sentence, an independent reviewer, a derived overall verdict, INSUFFICIENT EVIDENCE kept where an attribute cannot be assessed, motion attributes never passed on stills). The method is fixed before the freeze and changed after it only with the owner's words ([reference comparison](reference-comparison.md), `eav/refcompare.py`).
+- **18 Dec 2026: look for a real, licensed picture before a fourth round of rendering.** A rendered view was stopped after three rounds without convergence, and a verified photograph met the same contract row at the first independent review.
+- **18 Dec 2026: stored media folders hold copies, not hard links to a worker's output folder.** A rebuild in place changes a linked file under its manifest, so the stored file no longer matches its hash.
+
+## 22 to 23 Dec 2026: repairing three films at once (ledger PI-0167 to PI-0179)
+
+Status is the ledger's. "validated" rests on an independent retest of the asset, not on acceptance of any film.
+
+- **PI-0167, failed.** Do not keep cropping and repainting an existing still to get a body pose it does not hold: after two failures, change method and draw a new wide picture of the pose. Evidence: `docs/media-studio/direction/thakurda/repair-clip-review-g4-20261223.md`. Check: none: judgement.
+- **PI-0168, validated.** Judge a painted figure's coverage and limbs on every frame of its motion, because a covering fix or a head lift can open a new fault: a bare waist set the wrong tone, and the covered repaint then showed a forearm cut off as the head rose. Evidence: `docs/media-studio/direction/thakurda/repair-clip-review-g5-20261223.md`. Check: part automatic (skin pixels inside the cloth on every frame); limbs need eyes.
+- **PI-0169, proposed.** State full coverage, face-down reading and the words of the followed text in the brief for a lying or grieving figure before the first picture. Name every frame of motion as part of the retest. Evidence: `docs/media-studio/direction/thakurda/repair-clip-review-g5-20261223.md`. Check: none: brief checklist.
+- **PI-0170, proposed.** Show the reviewer the frames before the maker's notes, and keep the maker's figures and claims out of the task text. Evidence: `docs/media-studio/direction/thakurda/repair-clip-review-g2-20261223.md`. Check: none: review brief.
+- **PI-0171, failed.** Check every direction about what a character does or feels against the followed source text before briefing pictures; a direction that tears first arrive in a later shot contradicted the text and was withdrawn. Evidence: `production/audiovisual/thakurda/decisions.jsonl`. Check: none: source reading.
+- **PI-0172, validated.** Draw a screen-plane Moon ring over a globe only when the view is pole-on, and check the ring's tilt and the drawn Moon's sub-point latitude in numbers before rendering. Evidence: `docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md`. Check: already computed (`rev_v10_plates.ring_tilt_deg`, `moon_sub_point`); a refusal is not built.
+- **PI-0173, failed.** Do not burn Bengali captions with ffmpeg's subtitles filter, which broke conjuncts and moved vowel signs; use the ass filter with shaping=complex and have a native reader check. Evidence: `docs/media-studio/direction/thakurda/j4-g3-context-review-20261223.md`. Check: possible: refuse the `subtitles` filter on Indic text.
+- **PI-0174, proposed.** Do not animate to a recogniser's time for a final word until a person has listened: one recogniser placed a word where there was no signal and another did not return it. Evidence: `docs/media-studio/direction/selfish-giant/proof-h-sounded-check-20261223.md`. Check: possible: word time with no signal under it.
+- **PI-0175, failed.** Do not end a replacement clip at its planned slot without checking the next original cut: a slot one frame short exposed the old, wrong picture for one frame. Evidence: `docs/media-studio/direction/thakurda/j4-h5-context-review-20261223.md`. Check: possible: replaced span ends on the next original cut.
+- **PI-0176, validated.** Deliver each repair clip with 12 handle frames at each end, and check the lay by comparing the cut's frames with the delivered files. Evidence: `docs/media-studio/direction/thakurda/j4-g3-context-review-20261223.md`. Check: possible: cut frames against delivered files.
+- **PI-0177, validated.** Measure the brightness step at every join and fix the region that causes it, such as a bright doorway, instead of grading the whole picture. Evidence: `docs/media-studio/direction/thakurda/repair-clip-review-g2-20261223.md`. Check: possible: luma step at each join.
+- **PI-0178, proposed.** Plan the neighbouring shots' levels when placing a photograph that may not be graded or faded: the locked satellite composite left large brightness steps into and out of it that its own lane could not cure. Evidence: `docs/media-studio/direction/earth/v10-globe-direction-20261223.md`. Check: the join-step check above finds it; the cure is planning.
+- **PI-0179, proposed.** Count a delivery only when the receiver has confirmed the file's sha256; an upload attempt is not a delivery. Evidence: `docs/media-studio/OWNER_AMENDMENTS_20261223.md`. Check: possible: delivery record needs the receiver's sha256.
+- **PI-0180, proposed.** Review the original pictures in context, not only the repairs: an in-context review found fang-like teeth in an original picture that repair reviews had not seen. Evidence: `docs/media-studio/direction/thakurda/revised-context-review-20261223.md`.
+- **PI-0181, proposed.** Lay a matched set of replacement shots together and check the frame either side: replacing one shot alone would flash an old frame and join two different rooms. Evidence: `docs/media-studio/direction/thakurda/shot4-original-check-20261223.md`.
+- **PI-0182, proposed.** Store a rebuilt clip in a new folder under the same shot-NN-finished.mp4 name, not under an -r2 file name, which the assembly plan's name pattern does not find. Evidence: `production/audiovisual/earth-stops/assembly/plan.py`.
+- **PI-0183, proposed.** Write the sha256 of each accepted clip in the review itself, not only that the files matched an input list, so the build can bind the acceptance to those bytes. Evidence: `docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md`.
+
+## 23 Dec 2026: the end sequence, the watermark and the credits card (ledger PI-0185 to PI-0189)
+
+- **PI-0185, validated.** Settle the look of anything that sits on the whole film (watermark, credits card type, end
+  sequence) with the owner on a two-option still made from the film's own frames, **before** any clip is rebuilt for it.
+  Fourteen clips were rebuilt to clear a large watermark the owner then rejected; only four were still needed.
+- **PI-0186, proposed.** The watermark is the small emblem alone (`bookends.md`).
+- **PI-0187, proposed.** The references card is small, in a distinctive serif (Latin: Marcellus), every credit legible.
+- **PI-0188, validated.** An overlay change reruns the text check on every clip, then a person looks at the corner
+  contact sheet: the check is a candidate finder, not proof.
+- **PI-0189, proposed.** Detector test frames are drawn at film size; a cached answer is keyed to what was checked.
+- **PI-0190, proposed.** The watermark keeps off a label's box as well as its lettering: the text check reads letters only, so a person looks at the corner contact sheet for boxes under the emblem, and leaves the mark off for those frames.
+- **PI-0191, proposed.** The text check of the watermark can miss a letter's tip under the emblem's thin outer parts: test the emblem's own pixels against the picture's edges, and do not report a film clear on the text check alone.
+
+## 24 Dec 2026: repainting a background box by box (ledger PI-0192)
+
+- **PI-0192, failed.** Masked inpainting with rectangular boxes over large wall and floor areas of a shaded background
+  leaves visible rectangles and stair-stepped blocks (Kabuliwala round 2: high patch faults on 4 of 6 candidates). Keep
+  masked inpainting for small local fixes. To make a background plain, composite the figure on one plain plate. The
+  pixel check "nothing changed outside the mask" passed: it says nothing about how the inside of the mask looks.
+- **PI-0193, proposed.** A cut-out figure on a plain backdrop can lose outline strokes, keep old background between
+  loose strands and show a seam at the floor line. "No figure pixel changed" sees none of these: enlarge the outline,
+  hair and floor line before review.
+- **PI-0194, proposed.** A canon that counts worn items says per wrist or in all. "Two red glass bangles" was read both
+  ways.
+- **PI-0195, failed.** Remaking a drawn item as a flat recoloured copy, with the cloth behind filled row by row, looks
+  pasted on. Keep the source's shading, redraw the background up to its drawn lines and use smooth strokes.
+- **PI-0197, failed.** Asking the owner to accept a fault the freeze rule cannot take. Before the question, have the
+  sheet rated at full severity, count fingers and toes, and check that nothing rated high is in what is asked.
+- **PI-0198, failed.** A sheet's name read by its first word bound an old character's sheet to the young one. The freeze
+  now matches the whole name first and refuses a name no character owns; check the bible's `anchor_file` after it.
+- **PI-0199, failed.** Small painted patches over a generated sheet failed two reviews in the same places. Before
+  compositing, look through every candidate for a better base. Then move a whole part (a foot, a shoe, a hand) or draw
+  the region again as a few closed shapes with their own outlines.
+- **PI-0200, failed.** Painting out objects that cover about a third of a background by copying its own rock failed
+  three ways (flat shapes, streaks, chevrons). Estimate the share first; past a small share, redraw that region with an
+  edit model or the whole picture, and do not promise a free paint-over.
+- **PI-0201, failed.** Cloudflare's usage report lagged and still showed free image allowance after it was gone. Read it
+  to plan, treat the refusal as the truth, send one call and wait for the 00:00 UTC reset.
+- **PI-0202, failed.** Free classical edits failed a blind review on all five background plates although they looked
+  fine at reduced size. Compare each edited region with the original, enlarged, before calling it done, and redraw
+  rather than patch anything more than a small removal.
+- **PI-0203, failed.** A test run's temporary folder grew to 11 GB, filled the shared disk and broke a release
+  assembly part way through. Give each test run its own temporary folder, delete it after the run, and have a long
+  build read the free space and refuse before it starts.
+- **PI-0204, failed.** A release score pooled every reviewer's marks, so the maker's or a sample reviewer's high marks
+  could lift an independent score over the pass mark, and a voice and music category could be scored by a reviewer who
+  heard nothing. Acceptance now also holds the pass mark and floors on the independent whole-master marks alone.
+- **PI-0205, failed.** A change of who a wait is for left expected values in other test files stale, and negative
+  assertions naming the old waiter passed without testing anything; only the full suite in CI showed it. After a rule
+  change that renames a role or a wait, search every test for the old name and run the full suite before calling it
+  done.
+- **PI-0206, failed.** The pass mark was compared with the total rounded to two places, so 89.9975 would have passed
+  a mark of 90. Compare the exact sum with the mark and round only what is shown; this is now a test.
+- **PI-0207, failed.** A release checklist demanded a full PASS before any upload, while the platform checks that PASS needs exist only after an upload. Put each check at the stage where its evidence can first exist, and keep the public step gated on all of them.
+- **PI-0208, failed.** A master shipped about two seconds of near silence before its end music. Run film-check
+  quiet_gaps on every assembled master: no stretch under -60 dB for a second or more.
+- **PI-0209, failed.** A thumbnail record named an older master than the file to be released. Regenerate such a record
+  when the master or an image changes, and run film-check record_files with the master.
+- **PI-0210, failed.** On-screen text showed temperatures and a latitude without the degree sign, and both 'per cent'
+  and 'percent' on one screen. Run film-check screen_text on every on-screen string, including strings drawn in code,
+  before rendering.
+- **PI-0211, failed.** A rights row had no date and a row's note quoted a digest that no row or file has. Run
+  film-check rights_rows before a master and read each finding: a superseded file kept for history also shows.
+- **PI-0212, failed.** A new version must build in its own directory: a revision's build would have written over the
+  registered baseline's inputs and output. After any build, run film-check baseline_intact against
+  prove/versions.json.
+- **PI-0213, failed.** A fix asked a maker to remove an on-screen tag that a frozen contract row requires on every
+  frame. Before asking for any on-screen change, read the frozen contract's tag and caption rows for that shot.
+- **PI-0214, failed.** A private-master build replaced the technical checker's sidecar refusal, so its 'checks passed'
+  was not the release checks. Write next to any pass what was switched off or overridden; a pass with a refusal off is
+  never reported as a release pass.
+- **PI-0215, failed.** A decoded PCM digest of the same file differed between FFmpeg builds. Pin audio by a digest of
+  its encoded packets as well as any decoded digest, and name the decoder build.
+- **PI-0216, proposed.** Any change to a master's audio bytes drops an audio review carried over from an earlier file; a
+  script that rewrites or re-muxes sound must not keep the old review's evidence unless the audio packets are
+  identical.
+- **PI-0217, failed.** A closing card held more words than can be read in its time (hundreds of words a minute on a
+  phone). Count words against the seconds at full brightness and phone cap height when the card is designed; full
+  references belong in the description.
+- **PI-0218, failed.** Flat schematics far below the globe renders beside them, empty outline placeholders, direction
+  arrows that read as another heading and long stretches of text alone held the whole film under its visual mark.
+  Review diagrams against the film's best shots and as a first-time viewer reads them.
+- **PI-0219, failed.** Labels unreadable at phone width, lines and glows crossing headings or notes, a watermark that
+  left and returned inside one shot, unscaled values below a chart's zero and text boxes that jumped were found only
+  in the whole-film review. Check each at clip stage on a 390 px still and on consecutive frames.
+- **PI-0232, failed.** A box, bar or shape that is on screen before its words or its comparison reads as an empty box or an artefact; coloured arrows without a key and a dimmed state only a few per cent darker are not understood. Bring each with its words, key each arrow colour and make a dim visibly dim.
+- **PI-0233, failed.** Redone shots accepted one by one as clips still failed the film: the whole-film reviewer found low faults in shots that passed and scored 89.2 against 90. A clip review asks for every fault at phone width and in every reveal frame, not only whether the named fault is fixed.
+- **PI-0234, failed.** Chapters, final pin and upload sheet still named a refused master two versions later. Repin them when a master passes and run the pin check before upload.
+- **PI-0235, failed.** Ledger entries were committed after running only a neighbouring test, and CI refused them: pointers that were not verbatim and an automation type that does not exist. Run eav intelligence-check after any ledger edit, before the commit.
+- **PI-0236, failed.** A label was restyled in one shot while the next shot still opened on the old one, so it jumped at the match cut. A change to anything carried across a cut is made on both sides.
+- **PI-0237, failed.** Schematic wind bands drawn over a recognisable Earth read as today's winds over real places, despite the tag saying positions are not real. Draw a schematic over a plain globe.
+- **PI-0238, failed.** A spin ring drawn as a circle facing the viewer showed Earth turning like a wheel. Draw rotation as a flattened arc round the globe's axis, near side moving in the true direction.

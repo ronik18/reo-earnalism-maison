@@ -1,0 +1,1216 @@
+{
+ "generated": "2026-12-18T10:58Z",
+ "source": "docs/media-studio/OWNER_AMENDMENTS_20261218B.md section O",
+ "counts": {
+  "COVERED AND OPEN": 25,
+  "PARTLY COVERED": 20,
+  "COVERED AND DONE": 8,
+  "NOT COVERED": 2
+ },
+ "clauses": [
+  {
+   "id": "O-01",
+   "quote": "Phase 1: Complete and lawfully publish Earth flagship",
+   "requirement_ids": [
+    "U28",
+    "U16",
+    "P0-01..P0-13",
+    "MASTER 17 Dec P0"
+   ],
+   "packages": [
+    "G1 RUNNING",
+    "G2 PENDING",
+    "D4 TESTED",
+    "WS-A1 (claude)",
+    "WS-E (codex support)"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Evidence rows exist for P0-01, P0-04, narration takes; no accepted master. 12 of 65 shots accepted as clips, none as film (G1 note).",
+   "missing": ""
+  },
+  {
+   "id": "O-02",
+   "quote": "Phase 1: ... Thakurda V2",
+   "requirement_ids": [
+    "trace:V2 PARTIALLY VERIFIED",
+    "trace:B4-freeze",
+    "U28.x"
+   ],
+   "packages": [
+    "G3 BLOCKED (one pilot scene f01s008, shot 4 holds a high defect)",
+    "WS-B2 (codex)"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Scene-level remediation is covered; evidence rows exist for the RunPod stills rounds.",
+   "missing": "No package for the full Thakurda V2 film (acceptance contract, production, whole-film review, release decision)."
+  },
+  {
+   "id": "O-03",
+   "quote": "Phase 1: ... The Selfish Giant V2",
+   "requirement_ids": [
+    "trace:V2 (method)",
+    "owner amendment B1"
+   ],
+   "packages": [
+    "WS-B1 (codex)",
+    "G3 (does not name it)"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Workstream and draft PR 142 exist; contract draft unfrozen, LC-03 open for the full film.",
+   "missing": "No ledger package; no acceptance test in the ledger; no release path."
+  },
+  {
+   "id": "O-04",
+   "quote": "Phase 1: ... lawfully publish (each of the three)",
+   "requirement_ids": [
+    "U21",
+    "U26",
+    "P0-12",
+    "P0-13",
+    "owner H"
+   ],
+   "packages": [
+    "F3 PENDING",
+    "F1 BLOCKED",
+    "WS-A3 release gate",
+    "WS-F (codex) merged at 3a9a6b2e"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "eav/releasegate.py and the publication contract are merged and tested; every real title is HOLD; no PASS decision, no upload.",
+   "missing": ""
+  },
+  {
+   "id": "O-05",
+   "quote": "Phase 2: Complete the existing Final Strategic Excellence, Architectural Advancement and Revenue-Driven Optimisation requirements",
+   "requirement_ids": [
+    "I-03 (no ids)",
+    "advancement-register.json (35 proposals)",
+    "B2/H revenue model"
+   ],
+   "packages": [
+    "A2 PARTIALLY VERIFIED",
+    "B2 PARTIALLY VERIFIED"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "CLAUDE_PROGRAMME_HANDOFF I-03 says the 'Final Strategic Excellence' prompt was not stored verbatim and has no ids. 'Architectural Advancement' and 'Revenue-Driven Optimisation' appear in no stored record before section O.",
+   "missing": "The three named requirement sets have no stored text or ids, so 'complete them' cannot be tested; the nearest records are the advancement register and the revenue packages."
+  },
+  {
+   "id": "O-06",
+   "quote": "Phase 2: ... and all applicable open canonical execution-plan packages",
+   "requirement_ids": [
+    "EXECUTION_PLAN.md",
+    "TASK_LEDGER.json"
+   ],
+   "packages": [
+    "see phase map"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Every open package is in the ledger; none carries a phase field.",
+   "missing": ""
+  },
+  {
+   "id": "O-07",
+   "quote": "Phase 3: Produce the Bharat at the Crossroads documentary web series",
+   "requirement_ids": [
+    "U8",
+    "U10",
+    "series.py, season.py, series-sensitivity.json"
+   ],
+   "packages": [
+    "none in ledger",
+    "no workstream"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "production/audiovisual/bharat-crossroads exists (manuscript, one film dir film-14, 51 decisions, chapter 1 prep 8 Dec, rights sign-off files). Not an unseen title.",
+   "missing": "No ledger package, owner or acceptance test; no season-level continuity record check; no section profile chosen."
+  },
+  {
+   "id": "O-08",
+   "quote": "Phase 3: ... and Bicharak Bengali literary adaptation",
+   "requirement_ids": [
+    "U8 pillar D",
+    "bookseries.py, sourcecompare, sourcecanon"
+   ],
+   "packages": [
+    "none in ledger",
+    "WS-A4 (acceptance only, WAITING)"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "production/audiovisual/bicharak has a 1,255 s film approved by the owner 28 Nov 2026 (older pipeline) and a Bengali pilot whose lessons are in film-recipe.md.",
+   "missing": "No package; not independently researched under the new literary capabilities; no acceptance contract."
+  },
+  {
+   "id": "O-09",
+   "quote": "Phase 3: ... as held-out generalization tests",
+   "requirement_ids": [
+    "D2 held-out seal (stack/fixtures/held-out-seal.json)",
+    "trace:unseen FAILED"
+   ],
+   "packages": [
+    "D2 BLOCKED"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "D2 seals 14 held-out fixture records; the 'unseen kind of title' row of the 29 is FAILED.",
+   "missing": "Both titles were worked on and informed the skill, so they are not held out by the usual meaning; no rule says what held-out means for a title, or what the capture and router must not have seen."
+  },
+  {
+   "id": "O-10",
+   "quote": "Phase 4: Qualify and activate unattended recurring production across all six established profiles",
+   "requirement_ids": [
+    "U19",
+    "U20",
+    "U29",
+    "U30",
+    "AD-18"
+   ],
+   "packages": [
+    "E1 PENDING",
+    "H1 PENDING",
+    "I1 PENDING",
+    "F3 PENDING"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Activation packages exist and are pending; qualification per profile has no package.",
+   "missing": "Per-profile qualification verdict as a gate to I1 (see M4)."
+  },
+  {
+   "id": "O-11",
+   "quote": "Do not interrupt the current P0 flagship production with nonessential architectural expansion",
+   "requirement_ids": [
+    "MANDATE_P0_20261217",
+    "P0_CRITICAL_PATH.md",
+    "WORKSTREAMS rules"
+   ],
+   "packages": [
+    "standing rule"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "Recorded in AGENTS.md (line 93), CONTINUATION.md and the P0 plan; WS-G runs without taking the flagship's hands.",
+   "missing": "Behavioural rule; compliance is checked by the ownership registry only."
+  },
+  {
+   "id": "O-12",
+   "quote": "Begin capturing reusable production intelligence immediately",
+   "requirement_ids": [
+    "U17.17-U17.21",
+    "trace:I"
+   ],
+   "packages": [
+    "WS-G (claude, registered, nothing committed)",
+    "lessons-registry.json (existing)"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "WS-G status 10:55Z: worker running, no commit.",
+   "missing": "WS-G has no row in TASK_LEDGER.json."
+  },
+  {
+   "id": "O-13",
+   "quote": "Systematically extract all validated knowledge acquired throughout the programme, especially from the three benchmark films",
+   "requirement_ids": [
+    "U17",
+    "trace:I",
+    "trace:B5"
+   ],
+   "packages": [
+    "WS-G",
+    "WS-B1/B2 hand-backs awaited"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Capture from the two literary films waits for Codex hand-back.",
+   "missing": ""
+  },
+  {
+   "id": "O-14",
+   "quote": "Convert ... into executable software, machine-readable recipes and reusable production contracts",
+   "requirement_ids": [
+    "U17",
+    "U13",
+    "film-recipe.md",
+    "section-profiles.json"
+   ],
+   "packages": [
+    "WS-G (ledger, checker, query only)"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Contracts exist (prove, section profiles, acceptance contracts); lessons-registry gates map defects to checks; recipes are mostly prose (film-recipe.md, new-title-runbook.md).",
+   "missing": "Executable recipes and structured task packets are outside WS-G's acceptance (K2)."
+  },
+  {
+   "id": "O-15",
+   "quote": "Distinguish experimentally validated knowledge from unproven hypotheses. Never promote a failed or merely proposed technique into a default",
+   "requirement_ids": [
+    "U17.19",
+    "U17.20",
+    "AD-16",
+    "advancement-register classes"
+   ],
+   "packages": [
+    "WS-G (rule only, not yet built)"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Rule is in WS-G's acceptance; advancement register already separates ADOPT/EXPERIMENT/DEFER/REJECT.",
+   "missing": "Enforcement code (eav intelligence-check) does not exist yet."
+  },
+  {
+   "id": "O-16",
+   "quote": "Premium-model intelligence used predominantly during one-time system improvement, difficult creative decisions and genuine exceptions",
+   "requirement_ids": [
+    "U19.12",
+    "MODEL_ALLOCATION.yaml"
+   ],
+   "packages": [
+    "MODEL_ALLOCATION.yaml (static roles)"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Roles are written; nothing measures the premium share of work.",
+   "missing": "Measurement (M3) and an escalation record per exception."
+  },
+  {
+   "id": "O-17",
+   "quote": "Cheapest adequately qualified models orchestrate, supported by deterministic software, scoped retrieval, persistent evidence, reusable assets, production templates, structured task packets and validated execution recipes",
+   "requirement_ids": [
+    "U13",
+    "U18",
+    "U19.12",
+    "AD-1"
+   ],
+   "packages": [
+    "MODEL_ALLOCATION.yaml",
+    "WS-G query (planned)",
+    "eav toolkit"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Deterministic software, persistent evidence (decisions.jsonl, record.json, ledgers), resume files and templates/ exist; RESUME protocol is scoped retrieval.",
+   "missing": "Task packet schema and execution-recipe format; no model is 'qualified' for any task type."
+  },
+  {
+   "id": "O-18",
+   "quote": "Create a task-level model capability registry",
+   "requirement_ids": [
+    "U12",
+    "U18.2",
+    "stack/model-manifest.yaml"
+   ],
+   "packages": [
+    "none"
+   ],
+   "verdict": "NOT COVERED",
+   "basis": "model-manifest.yaml lists stack candidates; tool-routing.json and orchestra.py rank video tools per shot kind. Neither describes which orchestrating/review/writing model can do which production task.",
+   "missing": ""
+  },
+  {
+   "id": "O-19",
+   "quote": "... a cost-aware router",
+   "requirement_ids": [
+    "U18.1-U18.5",
+    "U18.10"
+   ],
+   "packages": [
+    "D3 PENDING (scene-level video routing, waits for D2 BLOCKED)",
+    "provider-spend ledger (cost side)"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Shot-level routing and money enforcement exist; no task-to-model router.",
+   "missing": "Task router decoupled from D2 (M2)."
+  },
+  {
+   "id": "O-20",
+   "quote": "... and fail-closed fallback mechanism",
+   "requirement_ids": [
+    "U18.5",
+    "U29.5",
+    "U19.4"
+   ],
+   "packages": [
+    "D3",
+    "H1 drill U29.5 PENDING"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Provider spend and release gates fail closed; compliance gates HOLD.",
+   "missing": "No fallback chain for a model that is unavailable or fails a qualification, and no drill."
+  },
+  {
+   "id": "O-21",
+   "quote": "Use Fable 5.2 High strategically while allowance is available. Preserve its high-value architectural and creative knowledge through durable repository artifacts",
+   "requirement_ids": [
+    "AD-1",
+    "MODEL_ALLOCATION principal reserve 15-20%",
+    "CONTINUATION.md"
+   ],
+   "packages": [
+    "ARCHITECTURE_DECISIONS.md AD-1..AD-21",
+    "WS-G"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "AD records, CONTINUATION.md and decisions.jsonl hold the decisions; USAGE_BUDGET.json records served model and effort.",
+   "missing": "Fable-only judgements are not yet captured systematically (WS-G)."
+  },
+  {
+   "id": "O-22",
+   "quote": "Eliminate repeated reasoning and unnecessary context consumption",
+   "requirement_ids": [
+    "AD-1",
+    "CLAUDE.md rule 3",
+    "U30"
+   ],
+   "packages": [
+    "RESUME/CHECKPOINT protocol",
+    "WS-G query"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Protocol exists; no measurement of reduction.",
+   "missing": "Metering (M3)."
+  },
+  {
+   "id": "O-23",
+   "quote": "Use bounded structured outputs, cached research, evidence reuse, exact-hash deduplication and incremental state",
+   "requirement_ids": [
+    "U12",
+    "U14",
+    "owner C: reviews cached by artifact hash, model, rubric"
+   ],
+   "packages": [
+    "gemini_review cache",
+    "media sha256 exchange",
+    "resume files in jobs"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Hash-keyed review cache and media exchange exist; fact rows in briefs carry opened sources.",
+   "missing": "Research cache keyed by source hash; bounded output schema for worker reports (K2)."
+  },
+  {
+   "id": "O-24",
+   "quote": "Measure total tokens, compute cost, accepted-media yield and elapsed production time",
+   "requirement_ids": [
+    "U18.9",
+    "U24.6",
+    "trace:yield"
+   ],
+   "packages": [
+    "yieldreport.py (VERIFIED THROUGH SEPARATE TESTING)",
+    "provider ledger",
+    "EXECUTION_EVENTS.jsonl"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Compute cost and yield by title exist; elapsed time is derivable from events.",
+   "missing": "Token counts per package and a cost per accepted second by title (U14.12 is PENDING)."
+  },
+  {
+   "id": "O-25",
+   "quote": "Treat major token reduction as an engineering target, never as justification for reduced accuracy or quality",
+   "requirement_ids": [
+    "U18.11",
+    "MODEL_ALLOCATION rule 'no threshold is lowered to save tokens'"
+   ],
+   "packages": [
+    "standing rule"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "Written in MODEL_ALLOCATION.yaml and AGENTS.md.",
+   "missing": ""
+  },
+  {
+   "id": "O-26",
+   "quote": "Build a rigorous paired, blinded qualification suite comparing premium-model and lower-cost production routes on representative and held-out tasks from all six profiles",
+   "requirement_ids": [
+    "U14.1-U14.15",
+    "D2 design v2"
+   ],
+   "packages": [
+    "D2 BLOCKED (freeze gates)"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "D2 has a staged design, 24 dev and 14 sealed held-out fixtures, order seed, anonymiser, rating checks, rubric draft. It compares video-generation models, covers pillars P/M/Y/R/L plus generic, no Earth-flagship or Mythology fixtures, and no orchestration or writing tasks.",
+   "missing": "Qualification of production routes (task x model), fixtures for all six profiles, a run; D2 itself is blocked on a draft rubric and unread Bengali line."
+  },
+  {
+   "id": "O-27",
+   "quote": "Require equivalent mandatory quality, scientific accuracy, literary fidelity, temporal continuity, commercial rights and perceptual performance before selecting a cheaper route",
+   "requirement_ids": [
+    "U14.7",
+    "U16",
+    "U18.3",
+    "prove.py hard gates"
+   ],
+   "packages": [
+    "D2 rubric (draft)",
+    "PROVE contracts"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "Per-title PROVE gates cover most; D2 rubric dimensions are Q-scores and critical defects.",
+   "missing": "A route-selection rule that names these six equivalence tests with the sections' hard gates as the bar."
+  },
+  {
+   "id": "O-28",
+   "quote": "Escalate genuinely difficult cases or retain HOLD rather than manufacturing acceptance",
+   "requirement_ids": [
+    "U17.16",
+    "U20.6",
+    "AD-21"
+   ],
+   "packages": [
+    "D2 'INSUFFICIENT EVIDENCE never ranked'",
+    "release gate HOLD"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Rule is implemented for acceptance and release; not for route selection.",
+   "missing": "Applies to M2/M4."
+  },
+  {
+   "id": "O-29",
+   "quote": "Build Bharat at the Crossroads as a research-backed, balanced, cinematic documentary series with persistent season-level continuity",
+   "requirement_ids": [
+    "U10",
+    "U26",
+    "season.py",
+    "series-sensitivity.json"
+   ],
+   "packages": [
+    "none"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "See O-07.",
+   "missing": "Balance/sensitivity contract for the series, season continuity bible and acceptance."
+  },
+  {
+   "id": "O-30",
+   "quote": "Build Bicharak as an independently researched, source-faithful Bengali cinematic adaptation using the new literary production capabilities",
+   "requirement_ids": [
+    "U8 D",
+    "sourcecompare",
+    "bookseries"
+   ],
+   "packages": [
+    "none",
+    "WS-A4"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "See O-08.",
+   "missing": "Independent research record, source comparison against the edition, a frozen contract."
+  },
+  {
+   "id": "O-31",
+   "quote": "Both must demonstrate that the architecture generalizes without requiring excessive premium-model intervention",
+   "requirement_ids": [
+    "U13",
+    "U18"
+   ],
+   "packages": [
+    "none"
+   ],
+   "verdict": "NOT COVERED",
+   "basis": "No record counts premium interventions per title or defines 'excessive'.",
+   "missing": "Intervention budget and count (M3, T1)."
+  },
+  {
+   "id": "O-32",
+   "quote": "Reconcile the complete original programme mandate against the canonical traceability matrix and execution plan",
+   "requirement_ids": [
+    "A2",
+    "U2"
+   ],
+   "packages": [
+    "A2 PARTIALLY VERIFIED"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "This reconciliation. Matrix has 661 rows, 594 PENDING; source documents A, B, C never supplied (A-B-C row BLOCKED).",
+   "missing": "Matrix statuses lag the ledger (see conflicts)."
+  },
+  {
+   "id": "O-33",
+   "quote": "Close ... model benchmarking",
+   "requirement_ids": [
+    "U14",
+    "U12"
+   ],
+   "packages": [
+    "D1 PARTIALLY VERIFIED",
+    "D2 BLOCKED"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Design only; nothing run, no spend.",
+   "missing": ""
+  },
+  {
+   "id": "O-34",
+   "quote": "Close ... routing",
+   "requirement_ids": [
+    "U18",
+    "U13"
+   ],
+   "packages": [
+    "D3 PENDING"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Pending on D2.",
+   "missing": ""
+  },
+  {
+   "id": "O-35",
+   "quote": "Close ... scheduler",
+   "requirement_ids": [
+    "U19.3",
+    "U29.17"
+   ],
+   "packages": [
+    "E1 PENDING",
+    "WS-D studio_queue.py (offline core, merged 14ea73fd)",
+    "schedule.py (job DAG only)"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Offline queue core only; no activated scheduler (the module says so).",
+   "missing": ""
+  },
+  {
+   "id": "O-36",
+   "quote": "Close ... durable execution",
+   "requirement_ids": [
+    "U19",
+    "AD-6",
+    "AD-12"
+   ],
+   "packages": [
+    "E1 PENDING",
+    "E2 PARTIALLY VERIFIED (RunPod route used)"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "AD-6 still PROPOSED; restart and duplicate drills not run.",
+   "missing": ""
+  },
+  {
+   "id": "O-37",
+   "quote": "Close ... financial controls",
+   "requirement_ids": [
+    "U4",
+    "U24",
+    "AD-15",
+    "AD-17"
+   ],
+   "packages": [
+    "S1 VERIFIED",
+    "S2 TESTED",
+    "B2 PARTIALLY VERIFIED"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Ledger and gates tested and in use; open per S1 note: balance receipts, reconciliation to the bill; U24 rows PENDING.",
+   "missing": ""
+  },
+  {
+   "id": "O-38",
+   "quote": "Close ... rights",
+   "requirement_ids": [
+    "U26",
+    "owner A,G,H",
+    "P0-12"
+   ],
+   "packages": [
+    "WS-A3",
+    "WS-F",
+    "P0-12 IN_PROGRESS"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Gate merged; no title has a PASS decision.",
+   "missing": ""
+  },
+  {
+   "id": "O-39",
+   "quote": "Close ... independent acceptance",
+   "requirement_ids": [
+    "U16",
+    "U27",
+    "PROVE"
+   ],
+   "packages": [
+    "WS-A4 WAITING",
+    "P0-11 NOT_STARTED",
+    "Z1 PENDING"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "PROVE machinery VERIFIED in tests; no film accepted.",
+   "missing": ""
+  },
+  {
+   "id": "O-40",
+   "quote": "Close ... platform authorization",
+   "requirement_ids": [
+    "U21",
+    "AGENTS 16 Dec standing authorisation"
+   ],
+   "packages": [
+    "F1 BLOCKED (owner's Google consent)",
+    "F3 PENDING",
+    "F4 PENDING"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Blocked on owner consent; first release is manual (AD-20).",
+   "missing": ""
+  },
+  {
+   "id": "O-41",
+   "quote": "Close ... analytics",
+   "requirement_ids": [
+    "U23",
+    "trace:MEASURE NOT EXERCISED"
+   ],
+   "packages": [
+    "F2 PENDING",
+    "analytics.py (CSV only)",
+    "WS-D"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "CSV report exists; no real channel rows.",
+   "missing": ""
+  },
+  {
+   "id": "O-42",
+   "quote": "Close ... revenue optimization",
+   "requirement_ids": [
+    "U5",
+    "U6",
+    "U24",
+    "trace:H"
+   ],
+   "packages": [
+    "B1 BLOCKED",
+    "B2 PARTIALLY VERIFIED",
+    "C1 PARTIALLY VERIFIED",
+    "F2"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Model recomputes; no channel linked, no measured baseline.",
+   "missing": ""
+  },
+  {
+   "id": "O-43",
+   "quote": "Close ... operational failure drills",
+   "requirement_ids": [
+    "U29.4-U29.16"
+   ],
+   "packages": [
+    "H1 PENDING"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Thirteen drills, none run.",
+   "missing": ""
+  },
+  {
+   "id": "O-44",
+   "quote": "Close ... final handover",
+   "requirement_ids": [
+    "U33 (39 rows)"
+   ],
+   "packages": [
+    "Z1 PENDING"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Nothing written.",
+   "missing": ""
+  },
+  {
+   "id": "O-45",
+   "quote": "Do not create a duplicate programme or discard previously agreed work",
+   "requirement_ids": [
+    "AD-8",
+    "WORKSTREAMS 'only registry'"
+   ],
+   "packages": [
+    "standing rule"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "Root's note carries section O by reconciliation, not a new plan.",
+   "missing": "Applies to every proposal here: extend, do not fork."
+  },
+  {
+   "id": "O-46",
+   "quote": "Claude owns high-value architectural and creative decisions. Codex owns assigned implementation packages, deterministic automation, tests and operational verification",
+   "requirement_ids": [
+    "owner amendment B",
+    "WORKSTREAMS.json"
+   ],
+   "packages": [
+    "WS-A1..WS-G"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "Registry exists and is enforced by check_workstreams.py.",
+   "missing": "Phase 2 packages are unassigned."
+  },
+  {
+   "id": "O-47",
+   "quote": "Use independent reciprocal review, explicit ownership and durable handoffs",
+   "requirement_ids": [
+    "U27",
+    "WORKSTREAMS rules",
+    "CONTINUATION.md"
+   ],
+   "packages": [
+    "WS registry",
+    "supervision/CODEX_FINDINGS.md"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "PR 143 merged after re-attack; findings have dispositions.",
+   "missing": ""
+  },
+  {
+   "id": "O-48",
+   "quote": "Continue production and implementation across model allowances without restarting completed tasks",
+   "requirement_ids": [
+    "CONTINUATION.md",
+    "RESUME.md",
+    "CHECKPOINT.json"
+   ],
+   "packages": [
+    "protocol"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "Protocol written. A model switch has not yet been exercised ('do not assume switching is automatic', section J).",
+   "missing": ""
+  },
+  {
+   "id": "O-49",
+   "quote": "Success requires actual accepted audiovisual content",
+   "requirement_ids": [
+    "U32",
+    "U28"
+   ],
+   "packages": [
+    "G2",
+    "H1",
+    "Z1"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "No accepted film exists.",
+   "missing": ""
+  },
+  {
+   "id": "O-50",
+   "quote": "... operational evidence of unattended workflows",
+   "requirement_ids": [
+    "U29",
+    "U19"
+   ],
+   "packages": [
+    "E1",
+    "H1",
+    "I1"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "None.",
+   "missing": ""
+  },
+  {
+   "id": "O-51",
+   "quote": "... tested lower-cost model qualification",
+   "requirement_ids": [
+    "U14",
+    "U18"
+   ],
+   "packages": [
+    "D2"
+   ],
+   "verdict": "PARTLY COVERED",
+   "basis": "See O-26.",
+   "missing": "M1-M4."
+  },
+  {
+   "id": "O-52",
+   "quote": "... and a repeatable commercially meaningful production process",
+   "requirement_ids": [
+    "U1",
+    "U10",
+    "U30"
+   ],
+   "packages": [
+    "C1",
+    "B2",
+    "I1"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Calendar and revenue model exist as drafts; no repeated cycle.",
+   "missing": ""
+  },
+  {
+   "id": "O-53",
+   "quote": "Do not declare the programme complete merely because the code is implemented or the tests pass",
+   "requirement_ids": [
+    "U32",
+    "U25.9",
+    "U19.15"
+   ],
+   "packages": [
+    "weighted_completion in TASK_LEDGER.json"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "Rule is in the mandate and the ledger tracks completion by verified acceptance.",
+   "missing": ""
+  },
+  {
+   "id": "O-54",
+   "quote": "Commit and push verified work through the existing canonical integration protocol",
+   "requirement_ids": [
+    "WORKSTREAMS rules",
+    "AGENTS.md"
+   ],
+   "packages": [
+    "standing rule"
+   ],
+   "verdict": "COVERED AND DONE",
+   "basis": "Branch claude/wonderful-bardeen-s9k90x; one integration owner.",
+   "missing": ""
+  },
+  {
+   "id": "O-55",
+   "quote": "The 9 lakh monthly YouTube revenue goal remains a measurable commercial objective, not a guaranteed result. Optimize continuously using actual channel performance evidence without weakening content quality or legal compliance",
+   "requirement_ids": [
+    "U6",
+    "U23",
+    "U24"
+   ],
+   "packages": [
+    "B1 BLOCKED",
+    "B2",
+    "F2 PENDING",
+    "C1 (reads F2)"
+   ],
+   "verdict": "COVERED AND OPEN",
+   "basis": "Loop is planned (F2 feeds C1); no channel evidence yet.",
+   "missing": ""
+  }
+ ],
+ "phase_map": [
+  {
+   "package": "A2",
+   "status": "PARTIALLY VERIFIED",
+   "phase": "2",
+   "owner": "WS-A2 (claude)"
+  },
+  {
+   "package": "B1",
+   "status": "BLOCKED",
+   "phase": "2",
+   "owner": "unassigned"
+  },
+  {
+   "package": "B2",
+   "status": "PARTIALLY VERIFIED",
+   "phase": "2",
+   "owner": "unassigned (WS-D holds trace:H, the revenue row)"
+  },
+  {
+   "package": "B3",
+   "status": "PARTIALLY VERIFIED",
+   "phase": "2",
+   "owner": "unassigned"
+  },
+  {
+   "package": "C1",
+   "status": "PARTIALLY VERIFIED",
+   "phase": "2 (feeds 3 and 4)",
+   "owner": "unassigned"
+  },
+  {
+   "package": "C2",
+   "status": "PARTIALLY VERIFIED",
+   "phase": "2 (briefs for 3)",
+   "owner": "unassigned"
+  },
+  {
+   "package": "D1",
+   "status": "PARTIALLY VERIFIED",
+   "phase": "2",
+   "owner": "unassigned"
+  },
+  {
+   "package": "D2",
+   "status": "BLOCKED",
+   "phase": "2 (rebuilt as the qualification base)",
+   "owner": "unassigned"
+  },
+  {
+   "package": "D3",
+   "status": "PENDING",
+   "phase": "2",
+   "owner": "unassigned"
+  },
+  {
+   "package": "D4",
+   "status": "TESTED",
+   "phase": "1",
+   "owner": "WS-A1 / WS-E"
+  },
+  {
+   "package": "E1",
+   "status": "PENDING",
+   "phase": "2 (prerequisite of 4)",
+   "owner": "WS-D (codex), offline core merged"
+  },
+  {
+   "package": "E2",
+   "status": "PARTIALLY VERIFIED",
+   "phase": "2",
+   "owner": "no workstream names it; RunPod workflows belong to WS-A2 by file ownership"
+  },
+  {
+   "package": "F1",
+   "status": "BLOCKED",
+   "phase": "2 (manual owner upload covers Phase 1, AD-20)",
+   "owner": "WS-D (codex), offline core merged"
+  },
+  {
+   "package": "F2",
+   "status": "PENDING",
+   "phase": "2",
+   "owner": "WS-D (codex)"
+  },
+  {
+   "package": "F3",
+   "status": "PENDING",
+   "phase": "1 for P0-13 release package; the versioned standing authorisation is 2/4",
+   "owner": "WS-A1 (P0-13)"
+  },
+  {
+   "package": "F4",
+   "status": "PENDING",
+   "phase": "2",
+   "owner": "unassigned"
+  },
+  {
+   "package": "G1",
+   "status": "RUNNING",
+   "phase": "1",
+   "owner": "WS-A1 (claude)"
+  },
+  {
+   "package": "G2",
+   "status": "PENDING",
+   "phase": "1",
+   "owner": "WS-A1 (claude) with WS-E"
+  },
+  {
+   "package": "G3",
+   "status": "BLOCKED",
+   "phase": "1",
+   "owner": "WS-B1 and WS-B2 (codex)"
+  },
+  {
+   "package": "H1",
+   "status": "PENDING",
+   "phase": "4",
+   "owner": "unassigned"
+  },
+  {
+   "package": "I1",
+   "status": "PENDING",
+   "phase": "4",
+   "owner": "unassigned"
+  },
+  {
+   "package": "Z1",
+   "status": "PENDING",
+   "phase": "4 (final)",
+   "owner": "unassigned"
+  },
+  {
+   "package": "S2",
+   "status": "TESTED",
+   "phase": "1 (in use for the flagship reviews; status stale)",
+   "owner": "WS-A2"
+  }
+ ],
+ "profiles": {
+  "answer": "Yes: six. The six section profiles of the acceptance machinery (AD-18).",
+  "defined_at": [
+   "skills/earnalism-audiovisual/references/section-profiles.json: line 39 earth-flagship, 78 science-of-everything, 112 what-if, 146 forgotten-worlds, 179 stories-that-stay, 211 mythology (schema line 2, note line 4)",
+   "docs/media-studio/ARCHITECTURE_DECISIONS.md line 25 (AD-18)",
+   "docs/media-studio/P0_CRITICAL_PATH.md lines 16 and 24 (six sections; one pipeline, six profiles)",
+   "skills/earnalism-audiovisual/software/eav/sections.py line 1 (loader, fails closed)"
+  ],
+  "profiles": [
+   "earth-flagship",
+   "science-of-everything",
+   "what-if",
+   "forgotten-worlds",
+   "stories-that-stay",
+   "mythology"
+  ],
+  "not_defined": [
+   "MASTER_MANDATE.md U8 names four pillars (A-D), not six",
+   "colab-profiles.md section 2 defines three Colab hardware profiles, a different use of the word",
+   "Mythology has no output share and no fixtures in D2 (stack/fixtures/set.json pillars P,M,Y,R,L,X,E,A)",
+   "The earth-flagship profile is a cross-cutting benchmark, not a recurring series, so 'unattended recurring production' for it needs a definition (an Earth-flagship-class film recurs only as a special)."
+  ]
+ },
+ "proposed_packages": [
+  {
+   "id": "M1",
+   "goal": "Task-level model capability registry and task-packet schema",
+   "acceptance": "A checker refuses a production task routed to a model whose registry entry lacks a qualified status with evidence for that task type, and every task type the skill uses has an entry (qualified, escalate-only or unqualified).",
+   "phase": 2,
+   "owner": "principal specifies task taxonomy and statuses; Codex implements and tests",
+   "extends": "new (O-18, O-17)",
+   "depends": [
+    "A2"
+   ],
+   "notes": "Entries start unqualified; only M4 evidence moves one up."
+  },
+  {
+   "id": "M2",
+   "goal": "Cost-aware task router with fail-closed fallback",
+   "acceptance": "A test shows the router picks the cheapest qualified route, falls to the next qualified route when a model is unavailable, escalates when none qualifies, and halts with HOLD rather than use an unqualified model or pass a spend cap.",
+   "phase": 2,
+   "owner": "principal designs rules; Codex implements; drill case added to H1",
+   "extends": "new, separate from D3 (D3 is shot-level video routing and waits on D2)",
+   "depends": [
+    "M1",
+    "S1"
+   ],
+   "notes": "Reads the provider ledger, never writes balances."
+  },
+  {
+   "id": "M3",
+   "goal": "Metering of tokens, compute cost, accepted-media yield and elapsed time per package and title, with premium-intervention counts",
+   "acceptance": "A report for the Earth flagship's P0 packages lists tokens (counts only), compute cost from the ledger, accepted seconds from the records and elapsed time from EXECUTION_EVENTS, each marked measured or unavailable, with no estimate counted as measured.",
+   "phase": 2,
+   "owner": "Codex",
+   "extends": "build on yieldreport.py and the provider ledger",
+   "depends": [],
+   "notes": "Owner's 'Keep figures out' (16 Dec): counts of tokens are not balances, but root should confirm that per-package token counts may be stored."
+  },
+  {
+   "id": "M4",
+   "goal": "Paired blinded qualification of production routes on representative and held-out tasks from all six profiles",
+   "acceptance": "For each profile, a sealed held-out set is rated blind on premium and cheaper routes with the hard gates, accuracy, fidelity, continuity, rights and perceptual dimensions all at least equal, else the route stays unqualified; inconclusive results are recorded INSUFFICIENT EVIDENCE.",
+   "phase": 2,
+   "owner": "principal owns rubric and equivalence rule; Codex builds fixtures tooling and runs it",
+   "extends": "reuse D2 tooling (benchfixtures, benchrate, benchplan); D2's video-model design stays",
+   "depends": [
+    "M1",
+    "M3",
+    "D2 tooling"
+   ],
+   "notes": "Needs fixtures for earth-flagship and mythology; spend inside the existing caps only."
+  },
+  {
+   "id": "K1",
+   "goal": "Ledger row for the existing WS-G production-intelligence ledger",
+   "acceptance": "TASK_LEDGER.json has the package with WS-G's acceptance and the checker's result as evidence.",
+   "phase": 2,
+   "owner": "integration owner",
+   "extends": "records WS-G; no new work",
+   "depends": [],
+   "notes": "Bookkeeping so WS-G is not outside the ledger."
+  },
+  {
+   "id": "K2",
+   "goal": "Executable recipes and structured task packets generated from validated ledger entries",
+   "acceptance": "A task packet for one stage replaces a prose re-read: it is built only from validated, independently accepted entries and a failed or proposed entry cannot appear in it.",
+   "phase": 2,
+   "owner": "principal defines recipe format; Codex implements",
+   "extends": "after WS-G; could be a second acceptance line of K1",
+   "depends": [
+    "K1",
+    "M1"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "T1",
+   "goal": "Held-out protocol for Phase 3",
+   "acceptance": "A signed record states what 'held out' means for Bharat and Bicharak given their earlier work, what the capture, registry and router had not seen, and the premium-intervention limit for each.",
+   "phase": 3,
+   "owner": "principal",
+   "extends": "new (O-09, O-31)",
+   "depends": [
+    "M3"
+   ],
+   "notes": "Must precede T2 and T3."
+  },
+  {
+   "id": "T2",
+   "goal": "Bharat at the Crossroads documentary series: season plan, contract, first episodes accepted",
+   "acceptance": "One episode passes a frozen PROVE contract on the decoded master; season continuity and balance checks pass; premium interventions are within T1's limit.",
+   "phase": 3,
+   "owner": "Codex writes; principal accepts",
+   "extends": "new, builds on production/audiovisual/bharat-crossroads",
+   "depends": [
+    "T1",
+    "G2",
+    "M2"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "T3",
+   "goal": "Bicharak source-faithful Bengali adaptation under the new literary capabilities",
+   "acceptance": "Independent research record, source comparison against the edition, frozen contract, whole-film review PASS, premium interventions within T1's limit.",
+   "phase": 3,
+   "owner": "Codex writes; principal accepts (WS-A4)",
+   "extends": "new, builds on production/audiovisual/bicharak",
+   "depends": [
+    "T1",
+    "G3"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "G4",
+   "goal": "Thakurda Version 2 full film: contract, production, whole-film review, release decision",
+   "acceptance": "Whole master passes a frozen contract with an independent review and a release decision PASS bound to the master hash.",
+   "phase": 1,
+   "owner": "Codex (WS-B2); principal reviews",
+   "extends": "G3 covers one scene only",
+   "depends": [
+    "G3"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "G5",
+   "goal": "The Selfish Giant Version 2 full film: contract, production, whole-film review, release decision",
+   "acceptance": "As G4.",
+   "phase": 1,
+   "owner": "Codex (WS-B1); principal reviews",
+   "extends": "G3 does not name it",
+   "depends": [],
+   "notes": ""
+  }
+ ],
+ "conflicts": [
+  "Ledger G2 depends on D2 (BLOCKED, Phase 2) but AD-19 and the P0 plan produce the flagship without D2's model choice; the dependency is stale or Phase 1 is not allowed to proceed. Remove D2 from G2's dependencies or restate it as 'not for the first cut'.",
+  "WS-A1's status text says contract v3 is drafted and not frozen; the ledger G1 note says v3 frozen 07:58Z and git log shows contract v4 frozen (c71e930f). Stale text in WORKSTREAMS.json.",
+  "S2 is TESTED and 'NOT EXERCISED live, blocked by the owner' but the owner authorised live Gemini reviews on 17 Dec and the provider ledger holds 133 gemini lines. Status and note are stale.",
+  "A1 VERIFIED but waiting_on still names a CI run that its own note says passed.",
+  "weighted_completion says 637 rows; the CSV has 661 and many U-rows are PENDING though their package is VERIFIED, TESTED or PARTIALLY VERIFIED (for example U19.6 and E2, U14 rows and D2's design, S1 ledger rows).",
+  "G3 is one package for three things (Thakurda scene, generalisation fixtures, Selfish Giant by implication). Section O's Phase 1 needs two full films.",
+  "Phase 3 titles 'held out': Bharat chapter 1 was prepared on 8 Dec and a Bicharak film was owner-approved on 28 Nov; the skill was tuned on the Bengali pilot. They are not unseen.",
+  "Phase 1 includes a lawful publication while F1 (live upload) is Phase 2 and blocked: consistent only because AD-20 lets the owner upload by hand; the plan should say so for the two literary films too.",
+  "EXECUTION_PLAN.md sequences D2 before G2 and H1 before I1 with no phase for Bharat or Bicharak and treats D3 as the only routing package: section O re-orders the order (films first, then strategic packages) and adds the model-independence layer, which no ledger package holds.",
+  "The id 'H' is used for two things: trace:H (revenue model, WS-D) and ledger H1 (operational acceptance drills).",
+  "MODEL_ALLOCATION.yaml names 'principal', 'opus', 'sonnet', 'haiku'; section O names Fable 5.2 High and 'cheapest adequately qualified' models. The file does not use qualification; M1 replaces its static roles with evidence-based ones.",
+  "WS-A1 has Claude as writer of routine rendering and review work while owner section G(4) sends routine engineering to Codex.",
+  "Section O says Phase 4 covers 'all six established profiles'; the earth-flagship profile is a one-off benchmark film and Mythology has no fixtures or share, so 'recurring unattended' needs a definition per profile.",
+  "Owner's 'Keep figures out' (16 Dec) restricts writing usage-cost figures; token metering must store counts only, not the session's usage-cost figure."
+ ],
+ "not_in_any_phase": [
+  {
+   "package": "A0",
+   "why": "VERIFIED, done"
+  },
+  {
+   "package": "A1",
+   "why": "VERIFIED, done"
+  },
+  {
+   "package": "A3",
+   "why": "VERIFIED, done"
+  },
+  {
+   "package": "A4",
+   "why": "VERIFIED, done"
+  },
+  {
+   "package": "S1",
+   "why": "VERIFIED, open items are balance receipts"
+  }
+ ]
+}

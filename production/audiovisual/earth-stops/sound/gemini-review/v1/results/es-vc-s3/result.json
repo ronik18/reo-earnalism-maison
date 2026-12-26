@@ -1,0 +1,101 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "9dc6fd0008f2fdf0b19523c6ef3203b938223f29882ee3f17d0b023057fbdf09"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-vc-s3#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "clip.mp4",
+  "role": "video",
+  "sha256": "2427a690eed0a2d309f4351c43fdd6d48eb62c36e55ae2bdf9a57d2c6f6dc5c1"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-vc-s3#1",
+ "identity": "c9f2839fb140549e4d7715cb11793ea5e7668ea5f68aebc321b7dddc3f549c2e",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "k1",
+    "note": "No moving graphics or scenes freeze for four seconds or more before continuing."
+   },
+   {
+    "answer": "yes",
+    "id": "k2",
+    "note": "There are no sudden blank or black frame dropouts interrupting a scene."
+   },
+   {
+    "answer": "yes",
+    "id": "k3",
+    "note": "The video shows no digital visual corruption, torn patches, or compression artifacts of that nature."
+   },
+   {
+    "answer": "no",
+    "id": "k4",
+    "note": "The on-screen graphic displays '24 Earth days' for Venus while the narration specifies '243 Earth days'."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "k4",
+    "locator": "00:24-00:33",
+    "observation": "On-screen text reads '24 Earth days' for Venus's rotation period, which contradicts the narrator stating 'two hundred forty-three Earth days' (243 Earth days).",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-vc-s3/packet.json",
+  "sha256": "ec77e76fa6dcc96489e408a8359465d0d720d6a2f532d1f188ef6f8f93ce4ebf"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "9dc6fd0008f2fdf0b19523c6ef3203b938223f29882ee3f17d0b023057fbdf09",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "329612163479ace44dcc9da3fee3e4b070cd19ad9296387ff3778ec863556332",
+ "result_sha256": "e9366b39d75bf75d86ece0344654a401adf8ce06e010431f9f3690258d89fc20",
+ "review_id": "es-vc-s3",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 858,
+   "video": 4095
+  },
+  "output_tokens": 1544
+ },
+ "usage_usd": "0.009505",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T18:32:49Z"
+}

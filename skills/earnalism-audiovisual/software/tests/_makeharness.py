@@ -26,7 +26,7 @@ import pytest
 
 import numpy as np
 
-from eav import (cli, eleven, episodes as episodes_mod, film as film_mod, langtext, make, makestate, modal_requests,
+from eav import (cli, eleven, episodes as episodes_mod, film as film_mod, indreview, langtext, make, makestate, modal_requests,
                  narration_bundle, narrorder, orchestrate, quality, retime, rubric, scenevoice, shotplan, shotscore,
                  sourcerights)
 from eav.record import Record, sha256_file
@@ -621,7 +621,79 @@ class Actors:
     def __init__(self, harness):
         self.h = harness
         self.owner = _Role(self._owner, write_rights=self.write_rights)
-        self.reviewer = _Role(self._reviewer, write_factcheck=self.write_factcheck)
+        self.reviewer = _Role(self._reviewer, write_factcheck=self.write_factcheck,
+                              accepts_narration=self.reviewer_accepts_narration, accepts_film=self.reviewer_accepts_film,
+                              confirms_input=self.reviewer_confirms_input, picks=self.reviewer_picks,
+                              reviews_promo=self.reviewer_reviews_promo)
+
+    # the independent reviewer's creative acts (24 December 2026: no person is asked) --------------------------------
+    def _record_review(self, root, kind, sha, language=None):
+        """A stub eav.independent-review/1 record accepting exactly `sha`. A narration names a validated hearer of its
+        language when the review policy holds one (with a stub result file), else says nobody listened."""
+        listening = "nobody"
+        heard_by = indreview.hearers(language) if language else []
+        if heard_by:
+            result = root / "review" / "listening" / f"{sha[:12]}.json"
+            result.parent.mkdir(parents=True, exist_ok=True)
+            result.write_text(json.dumps({"stub": True, "audio_sha256": sha}), encoding="utf-8")
+            listening = {"model": heard_by[0], "result": result.relative_to(root).as_posix(),
+                         "sha256": sha256_file(result)}
+        path = root / indreview.DIR / f"{kind}-{sha[:12]}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({
+            "schema": indreview.SCHEMA, "reviewer": "stub-reviewer-agent", "reviewer_kind": "agent",
+            "maker": "scripted-make", "at": "2026-12-24T00:00:00+00:00", "verdict": "accept",
+            "subjects": [{"kind": kind, "sha256": sha}], "checked": ["stub: the dry run's synthetic media"],
+            "findings": [], "listening": listening}), encoding="utf-8")
+
+    def reviewer_accepts_narration(self, lang=None):
+        """G3: the reviewer accepts exactly the current takes (of `lang`'s root); no approval file, no owner record."""
+        h = self.h
+        root = h.root_of(lang)
+        rec = Record.load(root)
+        job = cli._latest_job(rec, "narration", cli._film_target(1))
+        rows, _ = cli._job_units(rec, job)
+        digest = cli._takes_digest(cli._takes_sha256(rec, job, list(rows)))
+        other = lang is not None and lang != h.langs[0]
+        self._note("reviewer", f"G3 {lang}" if other else "G3")
+        self._record_review(root, "narration_takes", digest, cli._narration_language(root))
+        return digest
+
+    def reviewer_accepts_film(self, lang=None):
+        """G5: the reviewer accepts exactly this cut, and `episodes --approve --independent-review` records it."""
+        h = self.h
+        root = h.root_of(lang)
+        other = lang is not None and lang != h.langs[0]
+        self._note("reviewer", f"G5 {lang}" if other else "G5")
+        self._record_review(root, "film_master", sha256_file(root / "film" / "film-01" / "film-01.mp4"))
+        return self._cli("episodes", "--root", root, "--film", 1, "--approve", "--independent-review")
+
+    def reviewer_confirms_input(self, text, choose=None):
+        m = re.search(r"--slot (\S+) --record --sha ([0-9a-f]{64}) ", text)
+        assert m, f"no make-confirm command in {text!r}"
+        slot, sha = m.groups()
+        self._note("reviewer", f"confirm {slot}")
+        extra = []
+        hint = re.search(r"--choose <([^>]+)>", text)
+        if choose is not None:
+            extra = ["--choose", choose]
+        elif hint and slot.startswith("treatment"):
+            extra = ["--choose", hint.group(1).split("|")[0]]
+        self._record_review(self.h.root, "make_input", sha)
+        return self._cli("make-confirm", "--root", self.h.root, "--slot", slot, "--record", "--sha", sha,
+                         "--independent-review", *extra)
+
+    def reviewer_picks(self, text):
+        return self.owner_picks(text, actor="reviewer")
+
+    def reviewer_reviews_promo(self, text):
+        m = re.search(r"make-review --root (\S+) --slot promo --lang (\S+) --record --sha ([0-9a-f]{64}) ", text)
+        assert m, f"no make-review promo command in {text!r}"
+        root, code, sha = m.groups()
+        self._note("reviewer", f"promo {code}")
+        self._record_review(Path(root), "promo_manifest", sha)
+        return self._cli("make-review", "--root", root, "--slot", "promo", "--lang", code, "--record", "--sha", sha,
+                         "--independent-review")
 
     def _put(self, name, dest):
         """Copy the fixture evidence file `name` to `dest` in the owner's folder, with the evidence files it names
@@ -706,17 +778,18 @@ class Actors:
         return self._cli("make-confirm", "--root", self.h.root, "--slot", slot, "--record", "--sha", sha, "--by", OWNER,
                          "--quote", "confirmed (scripted)", *extra)
 
-    def owner_picks(self, text):
-        """The owner's `pick` of candidate 1 for every still of the job a `stills_pick` wait names."""
+    def owner_picks(self, text, actor="owner"):
+        """The `pick` of candidate 1 for every still of the job a `stills_pick` wait names (the scripted reviewer's
+        when `actor` says so)."""
         job_id = re.search(r"pick --root \S+ --job (\S+)", text).group(1)
-        self._note("owner", f"pick {job_id}")
+        self._note(actor, f"pick {job_id}")
         rec = Record.load(self.h.root)
         job = next(j for j in cli._jobs(rec) if j["job_id"] == job_id)
         choices = {}
         for sid in cli._job_scenes(job):
             sp = shotplan.require_approved(self.h.root / "film" / job["target"], sid)
             choices.update({f"{sid}-{s['n']}": 1 for s in cli._still_shots(sp)})
-        path = self.h.d / f"choices-{job_id}.json"
+        path = self.h.d / f"{'' if actor == 'owner' else actor + '-'}choices-{job_id}.json"
         path.write_text(json.dumps(choices), encoding="utf-8")
         return self._cli("pick", "--root", self.h.root, "--job", job_id, "--choices", path)
 
@@ -1041,6 +1114,7 @@ def confirm_inputs(root, langs, roster=None, by=OWNER):
 
 
 # ------------------------------------------------------------------------------------------------ the harness
+
 class Harness:
     """A fake checkout under tmp_path (production/audiovisual/<slug>, .git, a tmp rates.json, allowance ledger,
     ElevenLabs ledger and title-caps.json) and a dry-run title root marked make/DRY_RUN before anything else."""
@@ -1309,12 +1383,14 @@ class Harness:
         """The actor or provider a derived language's wait (`row["lang"]`) names, in its child root; False when no
         script covers it."""
         lang, gate, on, nxt = row["lang"], row["gate"], row["waiting_on"], row["next"]
-        if on == "owner" and gate is None and "--slot promo" in nxt and "--record" in nxt:
-            self.owner_reviews_promo(nxt, lang)
+        if on == "reviewer" and gate is None and "--slot promo" in nxt and "--record" in nxt:
+            self.actors.reviewer.reviews_promo(nxt)
         elif row["stage"] == "narration" and on == "root" and "voices order" in nxt:
             self.providers.eleven_order(root=self.root_of(lang))
-        elif on == "owner" and gate in ("G3", "G5"):
-            self.actors.owner(gate, lang)
+        elif on == "reviewer" and gate == "G3":
+            self.actors.reviewer.accepts_narration(lang)
+        elif on == "reviewer" and gate == "G5":
+            self.actors.reviewer.accepts_film(lang)
         elif gate == "G4" and on == "reviewer" and "--scene " in nxt:
             self.actors.reviewer(nxt.split("--scene ")[1].split()[0].rstrip(";"), lang=lang)
         elif on == "operator" and self.actors.operator_acts(nxt, lang):
@@ -1400,35 +1476,39 @@ class Harness:
         gate, on = row["gate"], row["waiting_on"]
         if row.get("lang"):
             return self.lane_acts(row)
-        if gate == "G5" and on == "owner" and self.derived():
+        if gate == "G5" and on == "reviewer" and self.derived():
             self.as_imported()
-        if gate == "G5" and on == "owner" and self.p5:
+        if gate == "G5" and on == "reviewer" and self.p5:
             self.models_imported()
         if gate == "G1" and on == "owner":   # the rights evidence or script sign-off, written by the scripted owner
             self.actors.owner("G1")
         elif gate == "G1" and on == "reviewer":   # the series fact-check, by the scripted reviewer
             self.actors.reviewer.write_factcheck()
-        elif on == "owner" and gate is None and "make-confirm --root" in row["next"] and "--record" in row["next"]:
-            self.actors.owner_confirms_input(row["next"])
-        elif on == "owner" and gate is None and "--slot promo" in row["next"] and "--record" in row["next"]:
-            self.owner_reviews_promo(row["next"])
+        elif on == "reviewer" and gate is None and "make-confirm --root" in row["next"] and "--record" in row["next"]:
+            self.actors.reviewer.confirms_input(row["next"])
+        elif on == "reviewer" and gate is None and "--slot promo" in row["next"] and "--record" in row["next"]:
+            self.actors.reviewer.reviews_promo(row["next"])
         elif row["stage"] == "watch" and gate is None and on in ("root", "operator") \
                 and row["next"].startswith("The quality rubric holds"):
             if not self.actors.fixes_rubric(row["next"]):
                 return False   # an item no script fixes (a label, the disclosure): the drive stops at the hold
-        elif on == "owner" and gate in ("G2", "G3", "G5"):
+        elif on == "owner" and gate == "G2":
             self.actors.owner(gate)
+        elif on == "reviewer" and gate == "G3":
+            self.actors.reviewer.accepts_narration()
+        elif on == "reviewer" and gate == "G5":
+            self.actors.reviewer.accepts_film()
         elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:
             self.actors.owner("ESTIMATE")
-        elif on == "owner" and gate is None and "eav.cli pick --root" in row["next"]:
-            self.actors.owner_picks(row["next"])
+        elif on == "reviewer" and gate is None and "eav.cli pick --root" in row["next"]:
+            self.actors.reviewer.picks(row["next"])
         elif row["stage"] == "narration" and on == "root" and "voices order" in row["next"] \
                 and "eleven" not in vars(self.providers):   # a P4 source order (a test that binds its own voicing keeps it)
             self.providers.eleven_order()
         elif row["stage"] == "narration" and on == "root":
             self.providers.eleven()
-        elif row["stage"] == "voice_listen" and on == "owner":
-            self.actors.owner("G3")
+        elif row["stage"] == "voice_listen" and on == "reviewer":
+            self.actors.reviewer.accepts_narration()
         elif on == "operator" and self.actors.operator_acts(row["next"]):
             pass
         elif on == "root" and self.actors.root_reviews(row["next"]):

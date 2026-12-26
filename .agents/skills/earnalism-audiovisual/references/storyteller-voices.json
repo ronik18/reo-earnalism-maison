@@ -6,7 +6,7 @@
     "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
     "change_requires": "owner approval and licence review"
   },
-  "selection_rule": "Candidates are auditioned (job narration --audition) against the current story preset as control; the owner listens and picks. Only an entry whose status is exactly OWNER_SELECTED may voice production narration (job narration --voice <preset_key>); the CLI refuses any other. This file never edits the go-live roster (final-voice-roster.json).",
+  "selection_rule": "Candidates are auditioned (job narration --audition) against the current story preset as control; an independent review picks (no person is asked to listen). Production narration (job narration --voice <preset_key>) takes an entry whose status is OWNER_SELECTED, or one an independent review in the title root accepts (subject voice_preset); the CLI refuses any other. This file never edits the go-live roster (final-voice-roster.json).",
   "direction_mode": "Use with job narration --expressive: each unit's description becomes this description plus '<Speaker> speaks in a <emotion> tone.' and at most one clause of <= 12 words.",
   "emotions": [
     "Command",

@@ -1,0 +1,45 @@
+{
+ "schema": "eav.master-measurements/1",
+ "film_sha256": "83351d4e4cf0c7207b544cce9120afcc0ebe686763d5d5bd3b2e4f608e49ec03",
+ "result": "PASS",
+ "checks": [
+  {
+   "id": "R-F4",
+   "result": "PASS"
+  },
+  {
+   "id": "R-D3",
+   "result": "PASS"
+  },
+  {
+   "id": "R-D1 frame-difference aid: no static interval over 6 s",
+   "result": "PASS"
+  },
+  {
+   "id": "frame count",
+   "result": "PASS"
+  },
+  {
+   "id": "decode",
+   "result": "PASS"
+  },
+  {
+   "id": "R-D4 by frame",
+   "result": "PASS"
+  },
+  {
+   "id": "R-D4 whole shots",
+   "result": "PASS"
+  }
+ ],
+ "sources": [
+  {
+   "path": "@repo/production/audiovisual/earth-stops/master-v23/records/check-master-v23.json",
+   "sha256": "3a2279e8c520155df58fcc675703b9ce66107c415f97953cbe86aacb8134fee8"
+  },
+  {
+   "path": "@repo/production/audiovisual/earth-stops/master-v23/records/rd4-v23.json",
+   "sha256": "b310ebf82d1f8b5daefec045078a5bbad9b4be3456bd9da632592c280b98fcb1"
+  }
+ ]
+}

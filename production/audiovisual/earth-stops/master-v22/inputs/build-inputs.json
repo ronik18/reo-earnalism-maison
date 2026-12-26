@@ -1,0 +1,31 @@
+{
+ "schema": "earth-stops.master-v22.build-inputs/1",
+ "note": "Sound is mix 7, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v17, description v10, end sequence v10. Version 7 changes the diagram clips of lanes v22a, v22b and v22c only.",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v17.json",
+   "sha256": "49cdaf2ee3e00a1e1bff777b1b63a6adc91fa8d51e581d8ad1a56748bef68f51"
+  },
+  "description": {
+   "path": "release/description-youtube-v11.md",
+   "sha256": "ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  },
+  "end_sequence": {
+   "path": "media/composite-master-v22b/earth-end-sequence-v11.mp4",
+   "sha256": "016d29fc139770f471c2c842a1f5cfecf36afcfd127c34d7e41c53f8aa626a34",
+   "accepted": "ACCEPT AS CLIP by an automated independent model reviewer, 25 December 2026 (docs/media-studio/direction/earth/v7b2-clips-review-20261225.md); decoded frames only, not watched in real time, not heard"
+  },
+  "end_sequence_record": {
+   "path": "media/composite-master-v22b/earth-end-sequence-v11.json",
+   "sha256": "6a050d4bb53c070906f63dafab9b3318a9e7c4ae8b6414145e47aec999d32536"
+  },
+  "watermark_lockup": {
+   "path": "../thakurda/thumbnail/lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+  }
+ }
+}

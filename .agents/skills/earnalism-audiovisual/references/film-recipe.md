@@ -1,5 +1,7 @@
 # Film recipe: the cinematic audiobook film
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 Landscape 1920×1080 at **24 fps** for Maison review and YouTube. The full text, unchanged, read in the
 Earnalism Voice over a hand-made animated short of the story: one picture per phrase group, a camera
 that always moves, real animation only where the text names an action, a cue written for each scene
@@ -13,7 +15,7 @@ recipe is the standard that fixes both. The spec says what; this page says which
 **Stage order for a film (per scene, as the CLI's `Next:` line walks it):** voice (v4 passages, each
 retimed and `voicecheck`ed inside `import-take`) → `scene-timing` → `plan-shots` (approved) → stills +
 gates → `pick` → `film_clips` (the Wan shots and the glide stills' depth maps) → the scene's own `job music`
-→ `cue` → then `film --shots` → `qc` → owner review. The paper edit needs the measured narration, so the
+→ `cue` → then `film --shots` → `qc` → independent review. The paper edit needs the measured narration, so the
 voice comes first.
 
 ## 1. Plan (`plan`)
@@ -56,7 +58,7 @@ Write it once per title (`<root>/specs/world-bible.json`) and reuse it in every 
 
 Each scene's **two-column AV script** (time | audio | visual), shot list and compute estimate is
 approved before any stills, clips or cues are built. Claude and an independent reviewer approve each
-scene; the owner approves the reference scene and each finished film (owner decision 3, 27 Nov).
+scene; an independent review accepts the reference scene and each finished film (24 Dec 2026).
 
 0. Parler titles: `scene-voice` (section 5) writes the scene timing from the unit edges; the shots are planned at
    **Parler pace** (owner, 30 Nov 2026). Cut candidates are unit boundaries, matched clause pauses, measured breaths
@@ -281,6 +283,8 @@ nothing is guessed.
 
 ## 8. Score and sound
 
+Every film's music also follows [the score arc](score.md) (owner, 24 December 2026): write its spec before mixing.
+
 - **One cue per scene** from ACE-Step stems (`job music` with `"scene"`, each item's `"role"` `drone`,
   `solo` or `phrase`): instrumental, no percussion or vocals, three seeds per stem type. `cue` refuses a
   stems folder that is not an imported music job bound to that scene, and a job another scene's mix already
@@ -341,7 +345,7 @@ nothing is guessed.
   void"); the voided spans go to `mix.json` `voided_keep` (with `voided_for_voice_sha256`, `by`, `reason`, `at`),
   are carried forward and never applied again, the event `cue/keeps_voided` is logged, and the feedback records
   stay as written. The other steering (exclusions, offsets, margin, silences) still applies. `cue` only reads
-  the voice file. Listening stays `unassessed` until the owner reviews.
+  the voice file. Listening stays `unassessed` unless a validated audio check heard it.
 - **Ambience and foley in every scene** (`--fx`: `{ambience: [...], foley: [...]}` timed to the
   picture). Sources: CC0 or worldwide-public-domain recordings fetched in Colab by the `film_clips`
   sfx stage, or original synthesis dedicated to CC0 recorded in `sfx/README.md`. **Every fx file needs its
@@ -844,7 +848,7 @@ categories and the findings grouped by fix; `Next:` names the fixes or the next 
 findings (a stills job for each `regenerate_still:<key>`, remix, retime, rerender), run `film`
 again and it scores the new cut.
 
-**Gate.** `qc` (which hands the package to the owner's review) and `social` (the YouTube film
+**Gate.** `qc` (which hands the package to the independent review) and `social` (the YouTube film
 description, the hand-off to posting) refuse while the latest film (also a `--shots` cut) of any target has no film score
 (exit 2), a score of another cut (the mp4's sha256 differs: exit 2) or a score below 80 (exit 5).
 After the owner has reviewed the findings, `--accept-film-score <score>` (the exact current score,

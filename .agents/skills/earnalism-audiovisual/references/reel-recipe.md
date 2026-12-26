@@ -1,5 +1,7 @@
 # Reel recipe: Squint-grade story reels
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 Benchmark: the viewer experience of @watchsquint reels, adapted from nature cycles to
 **stories**. One or two reels per title, 1080×1920, exactly 60 s (100–125 spoken words)
 or 120 s (200–245). Each reel is its own 9:16 composition, never a crop of the film.
@@ -70,7 +72,7 @@ or 120 s (200–245). Each reel is its own 9:16 composition, never a crop of the
    each batch is one Wan job, forecast and reserved in full.
 6. `reel N --score <bed> --score-route ...` assembles from every imported batch, in
    `shots.json` order, once every planned shot has a clip. Like `film`, it refuses
-   `suspect_truncated` reel narration until the owner has listened and names each unit with
+   `suspect_truncated` reel narration until a validated audio check (or the owner) has accepted it, and names each unit with
    `--accept-qc <unit_key,...>` (see `earnalism-voice.md`).
 
 ### The plan is bound to its narration (R27)

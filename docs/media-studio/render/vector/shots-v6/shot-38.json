@@ -1,0 +1,93 @@
+{
+  "shot": 38,
+  "template": "T5",
+  "duration": 5.4583,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 38; revision shot-38-v6r1 for timing v6 (MAKER'S PROPOSAL, no plan amendment carries it yet)",
+  "plan_text": [
+    "Today",
+    "schematic, not to scale",
+    "liquid iron",
+    "columns",
+    "axis"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "caption": "schematic, not to scale",
+    "liquid": "liquid iron",
+    "columns": "columns",
+    "axis": "axis"
+  },
+  "params": {
+    "variant": "core"
+  },
+  "cues": [
+    {
+      "t": 0.2293,
+      "anchor": "Rotation",
+      "action": "section",
+      "text": [
+        "caption"
+      ],
+      "t_plan": 0.0
+    },
+    {
+      "t": 2.4693,
+      "anchor": "liquid",
+      "action": "liquid",
+      "text": [
+        "liquid"
+      ],
+      "t_plan": 2.0
+    },
+    {
+      "t": 3.2583,
+      "anchor": "columns",
+      "action": "columns",
+      "text": [
+        "columns"
+      ],
+      "t_plan": 3.2
+    },
+    {
+      "t": 3.2583,
+      "anchor": "axis",
+      "action": "axis",
+      "text": [
+        "axis"
+      ],
+      "t_plan": 4.4
+    }
+  ],
+  "notes": "Polar cross-section drawn flat at the true shell proportions (outer core 0.546, inner core 0.19 of the radius), 'schematic, not to scale' in the plan row; spin arrow round the axis, the outer core filled as liquid iron at its cue, six convection columns drawn in along the axis (arrows alternate up and down), then the axis line. The plan gives liquid iron, the columns and the core no labels, so none is drawn. Fix pass 4 (review A H38-1, M38-1): the interior is a lit, textured, curved cut-away (crust, mantle with slow shimmer, outer core flowing along the columns, inner core). Labels 'liquid iron', 'columns' and 'axis' are words of narration passage 8 (root ruling: no new fact, figure or layer name). Revision shot-38-v6r1 (22 December 2026, maker's state, not accepted; the accepted build 30f32963 stands by hash): built by rev6.py from this file against timing-v6.json. One change: the outer core is liquid and its streaks move from the first frame (the accepted build filled it at the [liquid] cue and moved it at the [columns] cue), because the corrected sentence on shot 37 ends on liquid iron flowing in the outer core and the cut is direct (contract v5 draft, es09). The sentence of this shot is unchanged, so every mark, label, cue word, colour and the camera are the accepted ones.",
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "duration_plan": 4.8,
+  "frames": 131,
+  "timing_sha256": "5319d4d1967738514a8c0c6f633de3493b3ff3bb6d25981728beaa1f21aa0152",
+  "timing": "measured: duration and cue times from timing-v6.json (frames 131 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 2 (columns) moved from 3.5893 to 3.2583: a fact must be fully visible for 1.5 s before the end (earlier than its word)",
+    "cue 3 (axis) moved from 4.5493 to 3.2583: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}

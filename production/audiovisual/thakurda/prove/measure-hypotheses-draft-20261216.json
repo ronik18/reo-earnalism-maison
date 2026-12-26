@@ -1,0 +1,7 @@
+[
+ {"id": "H-01", "decision": "The film opens on the story's first image and line, not on a title card and a spoken welcome", "metric": "retention_30s", "direction": "up", "comparison": "the median of the channel's earlier long films at the same window (none exist yet: the first three accepted films set it)"},
+ {"id": "H-02", "decision": "One fixed face per principal from frozen reference sheets", "metric": "avg_percent_viewed", "direction": "up", "comparison": "the median of the channel's earlier long films at the same window"},
+ {"id": "H-03", "decision": "Title and thumbnail name the story's question, not the author's name alone", "metric": "ctr", "direction": "up", "comparison": "the channel's median click-through rate at the same window"},
+ {"id": "H-04", "decision": "Bengali narration with Bengali and English captions", "metric": "avg_view_duration_s", "direction": "up", "comparison": "the same film's viewers with captions off, if the export splits them; otherwise not answerable"},
+ {"id": "H-05", "decision": "A full verbatim reading published as a long film (the owner's decision on where full films go is open)", "metric": "views", "direction": "up", "comparison": "the two Shorts cut from the same film, at 28 days"}
+]

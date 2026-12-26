@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2216,
+ "body_sha256": "86eaebc8071cd23a23507809aa1ed8b3fbfe195bbd2502bdc79a73912cda4e15",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a16#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"0:22\",\n      \"observation\": \"The narrator omits the word 'instead' from the script.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator omits the word 'instead' at the end of the sentence.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"The pauses are natural.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and appropriate.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean and free of distortions.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 381,
+  "promptTokenCount": 1848,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 586
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1262
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 2229
+ }
+}

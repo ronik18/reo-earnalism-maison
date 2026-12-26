@@ -1,0 +1,34 @@
+{
+ "body_bytes": 9296,
+ "body_sha256": "c0a61b3248868546800d31b360b6c76297cee8f4bb77c5e35a7801ad40e83b32",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a10#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"All words match the script in exact order.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word, number, and term is pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"Voice is natural with no synthetic artefacts, glitches, or abrupt changes.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"Pace is steady and comfortable for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at punctuation boundaries without excessive silences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Delivery is engaged and appropriately emphasized for the content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio is clean with no audible noise, distortion, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Recording is complete from the first word to the last.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 363,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 363
+   }
+  ],
+  "promptTokenCount": 4738,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2294
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2444
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1317,
+  "totalTokenCount": 6418
+ }
+}

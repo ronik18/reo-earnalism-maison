@@ -1,0 +1,212 @@
+{
+ "schema": "earth-stops.narration-listening-manifest/1",
+ "round": "r4",
+ "model": "gemini-3.8-flash",
+ "thinking_level": "high",
+ "subset": "calibration",
+ "rubric_version": "narration-listen/1",
+ "script": "script-v7.3-reading.md",
+ "checks": {
+  "w1": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard.",
+  "w2": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not.",
+  "w3": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?",
+  "w4": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?",
+  "w5": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?",
+  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
+  "w7": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?",
+  "w8": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?"
+ },
+ "capability_rule": "A check's verdicts are relied on only if the model answered 'no' on that check for EVERY control made for it; w1 further needs 'yes' on at least five in six of the takes the two recognisers found identical to the text. A check with no control (w2, w6) is recorded as not validated: its answers are advisory notes only.",
+ "items": [
+  {
+   "review_id": "es-narr-r4-a01",
+   "role": "control_real",
+   "passage": "p04",
+   "take": "p04-t01",
+   "candidate_sha256": "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45",
+   "cache_key": "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w1": "no"
+   },
+   "defect": "one extra word ('only')"
+  },
+  {
+   "review_id": "es-narr-r4-a02",
+   "role": "take",
+   "passage": "p06",
+   "take": "p06-t03",
+   "candidate_sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+   "cache_key": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r4-a03",
+   "role": "control_synthetic",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80",
+   "cache_key": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w8": "no"
+   },
+   "defect": "ends in the middle of the last word",
+   "kind": "trunc",
+   "made_by": "cut at 23.43 s, inside the last word 'hovering.'"
+  },
+  {
+   "review_id": "es-narr-r4-a04",
+   "role": "control_real",
+   "passage": "p03",
+   "take": "p03-t01",
+   "candidate_sha256": "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34",
+   "cache_key": "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w1": "no"
+   },
+   "defect": "'NASA lists' where the text says 'listed'"
+  },
+  {
+   "review_id": "es-narr-r4-a05",
+   "role": "control_synthetic",
+   "passage": "p07",
+   "take": "p07-t02",
+   "candidate_sha256": "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4",
+   "cache_key": "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w3": "no"
+   },
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "kind": "robot",
+   "made_by": "afftfilt robot effect"
+  },
+  {
+   "review_id": "es-narr-r4-a06",
+   "role": "take",
+   "passage": "p04",
+   "take": "p04-t02",
+   "candidate_sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+   "cache_key": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r4-a07",
+   "role": "control_real",
+   "passage": "p06",
+   "take": "p06-t01",
+   "candidate_sha256": "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9",
+   "cache_key": "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w1": "no"
+   },
+   "defect": "four differences, among them the sentence the owner heard as 'of hours'"
+  },
+  {
+   "review_id": "es-narr-r4-a08",
+   "role": "take",
+   "passage": "p11",
+   "take": "p11-t01",
+   "candidate_sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "cache_key": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r4-a09",
+   "role": "take",
+   "passage": "p07",
+   "take": "p07-t02",
+   "candidate_sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24",
+   "cache_key": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r4-a10",
+   "role": "take",
+   "passage": "p09",
+   "take": "p09-t02",
+   "candidate_sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+   "cache_key": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r4-a11",
+   "role": "control_synthetic",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4",
+   "cache_key": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w5": "no"
+   },
+   "defect": "3 s of silence inside a sentence",
+   "kind": "gap",
+   "made_by": "3 s of silence inserted at 13.4 s, between 'size,' and 'so'"
+  },
+  {
+   "review_id": "es-narr-r4-a12",
+   "role": "control_synthetic",
+   "passage": "p11",
+   "take": "p11-t01",
+   "candidate_sha256": "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596",
+   "cache_key": "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w4": "no"
+   },
+   "defect": "played 1.45 times faster",
+   "kind": "fast",
+   "made_by": "atempo=1.45"
+  },
+  {
+   "review_id": "es-narr-r4-a13",
+   "role": "control_real",
+   "passage": "p09",
+   "take": "p09-t01",
+   "candidate_sha256": "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb",
+   "cache_key": "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w1": "no"
+   },
+   "defect": "one extra clause (about Phobos)"
+  },
+  {
+   "review_id": "es-narr-r4-a14",
+   "role": "take",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "cache_key": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r4-a15",
+   "role": "control_synthetic",
+   "passage": "p11",
+   "take": "p11-t01",
+   "candidate_sha256": "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6",
+   "cache_key": "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w7": "no"
+   },
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "kind": "distort",
+   "made_by": "volume=30dB,aformat=s16,volume=-22dB"
+  },
+  {
+   "review_id": "es-narr-r4-a16",
+   "role": "take",
+   "passage": "p03",
+   "take": "p03-t02",
+   "candidate_sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+   "cache_key": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  }
+ ]
+}

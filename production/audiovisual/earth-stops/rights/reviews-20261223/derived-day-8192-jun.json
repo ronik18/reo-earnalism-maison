@@ -1,0 +1,40 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded); licence evidence file present, hash equals the row; NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/derived-day-8192-jun.checks.json",
+   "sha256": "11970227b5cbbb8ea3d354f0ac8ab4feef5c75d1aab053d9a377a18ff478af9f"
+  }
+ ],
+ "conditions": [
+  "inherits the open items of its NASA source rows (territory; Blue Marble Next Generation credit)",
+  "no non-endorsement review of the final picture and publication package",
+  "the derivation was not re-run by this review"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

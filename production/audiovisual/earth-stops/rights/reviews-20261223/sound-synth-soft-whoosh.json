@@ -1,0 +1,38 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. rebuilt by this review with sound/sfx/make_sfx.py; sha256 equals the row; licence evidence file present, hash equals the row; generator read: numpy synthesis from a seed, no input recording; owner's 18 December authorisation (section G item 3) is cited on the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/sound-synth-soft-whoosh.checks.json",
+   "sha256": "2108b8379d66b5bfcb934ede7398b4bb263756811858229b6147a6111e21f4c8"
+  }
+ ],
+ "conditions": [
+  "the licence evidence file sound/sfx/licences.json states CC0-1.0 while the row says no dedication is made; correct the file or record the owner CC0 decision"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

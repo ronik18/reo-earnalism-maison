@@ -1,0 +1,19 @@
+{
+ "shot": 19,
+ "state": "maker's state, not accepted",
+ "file": "shot-19.mov",
+ "bytes": 190468848,
+ "sha256": "4f572446c995877903311c3c41a63ee7f0b6277bfeb48565c19bd5809bc7186a",
+ "spec": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/specs/v16/shot-19.json",
+  "sha256": "e1536a1701448b725fb8f97f511d4ccd45c37c719f195783593cc12456759022"
+ },
+ "revision_driver_sha256": "ad1b5b389e026efdf58608884c3c9d9b3efa1253e56de4a85e789508b70f778f",
+ "v16_driver_sha256": "b7294be36b9154f30cb145d533e22af10f81d49d661cd96d6e08659de3ee71e7",
+ "driver_sha256": "2f0fe1cb63d17920770243e213cf7bdd3c561dcccbc6f5adbf1a9f642264b2de",
+ "waived_checks": [
+  "driver-drawn panel (240, 268, 810, 770) lies over the lit planet: it is not a spec element and the engine does not check its clearance; the sea and the four arrows are wholly inside it",
+  "frame 22: shape sea (288, 301, 762, 719) is within 24 px of the plate's visible content"
+ ],
+ "review": "docs/media-studio/direction/earth/full-master-review-0db88f85ca8a-20261224.md"
+}

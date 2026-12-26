@@ -1,0 +1,143 @@
+{
+  "_readme": "Every figure carries a label in 'basis': official (URL), public observation (URL + date), third-party estimate (URL), or assumption (why). Nothing here is a measured Earnalism figure: no channel analytics were available (see baseline). Replace values with YouTube Studio figures when they exist and re-run revenue_model.py. Nothing here is a forecast or a promise.",
+  "as_of": "2026-12-16",
+  "currency": {
+    "fx_inr_per_usd": 92.5,
+    "basis": "assumption, kept equal to the 15-16 Dec 2026 earlier models so results compare. FBIL reference INR 93.0431 on 4 Dec 2026 and market close INR 92.58 on 9 Dec 2026 were read via republishers (third-party, see docs/superpowers/specs/2026-12-16-revenue-model-adversarial-review.md R10)."
+  },
+  "targets_inr_per_month": {
+    "objective": 900000,
+    "stretch": 1200000,
+    "basis": "owner management objective; not a guarantee and never to be promised"
+  },
+  "baseline_earnalism_channel": {
+    "subscribers": "missing",
+    "monthly_views": "missing",
+    "partner_programme_status": "missing",
+    "rpm": "missing",
+    "note": "vidIQ public statistics page for channel UCw-UnAXdRzqij8_B2TlgQjQ returned HTTP 404 on 2026-12-16 (WebFetch, no credits spent). No analytics were available. Do not infer any figure."
+  },
+  "audience_segments": {
+    "en_tier1": "English audio, viewers in US, UK, Canada, Australia, Ireland, New Zealand and similar high-ad-price countries",
+    "en_tier2": "English audio, other high-income viewers (EU, Japan, Korea, Gulf and similar)",
+    "en_india": "English audio, viewers in India",
+    "en_rest": "English audio, all other viewers (SE Asia, Latin America, Africa, rest of South Asia)",
+    "hi_india": "Hindi dubbed audio track, viewers in India (assumed to start from month 7 of the plan; not yet produced)"
+  },
+  "parameters_common": {
+    "ypp_hours_gate": 8000,
+    "ypp_subscribers_gate": 1000,
+    "ypp_review_lag_months": 1,
+    "shorts_gate_views_90d": 10000000,
+    "ypp_basis": "official thresholds reported for new applicants from 1 Feb 2027 (blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ ; blog.google/intl/en-mena/product-updates/connect-communicate/new-opportunities-to-earn-and-changes-to-the-youtube-partner-program/ ; observed via search summary 2026-12-16; primary page not opened). Re-verify at source before relying on them. Until accepted, YouTube ad and Premium revenue is zero whatever the views.",
+    "long_films_per_month_year1": [1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4],
+    "long_films_basis": "assumption: the production system has not yet produced one accepted film (owner statement for this task), so capacity ramps from one film in month 1 (Jan 2027). The U10 hypothesis of eight a month is reached only in the optimistic pathway after year 1.",
+    "first_month_views_per_film_basis": "assumption anchored on public base rates: median new-channel long-form upload had 180-272 views at 30 days; best of first ten had a median 1,948; 10% of videos reach 10,000 (vidiq.com/research/youtube-first-10-videos-study/, read via summary 2026-12-16).",
+    "premium_note": "YouTube Premium share is inside each RPM (Studio RPM counts ads, Premium share and fan funding together). It is not a separate line; adding one would count the same rupees twice.",
+    "instagram_direct_revenue_inr": 0,
+    "instagram_basis": "assumption: no primary source found that Instagram pays per view in India; Instagram is a discovery funnel only."
+  },
+  "pathways": {
+    "conservative": {
+      "description": "Low tier-1 audience share, low rates, slow catalogue, 5 years to target. Shows what the target costs if the audience is mostly outside high-price countries.",
+      "rpm_usd_per_1000_views": {
+        "en_tier1": 3.0, "en_tier2": 1.2, "en_india": 0.17, "en_rest": 0.2, "hi_india": 0.15
+      },
+      "rpm_basis": {
+        "en_tier1": "third-party estimate: US long-form US$5.13-8.07 and UK US$3.12-4.90 (milx.app/en/guidelines/how-much-does-youtube-pay-per-view, vendor data, read via summary 2026-12-16); set at the UK low end",
+        "en_tier2": "assumption: between UK and India figures; no source found for these countries",
+        "en_india": "third-party estimate: India US$0.26-0.41 (same milx page) and vidIQ model US$0.16-0.18 for Indian channels (vidiq.com/youtube-stats/..., 2026-12-16); set at the vidIQ model value",
+        "en_rest": "assumption: close to India; no source found",
+        "hi_india": "assumption: below the English India rate because Hindi entertainment blogs report US$0.50-1.50 (adfox.media, low quality) but the same blogs overstate India rates against vendor data"
+      },
+      "views_share": {"en_tier1": 0.10, "en_tier2": 0.08, "en_india": 0.40, "en_rest": 0.30, "hi_india": 0.12},
+      "share_basis": "assumption: nothing is known about who would watch. Review K4 sets the stop line at under 20% tier-1 share after ten English uploads.",
+      "minutes_watched_per_view": 5,
+      "subs_per_1000_views": 3.0,
+      "minutes_basis": "assumption; 4 minutes shown as the illustration in the 15 Dec model",
+      "subs_basis": "assumption; no public ratio found; replace with Studio figure",
+      "first_month_views_per_film": 300,
+      "target_month": 60,
+      "long_films_per_month_after_year1": 4,
+      "film_cost_usd": 149,
+      "film_cost_basis": "observed in repository ledger: Thakurda US$148.83 on Modal for one 27.8-minute cinematic film (production/audiovisual/allowance-ledger.json via the 16 Dec review P1); excludes narration, owner time and Colab units",
+      "shorts": {"engaged_views_per_month": 800000, "rpm_usd_per_1000_engaged": 0.01, "basis": "third-party estimate: India about US$0.01, US about US$0.33 per 1,000 (air.io/en/monetization/what-rpm-can-you-expect-from-shorts-in-2026, vendor data 274 channels, 2026). Views per month is an assumption."}
+    },
+    "baseline": {
+      "description": "Reaches the objective in three years, if a quarter of long-form views come from high-price countries and the catalogue grows to about 180 films.",
+      "rpm_usd_per_1000_views": {
+        "en_tier1": 4.5, "en_tier2": 2.0, "en_india": 0.33, "en_rest": 0.5, "hi_india": 0.3
+      },
+      "rpm_basis": {
+        "en_tier1": "third-party estimate: between UK (US$3.12-4.90) and US (US$5.13-8.07) vendor ranges; far below the Education and Science vendor median US$10.22 (air.io/en/air-data-findings/youtube-monetization-statistics-2026, 300 client channels, May 2025-May 2026) because that median is advertiser-side and not country-specific",
+        "en_tier2": "assumption: between UK and India",
+        "en_india": "third-party estimate: US$0.33 mid-point of the vendor range 0.26-0.41",
+        "en_rest": "assumption",
+        "hi_india": "assumption"
+      },
+      "views_share": {"en_tier1": 0.25, "en_tier2": 0.10, "en_india": 0.35, "en_rest": 0.22, "hi_india": 0.08},
+      "share_basis": "assumption: science explainers in English travel widely; no Earnalism data. The earlier review used 15% tier-1; this model uses 25% for the baseline only because the pillars are global-topic rather than Indian-history topics, and labels it a hypothesis to test on the first ten films.",
+      "minutes_watched_per_view": 8,
+      "subs_per_1000_views": 5.0,
+      "minutes_basis": "assumption",
+      "subs_basis": "assumption",
+      "first_month_views_per_film": 1500,
+      "target_month": 36,
+      "long_films_per_month_after_year1": 6,
+      "film_cost_usd": 100,
+      "film_cost_basis": "assumption: cost falls from the US$149 observed to US$100 as shots are reused and the 70% visual-asset reuse hypothesis in U24 is tested; replace with measured cost per finished minute",
+      "shorts": {"engaged_views_per_month": 3000000, "rpm_usd_per_1000_engaged": 0.03, "basis": "third-party estimate (air.io Shorts page above); views per month an assumption. At this level 90-day Shorts views are 9M, below the 10M gate, so Shorts revenue is zero."}
+    },
+    "optimistic": {
+      "description": "Reaches the objective in two years, needs about 38% tier-1 viewers, eight films a month from year 2 and strong per-film performance.",
+      "rpm_usd_per_1000_views": {
+        "en_tier1": 7.0, "en_tier2": 3.0, "en_india": 0.8, "en_rest": 1.0, "hi_india": 0.6
+      },
+      "rpm_basis": {
+        "en_tier1": "third-party estimate: US vendor range US$5.13-8.07 upper half; vidIQ niche model for history and book summaries US$3.60-9.60 (vidiq.com/youtube-niches/history/, modelled, 2026)",
+        "en_tier2": "assumption",
+        "en_india": "third-party estimate: creator-reported India US$0.80 typical (revenuelab.fyi/youtube-rpm-by-country, method unverified)",
+        "en_rest": "assumption",
+        "hi_india": "assumption"
+      },
+      "views_share": {"en_tier1": 0.38, "en_tier2": 0.12, "en_india": 0.25, "en_rest": 0.17, "hi_india": 0.08},
+      "share_basis": "assumption",
+      "minutes_watched_per_view": 12,
+      "subs_per_1000_views": 8.0,
+      "minutes_basis": "assumption",
+      "subs_basis": "assumption",
+      "first_month_views_per_film": 6000,
+      "target_month": 24,
+      "long_films_per_month_after_year1": 8,
+      "film_cost_usd": 60,
+      "film_cost_basis": "assumption: requires the cheaper-production path (staged spend, stills first, animate winners) to hold at accepted quality",
+      "shorts": {"engaged_views_per_month": 8000000, "rpm_usd_per_1000_engaged": 0.08, "basis": "third-party estimate between India and US Shorts rates; views per month an assumption. 90-day total of 24M is above the 10M gate."}
+    }
+  },
+  "yardsticks_public": {
+    "median_views_per_video_per_month_eleven_reference_channels": 3700,
+    "median_basis": "public observation: vidIQ public statistics pages for eleven reference channels, 28-day views scaled to 30.4 days over public video count; 16 Dec 2026; see docs/superpowers/specs/2026-12-16-revenue-model-adversarial-review.md section 2.3. These are Bengali, Hindi and English story and audio channels, not science films.",
+    "best_reference_views_per_video_per_month": 32500,
+    "best_basis": "public observation: JolChobir Animation, same source and date",
+    "note": "No per-film monthly figure was measured for English science-explainer channels in this pass; add one from Studio-equivalent public data in the next refresh."
+  },
+  "leading_indicators": [
+    {"name": "Qualified long-form watch hours per upload at day 28", "why": "unit of the 8,000-hour gate; product of reach and retention", "source": "YouTube Studio", "pathway_target": {"conservative": 100, "baseline": 250, "optimistic": 700}, "basis": "assumption derived from the first-month views and minutes inputs"},
+    {"name": "Share of day-28 long-form views from tier-1 countries", "why": "the assumption the target rests on", "source": "YouTube Studio, geography", "pathway_target": {"conservative": 0.10, "baseline": 0.25, "optimistic": 0.38}, "basis": "equal to the views_share inputs"},
+    {"name": "Impressions click-through rate on long-form", "why": "diagnostic for packaging", "source": "YouTube Studio", "pathway_target": {"conservative": "report only", "baseline": "report only", "optimistic": "report only"}, "basis": "no benchmark is set because no measured Earnalism figure exists; set it after ten uploads"},
+    {"name": "Average percentage viewed and 30-second retention", "why": "diagnostic for structure", "source": "YouTube Studio", "pathway_target": {"conservative": "report only", "baseline": "report only", "optimistic": "report only"}, "basis": "as above"},
+    {"name": "Returning viewers per month", "why": "audience satisfaction and Premium-viewing signal", "source": "YouTube Studio", "pathway_target": {"conservative": "report only", "baseline": "report only", "optimistic": "report only"}, "basis": "as above"},
+    {"name": "Cost per accepted finished minute", "why": "production cost recovery", "source": "production ledger", "pathway_target": {"conservative": 5.35, "baseline": 3.6, "optimistic": 2.2}, "basis": "US$ per finished minute: 5.35 observed for Thakurda (US$148.83 over 27.8 minutes); others are assumptions equal to the film_cost_usd inputs over 28 minutes"}
+  ],
+  "failure_thresholds": [
+    {"id": "K1", "trigger": "Owner confirms full films stay on Maison and are not posted to YouTube (publishing.md lines 15-16 say so today)", "action": "Drop the YouTube ad-revenue target; it cannot be met by trailers and Shorts alone", "source": "docs/superpowers/specs/2026-12-16-revenue-model-adversarial-review.md D7, K1"},
+    {"id": "K2", "trigger": "After ten long-form uploads and 90 days: best film under 2,000 views at day 28 and median under 300", "action": "Stop the format; change topic selection and packaging before more spend", "source": "same review K2; median new-channel path from vidiq.com/research/youtube-first-10-videos-study/"},
+    {"id": "K3", "trigger": "Six months after launch with at least 12 long films: under 1,000 cumulative qualified watch hours", "action": "The 8,000-hour gate is more than two years away; restate as audience-building", "source": "review K3"},
+    {"id": "K4", "trigger": "After ten English uploads: tier-1 share of long-form views under 20%", "action": "Move to the conservative pathway or abandon the ads-only objective", "source": "review K4"},
+    {"id": "K5", "trigger": "Partner Programme application rejected twice for reused or inauthentic content", "action": "Stop treating ads as a revenue line for this format", "source": "review K5"},
+    {"id": "K6", "trigger": "Any film set as made for kids and the appeal fails", "action": "Remove that line from the channel", "source": "review K6"},
+    {"id": "K7", "trigger": "Three full months in the programme with measured blended RPM under INR 25 and tier-1 share under 5%", "action": "Stop; this is the 37M-view case", "source": "review K7"},
+    {"id": "K8", "trigger": "Three films in a row cost more than their projected 24-month revenue at measured rates", "action": "Cut that film type's cost by an order of magnitude or stop it", "source": "review K8"},
+    {"id": "K9", "trigger": "Production system accepts no film by 31 Jan 2027, or fewer than 3 accepted long films by 31 Mar 2027", "action": "Re-plan Q2 capacity from the measured rate; do not backfill with lower-quality films", "source": "this plan (assumption: first-quarter capacity is 5 long films)"}
+  ]
+}

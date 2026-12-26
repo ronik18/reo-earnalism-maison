@@ -1,0 +1,24 @@
+{
+ "schema": "earnalism.media-studio.runpod-account-read/1",
+ "requests": [
+  "POST https://api.runpod.io/graphql  query myself (balance, spend rate, spend limit, pods)"
+ ],
+ "at": "2026-12-16T18:11:37Z",
+ "http_status": [
+  200
+ ],
+ "requests_made": 1,
+ "retries": 0,
+ "queries_only": true,
+ "runtime": "cloud checkout",
+ "authentication": "key stored by the owner as a network secret for api.runpod.io and added by the network proxy; not read, not printed",
+ "account_returned": true,
+ "balance": "read; not recorded here (owner, 16 Dec 2026: keep figures out of the public repository)",
+ "covers_reservation": true,
+ "reservation": "US$6.45 worst case for job edit-thakurda-reffix-release-injob-20261216, inside the US$6.50 the owner allowed for this one job",
+ "covers_cap": false,
+ "cap": "US$15 (managed-GPU part of the pilot envelope)",
+ "current_spend_per_hour_is_zero": true,
+ "pods": 0,
+ "purpose": "read just before the first RunPod job of the media-studio programme, so the reservation is known to fit inside the funded balance"
+}

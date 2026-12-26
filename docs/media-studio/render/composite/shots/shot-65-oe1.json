@@ -1,0 +1,64 @@
+{
+ "shot": 65,
+ "kind": "openend-card",
+ "revision": "oe1",
+ "frames": 192,
+ "fps": 24,
+ "revises": "docs/media-studio/render/vector/shots/shot-65.json (accepted build 818ba268... in diagram-clips-fix5/shot-65-finished.mp4)",
+ "findings": [
+  "E16: a 12-frame dissolve from shot 64 into the card, no tag on the card (review variant), every credit kept and full for 140 frames or more, a 12-frame fade to black at the end"
+ ],
+ "cues": [],
+ "card": {
+  "source": "the vector lane's scene 65 (rollout2.scene_65) and its finishing pass, unchanged; every cue time is set before the first frame, so all five credit lines are complete from frame 0",
+  "vector_spec": "docs/media-studio/render/vector/shots/shot-65.json"
+ },
+ "dissolve": {
+  "frames": 12,
+  "law": "the card's share of frame i is (i + 1) / 12; frame 11 is the card alone",
+  "from": {
+   "shot": 64,
+   "revision": false,
+   "build_sha256": "cd3713ea (first eight characters; the full hash is in assembly/review-state.json, shot 64)",
+   "what": "the accepted spec of shot 64 (shots/shot-64.json) rendered at its local frames 196 to 206: MV-3 files 420 to 430, the window held at zoom 1.0, its overlays in their last state"
+  }
+ },
+ "fade_out": {
+  "frames": 12,
+  "law": "the picture's strength at frame i is (191 - i) / 12 over frames 180 to 191; frame 191 is black"
+ },
+ "encode": "as the accepted shot 65: the vector lane's finish-params `encode` (libx264, crf 16, medium, yuv420p) with finish.ENC_TAGS (BT.709, limited range)",
+ "keep_stills": [
+  0,
+  5,
+  11,
+  96,
+  185
+ ],
+ "tags": {
+  "review": [],
+  "contract": [
+   {
+    "text": "Today"
+   }
+  ]
+ },
+ "contract_departures": [
+  {
+   "variant": "review",
+   "contract": "contract-v4.json es15 must_show: \"The corner tag 'Today' on shots 64 and 65\"; must_not_show: 'a shot with no corner tag'",
+   "build": "no tag on the card: shot 64's tag leaves with its picture during the dissolve (review E16)"
+  },
+  {
+   "variant": "both",
+   "contract": "the accepted card builds its five credit lines one after another over the first 2.7 s",
+   "build": "the whole card arrives in the dissolve; every line is full from frame 11 to frame 179 (169 frames)"
+  }
+ ],
+ "declared_rule_departures": [],
+ "notes": [
+  "Maker's state, not accepted. Revision oe1 of shot 65 for review docs/media-studio/direction/earth/first-viewer-review-20261222.md finding E16.",
+  "Use with the accepted build of shot 64 (sha256 beginning cd3713ea): the first eleven frames continue that picture. If shot 64 is ever rebuilt with other overlays, this head must be rebuilt from it.",
+  "In the contract variant the card carries 'Today' throughout (it is on both pictures of the dissolve) and fades with the picture."
+ ]
+}

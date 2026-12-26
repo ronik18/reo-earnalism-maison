@@ -1,0 +1,36 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-24T23:23:55Z",
+ "what": "Revision 3 of the v11 baseline (owner direction CG): picture fixes for the version 2 review's findings; sound unchanged from v1.",
+ "master": {
+  "file": "master-v18/media/private-master-v18.mp4",
+  "sha256": "3b5e337fdaaecb9b60240defc1fc4cb1f06dc3a134d6ba7c3b5afd0d7f063fd4",
+  "bytes": 346673236,
+  "frames": 13323,
+  "duration_s": 555.125,
+  "decoded_audio_s16le_sha256": "60b38ca0f903cd6f1bcbdaa638f702d8f0cf07db2ab09a2cc82564ea3e157a3f",
+  "sound_equals_v1": "decoded samples compared, equal",
+  "private_store_parts": [
+   "d0251505eb29abba43bf38932f0e10c656776179a718b79191a50282213019ed",
+   "f8c5a2a35bf0309c95e963f5064eb6bf97259a3c92311076ac72423d6680b17b",
+   "aa0d0687f98a985aaff0646eb0f1f83919ed940b262511f746c7e64ac6a6d7a9"
+  ]
+ },
+ "sidecar_sha256": "596631aa9a3533ca4b90be84b6fc66c80531ea34646d174a5e533dc0e194daab",
+ "sidecar_store_zip_sha256": "9dc36328078808bd74b326a8d6b96e8329cf7fdb40b7213c35b0fb074eadb0d2",
+ "check_report": {
+  "file": "master-v18/records/check-master-v18.json",
+  "sha256": "e09c88d04fc9f3b3db69308104d6a4f194f6e6798542cd6b0e40b72e9538837f"
+ },
+ "inputs": {
+  "master-v18/edl/edl-v18-master.json": "fcb224e2e7baa4c54ced614d5242eb6d08c30c802ac6769215cdb535d412d2ec",
+  "master-v18/inputs/build-inputs.json": "1bc4fb49a3f3fd9067fab2dffa092a6081b40f9ece4ffbf746086f5167e10bdf",
+  "master-v18/inputs/picture-fixes.json": "0c936af002ba6d8eb13c4ef9318c9bd3807269e217cb2cd6bc36111e99c29041",
+  "master-v18/inputs/fix-clips.json": "089b76d32127f19c168bb47bb0ee65a6c571cdf363f00ef028d98b90bcdcfa64",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+ },
+ "not_done": [
+  "independent whole-film review",
+  "Gemini review (one request, section CI, final master only)"
+ ]
+}

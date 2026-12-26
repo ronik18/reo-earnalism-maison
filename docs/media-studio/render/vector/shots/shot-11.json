@@ -1,0 +1,120 @@
+{
+  "shot": 11,
+  "template": "T7",
+  "duration": 6.5416,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 11 (T7 Comparison); table 1 duration 8.0 s (S13, 20 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 157 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "Nothing would be flung into space",
+    "escape speed",
+    "speed of the ground at the equator",
+    "24 x"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "title": "Nothing would be flung into space",
+    "escape": "escape speed",
+    "ground": "speed of the ground at the equator",
+    "ratio": "24 x"
+  },
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 24,
+    "orientation": "horizontal",
+    "data_row": "A2.10, F-07.2",
+    "bars": [
+      {
+        "id": "escape",
+        "value": 24
+      },
+      {
+        "id": "ground",
+        "value": 1
+      }
+    ]
+  },
+  "params": {
+    "scale_ratio": 24
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "title",
+      "text": "title",
+      "t_plan": 0.0
+    },
+    {
+      "t": 2.515,
+      "anchor": "escape",
+      "action": "bar",
+      "text": "escape",
+      "args": {
+        "bar": "escape"
+      },
+      "t_plan": 2.8
+    },
+    {
+      "t": 3.595,
+      "anchor": "twenty-four",
+      "action": "bracket",
+      "text": "ratio",
+      "t_plan": 4.0
+    },
+    {
+      "t": 4.3416,
+      "anchor": "ground",
+      "action": "bar",
+      "text": "ground",
+      "args": {
+        "bar": "ground"
+      },
+      "t_plan": 6.4
+    },
+    {
+      "t": 5.875,
+      "anchor": "equator",
+      "action": "align_zero",
+      "t_plan": 7.6
+    }
+  ],
+  "notes": "Bar lengths are drawn in the true ratio 24 : 1 (escape speed over the equator's speed, A2.10); both bars start on one zero rule. Look spec v1: the long bar is divided into 24 equal blocks, each the length of the short bar, and on 'equator' a copy of the short bar lifts onto the first block. While the blocks are laid the hero figure counts them (1 x to 23 x, each the number of blocks drawn at that frame, about 45 ms each) and ends on the plan string '24 x'; the passing counts are not plan strings and are flagged for review.",
+  "duration_plan": 8.0,
+  "frames": 157,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "retime_log": [
+    "cue 3 (bar) moved from 5.235 to 4.3416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "earth-escape",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.0,
+        "look": [
+          0.1,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.015,
+        "look": [
+          0.15,
+          0.05
+        ]
+      }
+    ]
+  }
+}

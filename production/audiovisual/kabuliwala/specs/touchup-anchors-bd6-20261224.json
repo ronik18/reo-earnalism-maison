@@ -1,0 +1,70 @@
+{
+ "items": [
+  {
+   "key": "anchor-mini-default",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+    "file": "anchor-mini-default--c1.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/backdrop-20261224/anchor-mini-default--bd6.png",
+     "sha256": "74a675459c6e415f167edc61b023a6fbfce9e7ec72088f0d6389b9691a888101",
+     "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)"
+    }
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-round2-rp-20261224",
+    "file": "anchor-mother-default--c2.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/backdrop-20261224/anchor-mother-default--bd6.png",
+     "sha256": "85a2f455f6891c19f68668398d9c3accc8340fa3e898e11b82b5de21cd7530b3",
+     "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)"
+    }
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-round2-rp-20261224",
+    "file": "anchor-rahamat-after--c2.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/backdrop-20261224/anchor-rahamat-after--bd6.png",
+     "sha256": "ccaecb0e677f6d345c1ab709aac1cc3319d5d0b3b0b04ab5f058a0348f2d1a40",
+     "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)"
+    }
+   ]
+  }
+ ]
+}

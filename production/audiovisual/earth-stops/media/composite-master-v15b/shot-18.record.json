@@ -1,0 +1,18 @@
+{
+ "shot": 18,
+ "state": "maker's state, not accepted",
+ "file": "shot-18.mov",
+ "bytes": 49588818,
+ "sha256": "95ce721e7aeda36d882a7a7dccfb00dc499c79cea487c065e765fcdb8e096fed",
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots-v7/fv1/shot-18.json",
+  "sha256": "ca4f5055a12e2bff291d1eb2208d6160bd29b5866fddd6cb0c6194d353211a73"
+ },
+ "driver_sha256": "2f0fe1cb63d17920770243e213cf7bdd3c561dcccbc6f5adbf1a9f642264b2de",
+ "waived_checks": [
+  "t=0.00 (frame 0, PL-5) text 'schematic, not to scale' lies on the limb or within 24 px of it (3154 planet and 1414 sky sample points near its box): put it wholly on the night side or dark ocean, or wholly in empty sky",
+  "t=0.00 (frame 0, PL-5) the cutaway 'inset' lies within 24 px of the planet (35452 planet sample points): move the inset or the plate",
+  "t=1.00 (frame 24, PL-5) text 'rock can flow' lies on the limb or within 24 px of it (3160 planet and 1254 sky sample points near its box): put it wholly on the night side or dark ocean, or wholly in empty sky"
+ ],
+ "review": "docs/media-studio/direction/earth/fv1-full-master-review-b74621fb40b5.md"
+}

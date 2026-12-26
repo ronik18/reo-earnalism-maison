@@ -1,0 +1,112 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "dc2e25344cb4132569dbff597da5023480939a8a1ff01eb31f28ea143c973b92"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-v20-video-01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "clip.mp4",
+  "role": "video",
+  "sha256": "877482a00822f0dd859194af61eb969dff2dc0fae87d54b1a40623730b1f2215"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 4,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 2,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-v20-video-01#1",
+ "identity": "18cffa4505be2746cca1e2c40f9abd96b5516552105b2373a29515cf00427788",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "k2",
+    "note": "No sudden blank or black dropouts occur during any scene."
+   },
+   {
+    "answer": "yes",
+    "id": "k3",
+    "note": "The video stream is clean and free of digital compression artifacts, tearing, or mosaic corruption."
+   },
+   {
+    "answer": "yes",
+    "id": "k4",
+    "note": "All on-screen values, units, labels, and directions match the spoken narration."
+   },
+   {
+    "answer": "no",
+    "id": "n1",
+    "note": "Minor text overlaps occur at 00:19 (ghosted text behind label) and 00:53 ('1,674 km/h at the equator' overlapping the attribution box)."
+   },
+   {
+    "answer": "yes",
+    "id": "n2",
+    "note": "Transitions between scenes and topics are smooth and properly synchronized with the audio."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "n1",
+    "locator": "00:53",
+    "observation": "The label '1,674 km/h / at the equator' overlaps the border of the translucent attribution box in the lower half of the frame.",
+    "severity": "low"
+   },
+   {
+    "check_id": "n1",
+    "locator": "00:19",
+    "observation": "Faint ghosted text 'night side Sun' is partially visible behind and to the left of the 'not the Sun' label.",
+    "severity": "low"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-v20-video-01/packet.json",
+  "sha256": "a5208451047d423b7053b78b041da3886f3b1b78aaf48d6598a17b095f9d7d20"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "dc2e25344cb4132569dbff597da5023480939a8a1ff01eb31f28ea143c973b92",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "824d2a50c0e8f0e91118e44997ef05c84471ba980952d178266a590406658880",
+ "result_sha256": "64425ea8f3c76f6b7ca31bc2a99b0c720f95e8458da5f2e2964f4266e0b2ad3c",
+ "review_id": "es-v20-video-01",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 963,
+   "video": 50506
+  },
+  "output_tokens": 4110
+ },
+ "usage_usd": "0.054015",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-25T06:18:49Z"
+}

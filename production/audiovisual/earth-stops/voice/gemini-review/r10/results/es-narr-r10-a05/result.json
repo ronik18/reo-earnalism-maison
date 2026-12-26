@@ -1,0 +1,120 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "45dee45593138dee0bffdc78ad963b1df18db2227c79f71076f386820a8e7508"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r10-a05#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r10-a05#1",
+ "identity": "eb5a2c654c020e853c442336974a1767d9f4e51487998e2479a85b34091766ae",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "All words match the script in exact order."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Words, numbers, and names are pronounced clearly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Voice is natural without synthetic artefacts or glitches."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Pace is steady and comfortable for a documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Delivery is engaged with appropriate emphasis."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Recording is clean with no noise, distortion, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "Audio is complete from the first word to the last."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r10-a05/packet.json",
+  "sha256": "4b5b4d13507300e647d6cce83746009fe763f4a3382b6e55699eaaa0da7167df"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "45dee45593138dee0bffdc78ad963b1df18db2227c79f71076f386820a8e7508",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "1dc7c71368438c3691ba6d2dec9fbb1737d18ca0b4c592aa17367c230b7ad543",
+ "result_sha256": "16de5ff1e97ce23be73ab1d4453144c469fe74e53f72cc5f8255dc19e0ba13b8",
+ "review_id": "es-narr-r10-a05",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1567,
+   "text": 2148
+  },
+  "output_tokens": 1562
+ },
+ "usage_usd": "0.017288",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:44:41Z"
+}

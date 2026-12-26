@@ -1,0 +1,34 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-narr-r18-a02",
+ "kind": "media",
+ "title": "One narration take of an English science documentary, with the text the narrator was given",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "c6b5f74915935e509a745e227f80f326c9a51d1025702b1d5aa0adeae955310d",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "a7f6476aeeab1a9097b0a3faba6e4705f9b33d1ae9e998d360e3d37baece90a2"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "w1",
+   "ask": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard."
+  },
+  {
+   "id": "n1",
+   "ask": "Is every number spoken correctly and clearly? Check each year, decimal and figure in thousands digit by digit, and give a finding, with its time and what you heard, for each number that is wrong, unclear, swallowed or could be taken for another figure."
+  },
+  {
+   "id": "j1",
+   "ask": "Listen for joins. Does the whole recording sound like one continuous recording by one narrator, with no sentence that differs audibly from the sentences around it in voice, pitch, pace, loudness, tone or room sound? Answer no if any sentence stands out, and give a finding with its start and end time and what differs."
+  }
+ ]
+}

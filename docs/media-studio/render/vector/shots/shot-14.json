@@ -1,0 +1,130 @@
+{
+  "shot": 14,
+  "template": "T3",
+  "duration": 11.7916,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 14; table 1 duration 14.7 s (S16, 33 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 283 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "ground: stopped",
+    "not final",
+    "spin cannot vanish",
+    "air",
+    "sea",
+    "core",
+    "spin is conserved",
+    "schematic, not to scale"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "ground": "ground: stopped",
+    "final": "not final",
+    "spin": "spin cannot vanish",
+    "air": "air",
+    "sea": "sea",
+    "core": "core",
+    "conserved": "spin is conserved",
+    "schematic": "schematic, not to scale"
+  },
+  "params": {
+    "variant": "spin"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "ground",
+      "text": [
+        "ground",
+        "schematic"
+      ],
+      "t_plan": 0.0
+    },
+    {
+      "t": 1.58,
+      "anchor": "final",
+      "action": "not_final",
+      "text": "final",
+      "t_plan": 2.4
+    },
+    {
+      "t": 2.54,
+      "anchor": "spin",
+      "action": "spin_label",
+      "text": "spin",
+      "t_plan": 3.2
+    },
+    {
+      "t": 4.74,
+      "anchor": "air",
+      "action": "arrow_air",
+      "text": "air",
+      "t_plan": 5.2
+    },
+    {
+      "t": 5.46,
+      "anchor": "sea",
+      "action": "arrow_sea",
+      "text": "sea",
+      "t_plan": 6.0
+    },
+    {
+      "t": 6.46,
+      "anchor": "core",
+      "action": "arrow_core",
+      "text": "core",
+      "t_plan": 7.2
+    },
+    {
+      "t": 8.74,
+      "anchor": "hand",
+      "action": "ground_arrow_start",
+      "t_plan": 10.0
+    },
+    {
+      "t": 9.5916,
+      "anchor": "ground",
+      "action": "ground_arrow_label",
+      "text": "conserved",
+      "t_plan": 12.8
+    }
+  ],
+  "notes": "Look spec v1, ground G-horizon: a section through the outer Earth read top to bottom as air (sky), sea, ground (crust) and, below a dark depth gap, the core; the rows sit in their bands (order air, sea, ground, core, D10). Arrows for air, sea and core all point east (none ever west). On 'hand' each of the three gives the same share back and the ground arrow grows by their sum, so the total drawn is unchanged (the plan's 'arrows hand a share back'); 'ground: stopped' fades as the ground arrow starts, and 'spin is conserved' labels it. The layer thicknesses and arrow lengths stand for no figure, so the picture carries 'schematic, not to scale' (amendment 1 rule 2; this shot is not named in its rule 3, so the use is listed here). The plan says the arrows are 'turning'; they are drawn as straight east arrows so no arrow can read as westward.",
+  "duration_plan": 14.7,
+  "frames": 283,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "retime_log": [
+    "cue 7 (ground_arrow_label) moved from 9.94 to 9.5916: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "cutaway",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 3,
+        "scale": 1.015,
+        "look": [
+          0.0,
+          -0.1
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.3
+        ]
+      }
+    ]
+  }
+}

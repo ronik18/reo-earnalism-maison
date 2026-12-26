@@ -1,7 +1,9 @@
 # Promotional drafts (P5)
 
-For each language of a P5-aware title, once the owner has watched and approved its films (G5), `make` cuts three **drafts** from each
-exact film for the owner's review: a trailer, a film-cut reel and a thumbnail. There is **one draft set per film**, named by film index. They are local files beside the title's record: nothing is
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
+For each language of a P5-aware title, once its films are approved (G5, by independent review), `make` cuts three **drafts** from each
+exact film for independent review: a trailer, a film-cut reel and a thumbnail. There is **one draft set per film**, named by film index. They are local files beside the title's record: nothing is
 uploaded, staged, posted or paid. There is no route out of the toolkit for a draft: G6, any bundle and any post stay the owner's and
 root's. The spec is [`promo.json`](promo.json) (schema `eav.promo-spec/1`: format facts, not caps; a `module.NAME` string is a reference
 to the constant of that eav module). A promo contract for Maison (R14) is **pending**: until root and the owner settle it, a draft is a
@@ -76,14 +78,14 @@ The reel's captions are the film's own caption cues (`film.captions` of its timi
 the sidecar `reel.vtt` and one `mov_text` stream. **Nothing is burned in**: the video graph has no subtitle or text filter except the
 derived language's label line on the END card. The reel's picture is never cropped.
 
-## The owner's review blocks G6
+## The promo review blocks G6
 
 After the owner's G5 for a language, `make` cuts that language's drafts in-process (one counted, journalled step, `make/promo_drafted`) and
-then waits on the owner: `waiting.review: "promo"`, gate `None`. The owner watches the drafts and records:
+then waits on the owner: `waiting.review: "promo"`, gate `None`. An independent reviewer checks the drafts and records:
 
 ```
 make-review --root R --slot promo --lang L                      # read-only: the manifest, its sha256, the exact owner command
-make-review --root R --slot promo --lang L --record --sha S --by OWNER --quote "words"
+make-review --root R --slot promo --lang L --record --sha S --independent-review   # or the owner's --by and --quote
 ```
 
 `--record` writes `make/promo_reviewed` bound to that manifest's sha256 in that language's own record. **One owner review per language

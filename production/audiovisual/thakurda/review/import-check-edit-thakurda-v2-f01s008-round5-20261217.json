@@ -1,0 +1,23 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-v2-f01s008-round5-20261217",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "f01s008-4--c1",
+      "file": "f01s008-4--c1.png",
+      "sha256": "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.1965,
+        "ref_corr": -0.031,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

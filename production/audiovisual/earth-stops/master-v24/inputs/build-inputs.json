@@ -1,0 +1,31 @@
+{
+ "schema": "earth-stops.master-v24.build-inputs/1",
+ "note": "Version 9. Sound is mix 7 (pinned in run_master.py), captions v7.6 (inputs/captions.sha256), timing v7 and the description are version 7's. Contract v19. End sequence v13 holds the new card of shot 65 (lane v24d). Picture clips come from lanes v24a, v24b, v24c and v24d; every other shot keeps version 8's clip.",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v19.json",
+   "sha256": "eb0bce71c6eb711a7ae180608bce887ac969f09842afe474fdc33c6def2a9745"
+  },
+  "description": {
+   "path": "release/description-youtube-v11.md",
+   "sha256": "ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  },
+  "end_sequence": {
+   "path": "media/end-sequence-v13/earth-end-sequence-v13.mp4",
+   "sha256": "f46ea3d35eefbc265ed46bce24856aa042d66349805fd55388b9c21ccb019713",
+   "accepted": "ACCEPT by an automated independent model reviewer, 26 December 2026 (docs/media-studio/direction/earth/v9d-clips-review-20261226.md); decoded frames only, not watched in real time, not heard"
+  },
+  "end_sequence_record": {
+   "path": "media/end-sequence-v13/earth-end-sequence-v13.json",
+   "sha256": "4a672052e4ddab93c3a6e45bc67d93c2c310bef4b5cfbb5ffca412852787ddc4"
+  },
+  "watermark_lockup": {
+   "path": "../thakurda/thumbnail/lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+  }
+ }
+}

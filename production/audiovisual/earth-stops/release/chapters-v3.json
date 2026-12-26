@@ -1,0 +1,109 @@
+{
+ "schema": "earth-stops.chapters/1",
+ "status": "checked against the shot cuts of V13; not reviewed",
+ "master_sha256": "b3065a0dca32c5748b5f4e5d3d9b0dfd968a8602b61cc869701a4ca8b2d12a59",
+ "film_seconds": 555.125,
+ "film_end_label": "9:15",
+ "edl_sha256": "99e51a881587afdb38886c5783d2c9674bececbce5c89b3c0712ad2360726167",
+ "chapters": [
+  {
+   "index": 1,
+   "start_s": 0.0,
+   "label": "0:00",
+   "title": "Standing on the equator",
+   "first_shot": 1
+  },
+  {
+   "index": 2,
+   "start_s": 14.916667,
+   "label": "0:14",
+   "title": "The question, exactly",
+   "first_shot": 3
+  },
+  {
+   "index": 3,
+   "start_s": 33.208333,
+   "label": "0:33",
+   "title": "Case one: the ground stops",
+   "first_shot": 5
+  },
+  {
+   "index": 4,
+   "start_s": 116.041667,
+   "label": "1:56",
+   "title": "Case two: a slow fade",
+   "first_shot": 15
+  },
+  {
+   "index": 5,
+   "start_s": 173.375,
+   "label": "2:53",
+   "title": "Case three: no spin left",
+   "first_shot": 20
+  },
+  {
+   "index": 6,
+   "start_s": 229.583333,
+   "label": "3:49",
+   "title": "Case three: how hot and how cold",
+   "first_shot": 29
+  },
+  {
+   "index": 7,
+   "start_s": 259.666667,
+   "label": "4:19",
+   "title": "Case three: the weather",
+   "first_shot": 33
+  },
+  {
+   "index": 8,
+   "start_s": 284.583333,
+   "label": "4:44",
+   "title": "Case three: the magnetic field",
+   "first_shot": 36
+  },
+  {
+   "index": 9,
+   "start_s": 340.291667,
+   "label": "5:40",
+   "title": "Case three: the sea and the Moon",
+   "first_shot": 43
+  },
+  {
+   "index": 10,
+   "start_s": 392.416667,
+   "label": "6:32",
+   "title": "Case three: the satellites",
+   "first_shot": 49
+  },
+  {
+   "index": 11,
+   "start_s": 417.25,
+   "label": "6:57",
+   "title": "Could anything do this?",
+   "first_shot": 51
+  },
+  {
+   "index": 12,
+   "start_s": 443.083333,
+   "label": "7:23",
+   "title": "The answer",
+   "first_shot": 53
+  },
+  {
+   "index": 13,
+   "start_s": 482.666667,
+   "label": "8:02",
+   "title": "The real Earth today",
+   "first_shot": 59
+  },
+  {
+   "index": 14,
+   "start_s": 520.458333,
+   "label": "8:40",
+   "title": "The ending",
+   "first_shot": 64
+  }
+ ],
+ "youtube_text": "0:00 Standing on the equator\n0:14 The question, exactly\n0:33 Case one: the ground stops\n1:56 Case two: a slow fade\n2:53 Case three: no spin left\n3:49 Case three: how hot and how cold\n4:19 Case three: the weather\n4:44 Case three: the magnetic field\n5:40 Case three: the sea and the Moon\n6:32 Case three: the satellites\n6:57 Could anything do this?\n7:23 The answer\n8:02 The real Earth today\n8:40 The ending"
+}

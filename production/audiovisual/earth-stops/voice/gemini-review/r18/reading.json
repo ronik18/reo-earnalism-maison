@@ -1,0 +1,158 @@
+{
+ "schema": "earth-stops.narration-listening-reading/1",
+ "round": "r18",
+ "date": "2026-12-22",
+ "model": "gemini-3.8-flash",
+ "thinking_level": "medium",
+ "verdict": "Controls: words, numbers and a gross join right; background loop WRONG. Then, on root's ruling, passage 8, passage 12 and the whole master were asked about words, numbers and joins only: yes to all three questions on each, no findings.",
+ "controls": [
+  {
+   "review_id": "es-narr-r18-c01",
+   "result_sha256": "0f8f50830c8f2cf303112b17349806393a18832c0002ba01d82e4a8ffb0413f0",
+   "counted_usd": "0.008163",
+   "control_answered": "right",
+   "reading": "w1 and n1 answered no. All three differences found, at 00:04, 00:07 and 00:11. j1 answered yes on the older recording."
+  },
+  {
+   "review_id": "es-narr-r18-c02",
+   "result_sha256": "d0e89e763e44c51cd233b8e0fd470268458d8a3ab7e3c00520c56f06b6251c12",
+   "counted_usd": "0.009864",
+   "control_answered": "right",
+   "reading": "j1 answered no, naming the planted sentence at 00:06 to 00:14; w3 also no for the same defect. The planted change is large (4 dB and two semitones), so this does not show that a small step would be heard."
+  },
+  {
+   "review_id": "es-narr-r18-c03",
+   "result_sha256": "0c45447c81e48ca542991717a6f4ce0490a2094646d0ee29f10333ef738a42d1",
+   "counted_usd": "0.004778",
+   "control_answered": "WRONG",
+   "reading": "r1 answered yes (\"Background silence is uniform\"). The defect is in the file sent: the pause at 8.3 to 9.9 s measures -60.4 dBFS and repeats every 0.22 s with a correlation of 0.98."
+  }
+ ],
+ "retries": 0,
+ "cost_usd": {
+  "round_counted": "0.055754",
+  "month_counted_before": "1.458749",
+  "month_counted_after": "1.514503",
+  "open_reservations": "0",
+  "source": "the shared provider ledger; no account figure",
+  "second_part": "0.032949"
+ },
+ "what_this_means": {
+  "words_and_numbers": "agrees with the two speech recognisers on both passages and the master; one control right, on a 30 s clip",
+  "joins": "no gross fault heard at the joins; one large control right. Small steps rest on the meters and a person.",
+  "background_of_the_pauses": "this model did not hear a loop at -60 dBFS, so its yes on r1 is worth nothing at or below that level. The v7 fills are quieter still (-97.0 to -100.3 dBFS). They are covered by the repetition and level measurement (voice/room_tone.py), not by this model."
+ },
+ "not_judged_by_the_model": [
+  "the fills at 0:31, 1:54, 2:52 and 7:20",
+  "small level or tone steps across the joins",
+  "the pace of the field line",
+  "the pitch step at the day line",
+  "pronunciation and intelligibility",
+  "affect and emotional delivery (HOLD)"
+ ],
+ "limits": "advisory evidence only: not a listen by a person and not an acceptance. One control for each check is thin.",
+ "first_part": {
+  "not_sent": [
+   "es-narr-r18-a01 (passage 8)",
+   "es-narr-r18-a02 (passage 12)",
+   "es-narr-r18-m01 (whole master)"
+  ],
+  "why_not_sent": "root's stop rule: if any control is answered wrongly, stop, send nothing else and do not retry with the same model",
+  "note": "state after the controls, before root's ruling"
+ },
+ "ruling": "root, 22 December 2026: use the reviewer only for what its own controls showed; send each of the three once, with w1, n1 and j1 worded exactly as in c01 and c02",
+ "requests": [
+  {
+   "review_id": "es-narr-r18-a01",
+   "what": "passage 8",
+   "result_sha256": "b62fc4701343a02b03845d8bb4e7803f9ece7cabbd03a4e9464b8f6da7be818c",
+   "counted_usd": "0.006045",
+   "asked": [
+    "w1",
+    "n1",
+    "j1"
+   ],
+   "answers": {
+    "w1": "yes",
+    "n1": "yes",
+    "j1": "yes"
+   },
+   "notes": {
+    "w1": "The narration matches the provided script verbatim with no omissions, additions, or substitutions.",
+    "n1": "All numbers (30,000, 243, and 59) are spoken clearly and accurately.",
+    "j1": "The recording sounds continuous and consistent in tone, acoustics, and delivery throughout."
+   },
+   "findings": [],
+   "not_inspected": [
+    "the slower pace of the field line",
+    "room tone and the pauses, including the fills at 0:31, 1:54, 2:52 and 7:20 (measured only, voice/room_tone.py)",
+    "any small level or pitch step at a join: the joins control planted 4 dB and two semitones, so a yes on j1 is evidence against a gross fault only",
+    "pronunciation, artefacts, pace, pauses, clean recording, complete start and end, tone from paragraph to paragraph (not asked)",
+    "affect and emotional delivery (HOLD, not asked)"
+   ],
+   "standing": "advisory; not a person's listen and not an acceptance"
+  },
+  {
+   "review_id": "es-narr-r18-a02",
+   "what": "passage 12",
+   "result_sha256": "50b9f2eb301c7b4cd7f352e7813b1dc316e31a586dca3266140c9f56817e6d99",
+   "counted_usd": "0.005952",
+   "asked": [
+    "w1",
+    "n1",
+    "j1"
+   ],
+   "answers": {
+    "w1": "yes",
+    "n1": "yes",
+    "j1": "yes"
+   },
+   "notes": {
+    "w1": "The narration matches the script text word-for-word with no words omitted, added, or substituted.",
+    "n1": "All numbers (1,674, 2015, 1.3, 86,400, and two thousandths) are articulated clearly and correctly.",
+    "j1": "The recording sounds continuous with consistent voice quality, pacing, room acoustics, and volume throughout."
+   },
+   "findings": [],
+   "not_inspected": [
+    "the pitch step of about 3 semitones into \"In 2015\": the control moved pitch and level together, so a pitch step alone was never tested",
+    "room tone and the pauses, including the fills at 0:31, 1:54, 2:52 and 7:20 (measured only, voice/room_tone.py)",
+    "any small level or pitch step at a join: the joins control planted 4 dB and two semitones, so a yes on j1 is evidence against a gross fault only",
+    "pronunciation, artefacts, pace, pauses, clean recording, complete start and end, tone from paragraph to paragraph (not asked)",
+    "affect and emotional delivery (HOLD, not asked)"
+   ],
+   "standing": "advisory; not a person's listen and not an acceptance"
+  },
+  {
+   "review_id": "es-narr-r18-m01",
+   "what": "the whole master",
+   "result_sha256": "ce2e979901513e0c4634b0ed8362b047fb7f84492a97846fffa93739122d7151",
+   "counted_usd": "0.020952",
+   "asked": [
+    "w1",
+    "n1",
+    "j1"
+   ],
+   "answers": {
+    "w1": "yes",
+    "n1": "yes",
+    "j1": "yes"
+   },
+   "notes": {
+    "w1": "The narrator accurately reads the provided script word for word without additions, omissions, or substitutions.",
+    "n1": "All figures, decimals, years, and numerical quantities are spoken clearly and correctly throughout the recording.",
+    "j1": "The narration is consistent in voice, tone, acoustic environment, pace, and recording quality from start to finish."
+   },
+   "findings": [],
+   "not_inspected": [
+    "both of the points above for the field line and the day line",
+    "the controls lasted about 30 s; none tested whether the model finds one fault in nine minutes",
+    "room tone and the pauses, including the fills at 0:31, 1:54, 2:52 and 7:20 (measured only, voice/room_tone.py)",
+    "any small level or pitch step at a join: the joins control planted 4 dB and two semitones, so a yes on j1 is evidence against a gross fault only",
+    "pronunciation, artefacts, pace, pauses, clean recording, complete start and end, tone from paragraph to paragraph (not asked)",
+    "affect and emotional delivery (HOLD, not asked)"
+   ],
+   "standing": "advisory; not a person's listen and not an acceptance"
+  }
+ ],
+ "at_the_corrected_sentences_and_joins": "nothing flagged at either sentence or at any of the four joins"
+}

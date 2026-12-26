@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.master-v23d.picture-fixes/1",
+ "rows": [],
+ "pending": [
+  {
+   "shot": 41,
+   "folder": "composite-master-v23d",
+   "file": "shot-41-finished.mp4",
+   "sha256": "ff34933314e484a198ef7a62137bbbc3e62beb4dae2eb70f604b5f241e5ad490",
+   "bytes": 2887515,
+   "frames": 295
+  },
+  {
+   "shot": 51,
+   "folder": "composite-master-v23d",
+   "file": "shot-51-finished.mp4",
+   "sha256": "23725b2f19b7d7ec845aa179250c65bdb2e88a612ae90fdc048d9b58f9e5b32c",
+   "bytes": 6715646,
+   "frames": 382
+  },
+  {
+   "shot": 65,
+   "folder": "composite-master-v23d",
+   "file": "shot-65-finished.mp4",
+   "sha256": "01a9a27bfbff827b8b8623f80c22632c47a940e9e35e2b7f5916af0313f2e29d",
+   "bytes": 34923032,
+   "frames": 192
+  }
+ ]
+}

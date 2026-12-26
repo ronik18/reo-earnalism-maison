@@ -1,0 +1,179 @@
+{
+ "schema": "earnalism.direction.repair-assets.results.v1",
+ "date": "2026-12-22",
+ "status": "PROPOSED; measured by the maker, not reviewed",
+ "clips": [
+  {
+   "id": "THK-F3-S2-sandals",
+   "sha256": "8163d5701f0fbb95ab09e55f0beea28cd51b98ba8c44afa47e08fe517135e243",
+   "bytes": 1324492,
+   "frames": 83,
+   "head": 12,
+   "slot_frames": 59,
+   "tail": 12,
+   "j_span_end_exclusive": [
+    13422,
+    13481
+   ],
+   "clip_span_end_exclusive": [
+    12,
+    71
+   ],
+   "raw_frames_sha256": "2ba16f8d48ae0f15a4688396adbbce038c0a5b07660ff923b2f673f9d1eb47c1",
+   "enlargement": 2.157,
+   "flicker_max_mean_step": 0.117
+  },
+  {
+   "id": "THK-F3-S3e-invitation-early",
+   "sha256": "f454feb8efed5b429ac9608f7625ea558075939664cb56ba708a555c3ffff11e",
+   "bytes": 4372231,
+   "frames": 248,
+   "head": 14,
+   "slot_frames": 222,
+   "tail": 12,
+   "j_span_end_exclusive": [
+    13424,
+    13646
+   ],
+   "clip_span_end_exclusive": [
+    14,
+    236
+   ],
+   "raw_frames_sha256": "bae0e81f23106ffbcd96fd7a0968376fa5d283593d40c00db403fc7704ebc5ad",
+   "enlargement": 1.545,
+   "flicker_max_mean_step": 0.098
+  }
+ ],
+ "joins_against_plan_framed_pictures_not_j_frames": [
+  {
+   "a": "shot1_end(j 13421, from its picture)",
+   "b": "S3early_first(13424)",
+   "delta_e": 4.32,
+   "delta_L": 3.83,
+   "sharp_a": 63.5,
+   "sharp_b": 95.1
+  },
+  {
+   "a": "shot1_end(j 13421, from its picture)",
+   "b": "sandals_first(13422)",
+   "delta_e": 15.2,
+   "delta_L": -10.05,
+   "sharp_a": 63.5,
+   "sharp_b": 30.6
+  },
+  {
+   "a": "sandals_last(13480)",
+   "b": "S3late_first(13481)",
+   "delta_e": 18.34,
+   "delta_L": 13.67,
+   "sharp_a": 29.2,
+   "sharp_b": 95.1
+  },
+  {
+   "a": "shot1_end(j 13421, from its picture)",
+   "b": "j_shot2_start(bearded man, j 13422)",
+   "delta_e": 7.8,
+   "delta_L": 6.69,
+   "sharp_a": 63.5,
+   "sharp_b": 129.7
+  },
+  {
+   "a": "j_shot2_start(bearded man, j 13422)",
+   "b": "S3late_first(13481)",
+   "delta_e": 5.81,
+   "delta_L": -2.86,
+   "sharp_a": 129.7,
+   "sharp_b": 95.1
+  },
+  {
+   "a": "S3late_last(13645)",
+   "b": "shot4_start_redo-c1",
+   "delta_e": 6.56,
+   "delta_L": 4.15,
+   "sharp_a": 85.9,
+   "sharp_b": 209.1
+  },
+  {
+   "a": "S3late_last(13645)",
+   "b": "shot4_start_redo-c2",
+   "delta_e": 13.3,
+   "delta_L": -1.82,
+   "sharp_a": 85.9,
+   "sharp_b": 56.4
+  },
+  {
+   "a": "S3late_last(13645)",
+   "b": "shot4_start_redo-c3",
+   "delta_e": 5.74,
+   "delta_L": 0.76,
+   "sharp_a": 85.9,
+   "sharp_b": 115.7
+  },
+  {
+   "a": "S3late_last(13645)",
+   "b": "shot4_start_ed96-c1",
+   "delta_e": 4.15,
+   "delta_L": 3.56,
+   "sharp_a": 85.9,
+   "sharp_b": 63.9
+  },
+  {
+   "a": "S3early_last(13645)",
+   "b": "shot4_start_redo-c1",
+   "delta_e": 6.56,
+   "delta_L": 4.15,
+   "sharp_a": 86.8,
+   "sharp_b": 209.1
+  }
+ ],
+ "exit_frames_mean_abs_diff_levels": 0.806,
+ "proofs": [
+  {
+   "file": "proof-F3-S2-caption-and-logo.png",
+   "sha256": "a3ef5c676406c82d05d711f661f5a1ff3d9ae678e015938dab78aaca38ba335d",
+   "bytes": 1450352
+  },
+  {
+   "file": "proof-F3-joins.png",
+   "sha256": "e86997c048f46938ea43c1915059f2a132be8989bfc3c55e00596b1225005298",
+   "bytes": 3630361
+  },
+  {
+   "file": "proof-F3-sandals-framings.png",
+   "sha256": "8ae12b78caa951e8fb6261454644e7a25a2eb35b50f2ef8aa44c7726d78d67df",
+   "bytes": 2801678
+  }
+ ],
+ "caption_geometry_1080": {
+  "bottom_band_rows": [
+   955,
+   1025
+  ],
+  "top_band_rows": [
+   76,
+   146
+  ],
+  "logo_box_xyxy": [
+   1508,
+   48,
+   1872,
+   157
+  ]
+ },
+ "sandals_picture": {
+  "sha256": "fc642625683c09a3e195160be301ec334192faad509221c29dc7377ae8ba937e",
+  "bytes": 842616,
+  "size": [
+   1344,
+   768
+  ],
+  "archive_index": "production/audiovisual/thakurda/jobs/film-clips-thakurda-depth-ownerfix-20261213v/.media.json",
+  "archive_sha256": "0567a20c1adc05b25c350ca4249fa078447b2246b1ac1a78c91f5df6972a32a0",
+  "archive_bytes": 7722814,
+  "member": "f01s009-14.png",
+  "sharpness_at_j_plan_framing": {
+   "1.145": 47.0,
+   "1.205": 43.2
+  }
+ }
+}

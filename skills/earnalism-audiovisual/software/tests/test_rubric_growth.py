@@ -79,7 +79,7 @@ def test_growth_items_read_the_artifacts(tmp_path):
     assert fx.item(rep, "story.benchmark")["status"] == "advisory"   # its rehook target now fails: advice only
     assert rep["verdict"] == "ready_for_owner"
     (root / "make" / "packaging" / "film-01" / "pick.json").unlink()
-    assert fx.item(fx.evaluate(root), "picture.packaging")["status"] == "advisory"   # no owner pick: never a pass
+    assert fx.item(fx.evaluate(root), "picture.packaging")["status"] == "advisory"   # no pick: never a pass
 
 
 def test_the_rubric_file_sha_moves_with_the_items():

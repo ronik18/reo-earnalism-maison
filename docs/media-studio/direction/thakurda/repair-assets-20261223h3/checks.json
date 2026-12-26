@@ -1,0 +1,146 @@
+{
+ "THK-F1-title-collage-v3": {
+  "sha256": "13ab469bccb66fcbed400262830f5b112072ffb36b15b7490188f6994348db49",
+  "bytes": 2937937,
+  "frames": 111,
+  "ffprobe_frames": 111,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_luma": [
+   47.6,
+   49.3
+  ],
+  "max_luma_step": 0.268,
+  "max_frame_change": 4.79,
+  "edge_px": [
+   1.71,
+   2.08,
+   1.73
+  ]
+ },
+ "THK-F4-S10-ganesh-v3": {
+  "sha256": "c382a75b2fd0c1e53bec31e0e21d89881425ee9a068514581c58d1f88e4259c1",
+  "bytes": 3770903,
+  "frames": 207,
+  "ffprobe_frames": 207,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_luma": [
+   114.7,
+   119.7
+  ],
+  "max_luma_step": 0.149,
+  "max_frame_change": 0.73,
+  "edge_px": [
+   1.96,
+   1.96,
+   2.06
+  ]
+ },
+ "THK-F4-S12a-pant-v3": {
+  "sha256": "dd923708ad9d9e96b3b08bb6d9dca726633b2f44b0006c8d2ed03c2e17354534",
+  "bytes": 3238476,
+  "frames": 174,
+  "ffprobe_frames": 174,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_luma": [
+   158.0,
+   158.9
+  ],
+  "max_luma_step": 0.167,
+  "max_frame_change": 3.14,
+  "edge_px": [
+   2.35,
+   2.4,
+   2.49
+  ]
+ },
+ "THK-F4-S12b-doorway-v3": {
+  "sha256": "d2bbd4b3e0cb6d7124e28d6f7aa51f1c629871e9ac9dadaea4e993c48f880950",
+  "bytes": 838061,
+  "frames": 50,
+  "ffprobe_frames": 50,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_luma": [
+   170.6,
+   177.5
+  ],
+  "max_luma_step": 0.328,
+  "max_frame_change": 4.66,
+  "edge_px": [
+   2.05,
+   2.74,
+   3.21
+  ]
+ },
+ "THK-F4-S12c-arrived-v3": {
+  "sha256": "7cf276af18375d012eaa30682d9d3038d53f655eea24f8841cce959522c61b7b",
+  "bytes": 1303467,
+  "frames": 64,
+  "ffprobe_frames": 64,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_luma": [
+   120.4,
+   121.9
+  ],
+  "max_luma_step": 0.112,
+  "max_frame_change": 4.89,
+  "edge_px": [
+   2.23,
+   2.19,
+   2.29
+  ]
+ },
+ "THK-F4-S14-guest-v3": {
+  "sha256": "7ec41bfe7fc90a9180f42e53f77d0745ce5b8f00e4ed5cbde28febd2392d2aa0",
+  "bytes": 3168381,
+  "frames": 147,
+  "ffprobe_frames": 147,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_luma": [
+   75.6,
+   78.9
+  ],
+  "max_luma_step": 0.115,
+  "max_frame_change": 1.18,
+  "edge_px": [
+   1.95,
+   1.94,
+   2.02
+  ]
+ }
+}

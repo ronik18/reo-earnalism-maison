@@ -367,7 +367,7 @@ class RedoAndTextTest(_Gate):
         rec, job, key, flagged, result = self._capped_result(eleven.MAX_ROUND - 1)
         self.assertEqual(flagged[key]["redo_rounds"], 2)
         self.assertEqual(flagged[key]["action"], "listen")
-        self.assertEqual(flagged[key]["reason"], "take cap reached (3 takes): the owner listens")
+        self.assertEqual(flagged[key]["reason"], "take cap reached (3 takes): an independent review decides")
         self.assertNotIn(key, quality.redo_keys(result))
 
     def test_line_at_two_takes_is_still_redo(self):

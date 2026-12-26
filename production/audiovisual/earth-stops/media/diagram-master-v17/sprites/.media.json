@@ -1,0 +1,30 @@
+{
+ "files": {
+  "block.png": {
+   "bytes": 199285,
+   "key": "media/sha256/92/9263e620b6619d7a2a9730b0c2b8de8812acb25cf61fca079035a3b09a321878.png",
+   "sha256": "9263e620b6619d7a2a9730b0c2b8de8812acb25cf61fca079035a3b09a321878"
+  },
+  "boulder.png": {
+   "bytes": 299644,
+   "key": "media/sha256/f5/f56c026b05f0b4d49e86544cd6d72690202d2dd7901945084a2ef444ccf2bd2e.png",
+   "sha256": "f56c026b05f0b4d49e86544cd6d72690202d2dd7901945084a2ef444ccf2bd2e"
+  },
+  "bus.png": {
+   "bytes": 655766,
+   "key": "media/sha256/13/13bf34a95ae962f0268c5615092c3eb5a4d35d4c58f6311e830c72c3a0eb0a10.png",
+   "sha256": "13bf34a95ae962f0268c5615092c3eb5a4d35d4c58f6311e830c72c3a0eb0a10"
+  },
+  "car.png": {
+   "bytes": 334516,
+   "key": "media/sha256/b4/b40a06746eec97c324b903d8424c11a3a3c4b6368250eff35d466b3033da9e88.png",
+   "sha256": "b40a06746eec97c324b903d8424c11a3a3c4b6368250eff35d466b3033da9e88"
+  },
+  "person.png": {
+   "bytes": 145890,
+   "key": "media/sha256/46/463ba1a03d0154776ba0fff30498ab0f861c91021b4c06efadadeb06fdd3be50.png",
+   "sha256": "463ba1a03d0154776ba0fff30498ab0f861c91021b4c06efadadeb06fdd3be50"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

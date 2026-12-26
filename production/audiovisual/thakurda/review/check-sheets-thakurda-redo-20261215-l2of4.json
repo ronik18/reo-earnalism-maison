@@ -1,0 +1,437 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-thakurda-redo-20261215-l2of4",
+ "candidates": [
+  {
+   "key": "anchor-chaprasi-default",
+   "file": "anchor-chaprasi-default--c1.png",
+   "sha256": "ae36e39501f18e84d1df9e805cc56484c69f7e1e77ccd6695ad1b726b99827f5",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare chaprasi with the world bible's words (two liveried Bengali peons, lean men of about 35 with black moustaches, red turbans, long white tunics with a red sash and a plain polished brass badge plate on a red shoulder belt); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 4.10% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-chaprasi-default",
+   "file": "anchor-chaprasi-default--c2.png",
+   "sha256": "cccdfd236493da2dde9cdbaba013f353d3b8a8ef28ac9ab3e4e0a5e6c49e75d6",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare chaprasi with the world bible's words (two liveried Bengali peons, lean men of about 35 with black moustaches, red turbans, long white tunics with a red sash and a plain polished brass badge plate on a red shoulder belt); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 3.89% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-chaprasi-default",
+   "file": "anchor-chaprasi-default--c3.png",
+   "sha256": "a99cfbdb25e455ba560ce4094968e5fb50122de5d8cceffb59e755ff28b9c7c0",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare chaprasi with the world bible's words (two liveried Bengali peons, lean men of about 35 with black moustaches, red turbans, long white tunics with a red sash and a plain polished brass badge plate on a red shoulder belt); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 6.49% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "clean",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces"
+   ]
+  },
+  {
+   "key": "anchor-nayanjorbabus-default",
+   "file": "anchor-nayanjorbabus-default--c1.png",
+   "sha256": "8a1db4d2bbf51ad28ad67433e0ff427cdcbc79e625a2480ea9d79904f129123c",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 3 of 3 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare nayanjor_babus with the world bible's words (the Nayanjor babus of old, plump Bengali zamindars with curled moustaches, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 4.12% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:medium:off-canon",
+    "review:medium:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-nayanjorbabus-default",
+   "file": "anchor-nayanjorbabus-default--c2.png",
+   "sha256": "8812eb13dae0ff67e83e4fbea646e1143dd17728812d8c8384eca7a920086514",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 1 of 2 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare nayanjor_babus with the world bible's words (the Nayanjor babus of old, plump Bengali zamindars with curled moustaches, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.37% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "review:medium:off-canon",
+    "review:medium:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-nayanjorbabus-default",
+   "file": "anchor-nayanjorbabus-default--c3.png",
+   "sha256": "595507200799d4f66eba7865b00c13da1258153238e3bc447bf0693a760c2ef0",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 1 of 2 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare nayanjor_babus with the world bible's words (the Nayanjor babus of old, plump Bengali zamindars with curled moustaches, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.14% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "review:high:off-canon",
+    "review:medium:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-suppliants-default",
+   "file": "anchor-suppliants-default--c1.png",
+   "sha256": "317e85267fae3d455c437bbbe5c2fc61cb2e390cf46eb529bad312ce7a2a0194",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 1 of 1 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare suppliants with the world bible's words (two Bengali gentlemen of about 50 and 58, eager and respectful, grey-flecked moustaches, clean white dhotis, white cotton coats, folded white chadars, thin gold rings); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.65% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:high:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-suppliants-default",
+   "file": "anchor-suppliants-default--c2.png",
+   "sha256": "7ffee2051325097c806763b02e194cad515f767be3114f29eef9461f521955eb",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare suppliants with the world bible's words (two Bengali gentlemen of about 50 and 58, eager and respectful, grey-flecked moustaches, clean white dhotis, white cotton coats, folded white chadars, thin gold rings); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.28% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-suppliants-default",
+   "file": "anchor-suppliants-default--c3.png",
+   "sha256": "80332a91c3908f49e94510aaee7957afb4077532a7127311bfd9c451f32d81b7",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 4 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare suppliants with the world bible's words (two Bengali gentlemen of about 50 and 58, eager and respectful, grey-flecked moustaches, clean white dhotis, white cotton coats, folded white chadars, thin gold rings); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "2 face(s) found for a cast of 1"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.98% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:extra_figure",
+    "review:medium:off-canon",
+    "review:medium:off-canon"
+   ]
+  }
+ ]
+}

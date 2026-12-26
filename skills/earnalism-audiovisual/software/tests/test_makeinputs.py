@@ -509,7 +509,7 @@ def test_cli_print_is_read_only(root, roster_path):
     assert code == 0, out
     nexts = [ln for ln in out.splitlines() if ln.startswith("Next:")]
     assert len(nexts) == 1 and f"--slot cast --record --sha {sha(root, 'cast')}" in nexts[0], out
-    assert "--by <owner> --quote" in nexts[0] and "--choose" not in nexts[0]
+    assert "--independent-review" in nexts[0] and "--quote" not in nexts[0] and "--choose" not in nexts[0]
     assert snapshot(root) == before
 
 

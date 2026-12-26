@@ -1,0 +1,2570 @@
+[
+ {
+  "frame": 0,
+  "inputs": [
+   {
+    "file": "mv-1_0252.png",
+    "number": 252,
+    "png_sha256": "1fe2c03c203b8c74a14b82190746750206227930b9efbc441d6993a5a9eb05f6",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "2ce39396c416df539c31de63db257790ff88e0916c46ebd11ffab65fba9ef247",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8b7509508320eb9b369e82bbaa4fecb3e44f34b36a8a9e638995b500a4554061",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "f03b404e475927349bb7c013e4027553150b4c17b75d2cc945c22861ff8f8bb4",
+  "composite_region_sha256": "f03b404e475927349bb7c013e4027553150b4c17b75d2cc945c22861ff8f8bb4",
+  "free_pixels": 1896604,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 1,
+  "inputs": [
+   {
+    "file": "mv-1_0253.png",
+    "number": 253,
+    "png_sha256": "03771c8af74d6bfe54d7c12ef191403e13bfc157e58b6fc435383badd938b7bd",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "3af49f83161637b7d1f6fa46f5149db2536f5f46f01d18eb708c0927f16548cd",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "042ca313be78e6f6e69d4a9e04f3192a8b2e8e029d64af69da393d7d3d451614",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "379f6a990f2e14306579686136031d9173e205702318cfdccd92e1d7016ec6a1",
+  "composite_region_sha256": "379f6a990f2e14306579686136031d9173e205702318cfdccd92e1d7016ec6a1",
+  "free_pixels": 1896605,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 2,
+  "inputs": [
+   {
+    "file": "mv-1_0254.png",
+    "number": 254,
+    "png_sha256": "bb2a3f9829319ab9acae3f8889b35c8ba83b865a66323b168a3222f771306417",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "3faad4460580189401f1e0187f73857cda2e1296ecdd05d6cb274e5453bbd8b4",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b0ba2c797c576e519c15e6e5d3c50a7e9caedef766303e45b108b503861ca6c4",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a3ab09c00505eb6f415c40b0d2f00a39ab6b72285a9d02c8ad7edbe01f987563",
+  "composite_region_sha256": "a3ab09c00505eb6f415c40b0d2f00a39ab6b72285a9d02c8ad7edbe01f987563",
+  "free_pixels": 1896613,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 3,
+  "inputs": [
+   {
+    "file": "mv-1_0255.png",
+    "number": 255,
+    "png_sha256": "8aa3b29a337e9cd9a956ae089b51942f56e6255d89926840f34abf6856ef60c6",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "2bb80ee6859ec06f0e5380f2ec7d30d621855e8f0e434cf7911966b08f02db91",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "193446dc208e794ff702387bb3be39f0be13e152089960baf737c4520d3dffb5",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "00f7ff0fa4c0125cb9a4a4ca4da7d157ce1abfebd6a0ef5122a65ab319c99827",
+  "composite_region_sha256": "00f7ff0fa4c0125cb9a4a4ca4da7d157ce1abfebd6a0ef5122a65ab319c99827",
+  "free_pixels": 1896600,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 4,
+  "inputs": [
+   {
+    "file": "mv-1_0256.png",
+    "number": 256,
+    "png_sha256": "1c43e835498569d1ec551754e4cc2df93403189ae3ff23a3778a9e07f7cf1c80",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "75645a601995ddedec8102a585de89bbd901dbf4ff5172cd4850d6edc2b2344c",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c422e9de5645baee5a603856bc6c8233b780a62f960eac3125de85a79ae57f6f",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "15a734106a75af77da09b29aaef8702ed2b952936dfb8f1afa8e9e680b7a19d9",
+  "composite_region_sha256": "15a734106a75af77da09b29aaef8702ed2b952936dfb8f1afa8e9e680b7a19d9",
+  "free_pixels": 1896621,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 5,
+  "inputs": [
+   {
+    "file": "mv-1_0257.png",
+    "number": 257,
+    "png_sha256": "564417e42985ddce48ad50d719a89c96204d1b0d562f070f462219cfeaaf5010",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "ecb61459c9b2e01cd9959822f8376b195b6dee4df1aac10a5b36bd676b334d56",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "335813be8b328faa5b40e8d3bf07c8885e24c6ce98aed5f654bd621fb9d102a9",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "69f6213b99ae4cf2ea135b7c68aaff7e81f1119117ccbece2f3f4e5a9efe603a",
+  "composite_region_sha256": "69f6213b99ae4cf2ea135b7c68aaff7e81f1119117ccbece2f3f4e5a9efe603a",
+  "free_pixels": 1896646,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 6,
+  "inputs": [
+   {
+    "file": "mv-1_0258.png",
+    "number": 258,
+    "png_sha256": "74cf584e74562cb68a7df7b6954e792cf03128f5f9e58691eb3f304ae236b2e9",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "0798c46a870392fac208dc026559aa127434e80de1439ef10f3673eb04d28562",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d90953f04159a6050e93cdf4905d38822802cde51a60ca9ff207e387726ed472",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "71338d06ce82a723f1b1a1d082d57672ca5ba8c6fe2f5eb9c9cdbc66e0a4acf7",
+  "composite_region_sha256": "71338d06ce82a723f1b1a1d082d57672ca5ba8c6fe2f5eb9c9cdbc66e0a4acf7",
+  "free_pixels": 1896691,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 7,
+  "inputs": [
+   {
+    "file": "mv-1_0259.png",
+    "number": 259,
+    "png_sha256": "651e41229cb1cedfd85f70664b70a23aa09deb56ba0e814d4e253ad4b60ce946",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "abf6c56db97eb166609c090400ed86bcab60081f42c487005ceb259f1b7dee75",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c1675984a8b3c9602f6672787a7a898bb28f4abab886a2df7586b23c39efc548",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "83eb4905c08b0e3dbb7f7ea0c44dd916b00b00822c062a74e7a55c43ae99940d",
+  "composite_region_sha256": "83eb4905c08b0e3dbb7f7ea0c44dd916b00b00822c062a74e7a55c43ae99940d",
+  "free_pixels": 1896730,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 8,
+  "inputs": [
+   {
+    "file": "mv-1_0260.png",
+    "number": 260,
+    "png_sha256": "811464f9b427982d3c1b2976dab8fdd0fcf1c7e1f6d8c18b36931f5390d8d7af",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "f0bf80ab04b6ece5077c7c16a08b393a5af90bc71bc3b55265c83dc1612d3163",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "888f320733ca562a85881fd7a7d1b94598b8433c9730d6bb01ad3fb778cf2a4c",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "28b98aa004bb48b8cf69a6c56c9cee71f213179ab45bc7a118a62b3a008fadea",
+  "composite_region_sha256": "28b98aa004bb48b8cf69a6c56c9cee71f213179ab45bc7a118a62b3a008fadea",
+  "free_pixels": 1896784,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 9,
+  "inputs": [
+   {
+    "file": "mv-1_0261.png",
+    "number": 261,
+    "png_sha256": "ecc0d92632d841265cdac98198c13510ad880a749728982d06845b713bffce0c",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "b534b61ee6679a49c18eaa4be3583b557a65cba19e91c108a7fbddfb81e9b681",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e0f5cf4bf3725bcccb53e76a796255c3b56baef2250227c569b90bd9c6b38d0e",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "3417d020cbf798be89072e2bd15336406b99039d224ae6599e6842cfa64e71e2",
+  "composite_region_sha256": "3417d020cbf798be89072e2bd15336406b99039d224ae6599e6842cfa64e71e2",
+  "free_pixels": 1896993,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 10,
+  "inputs": [
+   {
+    "file": "mv-1_0262.png",
+    "number": 262,
+    "png_sha256": "e144e70198c412d46a53e8af55d7cea7574625699f942c6d1d035a92e052f69c",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "fb418d35d38100b7ae479c742c59c126c7d6760296517acf97ca932fffdafa0a",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a5c8a5ae216d93b9ee8af7cc81fc892714e42a98c57f99d2cf810e11f73c2cc2",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "185539e22855b9ca2c5e38594e2e3bbe48155606c878b31d5bde3c8d06eacf3b",
+  "composite_region_sha256": "185539e22855b9ca2c5e38594e2e3bbe48155606c878b31d5bde3c8d06eacf3b",
+  "free_pixels": 1919725,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 11,
+  "inputs": [
+   {
+    "file": "mv-1_0263.png",
+    "number": 263,
+    "png_sha256": "0f9cf7d2fabbcdaceb1f0ee534d592b807d5171714dd3e1d44d35c0fcf49588e",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "e0eff1482c2455bdd2146da6d3790ae2269a51e479e611cda4c2b8c637e6bc47",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2833575f6cd0228ff17dd54f4abfeedd9a3d4e1b290b8c9ee5c3e1aa18fd1bb2",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e264b6308d5be3a975a7bed745d3f0fb9abf60c62b8b3653615647a88e4c718c",
+  "composite_region_sha256": "e264b6308d5be3a975a7bed745d3f0fb9abf60c62b8b3653615647a88e4c718c",
+  "free_pixels": 1919725,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 12,
+  "inputs": [
+   {
+    "file": "mv-1_0264.png",
+    "number": 264,
+    "png_sha256": "4d099bdca321e503deaa448f2a5997b75103d218786ead32806746d824489e9d",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "a23ff1c8f2b9388ecc6d859ce51489676cd6fba6d3b62a5bbab98fd0d58731e8",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "afa2c836469b311daee7f84b61158483eebb47ae6687c909b31c2f33f848c2af",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "9cbd9d92a3f6edda4e13729c581523c9bf13def3d0e17945b54c0ae248fbf643",
+  "composite_region_sha256": "9cbd9d92a3f6edda4e13729c581523c9bf13def3d0e17945b54c0ae248fbf643",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 13,
+  "inputs": [
+   {
+    "file": "mv-1_0265.png",
+    "number": 265,
+    "png_sha256": "cc39dd0066130e5411591ab3e06e16bc2b816abf45be0fcc340a31bbfa98ad22",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "ca4fca2af318c97184c3b322326e697fa12e8d2de046d00321d7ba0c300e40b0",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b9b524413a6bdd3f1ae7acda2964a2f57ff8106f2f1d1923c1b80d997972bcd3",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "dd10f2eb77192ef5a10bc4dc01c646d454e00bf577e672a1bcdd6ffa7fe6c999",
+  "composite_region_sha256": "dd10f2eb77192ef5a10bc4dc01c646d454e00bf577e672a1bcdd6ffa7fe6c999",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 14,
+  "inputs": [
+   {
+    "file": "mv-1_0266.png",
+    "number": 266,
+    "png_sha256": "b07619f99282857b14c5ef80cfab293581c71ab68404258de2c839ea434fda75",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "e9cbe9d60e392886efdca1bf98bb40a0e5d47829de5c67d8b8d862539c15c594",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3464a8e2b93bb814fdfef9cd337d0d5b3ea688c28e4938eeda2d7238d55c81e1",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "19e4f46c70ad2094fedc1813040df208c9cd1626903c3469804d4c8a73c3366a",
+  "composite_region_sha256": "19e4f46c70ad2094fedc1813040df208c9cd1626903c3469804d4c8a73c3366a",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 15,
+  "inputs": [
+   {
+    "file": "mv-1_0267.png",
+    "number": 267,
+    "png_sha256": "c982e0dd8ae76c447320405726e3cbe6bd1a7ac03f0eb74c31f8550d2cdcc0aa",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "a378efc4e323df44a9f85387ba761de5d5988b47ed6675b72a6c5da9c152f95f",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "798b0f6510ba485bc54e0cd20e47ba6751187fd5d724c9b2cc047ba5bb434721",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "be56cb079f8852fef083bae62d30b4d580a7b8366321af5a29d42982e07c4b88",
+  "composite_region_sha256": "be56cb079f8852fef083bae62d30b4d580a7b8366321af5a29d42982e07c4b88",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 16,
+  "inputs": [
+   {
+    "file": "mv-1_0268.png",
+    "number": 268,
+    "png_sha256": "6a3a4f94d42dd54109b6f5ddbdfd719fe0d6d267a85ff164595f4f594a8acb6b",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "98e9d942751f6e95ecf78a8201d55bf4c8a2eff5d5907809b2537aecd236efbf",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6f2e6df9261365b05e69ddeb5a6860e5fbb8c3874b1f1b32dbb389c04dc4326c",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "fea8182078e5417dec513bd7c30bc3e9ceef4d630d3de25851a012672777d66d",
+  "composite_region_sha256": "fea8182078e5417dec513bd7c30bc3e9ceef4d630d3de25851a012672777d66d",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 17,
+  "inputs": [
+   {
+    "file": "mv-1_0269.png",
+    "number": 269,
+    "png_sha256": "05d0d26e9566b5e05e9907264fef748c40600d08feafe4b52d70be9cf929543b",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "b83a8a96090909b34abf722d5cba6cd4998c9091a963cc512c25497bda44e5aa",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "bbae236a2a0210c9593021770741e2c7d5b678c4ec9de338bfbcd453cba9d614",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "486d714a5efac94a966bedeeaf3dd409f2a7fe19bc14f1d3c5dd352b0b6aff70",
+  "composite_region_sha256": "486d714a5efac94a966bedeeaf3dd409f2a7fe19bc14f1d3c5dd352b0b6aff70",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 18,
+  "inputs": [
+   {
+    "file": "mv-1_0270.png",
+    "number": 270,
+    "png_sha256": "115dc6bb3baf23365ebcaa97fb48b23aa0122ded4a2ac3e5fe63ca7a8b32d783",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "0b9679f0bb42650d9844f724da7b48a23fb97e68b94178775aa4b280c5d2975b",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "78fe415618f6b9e12f293796bf30ae53209d199c59cda6c301b9faf4495bfabb",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "63bd3053b3d4448a5b717fa91005e226a56a4975a1483606499f1d90dbe14e4e",
+  "composite_region_sha256": "63bd3053b3d4448a5b717fa91005e226a56a4975a1483606499f1d90dbe14e4e",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 19,
+  "inputs": [
+   {
+    "file": "mv-1_0271.png",
+    "number": 271,
+    "png_sha256": "6b4d5d054a2e26fc5293c0ecebc2fcbed701e89234d1bf49d54d434c0e03afd3",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "991375b65fb40ac8c2d2774ceebd27f741a36ab23f7d393dfd7b393d77fd923f",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "98953dfe706d14e9ac344caa671fbf401293d588b2df9a9296464989987a3b46",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5c65d6ce8ef413cc41c5fb729fecd107068c0838c32508a72c3401a10082aa88",
+  "composite_region_sha256": "5c65d6ce8ef413cc41c5fb729fecd107068c0838c32508a72c3401a10082aa88",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 20,
+  "inputs": [
+   {
+    "file": "mv-1_0272.png",
+    "number": 272,
+    "png_sha256": "4cef376f3fb417729bc90060614914912684a19e2daf13a692dc212d851c800f",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "3457a5e3adccf71a9daa563fb8f26e82018aeecfffb4d3fc80597b5024f010d3",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e0d7f90260f8ad51d96591dce0b1b3a3a3e50127da6b5d39e7f27d8d8fd8a1fe",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6984c18493af3c1a8115d06cea0ab05430a373b9720b20f9e132374dcb3e6aad",
+  "composite_region_sha256": "6984c18493af3c1a8115d06cea0ab05430a373b9720b20f9e132374dcb3e6aad",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 21,
+  "inputs": [
+   {
+    "file": "mv-1_0273.png",
+    "number": 273,
+    "png_sha256": "7f3311620b422a7ed2f116d3b6e49fec52d427db4d578a912c45b7e84cd15112",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "3732399ccdbc6b2281cc729a0ad2bde6b3038b28b2e7f1ca1c87af9c187559b6",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "dbac4c0cc8e738ddf22d9b54254a7dcfbde67edfe47a0c1d990cf54e9a7834fe",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8e27061c4acf8b25dca6baf016aeef30e226224e66e445a93b17fe538cfef67c",
+  "composite_region_sha256": "8e27061c4acf8b25dca6baf016aeef30e226224e66e445a93b17fe538cfef67c",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 22,
+  "inputs": [
+   {
+    "file": "mv-1_0274.png",
+    "number": 274,
+    "png_sha256": "d12da5b1c03e2b07e81d9206801b81d8cb7e422d05fdd5ab36ba697ce14e2ce3",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "d5fe2b560d7baab158793cc2ef8f327f50c505fc371aa6e072a4767ed06dd55b",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a5ffc5b8033d99457c9644efa0aa1ab2ab06d299183a73f529b679403745a2e2",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "09efd3be9a2da641852e40b9308426ebe6777eba72adc2aeb2c898cb035a91c7",
+  "composite_region_sha256": "09efd3be9a2da641852e40b9308426ebe6777eba72adc2aeb2c898cb035a91c7",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 23,
+  "inputs": [
+   {
+    "file": "mv-1_0275.png",
+    "number": 275,
+    "png_sha256": "ed73a5f537e8fb6e72a97293138ab2d7d24cd09b8cee3bb1617a0cc84720bad1",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "772d09426a46322b5d1b46a4cc6a49982844c14310d1c20c50d0b220876cbaf6",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0822253f1c6ead1fc68dcdd01542e4bdbbac9c2d706be2f34441034deee97cc9",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "ce13743c068436e7e043bc1460d61fdb00f73cb6bd1928bdfb7a2bc6092d1ff6",
+  "composite_region_sha256": "ce13743c068436e7e043bc1460d61fdb00f73cb6bd1928bdfb7a2bc6092d1ff6",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 24,
+  "inputs": [
+   {
+    "file": "mv-1_0276.png",
+    "number": 276,
+    "png_sha256": "22de326495dfcc70bbf5c77e317ca33129a1ea3240a22213bce4621e24c89b8b",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "df7892e6070de7a0bd5f87fe5f266b6aa5f12cdff56a825dead82771c3092059",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5ae0ef727eb957f297e5493e7e1298955695f64663b6ba226cb3e1fd971e58d5",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "956a3927bf866e992644d276fc58b4c2c64efe5485c8f06150c6fcb2229ee472",
+  "composite_region_sha256": "956a3927bf866e992644d276fc58b4c2c64efe5485c8f06150c6fcb2229ee472",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 25,
+  "inputs": [
+   {
+    "file": "mv-1_0277.png",
+    "number": 277,
+    "png_sha256": "e67f0bfa2f36ff815f9e6a0cf3745b4dca0b89b1c2e4029217239e343ddb9ce0",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c88f19a3211f0cf79978c4b6754c6e6c603ff72f16e82f939442ce54fc9c6d4a",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d0139d79450f89c45aa40366541fda194646ca55af26a3fa7f4cd702451ae073",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e04f1d5892161d62db4ca98fea4008ad0e826f7a29233be0a67826f1d650f06e",
+  "composite_region_sha256": "e04f1d5892161d62db4ca98fea4008ad0e826f7a29233be0a67826f1d650f06e",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 26,
+  "inputs": [
+   {
+    "file": "mv-1_0278.png",
+    "number": 278,
+    "png_sha256": "d986954df6d7512788ac7059ff92e306754dfbc8f2cf56cf27bab5f664a62161",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "415ae1b5b42a61776839dba918af97ea81c8e1b0fd0674e523c5f0fd622501d8",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ad50d8fb68d77b4f3e24c2407deb55fc383f1c39c956eebc39510e1b272e9e8a",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e7a9894c32d27ff5c56ccaaf0bbc1338bc06721d6685057c4248d3090dbc3f54",
+  "composite_region_sha256": "e7a9894c32d27ff5c56ccaaf0bbc1338bc06721d6685057c4248d3090dbc3f54",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 27,
+  "inputs": [
+   {
+    "file": "mv-1_0279.png",
+    "number": 279,
+    "png_sha256": "dbd6c6493d90f3cf5a705c1b53aa50a54f9859a4d58243cc6a926bcee1db28b8",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "f789ec4494da494da0fcb79394edf8913c5a1a807e43d8ef733e527c7ad72934",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "132bdbac70f599796508b50f0ec720c288d8a19779020536cd94af39d7ec324d",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b2635baca43a4d62168bf761709b6f04395c7ee1594c692b9f11d817a4327825",
+  "composite_region_sha256": "b2635baca43a4d62168bf761709b6f04395c7ee1594c692b9f11d817a4327825",
+  "free_pixels": 1759009,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 28,
+  "inputs": [
+   {
+    "file": "mv-1_0280.png",
+    "number": 280,
+    "png_sha256": "485bc6e2407f42f556d21da182e2378a762b1967795ba23768437d8b1297822b",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "bcf1b60027abba796fdc3ce08051239ba0920e440b1d4d89bc885cb686095104",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ba00ca822a01ed7d12ce61ce02f82686454aa94030e3c22c49517c313754a6fe",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "7e0d7eda084314e429ec979684f1f03e2c43b9a0deecb27f7de7efa78e1ecf8c",
+  "composite_region_sha256": "7e0d7eda084314e429ec979684f1f03e2c43b9a0deecb27f7de7efa78e1ecf8c",
+  "free_pixels": 1752445,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 29,
+  "inputs": [
+   {
+    "file": "mv-1_0281.png",
+    "number": 281,
+    "png_sha256": "fd7e40c0258fd543e358a3f9ddc969957fd3266feb6abd3d9f2ced9fa83c067e",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c6534b50ff368a0e1026e65b6b762ddeaec2cbc41d2ae0567cd52b907cf069f2",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8136ef34917b4122d2f4fb88fb79b588a5ac663ada89620c377b336aa1589f4b",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8270f7a18ac9167bd04edb2b94997c32e556b46b404ac732ae9b9128234dba0f",
+  "composite_region_sha256": "8270f7a18ac9167bd04edb2b94997c32e556b46b404ac732ae9b9128234dba0f",
+  "free_pixels": 1751982,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 30,
+  "inputs": [
+   {
+    "file": "mv-1_0282.png",
+    "number": 282,
+    "png_sha256": "98bedf4ba4e71b67e6f6be7a40a1342aeec73e2da1c58c1802f0ec03e6138134",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "8c3e867e1d0d5250243084b6a5e265f855c52d6c2057fca455cf368ac214889f",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c53ad175cf3337b199263281c02af04a3c24eaa23b764e526f60506da1e17aa4",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e9f9a1e46572328c7b2401dfeb4c07f6a23191f43874d628eccfb47bc30453cc",
+  "composite_region_sha256": "e9f9a1e46572328c7b2401dfeb4c07f6a23191f43874d628eccfb47bc30453cc",
+  "free_pixels": 1751937,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 31,
+  "inputs": [
+   {
+    "file": "mv-1_0283.png",
+    "number": 283,
+    "png_sha256": "fda95b38e7b69de8c0678248417226ec7518a697484527bd126d26ffcc439112",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "79689550ca94ffc7c3f3d75864c4b2ad761216b386914be0f490514f33d81c7e",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7ba894801016f65fec5c867af1987b2364374aac0e10b0b7441f9698956939c7",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "924b6680ff3d2398ee26ca855d6993316a70f670521ebe7f7d69ef23e5b795b0",
+  "composite_region_sha256": "924b6680ff3d2398ee26ca855d6993316a70f670521ebe7f7d69ef23e5b795b0",
+  "free_pixels": 1751911,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 32,
+  "inputs": [
+   {
+    "file": "mv-1_0284.png",
+    "number": 284,
+    "png_sha256": "b3ee1e1007863c4a8b5fecb2f39f0f9a190fc114e72e6a7121862a23a494e32b",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "da1515ad32d3e4802b0d03e9f0fc4c9e3755cd31ae3bd4fcc1572c685fdebd02",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0046207a72df91653fe5069e4a52e1e339f83b3d3fdc092f65769d8e1b9ed721",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "26e038b45c56372113956c5aad635ac17a29a5d6dbef02ca5ed487266493860b",
+  "composite_region_sha256": "26e038b45c56372113956c5aad635ac17a29a5d6dbef02ca5ed487266493860b",
+  "free_pixels": 1751916,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 33,
+  "inputs": [
+   {
+    "file": "mv-1_0285.png",
+    "number": 285,
+    "png_sha256": "6abb2044de93d94d59c995b8f3157aecd6da783aa8ebe363a8d49f96c1f9e11c",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "8ef17769c92d04cffc7da89d4916a6d15501799928db3406b62608c59343c41a",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "796ef33e0241edbb07d23b435cdbb2f13cec2ef23d880842848146a10506dca3",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "66d54f98dbb425b080431df2b779144e2862075c79e46d130566f002e023e92b",
+  "composite_region_sha256": "66d54f98dbb425b080431df2b779144e2862075c79e46d130566f002e023e92b",
+  "free_pixels": 1751875,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 34,
+  "inputs": [
+   {
+    "file": "mv-1_0286.png",
+    "number": 286,
+    "png_sha256": "7ffac31db7322aa6db1728467c966471eda0c5c50c40bad054940cf7030808ad",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "3c189832fd6035e3eeb4fa00e5459c3a148d97658acf35b28a018eb64851d919",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0d13d8f0038f3ff514304e6f60db993cd271c701c8b9ac02435ef7ff216a4b42",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "888cc8b8f553796a0a18be856ef4863386d3e7657e8d97d6d7e83e1d1c624297",
+  "composite_region_sha256": "888cc8b8f553796a0a18be856ef4863386d3e7657e8d97d6d7e83e1d1c624297",
+  "free_pixels": 1751872,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 35,
+  "inputs": [
+   {
+    "file": "mv-1_0287.png",
+    "number": 287,
+    "png_sha256": "bb767921718e461d8679da4eacabab0b191f7e63b5fe7595e6bd27374871dfbe",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "346761b498367942f1f5ef1e6bef1ec194f07f83577ef1898c76aa8424cb7603",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0f37c1f1393cb4b98009ea19ece63e5be03a309ebff8f91e0ef8f6ec88a1ae89",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "365a8469e6251abe96c454e9c035dc039804f21e80010ffe611d5b45cb1be39a",
+  "composite_region_sha256": "365a8469e6251abe96c454e9c035dc039804f21e80010ffe611d5b45cb1be39a",
+  "free_pixels": 1751869,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 36,
+  "inputs": [
+   {
+    "file": "mv-1_0288.png",
+    "number": 288,
+    "png_sha256": "f346828f8df4aca9d42721bf66e2530d5b1a3eac9421d06361bc066258591fcd",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "76f0dd00e36e1dcfeb54f9565c87c0a960ba21a6c9cbb246646abef5221b3395",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9ffdfe667ec0d9ff7ae39586c4cf53c27051573d6bebbf7ba1539d365f5b4db7",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "c7f51e66ed260ba515f1447a93233f2e59c1def92bf0a00d3de2b84d41dbb111",
+  "composite_region_sha256": "c7f51e66ed260ba515f1447a93233f2e59c1def92bf0a00d3de2b84d41dbb111",
+  "free_pixels": 1751869,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 37,
+  "inputs": [
+   {
+    "file": "mv-1_0289.png",
+    "number": 289,
+    "png_sha256": "b7a2ae2ca1959736fa4e7a9d7130162d5cdc0455d7941993b2b27abfa7118286",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "027ccc3f1850680cc04df32f4ea8d802630d3236a6f9d7b64fd755a2aa4a58d5",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "36068bceaee05271f98fdb22466944f8d6e73bc3da2dd0f8c89a5989ac3b583a",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "1d77bc9e968bc7b8912f3fed916a0908c483c98c9ed5e36b1a26751348971c18",
+  "composite_region_sha256": "1d77bc9e968bc7b8912f3fed916a0908c483c98c9ed5e36b1a26751348971c18",
+  "free_pixels": 1751869,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 38,
+  "inputs": [
+   {
+    "file": "mv-1_0290.png",
+    "number": 290,
+    "png_sha256": "5777e5f5f8156352dd58712e28bd91547e53057636ccd085894c6cfbec2b804c",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "508a9ca405d5eb3811ed4955deae5c30a1c91bedd55f700170f47a529b0d67f8",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9cfe7a64032e2ef94dc97c2838eb86ec30e1d7fb2854876c484ec715b2b72389",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6721384f6f309139618c48cf9334fffe19ae85c9bd718e5bd6b654d42dcf1a69",
+  "composite_region_sha256": "6721384f6f309139618c48cf9334fffe19ae85c9bd718e5bd6b654d42dcf1a69",
+  "free_pixels": 1751869,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 39,
+  "inputs": [
+   {
+    "file": "mv-1_0291.png",
+    "number": 291,
+    "png_sha256": "759d5c966ef8060e1c84fd641d9a4da2d2feaf7cee984e711eb15ef7e5647c42",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "0d939437a6d9cee5a8308c72f833aff7cc08947e703f7be29e15953192b1c52c",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ca60ffa41d04cb32a946dcc1c773fd5fea59525c41552dc01517cd512b9270e0",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "ec01893d9308c7d9f5d8d11f6b4ca38055d5106837bfdd57ed0e0bbb0dd33fe3",
+  "composite_region_sha256": "ec01893d9308c7d9f5d8d11f6b4ca38055d5106837bfdd57ed0e0bbb0dd33fe3",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 40,
+  "inputs": [
+   {
+    "file": "mv-1_0292.png",
+    "number": 292,
+    "png_sha256": "6ee9bd5631ab8d074c6cb9838c404e2320b4569d2d4adfe00a5e019f586834e6",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "fdcef08d29447da9298fb3935a3b6f47d2db99698818384317124203195c9827",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "cb3b1bac637a31ae68c02f714bc59637a4e28b80a1f06b9aaff709471937d66b",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "3ef424a170cf6d79b3d661f16fd2ffe57837d10276658fb8bd354a572876c97e",
+  "composite_region_sha256": "3ef424a170cf6d79b3d661f16fd2ffe57837d10276658fb8bd354a572876c97e",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 41,
+  "inputs": [
+   {
+    "file": "mv-1_0293.png",
+    "number": 293,
+    "png_sha256": "7fb8d100a67262fc291ec18127b630799cf9e8a64ebbc157f59a02f5bb85bab9",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "67488bf3bd701c5d7ed992c9de5f0de60622332ea1369091bfd63e83e7c0e275",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b956bfd2bb14d1b1050e243d74b5d289f645d56c913236dffbcdf8a54ad183ab",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6fc4e5008c5d066a355cafebd82afa54f9ebc7f9f172b88ae6a539cec5120efa",
+  "composite_region_sha256": "6fc4e5008c5d066a355cafebd82afa54f9ebc7f9f172b88ae6a539cec5120efa",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 42,
+  "inputs": [
+   {
+    "file": "mv-1_0294.png",
+    "number": 294,
+    "png_sha256": "67dd979a3756b0009fb6af8eba5131a749bfef600d1bd1b2ee85c6575103a706",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "95d6992e61e1680d1adec4c3d7a6664f9daa31fd1dc3e2d73317e4230f86a0f3",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "62f3e0ed3e9ec0013fc0bdf014710b6a105d5d1f172c2eeff7649c3d9e7ac9e6",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "fc5c96cfa16bbe693843d224a80dc0e9d93e1d1916950d7c348987f17ee5c08b",
+  "composite_region_sha256": "fc5c96cfa16bbe693843d224a80dc0e9d93e1d1916950d7c348987f17ee5c08b",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 43,
+  "inputs": [
+   {
+    "file": "mv-1_0295.png",
+    "number": 295,
+    "png_sha256": "44ecd3f99fcdecb1af92b1a593a96c674108bab06e18c2ab5c19f046439d1423",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "93c74b9f93336f9e344f37b0750ff9424623db006de9294a454a18de64a51b51",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7893608117b3421194ccb88e354cb32a9b2b47a7aff5e54534633e56bb299d90",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "bda4e89a4ff0a3da89a42dcb0817d07e04d7699dac0ab7a9695753d8b1ce0118",
+  "composite_region_sha256": "bda4e89a4ff0a3da89a42dcb0817d07e04d7699dac0ab7a9695753d8b1ce0118",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 44,
+  "inputs": [
+   {
+    "file": "mv-1_0296.png",
+    "number": 296,
+    "png_sha256": "85e287545b8791e585b43e98c01769711b24cb800e70cebd69935e2c8ff34e76",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "a40dc3f65936e9e27880efc58549f7908ead1b2079b02be5e81fe08709129b69",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "706b73279cb888335d53788d9e9667bce3f7186ce6f16c99e63e6b6af1010a54",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5aa96f4195306d53e96cb181012a07a9013f1648eeb0a03c714455f71b96f595",
+  "composite_region_sha256": "5aa96f4195306d53e96cb181012a07a9013f1648eeb0a03c714455f71b96f595",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 45,
+  "inputs": [
+   {
+    "file": "mv-1_0297.png",
+    "number": 297,
+    "png_sha256": "5116754ab1a4d0fd2740948b3bbf98574c58d048a2e576c1a92c0aba925aa30e",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "39ae1a148d658b6e5c1343af3a39404f8fc6cd6125b5d7a166493f7226891647",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "dee88624e7b4af9c23ca23412308f5e245d22096a9514fe2ee9b0f7b97b840c9",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "53351998f26f4f4e52bb2c497f06f4cec46cc2471d746a29546f95cee888dc7b",
+  "composite_region_sha256": "53351998f26f4f4e52bb2c497f06f4cec46cc2471d746a29546f95cee888dc7b",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 46,
+  "inputs": [
+   {
+    "file": "mv-1_0298.png",
+    "number": 298,
+    "png_sha256": "5a880e20e4877b1ed6189960505724503b5700272efa5db73d33b889ffc22a7e",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "8f12145ce0ce647f72883ad5b9d3dcb28f9eb17f9254c18f1579c789916df2dd",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d922760cd11fbf179d3e1d18b89a541f1467a722e5f8b5a001b79d8e9a40fb09",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "d83279647704945ee813af98098740efe3fb34f628a4c2f49c374f41e12926bc",
+  "composite_region_sha256": "d83279647704945ee813af98098740efe3fb34f628a4c2f49c374f41e12926bc",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 47,
+  "inputs": [
+   {
+    "file": "mv-1_0299.png",
+    "number": 299,
+    "png_sha256": "1e0930ced5cf5e8edcf1b2f947f384794c0b166a24aea14d5198a07e726dbd12",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "9d72a156eb5a9ee5a755acd579799b0ea75248a920b64b17b540dbcfb4836daa",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ef4d8616402d05573e638999e6fc2033ba62224338c6a9db374a8600063f3710",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4128b59677407d71e7749c8a34cecb1e1bb5a3fa00a98b77b756ff2697b91c50",
+  "composite_region_sha256": "4128b59677407d71e7749c8a34cecb1e1bb5a3fa00a98b77b756ff2697b91c50",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 48,
+  "inputs": [
+   {
+    "file": "mv-1_0300.png",
+    "number": 300,
+    "png_sha256": "28de347fc6288d14c2859b6bddd36f26e5f9906b3b78e0727e747f64667ebb80",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "d2c34951333df979223de402fdf06f85a24812a5efaacc78e216f1004097ba9f",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9d9a8821b417ecb0087270282f3d4529404569242fbdc17301af86d2c7ba6f5d",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "539bf5470cff1f3b1ce45c196164717cf5977a09cf07f28aa4e2782c1641683a",
+  "composite_region_sha256": "539bf5470cff1f3b1ce45c196164717cf5977a09cf07f28aa4e2782c1641683a",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 49,
+  "inputs": [
+   {
+    "file": "mv-1_0301.png",
+    "number": 301,
+    "png_sha256": "30eba4363d595145cde38e9c07cd1746c83c52cd0b545e7f71ae39840f531f42",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "51a7124d142b9882fc02cc452ab13e75ea656b95feb3184cbbbf5466513108ca",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3c58f0d268d9a104ec12a1feaa907ff491ecb061d642aa7e4359c91ee6463666",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "1febc4ff0b18924dac4f2bcc2d289eee32f954c53b33d816af575e137e5cf6f5",
+  "composite_region_sha256": "1febc4ff0b18924dac4f2bcc2d289eee32f954c53b33d816af575e137e5cf6f5",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 50,
+  "inputs": [
+   {
+    "file": "mv-1_0302.png",
+    "number": 302,
+    "png_sha256": "e26048cc63e7fc0847d34a64dd261fe6380bd197b596566e715ec5d29d751b3d",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "e762434776fa59b36ea82515dc8e9f80f1afc18f4f29cbd2072b2a8b8aed2171",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ceadc206e60752eacbe262ab063d911792cec675d7d0916019e1c067b84391e3",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "56f5380eff9c939eed984b6970a7dbe539ff780dd3200ab7306f8953c01aabb3",
+  "composite_region_sha256": "56f5380eff9c939eed984b6970a7dbe539ff780dd3200ab7306f8953c01aabb3",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 51,
+  "inputs": [
+   {
+    "file": "mv-1_0303.png",
+    "number": 303,
+    "png_sha256": "6de4738e648d395b4e5169584407831124bc6714e82ffd91dc969ad8efa13436",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "12f5004b2107101a5236c4f79b1ae781275c5780513723383d4e75db68cec60a",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f684bf673d8fd4878545f44c5c6c65669d15f87fbb5ae8bc0bfc4747b0ee3bc5",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "8040562d73b4f053972648ccc5d0406658c668022f7ddab24394fc8118ecbff0",
+  "composite_region_sha256": "8040562d73b4f053972648ccc5d0406658c668022f7ddab24394fc8118ecbff0",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 52,
+  "inputs": [
+   {
+    "file": "mv-1_0304.png",
+    "number": 304,
+    "png_sha256": "17ececd151a8523740e93295c4a586dcda494e5194bee95fbb78dceabc59ce80",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c63bc12c809c2be20d808b8a0a1104c9515a23009815a2b8baed0ed635d79b15",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6d3145fb8c0c5ddd038bcab6907bcb7c14eadb3ef7469469b0117a9aabd02300",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "624d1e74ca76312ce24e7430280e2abb51f316f9c90447cfbbb5afefcbf00933",
+  "composite_region_sha256": "624d1e74ca76312ce24e7430280e2abb51f316f9c90447cfbbb5afefcbf00933",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 53,
+  "inputs": [
+   {
+    "file": "mv-1_0305.png",
+    "number": 305,
+    "png_sha256": "2d1566b08e02ff83571e2c262147d6971193628c87e9a778bbcd0228585c3c83",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "338681d7c9c8d4e882630e88b9f7934a70c5baad81ac132b28f8dacb300f320c",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "415e009c73a9590c909eda2389db59d02fa50662197b3fc2b5e9aa68fec070c8",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "66de9e50002ae2167ef6f7ed8c540c842d34a5fb5e1278145eeb4b0e50e4b727",
+  "composite_region_sha256": "66de9e50002ae2167ef6f7ed8c540c842d34a5fb5e1278145eeb4b0e50e4b727",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 54,
+  "inputs": [
+   {
+    "file": "mv-1_0306.png",
+    "number": 306,
+    "png_sha256": "a3904401b16c2e0276cf2f99b90573ae88a174484e27bfd30db29a544ff44d0f",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "95944bf03477573a203a975367294c6f1b84cc1c365d6ea3bfe92bf2790be78b",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e3bbacbba39f07980c5fbdf02c1f10843da34bb5b998e2220411d8eecbfaf3cd",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "444c1c960f20146114e389f261ed0976849e4e49510816ec4f6f5422ae405f44",
+  "composite_region_sha256": "444c1c960f20146114e389f261ed0976849e4e49510816ec4f6f5422ae405f44",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 55,
+  "inputs": [
+   {
+    "file": "mv-1_0307.png",
+    "number": 307,
+    "png_sha256": "8e9978b2237414a7f74c40f192e4eb4fb84d83912d29beaa0c52e62d317431ac",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "0d0933bc580fc063733f02738fb6654b0dfb8905453ae383e96bc78c582e0c48",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "877fa56579a2dda8d943b889e3cacd6ac491164a6f6805fe15b7b4d406242f5f",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b3066db42bd72a8c8870800b23dd18c203ecd3e681f165387c2b33348b6efec0",
+  "composite_region_sha256": "b3066db42bd72a8c8870800b23dd18c203ecd3e681f165387c2b33348b6efec0",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 56,
+  "inputs": [
+   {
+    "file": "mv-1_0308.png",
+    "number": 308,
+    "png_sha256": "227ec5e5ccbaf84b80bad488768e59dc1b3437cc47f48eb74b3f5aa3c61891d0",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "771eba54983928f541f02fc1061524db1dc8a4711f01fc3e7e14bc72652a8c8a",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "846c9f0d5cb56f5c925a0f63198267ccc6506c21c94b65a90b7b1629744e0b52",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "98a0f771132c0e553e6f5989e92064e808b58dc3e2d77c97e09840cc51bf7556",
+  "composite_region_sha256": "98a0f771132c0e553e6f5989e92064e808b58dc3e2d77c97e09840cc51bf7556",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 57,
+  "inputs": [
+   {
+    "file": "mv-1_0309.png",
+    "number": 309,
+    "png_sha256": "b1b71d7a611a89584f4373e3b3b4c32f97e0a271c9190f0fbc30a3cb2589ccc2",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "b016c4f427aa1c0b6bff681810cf47dc38e3a7a62dd901e3cb0b71102d4cab91",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c09d521552ff1b9457e5f5fcf4ec0304f0c02d433879acc59a83b15ba2a82f02",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4b798dc55c459b9134fdee1f8fabca8352df38b5a93cac8c5979b923e6d68cfd",
+  "composite_region_sha256": "4b798dc55c459b9134fdee1f8fabca8352df38b5a93cac8c5979b923e6d68cfd",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 58,
+  "inputs": [
+   {
+    "file": "mv-1_0310.png",
+    "number": 310,
+    "png_sha256": "95c9b94d6f0f6bf6e4f54d40074ec6ccce568c8d127be630321205c945426bfc",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "f33aa750325e10c3b3edd907c27b63f790f2495a7b7bc5cf51cc6e62fb41c969",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5bbd742dd72f57fa0e12f0f857f7c1cf92298b58cebfc721c4f9f6cada757836",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "80f34a0a49cb9ca747751c09375671b52bd0afb12ebc3c03a78c2787636c365f",
+  "composite_region_sha256": "80f34a0a49cb9ca747751c09375671b52bd0afb12ebc3c03a78c2787636c365f",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 59,
+  "inputs": [
+   {
+    "file": "mv-1_0311.png",
+    "number": 311,
+    "png_sha256": "70ee4525e2f1aacf5f288d363b0d64a2e3734ceb77958bd1ad47d4b7cac941b3",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "94b648fe3c62c551a268603004a1a6ec833401e09803f71c7319b4d0ab57343c",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5d15e05cd1ef81487d3ebb27a68f2aabb15d5465054595f8faff081213d7283e",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e38cc2f9eb8f44176fff1819ac8cc7d36f6be9cfb51ea9b0f59535e6eec9f7b8",
+  "composite_region_sha256": "e38cc2f9eb8f44176fff1819ac8cc7d36f6be9cfb51ea9b0f59535e6eec9f7b8",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 60,
+  "inputs": [
+   {
+    "file": "mv-1_0312.png",
+    "number": 312,
+    "png_sha256": "a27bd2cffc4dbe6d06200dd21bfb5dc12324d8ee24702837757c2dd44462361e",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "97e8f4c4bd89daeb5f01b4f6ee401eab7a61543d63f63938aa02033e9134e3e9",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "da8d2d5e3c38282d1c0209792c2a3dc112f28180237c40ad2bca1b28f633ff5b",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "f6a2dc19cc6bcb97b3409f58e7cef2cb36a51f1eeb73a4a4356ce6a0cb3c2ece",
+  "composite_region_sha256": "f6a2dc19cc6bcb97b3409f58e7cef2cb36a51f1eeb73a4a4356ce6a0cb3c2ece",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 61,
+  "inputs": [
+   {
+    "file": "mv-1_0313.png",
+    "number": 313,
+    "png_sha256": "bdfd0352da7879c93ac7f7c847deb61cf263b775e9df2273e7e29b52c0dea84a",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "2bbf22a067ad6cabca8d4edecb16700b4b265eb4db4c13086ffff5af65a05f8b",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e37129ed11179d9037bcc6e6b66271f5247ae3e82fada8777a7a0a297550dc77",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b203995cb86b502dc23cefb5ebd6632101e10033f2774413fd491d7e38f0ffea",
+  "composite_region_sha256": "b203995cb86b502dc23cefb5ebd6632101e10033f2774413fd491d7e38f0ffea",
+  "free_pixels": 1818819,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 62,
+  "inputs": [
+   {
+    "file": "mv-1_0314.png",
+    "number": 314,
+    "png_sha256": "5ac46fe35112d7263ad53004dc0ac4cd0be295227e161b5a8f1ed8165febbaea",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "b97dd0f30bbdbb3a8ca088ee042489a704b569f7aa62c609d9002f60ffbbef60",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "97aa0654d698aeacc61b74648395e520d6cb5b01cd21f6cc486521d0aeb3074a",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4b47d1a865204a5067cb3f7f64ce07a39686cba22de0a9fbe3bff312a7fce26c",
+  "composite_region_sha256": "4b47d1a865204a5067cb3f7f64ce07a39686cba22de0a9fbe3bff312a7fce26c",
+  "free_pixels": 1810370,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 63,
+  "inputs": [
+   {
+    "file": "mv-1_0315.png",
+    "number": 315,
+    "png_sha256": "d5659885ecbce51c0149740dc4c71ae85f9aa752f92ff34d96af390de4bf941a",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "cbf0722e711b4132102f10cecf13814305df09385bc0bc6c26a8c78ddfa646dd",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5395ead74530acfe15afdc27afa9eeb37021ebc308e43bc0db525d856d51bbd4",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "370c3676e0848e17355bfe7d5a21b53f2da5918b4052ee21981b5a0f89260daa",
+  "composite_region_sha256": "370c3676e0848e17355bfe7d5a21b53f2da5918b4052ee21981b5a0f89260daa",
+  "free_pixels": 1810119,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 64,
+  "inputs": [
+   {
+    "file": "mv-1_0316.png",
+    "number": 316,
+    "png_sha256": "f2cb7255e7fe5bd8496291e34af0189c397bddc5a0946900e1c47721b8396415",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "4cc6782dcb423cd8a1987fa171b09a898e5b65a984b3b1deef3888cc298268a5",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "df22e7d4d1b478c16cd9c34d53eaf1c8e92b0c6d050170ed3e8e849450ba194d",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "922717808624a6d5ab9219d1f054770916abdc898723640f41ed0f90b4caccbd",
+  "composite_region_sha256": "922717808624a6d5ab9219d1f054770916abdc898723640f41ed0f90b4caccbd",
+  "free_pixels": 1810066,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 65,
+  "inputs": [
+   {
+    "file": "mv-1_0317.png",
+    "number": 317,
+    "png_sha256": "7673ccf767217f2936bbecb9382050f2e6794cfd06e7a03d03da63952a1ff368",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "06b0f03da46afe923c7fec13ad3642b400db5d7d5e769a5ff989b43311004a48",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b2cd8e2361c0fe0ab30ffaefa303fbfff9e139c23039d30be694f663a429cf18",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e7482de52908343a88ce3ce00b7a05d4b52013cca553b0c9ceeac0e11045dedb",
+  "composite_region_sha256": "e7482de52908343a88ce3ce00b7a05d4b52013cca553b0c9ceeac0e11045dedb",
+  "free_pixels": 1810041,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 66,
+  "inputs": [
+   {
+    "file": "mv-1_0318.png",
+    "number": 318,
+    "png_sha256": "c637a632abba8432e0f4776c36d2d1695c253c0447cb97f6e76985afbbd801d6",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "93be9f10ac2d3ea74f091a9f521a6f23e6e7b750137572bd5fd86e6cb4909158",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c1f308c15ece8a4d546d03dea2e80ac9921e6ea64cd7b65817941632587a615d",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2951822e0a0e0c3adbadbb1e33921565d29aab031c6036e16f806d76c5a9aebe",
+  "composite_region_sha256": "2951822e0a0e0c3adbadbb1e33921565d29aab031c6036e16f806d76c5a9aebe",
+  "free_pixels": 1810030,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 67,
+  "inputs": [
+   {
+    "file": "mv-1_0319.png",
+    "number": 319,
+    "png_sha256": "cfb79eefef35db0f650785dd06c2624ec9eed187c7cd8c5316ce492fbdea8d3d",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "fbb27da60a6ce73e1decced0081dc9f7d43c85601c00420f7c7b5d11606d0d2c",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "836ee04f4448ef7839f15f6e92c219d46ec52476a31e55a4f1ba7936d3923e14",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b77f3e9468cd843b93af136b7a72275b1bc4dbedcf74557f8e6f369035bfb57c",
+  "composite_region_sha256": "b77f3e9468cd843b93af136b7a72275b1bc4dbedcf74557f8e6f369035bfb57c",
+  "free_pixels": 1810005,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 68,
+  "inputs": [
+   {
+    "file": "mv-1_0320.png",
+    "number": 320,
+    "png_sha256": "a79158b2ac05e0af6f1698508b86f4999f9719c5875d4cceb9ecc771624c1df9",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c15fdde12f487ba78444912044dd3a3ea504956d8d84daa4a4d69ce7d38798c6",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9b7c51d91f1db2e0eb537236f2dde0b015d40f0c1355b2c4738ceeb85eed5d4f",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "632289c59393717db1d6efa8d8c46e2b045e27fa63818e6eb9ce071ddd299cfe",
+  "composite_region_sha256": "632289c59393717db1d6efa8d8c46e2b045e27fa63818e6eb9ce071ddd299cfe",
+  "free_pixels": 1809997,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 69,
+  "inputs": [
+   {
+    "file": "mv-1_0321.png",
+    "number": 321,
+    "png_sha256": "2190762cc2546db79e7a1ff0e62f96b0de9c086f01f924df80036cd3defd989c",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "bbbf2c0054fbd39b6d0fea49644d52192faa150cb2799e46664cbc2e1511a2a3",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2b700dbd5d99a722f015606f00f261929e95aa29a0a48cf0f67532fa48c45c92",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "cdb57aabc40e2e6f17ae4f08dcf6c41b2f505ea27502b92ae983839dcbb88d30",
+  "composite_region_sha256": "cdb57aabc40e2e6f17ae4f08dcf6c41b2f505ea27502b92ae983839dcbb88d30",
+  "free_pixels": 1809988,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 70,
+  "inputs": [
+   {
+    "file": "mv-1_0322.png",
+    "number": 322,
+    "png_sha256": "445700467d7be932b75d708ed46639f043b84f61a54219e485ed63ec3714454d",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "cef2f1e5ab3e5c96e0a798d397cfc31a438a13fa68cc899c88f1f04de39806eb",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c12a0d9f4f48aba7974f1f135c1027f03afded4d093156063acdb2b07759889f",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "fa2197520201d465b773bafcce90fb85220cd68e358d501ca820edb4e49c3c43",
+  "composite_region_sha256": "fa2197520201d465b773bafcce90fb85220cd68e358d501ca820edb4e49c3c43",
+  "free_pixels": 1809985,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 71,
+  "inputs": [
+   {
+    "file": "mv-1_0323.png",
+    "number": 323,
+    "png_sha256": "a52cb3143687b9f2ec1728dcfeaa8f91b61b0af0a326c9ae41fe1eeb9a240466",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "b05f899dcc8ee1b4441421e09c90afaab3e29a238b5f86a37367044777f58fe7",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "bae17ced1456926a1944c5e123fe9b93ae3f4ad85c41de14b6a3a602ac0190d7",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6da43c5519100da2f8223022896b64d459746152499d7bac32efa74c4d6ccaf8",
+  "composite_region_sha256": "6da43c5519100da2f8223022896b64d459746152499d7bac32efa74c4d6ccaf8",
+  "free_pixels": 1809970,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 72,
+  "inputs": [
+   {
+    "file": "mv-1_0324.png",
+    "number": 324,
+    "png_sha256": "d03361b9e8b05d554a3c95449d34bb91129740cb65a0f46f298ed620758e4293",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "9de405fc43a96a9e5d11195afae1fbcae05d2e416783685363ec4bdc4f2218f5",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a3521b63e5438e23f21ca9d457e31a1e8a52bc47785119d004fba460948fb66b",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "bf88155d7ec8d726623683cb6952cb59ae11c42c417e8e117ad8155e7934261a",
+  "composite_region_sha256": "bf88155d7ec8d726623683cb6952cb59ae11c42c417e8e117ad8155e7934261a",
+  "free_pixels": 1809960,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 73,
+  "inputs": [
+   {
+    "file": "mv-1_0325.png",
+    "number": 325,
+    "png_sha256": "279cb17c152e6e766d80f23a83500a292d717048af390d8a116262ca9854eef0",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "0e704da691ddde4b76e4084e12d5408eaad5bee57e5176c6d4501aea4f1268ea",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "57d0a80691dc3fb930af0be5fa9e1c41c5ee334e1012ce3661b0c45384597896",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "9dc04013496d8ce0cdc98d60f894572fcd8224989a2fc3fe649d35a8f17f8c34",
+  "composite_region_sha256": "9dc04013496d8ce0cdc98d60f894572fcd8224989a2fc3fe649d35a8f17f8c34",
+  "free_pixels": 1809951,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 74,
+  "inputs": [
+   {
+    "file": "mv-1_0326.png",
+    "number": 326,
+    "png_sha256": "310e2cbcb08506d4b3bbac453750e8a96be0649b5ac7925287dce97b1f9bd943",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "e969788e731bb4897228b4830b3cf5c4db51a862a2d4bf9d4e0282e0260088e0",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "713bd6733a33e23254ebc69f1de632d945790ae9ae922786ca4c026c805f08e0",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "83d16c8941161efe721fc140e50b9ac3c92d9f949e51376174b5b6d496a0d229",
+  "composite_region_sha256": "83d16c8941161efe721fc140e50b9ac3c92d9f949e51376174b5b6d496a0d229",
+  "free_pixels": 1809944,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 75,
+  "inputs": [
+   {
+    "file": "mv-1_0327.png",
+    "number": 327,
+    "png_sha256": "21ee73b64f54be21a416e6d4af625ed188ef36965f53ac22b811144063202fe7",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "d6061f00395b6813c882fd14d16bda3cea15b28b14e571e7bf0295926902cacc",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "93c4605f0bfe898cc14c62abaa9a9e0d3a13419a63330beed971558944a97229",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "601155e5616f587dab5b0fe1c11975986139c83eac329e4f964d36a07bd47d66",
+  "composite_region_sha256": "601155e5616f587dab5b0fe1c11975986139c83eac329e4f964d36a07bd47d66",
+  "free_pixels": 1809934,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 76,
+  "inputs": [
+   {
+    "file": "mv-1_0328.png",
+    "number": 328,
+    "png_sha256": "f3295f699996c47a4cb3f06b8d7d6b3118f8736df50b139faec51fd3abef8298",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "dd5ab11c4d61eaddbd793e70a8158e7a56828e7d97051aacca4516d3e0cb6e9c",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d2aff012aa2b2f18db3221911f221f3c3adb8b098fd46c76632ffdbe4cc8396e",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "335ae861a4f1119aaddfe1716c27832cc0f46fb3a4bafce8c23e5a3b7f28f8a6",
+  "composite_region_sha256": "335ae861a4f1119aaddfe1716c27832cc0f46fb3a4bafce8c23e5a3b7f28f8a6",
+  "free_pixels": 1809920,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 77,
+  "inputs": [
+   {
+    "file": "mv-1_0329.png",
+    "number": 329,
+    "png_sha256": "5839752a38ffb545ef6ee90aba5e2f0656bace221d03d983601208743b24dd3d",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "27123f01e1a564fd8b96fcf6edf7dc5f1005b364da2dc06c366784c650d5a6e3",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ac00d31d12272c1eee226b219011cf80b634b0684ec3c0e014992e8e81318205",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "2cd38d70d36cbac88e66dfa801eea1451b777fa1fba6e9a5b6573cfeb991a25d",
+  "composite_region_sha256": "2cd38d70d36cbac88e66dfa801eea1451b777fa1fba6e9a5b6573cfeb991a25d",
+  "free_pixels": 1809940,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 78,
+  "inputs": [
+   {
+    "file": "mv-1_0330.png",
+    "number": 330,
+    "png_sha256": "c07fc9a0e9d5cbf993155dc6a5cd0f205d9fc971c1d3f63f2b89b76daeba4dc6",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "5cd862b81a629edf4846fa297a4c436aded5dff54f9d81e6faae339294661198",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5980621838bd8759640c8b92beb3bed9da860950f4d70df118cf7eb0bfd76852",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "05ab805c775ff7f95374b3a9312081c91dd9be502957748ac8ec1722cc64df0d",
+  "composite_region_sha256": "05ab805c775ff7f95374b3a9312081c91dd9be502957748ac8ec1722cc64df0d",
+  "free_pixels": 1809911,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 79,
+  "inputs": [
+   {
+    "file": "mv-1_0331.png",
+    "number": 331,
+    "png_sha256": "69ddfed506273b9718481c4a9e59bfe2a40f3d2d265bd326d0ceb380b944a9ef",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "3213c54d18837f1b5365560802879af7bfcbd84735626ccf2cf4ce4b8163f84d",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "578023ba6b73c625f471134194b6b373e8d4d2d1c949ef6da67745993af9f345",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "4ebbe38bd6b24e0423713015c67602cb5fa3255c1c1b5b58dd0b247a76c23b4f",
+  "composite_region_sha256": "4ebbe38bd6b24e0423713015c67602cb5fa3255c1c1b5b58dd0b247a76c23b4f",
+  "free_pixels": 1809900,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 80,
+  "inputs": [
+   {
+    "file": "mv-1_0332.png",
+    "number": 332,
+    "png_sha256": "00d34279b435edb035ecc2583da08e9a5847496ecd05879c8ae82b8ce0a8172d",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "284ba12e4464afe1e71b19646f73d03d2ee36fb494a1abd1b604d3b88aa81446",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e965a437a1f5f4820d8b0752d60ac8c4202f591d7d5db3045489300bc82e9b4a",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "64398a61db33b4a5f1518741f6f8930892b53e1c3d803e569cd05b79b3ac63fd",
+  "composite_region_sha256": "64398a61db33b4a5f1518741f6f8930892b53e1c3d803e569cd05b79b3ac63fd",
+  "free_pixels": 1809890,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 81,
+  "inputs": [
+   {
+    "file": "mv-1_0333.png",
+    "number": 333,
+    "png_sha256": "1e0995d07c59de155ee0ea536e52b8115c29224191cebc8f7aaf4f8733d17b14",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "6b770a8e192c9cb65a0123b4682eb359a7a7b02d3548340a4193e6b0e00960de",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7d8d4dedfea47334fee3e91e9245574dd1e050d9f51e99ef1b62755bfc0f6feb",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a36164d962882451a2260af9c320c4c1b20dc99cc28af7bddfdee11e8aaaffe5",
+  "composite_region_sha256": "a36164d962882451a2260af9c320c4c1b20dc99cc28af7bddfdee11e8aaaffe5",
+  "free_pixels": 1809882,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 82,
+  "inputs": [
+   {
+    "file": "mv-1_0334.png",
+    "number": 334,
+    "png_sha256": "f9405c96b65a779dfddd81267dc7b353e8604490333de96d8636f9296119d4e9",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "1fd3b9bb31e226c3f2d1af06dffafc1dd8e284613bec019d77a0337af34ee824",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "295ccc302fa11f324b184c0bca58b392adf85d3af9878a9c46f5726cd10c81e4",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "b1c81286a5f1060f78dacc32e5b1c89dc6d1b87fcffe74f9bb6e452d1966cc54",
+  "composite_region_sha256": "b1c81286a5f1060f78dacc32e5b1c89dc6d1b87fcffe74f9bb6e452d1966cc54",
+  "free_pixels": 1809875,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 83,
+  "inputs": [
+   {
+    "file": "mv-1_0335.png",
+    "number": 335,
+    "png_sha256": "183e6a0c0b8b9bd1c55460a37d264bbab2eb95c5dc92525de4392b82e38b0bff",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "4bab3c43395961bf51419385a9e24394fd3c54cd27268acd7e292b334d9c5dcc",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0717c200b80d004642b2a29f78422f6dc9959ddc2cf3092c8559fa52f222415c",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "136e6046076f642bcea024f24afbc27dd2556de1cedf88f829054cb510e67355",
+  "composite_region_sha256": "136e6046076f642bcea024f24afbc27dd2556de1cedf88f829054cb510e67355",
+  "free_pixels": 1809862,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 84,
+  "inputs": [
+   {
+    "file": "mv-1_0336.png",
+    "number": 336,
+    "png_sha256": "88572efaf2affaffa7e0aba7f01dc48146557d1222c0e2894b23e91a25e0dc83",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "303226a43bf9b98e2f59386a15d1fd52699d5eae519ddf30435e781bf9d9b96f",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "961cb3486a6c3e0f35c9d70f6bfdd215b90274a6ccdc989663e927bd6a412f95",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "38585cd150db781291ff86a95455840fbb900598c232a0c004d7d5eab42eaa0a",
+  "composite_region_sha256": "38585cd150db781291ff86a95455840fbb900598c232a0c004d7d5eab42eaa0a",
+  "free_pixels": 1802583,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 85,
+  "inputs": [
+   {
+    "file": "mv-1_0337.png",
+    "number": 337,
+    "png_sha256": "ab03b3b5c371add0faecf9d8c88e733bba05715dce18c3aab6dac22f8c24b429",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c0930721992b9e302fb38c693ed1236fc1de84810f1a5b753498c03c55995ef3",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "847abaf54aa328a1c47464635f95eaa43e0631ec721621c7880a2db9b7e5b9f2",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "87aa265678f2eb05cc5383bdfc552f5fa1439067fe1d81ff26fd44146a759e11",
+  "composite_region_sha256": "87aa265678f2eb05cc5383bdfc552f5fa1439067fe1d81ff26fd44146a759e11",
+  "free_pixels": 1802208,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 86,
+  "inputs": [
+   {
+    "file": "mv-1_0338.png",
+    "number": 338,
+    "png_sha256": "ffb83e48a04e45bd6b67c75aa37dde4d162d07efaf2630705fc9ae4cbf91087f",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "8627bba04ab81b7b19d4f42425a5d41c79427f63823da9197b258c0f9932177a",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "435ef51b60b425941af2068190ee5a207cd375ac1aa8c27e24e163d7d8d8510d",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "6750cadbde3914f680c17a8c55c8a37e643a2707cab724b689d48a572d91ac74",
+  "composite_region_sha256": "6750cadbde3914f680c17a8c55c8a37e643a2707cab724b689d48a572d91ac74",
+  "free_pixels": 1801840,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 87,
+  "inputs": [
+   {
+    "file": "mv-1_0339.png",
+    "number": 339,
+    "png_sha256": "691903b90339a680904abae60c090f3a9538c00e7234eddca40880cbd5b3a827",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "af9071e266b07d08f0916acd8778b3da7be410711a5e5efec29ef6b4c1373e40",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "520371d31bf7dc57ebd4b63e0b7281354aa8ebab2c0c954c2a8f8c63a2d09679",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "83bda04fc2e0d84c8988203576c7a66aed3aeeafb27f3bb977cf792e2be1e8cb",
+  "composite_region_sha256": "83bda04fc2e0d84c8988203576c7a66aed3aeeafb27f3bb977cf792e2be1e8cb",
+  "free_pixels": 1801479,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 88,
+  "inputs": [
+   {
+    "file": "mv-1_0340.png",
+    "number": 340,
+    "png_sha256": "c111f17b344bc6cd479aef9040f11ffa95ba6ff4a7786d8e353efed15966c32c",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "f5cbcf87cb442f98696f1fafe4e1278430b410674f8ff48aa6d1d67dab787b94",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6af25d1752c3a9f54e9d01a5a5626ae9700a0baabaf1f2bed20e81335fae6ee1",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "321bf75e9eb8f81058e68249e1cdde53731962399dc60fb5883386b8e93c27ad",
+  "composite_region_sha256": "321bf75e9eb8f81058e68249e1cdde53731962399dc60fb5883386b8e93c27ad",
+  "free_pixels": 1801107,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 89,
+  "inputs": [
+   {
+    "file": "mv-1_0341.png",
+    "number": 341,
+    "png_sha256": "bdf7637376341abf2b9ad751d688bb7842dad034d70ee8ee6b662a95e44f3266",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "4e44031df72438d35ebee1550338c858025f8bc4020eb22c2b6bc71e4393a0d5",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1950ecc8944e9c1fbe7d8f2e16f97a5969db45418586790c1987e5a67a310b64",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "aeac658dea823df3da95f8b8822ed8d4b5d153b4ea62315b0bd5d773f9f35cca",
+  "composite_region_sha256": "aeac658dea823df3da95f8b8822ed8d4b5d153b4ea62315b0bd5d773f9f35cca",
+  "free_pixels": 1800761,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 90,
+  "inputs": [
+   {
+    "file": "mv-1_0342.png",
+    "number": 342,
+    "png_sha256": "f8f98096e3aa764ab198cfb525afe604c2d5b2814fc461e472491b8a14e3035b",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "a9078855eb3dc5538bfca7305164fb1e09535052c46b518623ee4c9b1c1cc930",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "be8291a04cf5d5a2f8cbfaa96e5c98ce350d7daef73b5bff8036b8204e7495c4",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "db67fd102c6eca19beca9499aaa447201031c0b3f5acd04545d57e65d04c3d2d",
+  "composite_region_sha256": "db67fd102c6eca19beca9499aaa447201031c0b3f5acd04545d57e65d04c3d2d",
+  "free_pixels": 1800433,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 91,
+  "inputs": [
+   {
+    "file": "mv-1_0343.png",
+    "number": 343,
+    "png_sha256": "778084e36ae98c1daad8db2243f8db49cfd064026655f5c5d14475dbe7070e12",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "8941ac53fcc6a5d6aceee5cee1a06afdc870bf73d2443c996dbbf7a0da5575fb",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a8dcb9ef9a9523bab0558ffbf21448b5686e2990ffdb99f265274381d802eccd",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5158fd98f58a3fd73a3215be55ee5e2b33ec6312277957c1674090820ac0fac6",
+  "composite_region_sha256": "5158fd98f58a3fd73a3215be55ee5e2b33ec6312277957c1674090820ac0fac6",
+  "free_pixels": 1800165,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 92,
+  "inputs": [
+   {
+    "file": "mv-1_0344.png",
+    "number": 344,
+    "png_sha256": "9e8962dad68933de043642295ad92d08faa12fa1c1455d100eb29ab6910eca48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "58386ef02e2b013fbf20524a8906ffab5a0b6601251f831feb76ffe999fc59ee",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a16d20e9e2f8b823e456a7143b7c378478a36c07e0daabb920c7a6ef4105700c",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "3374bb6f1a9d55caa95f03c4bb617e9816459881ea1a5fe7932b64b168afc0a6",
+  "composite_region_sha256": "3374bb6f1a9d55caa95f03c4bb617e9816459881ea1a5fe7932b64b168afc0a6",
+  "free_pixels": 1799930,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 93,
+  "inputs": [
+   {
+    "file": "mv-1_0345.png",
+    "number": 345,
+    "png_sha256": "df915803733dfda3c54327d56d181d77d10fdb6bd6eb91bcb40be57d20b25b14",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "fdb584e695f3eac2aba4f7fe7280aec927f0f1ef0f1670f10fcbbddaf90a7d9d",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a8936158045dd126010d3505c5b05f1a0db3702c2a16d366675031266a808129",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "33ac40c7c8aee06636e93e7b0a69b9ac0e950acd21d1812d35461670da01c8ba",
+  "composite_region_sha256": "33ac40c7c8aee06636e93e7b0a69b9ac0e950acd21d1812d35461670da01c8ba",
+  "free_pixels": 1799759,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 94,
+  "inputs": [
+   {
+    "file": "mv-1_0346.png",
+    "number": 346,
+    "png_sha256": "b5b702f0dc4c651f8c33e69ca07832bfdcbdef538a06d1880d16a670bd61d351",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "5d4990bd8e62311291ba0b0ee0fe00a63904f79e39192d77b707c41953b682b3",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "95aa8a11df0403e471d3df6252e63346290ba8bf107982775d1b76fadf21ff66",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a6929c58e2636012ab4da0cfe3e0acb8766dfb452ec8145c7eb6c89c016bb012",
+  "composite_region_sha256": "a6929c58e2636012ab4da0cfe3e0acb8766dfb452ec8145c7eb6c89c016bb012",
+  "free_pixels": 1799636,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 95,
+  "inputs": [
+   {
+    "file": "mv-1_0347.png",
+    "number": 347,
+    "png_sha256": "da803144460365a98970738d625dd1a9ff8d560fbb2a8c5d1e75685bd4f98cc3",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "62daf0d8f75c3c8e92483536678da87e0c73269999bca83f61af5591145bfaaf",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f700e9fe22ec59a39550ad028fd8d8c96c734621e73099030d82a777bf39fb3a",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a68df7e466cf6566f7d5c1c663f4214fe6965c907ad73f588558b89553609b2e",
+  "composite_region_sha256": "a68df7e466cf6566f7d5c1c663f4214fe6965c907ad73f588558b89553609b2e",
+  "free_pixels": 1799624,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 96,
+  "inputs": [
+   {
+    "file": "mv-1_0348.png",
+    "number": 348,
+    "png_sha256": "f1ef410e17733b51b86525a9fb372d69afafc51fd65e4625f9c516e8a921be27",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "4a314d21b52f45a907efea0b9015d516097beac2b6b6726874f5101b804d0aa3",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a1e3764e642e957fb3e7af1b32545b877f2ab119ba4008ec0f14bec07587af18",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "d42123d60223045ba6d71fb92c54f9a8c30cdaf9e811cdc61f14c81299ad8e4b",
+  "composite_region_sha256": "d42123d60223045ba6d71fb92c54f9a8c30cdaf9e811cdc61f14c81299ad8e4b",
+  "free_pixels": 1799611,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 97,
+  "inputs": [
+   {
+    "file": "mv-1_0349.png",
+    "number": 349,
+    "png_sha256": "4e25dc6827562c452d83269701f6a2715d22e9e9f8637be1ba18473594ea251d",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "49ab07f0581d87e9522aaec15711c9022835114877b43483e7c15bdae47344a5",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9cd50ccf282b0155c00269407a56b9ef4bb0b47b135c9b7ca9a3c65ac6d9eae9",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "f1a18da6a941a1001fae7459bf72ca236723a8bb671de48b5fbcd2bbd40bf6a4",
+  "composite_region_sha256": "f1a18da6a941a1001fae7459bf72ca236723a8bb671de48b5fbcd2bbd40bf6a4",
+  "free_pixels": 1799602,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 98,
+  "inputs": [
+   {
+    "file": "mv-1_0350.png",
+    "number": 350,
+    "png_sha256": "367034f2f8342215eedabf00d9035372418ccc3542967278ed20c8d08499a04b",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "e3fad91e62d1941a5558195b25c64ee2f9416fc37038df01a2c25a4bb04f64ea",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b13f1f9d67b637672f3da09d97ad7169989510a2fcfa2351eaf1a1221452fd3b",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "40564a40697de8de263863cace38b981f3015520830abfcc09ba86f2a76198dd",
+  "composite_region_sha256": "40564a40697de8de263863cace38b981f3015520830abfcc09ba86f2a76198dd",
+  "free_pixels": 1799591,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 99,
+  "inputs": [
+   {
+    "file": "mv-1_0351.png",
+    "number": 351,
+    "png_sha256": "4d1c7ba122e0c70b4c8e635c33d22c42eebb476cf931953e5679dd5bc63467ca",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "e47c9e3973ca56027d6305c1fa1c2c75228928c7cef34ff53c51e1d655d6abef",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4c28d58b68546017707575062ce6e1ada955cd28e3b461da1af83b543dbe14f4",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "d8d3d6117dfee8ecefffe755b85e0a3b93a06ff73b3d3c2209712f57a3b55283",
+  "composite_region_sha256": "d8d3d6117dfee8ecefffe755b85e0a3b93a06ff73b3d3c2209712f57a3b55283",
+  "free_pixels": 1799583,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 100,
+  "inputs": [
+   {
+    "file": "mv-1_0352.png",
+    "number": 352,
+    "png_sha256": "5d8675255699c803fb579480c105f2d32df8377a6e9a89cecff2b8eee79ca73a",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "acd79c4e489a3570a2578b769e387763cb70ede34653a98ee3a91802f9e565af",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4d2614efa678803580581350116fa4426653b77006c4b812041cb69d185646a2",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "a5cdff7cd8b1c6569f6185cfbe9367ac0fcd299f9f3b0fe69bbbfdfab9ef1f89",
+  "composite_region_sha256": "a5cdff7cd8b1c6569f6185cfbe9367ac0fcd299f9f3b0fe69bbbfdfab9ef1f89",
+  "free_pixels": 1799574,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 101,
+  "inputs": [
+   {
+    "file": "mv-1_0353.png",
+    "number": 353,
+    "png_sha256": "ba9c3e49e0426bb42fa0608e0d634db2a0ee13b61fed984494b53de991393e4a",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "e1ed05d6f4d70e5374578048a6b7006fc6b7c5714aa3e7fb3a4665a415c5990d",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0d3850931a38943e8d08db73f179f029a65c191c8d6a1df7c49707f9cfca05d3",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "488724d2053cd5c9ab7983e0532c8890aac4ad6d558ff8f8500faa47bf96b74b",
+  "composite_region_sha256": "488724d2053cd5c9ab7983e0532c8890aac4ad6d558ff8f8500faa47bf96b74b",
+  "free_pixels": 1799562,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 102,
+  "inputs": [
+   {
+    "file": "mv-1_0354.png",
+    "number": 354,
+    "png_sha256": "d5e25b6ee0573944888b739d0a6f7f0ed9dc6d6a863ea80c7a46d9404e01f8fe",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "54427ee1b22f85e2042a9ed1fdc2a2b10ce4c86f724bd12466cb5c7b5a4a4ac2",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d5ae987165adc125494f101ff212706953a0129c737d105d6c81c12c4069ad70",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5f1fcec5562f099b022fbea585a11010280f3eec39fdb7e26850d1d1209acb34",
+  "composite_region_sha256": "5f1fcec5562f099b022fbea585a11010280f3eec39fdb7e26850d1d1209acb34",
+  "free_pixels": 1799553,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 103,
+  "inputs": [
+   {
+    "file": "mv-1_0355.png",
+    "number": 355,
+    "png_sha256": "43e33b2fd7c1d16227ae9f955303bf1766387cfca1f5e6be301e09f97b93bdf4",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "7dcf9be00ef01ce4363e7504a26ec95f6a7ce9af1e3bc50a9f306414300cf315",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e3dfd96f80de75b25ed2ce441b27d6620d51e6d127bec410c88cf4b19884a77d",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "590e31e95e41733b985174ea5c04ee91df49ed6c3b3acdac27e827793ba44b35",
+  "composite_region_sha256": "590e31e95e41733b985174ea5c04ee91df49ed6c3b3acdac27e827793ba44b35",
+  "free_pixels": 1799549,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 104,
+  "inputs": [
+   {
+    "file": "mv-1_0356.png",
+    "number": 356,
+    "png_sha256": "8a40c0c3dc982466f3c310551ecbff37323bd44405025c4973a0562b71394fff",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "f7c7b0f81726848a818a0ba295ae6e421a9131895e5714b315143650c79d666c",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "081abf4c34dada3da6897d5149937257b67b951530837a392ff98445259367a9",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "5e1045ddacf4f3aa8732a2d096a4258ac9189a34b7882c80536208f1d86fefad",
+  "composite_region_sha256": "5e1045ddacf4f3aa8732a2d096a4258ac9189a34b7882c80536208f1d86fefad",
+  "free_pixels": 1799536,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 105,
+  "inputs": [
+   {
+    "file": "mv-1_0357.png",
+    "number": 357,
+    "png_sha256": "999c11c201de320aa8b9a2e499b43f5bb37693ce372b60afd32dbbef8ab9e0a6",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "d78a1d3e31275f34b210b78e0c82145421fb491ee93b195fa9fbab34d72dce31",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d3441c27983e3ca2a9cc6f14164edecc45accb4cfeb6558103fc80bcc9f399b1",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "e87b17b8fb53a9022e118f84fc66f60f86af96a2917532bd4621f062e0d22879",
+  "composite_region_sha256": "e87b17b8fb53a9022e118f84fc66f60f86af96a2917532bd4621f062e0d22879",
+  "free_pixels": 1799526,
+  "differing_pixels": 0
+ },
+ {
+  "frame": 106,
+  "inputs": [
+   {
+    "file": "mv-1_0358.png",
+    "number": 358,
+    "png_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+    "verified_against": "computed only (no batch manifest for this range)",
+    "rgb_sha256": "c00e514d40ce4c343b7b9c2d48879e87f0b9a8951ea5ab1d153394f64b45e079",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "05f78032fe5ce91b06eed68ea378342c2d5220c258e2ade1cd1d3d1ae3c08407",
+  "tags": [
+   [
+    "Case 1: the ground stops",
+    1.0
+   ]
+  ],
+  "plate_region_sha256": "33658a8b893827eb9784ab88228097e708d82cb28a2d4d95da57c47bad725e10",
+  "composite_region_sha256": "33658a8b893827eb9784ab88228097e708d82cb28a2d4d95da57c47bad725e10",
+  "free_pixels": 1799519,
+  "differing_pixels": 0
+ }
+]

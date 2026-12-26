@@ -1,0 +1,42 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "2c3da9e8c197bf95c49715bb55fe4c44c391ff2e8579bf7912368f001091be90"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. the row pins no asset hash; licence evidence file present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/render-earth-views.checks.json",
+   "sha256": "afec2a31907bc8f4006dfe3f9e2fa8b88ca96648ea7bb5047052b506249d8e78"
+  }
+ ],
+ "conditions": [
+  "generation record hash is stale or the file is absent",
+  "Blender licence text/licensor statement on output and AgX colour-file licence not available",
+  "commercial use and territory not established",
+  "no final per-clip hash inventory",
+  "inherits open items of the data rows"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

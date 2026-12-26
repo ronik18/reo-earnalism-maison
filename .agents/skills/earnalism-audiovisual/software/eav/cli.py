@@ -3,6 +3,8 @@
   python3 -m eav.cli init <source.json> --root <dir> [--slug <maison-edition-slug>]
   python3 -m eav.cli plan --root <dir>
   python3 -m eav.cli rebase-source <corrected export.json> --root <dir> --reason "<why>"
+                         [--against <saved real source text> --against-name "<which printing>"]
+                         (--against is needed when a word changes: every changed reading must stand in it)
                          (a corrected revision of the SAME edition: same language, units and paragraph
                           count per unit; maps plan anchors by position, refreshes plan text, keeps
                           scene ids and still keys; supersedes never-run film narration built from the
@@ -134,8 +136,8 @@
                          (ONLY inside the modal-jobs workflow: needs --request and GITHUB_ACTIONS=true, else exit 3; write a
                           request with modal-request. Below: what the workflow's run does)
                          (runs the built notebook headlessly on a Modal GPU (L4, or L40S for stills); --dry-run only checks and prints the plan;
-                          leaves the job folder `import` expects; refuses (exit 3) past the US$42.50 UTC-month (shared) or the
-                          US$6 lifetime title Modal cap of rates.json; keeps --colab-units (the CU Colab already showed for the job)
+                          leaves the job folder `import` expects; refuses (exit 3) past the UTC-month (shared) or the
+                          lifetime title Modal cap of rates.json; keeps --colab-units (the CU Colab already showed for the job)
                           on the Colab caps and releases the rest of its CU reservation (Modal is capped in USD only);
                           appends the actual spend to the ledger; then import/close take --units only for Colab work
                           after the move)
@@ -151,6 +153,17 @@
   python3 -m eav.cli modal-request <job_id> --root <dir> --abandon --reason "<why>"
                          (a `running` request whose run never reached Modal (no modal_contacted_at): refused,
                           its pending row released and the CU reservation restored)
+  python3 -m eav.cli section-s-void <job_id> --root <dir> [--outcome <file under the root>]
+                         (the one-time section S exception only: records the void after six confirmed no-GPU Colab
+                          attempts (the allocation client's events and outcome file, the pinned ledger's open tagged
+                          reservation); refuses, changing nothing, otherwise; builds, starts and settles nothing)
+  python3 -m eav.cli section-s-approve-plans --root <dir> --request <file>
+                         (the one-time section S exception only: writes the two approved candidate plan files of
+                          f01s008 with their approved.section_s binding, from a reviewed request (maker, approver
+                          record, spec sha256, and per variant the item sha256, the planner input and the unapproved
+                          plan with their hashes). Refused, writing nothing, when the maker is named as approver or
+                          reviewer, a hash differs, a target exists or the run register is not unused; the job
+                          compiler's own check must accept the files. It builds, reserves and starts nothing)
   python3 -m eav.cli modal-fetch <job_id> --root <dir> [--into <dir>]
                          (a finished request: download its job folder from private R2, sha256-verified; never imports)
   python3 -m eav.cli modal-settle <job_id> --root <dir> --usd <billed> [--run <run_id>]
@@ -348,7 +361,7 @@ else $EAV_LEDGER, else <root>/../allowance-ledger.json); later commands refuse a
 The 60 CU title cap is lifetime (title-caps.json pinned at init, or beside/above the ledger, sets a title's own cap);
 the 100 CU cap is per calendar month; both are Colab-only.
 Modal (the one route: modal-request, the modal-jobs workflow, modal-run): modal_month_cap_usd of rates.json
-(US$42.50) per UTC month shared by every title, and modal_title_cap_usd (US$6) per title over its whole life (a
+per UTC month shared by every title, and modal_title_cap_usd per title over its whole life (a
 title's entry replaces it, for the titles named in rates.json modal_title_cap_usd_overrides), in
 dollars only; both are read from --rates or the rates.json beside the ledger and never defaulted. Modal runs
 narration, stills, music, film_clips, retouch and edit (the last three on the GPU their build manifest prefers).
@@ -369,9 +382,10 @@ import uuid
 import zipfile
 import zlib
 from datetime import datetime, timedelta, timezone
+from decimal import ROUND_CEILING, Decimal
 from pathlib import Path, PureWindowsPath
 
-from . import languages
+from . import indreview, languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import site, soundcues, spoken
 from . import adopt, bankcue, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
@@ -412,6 +426,12 @@ VOICE_SETTINGS = "voice.json"   # the title's voice settings: {"model_id": "<the
 TAKE_SCHEMA = "earnalism.audiovisual-take-import.v1"
 PASSAGES_SCHEMA = "earnalism.audiovisual-passages.v1"
 RETOUCH_DIR = "retouch"  # <root>/stills/retouch/<key>-<n>.png
+
+
+if __name__ == "__main__":
+    # Run as `python -m eav.cli` this module is `__main__`; a module that does `from . import cli` would load a second
+    # copy whose Stop main() does not catch (make, make-quote printed a traceback, 16 Dec 2026). One module, one Stop.
+    sys.modules.setdefault("eav.cli", sys.modules["__main__"])
 
 
 class Stop(Exception):
@@ -1289,13 +1309,25 @@ def _voice_preset(p: dict) -> dict:
             **{k: p[k] for k in colab_jobs.GENERATION_KEYS if k in p}}
 
 
-def _production_storyteller(language: str, key: str) -> dict:
+def _preset_digest(p: dict) -> str:
+    """What a review that selects a storyteller preset names: its key and the voice it describes."""
+    return hashlib.sha256(json.dumps([p["preset_key"], _voice_preset(p)], sort_keys=True,
+                                     ensure_ascii=False).encode()).hexdigest()
+
+
+def _production_storyteller(language: str, key: str, root) -> dict:
+    """The preset `key` may voice production narration: the owner selected it, or an independent review in this title
+    root accepts exactly it from an audition (no person is asked to listen)."""
     p = _storyteller(language, key)[0]
-    if p.get("status") != OWNER_SELECTED:
-        raise Stop(f"{key} is {p.get('status')!r}, not {OWNER_SELECTED}: a storyteller preset voices "
-                   "production narration only after the owner picks it from an audition",
-                   f"{PROG} job narration --root <dir> --rates <rates.json> --audition <audition.json>, "
-                   "then the owner listens and selects (references/earnalism-voice.md)")
+    if p.get("status") == OWNER_SELECTED:
+        return p
+    digest = _preset_digest(p)
+    review, why = indreview.find(root, "voice_preset", digest, language)
+    if not review:
+        raise Stop(f"{key} is {p.get('status')!r}: a storyteller preset voices production narration only after an "
+                   f"independent review selects it from an audition ({why})",
+                   f"{PROG} job narration --root <dir> --rates <rates.json> --audition <audition.json>; then "
+                   f"{indreview.how('voice_preset', digest)} (references/earnalism-voice.md)")
     return p
 
 
@@ -1506,8 +1538,8 @@ def _truncation_gate(rec, groups, accepted: set, cmd: str) -> list:
             "regenerate that narration (supersede/close the job and build a new one)")
         raise Stop(f"QC failure: suspect_truncated narration unit(s) {', '.join(open_)} (Parler cuts "
                    "output at ~30 s; text may be lost)",
-                   "Listen to each. If it is complete, rerun with --accept-qc "
-                   f"{','.join(open_)} (the owner's listening decision); otherwise {redo}", code=5)
+                   "Check each with a validated audio check. If it is complete, rerun with --accept-qc "
+                   f"{','.join(open_)}; if nothing that can hear says so, {redo}", code=5)
     return suspects
 
 
@@ -1604,7 +1636,7 @@ def _redo_cap(job) -> dict:
     if _engine(job) == "parler":
         return {}
     return {"max_rounds": eleven.REDO_ROUNDS,
-            "reason": f"take cap reached ({eleven.MAX_ROUND} takes): the owner listens"}
+            "reason": f"take cap reached ({eleven.MAX_ROUND} takes): an independent review decides"}
 
 
 def _take_manifests(rec, job) -> list:
@@ -1720,7 +1752,7 @@ def _voicecheck_refusal(cmd, job, st, r) -> None:
         listing = "; ".join(f"{f['take_id']} ({', '.join(f['failures'])})" for f in failed[:8])
         raise Stop(f"QC failure: {cmd}: voicecheck failed on {len(failed)} take(s) of {job['job_id']}: {listing}",
                    "Voice each again (eleven reserve --redo <take_id>=<codes>, then import-take --manifest "
-                   f"<takes-plan.json> --redo-of {job['job_id']}), or after the owner listens import it with "
+                   f"<takes-plan.json> --redo-of {job['job_id']}), or after a validated audio check import it with "
                    "--accept <take_id>=\"<reason>\"", code=5)
 
 
@@ -1777,8 +1809,17 @@ def _names_job(job_id: str):
 _WITHDRAWN = re.compile(r"\s*-\s*withdrawn:\s*(.*)")   # the owner's record: "      - withdrawn: <job_id> (<slug>)"
 
 
+def _narration_language(root) -> str:
+    """The language the narration of this root speaks ("en" when the record does not say: the strictest hearing rule)."""
+    try:
+        return str(Record.load(root).data["source"]["language"] or "en")
+    except (OSError, ValueError, KeyError, TypeError):
+        return "en"
+
+
 def _owner_approval(root, job_id: str, digest: str) -> dict:
-    """The one definition of "the owner approved these takes" (scene-voice refusals 4 and 5), shared by the gate
+    """The one definition of "these takes are approved" (by an independent review of exactly these takes,
+    eav.indreview, kind narration_takes; or by the owner) (scene-voice refusals 4 and 5), shared by the gate
     (_approved_take_set) and the cheap status reading (_approved_voice). Reads only:
     {owner: the owner's record or None, line_ok: a line names job_id (whole id) with digest[:12], line_names: a line
     names job_id at all, file: maison/narration-only-approval.json exists, file_digests: the takes_set_sha256 it names
@@ -1786,7 +1827,8 @@ def _owner_approval(root, job_id: str, digest: str) -> dict:
     approval of job_id is on record (the file names it, or with no file an owner line does), approved: the digest
     (or its 12-hex prefix from an owner line) the approval names, or None, withdrawn: a `- withdrawn: <job_id>` line
     of the owner's record names job_id (whole id; the owner's "Withdraw them", 30 Nov 2026)}. A withdrawn job is
-    never approved, whatever the approval file or an owner line says: ok and exists are False, approved None."""
+    never approved, whatever the approval file, a review or an owner line says: ok and exists are False, approved None.
+    "review" is the accepting independent review (no person is asked to listen), else None."""
     from eav import narration_bundle
     root = Path(root)
     owner = narration_bundle._owner_record(root, OWNER_RECORD)
@@ -1808,10 +1850,15 @@ def _owner_approval(root, job_id: str, digest: str) -> dict:
     exists = bool(digests) if file_ else line_names
     approved = (digests[0] if file_ and digests and isinstance(digests[0], str) else
                 digest if not file_ and line_ok else None)
+    review = None
+    if not withdrawn:
+        review, _ = indreview.find(root, "narration_takes", digest, _narration_language(root))
+        if review:
+            ok, exists, approved = True, True, digest
     if withdrawn:
         ok, exists, approved = False, False, None
     return {"owner": owner, "line_ok": line_ok, "line_names": line_names, "file": file_, "file_digests": digests,
-            "ok": ok, "exists": exists, "approved": approved, "withdrawn": withdrawn}
+            "ok": ok, "exists": exists, "approved": approved, "withdrawn": withdrawn, "review": review}
 
 
 def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
@@ -1850,7 +1897,8 @@ def _require_v2_listen(rec, cmd: str, job_id: str, digest: str) -> None:
     listen = doc.get("owner_listen")
     if not isinstance(listen, dict) or listen.get("listened_in_full") is not True:
         raise Stop(f"{cmd}: {rel} has no owner_listen.listened_in_full true: the owner approves an ElevenLabs "
-                   "narration only after listening to the whole file", fix)
+                   "narration only after listening to the whole file; or an independent review accepts "
+                   "these takes (review/independent/*.json, narration_takes)", fix)
     named = [j.get("takes_set_sha256") for j in doc.get("jobs") or [] if isinstance(j, dict) and j.get("job_id") == job_id]
     if named != [digest]:
         raise Stop(f"{cmd}: {rel} names {job_id} with takes {named or None}, not the current takes {digest}", fix)
@@ -1926,25 +1974,27 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None, accept_score
     if qdigest != digest:
         raise Stop(f"{cmd}: quality/{job_id}.json names takes_set_sha256 {qdigest!r}, not the current "
                    f"takes {digest}", _score_hint(job, r, redo=False))
-    ask = (f"The owner approves the exact current takes first: a line in {OWNER_RECORD} naming {job_id} "
-           f"with takes {digest[:12]}; never written for the owner")
+    ask = (f"The exact current takes are approved first: {indreview.how('narration_takes', digest)} (or the owner's own "
+           f"line in {OWNER_RECORD} naming {job_id} with takes {digest[:12]}, never written for the owner)")
     ap = _owner_approval(rec.root, job_id, digest)
-    if ap["owner"] is None:
+    reviewed = ap["review"]
+    if not reviewed and ap["owner"] is None:
         raise Stop(f"{cmd}: the owner's record {OWNER_RECORD} is not a file above {rec.root}", ask)
     if ap["withdrawn"]:
         raise Stop(f"{cmd}: the owner withdrew {job_id} (a \"withdrawn: {job_id}\" line in {ap['owner']}); its takes are "
                    "never cut into scene voices", "The film's narration is ElevenLabs (references/earnalism-voice.md); "
                    "only the owner reverses a withdrawal")
-    if not ap["line_ok"]:
+    if not reviewed and not ap["line_ok"]:
         raise Stop(f"{cmd}: the owner's record {ap['owner']} has no line naming {job_id} with takes {digest[:12]}",
                    ask)
-    if ap["file"] and ap["file_digests"] != [digest]:
+    if not reviewed and ap["file"] and ap["file_digests"] != [digest]:
         raise Stop(f"{cmd}: {narration_bundle.APPROVAL_REL} names {job_id} with takes {ap['file_digests'] or None}, "
                    f"not the current takes {digest}",
                    f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
                    f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
                    f"takes {digest[:12]}; never written for the owner")
-    if _engine(job) != "parler":   # design §10: an ElevenLabs job is cut only on the owner's v2 full-listen approval
+    # design §10: an ElevenLabs job is cut only on a full approval (an independent review, or the owner's v2 file)
+    if not reviewed and _engine(job) != "parler":
         _require_v2_listen(rec, cmd, job_id, digest)
     # Listen's two truncation gates (PR #91 review I1), the bundle's own functions: a line the score flags
     # `truncation` and a qc.narration_suspects unit pass only when the owner accepted them after listening
@@ -1961,6 +2011,8 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None, accept_score
         raise Stop(f"{cmd}: --accept-qc names unit(s) that are not narration units of {target}: {', '.join(unknown)}",
                    "Pass the unit_key values exactly as the refusal lists them")
     accepted = explicit | _recorded_qc_accepted(rec, job_id, digest, keys)
+    if reviewed:   # only a review that heard through a validated audio check carries qc_accepted
+        accepted |= set(reviewed["qc_accepted"]) & keys
     groups = [(job, units)]
     flagged = narration_bundle._score_truncated([st["result"]])
     seen = narration_bundle._score_truncation_gate(sys.modules[__name__], rec, groups, flagged, accepted, cmd)
@@ -2052,7 +2104,7 @@ def _voicecheck_next(job, st):
         return None
     return (f"Voicecheck failed on {', '.join(f['take_id'] for f in failed[:8])}: voice each again "
             f"(eleven reserve --redo <take_id>=<codes>, then import-take --manifest <takes-plan.json> --redo-of "
-            f"{job['job_id']}), or the owner listens and imports it with --accept <take_id>=\"<reason>\"")
+            f"{job['job_id']}), or after a validated audio check import it with --accept <take_id>=\"<reason>\"")
 
 
 def _quality_next(rec, job, r, film_cmd=None):
@@ -2082,8 +2134,8 @@ def _quality_next(rec, job, r, film_cmd=None):
         return _voicecheck_next(job, st)
     n = len(st["result"]["flagged"])
     return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g} and none of its {n} flagged "
-            f"line(s) is left to voice again (quality/{job['job_id']}.json). The owner listens to them; "
-            f"to go ahead on that listen: {film_cmd} --accept-score {st['score']:.1f}")
+            f"line(s) is left to voice again (quality/{job['job_id']}.json). Below the pass mark only the owner "
+            f"may go ahead: {film_cmd} --accept-score {st['score']:.1f}")
 
 
 def _quality_gate(rec, job, args, cmd) -> dict:
@@ -2115,8 +2167,8 @@ def _quality_gate(rec, job, args, cmd) -> dict:
                                                  if given is not None else "")
                    + f"; {len(redo)} command(s) to redo lines (quality/{job['job_id']}.json)",
                    _score_hint(job, r)
-                   + ("" if redo else f" (nothing left to redo: the owner listens to the flagged lines "
-                      f"and may pass --accept-score {st['score']:.1f})"), code=5)
+                   + ("" if redo else f" (nothing left to redo: a score below the gate is accepted only by "
+                      f"the owner, --accept-score {st['score']:.1f})"), code=5)
     rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"],
                                       "takes_set_sha256": st["digest"], "command": cmd,
                                       "by": QUALITY_ACCEPT_BY})
@@ -2145,7 +2197,7 @@ def cmd_score(args):
     specs = _redo_specs(rec, job, result)
     if not specs:
         print("--redo: no line is left to voice again (each is pending, capped at "
-              f"{quality.MAX_REDO_ROUNDS} rounds, or a listen line); the owner listens.")
+              f"{quality.MAX_REDO_ROUNDS} rounds, or a listen line); an independent review checks them.")
         return
     if not args.rates:
         raise Stop("--redo builds narration jobs: pass --rates <rates.json> (the measured rates)",
@@ -2161,7 +2213,7 @@ FILM_FIX_TEXT = {"regenerate_still": "regenerate the still (a stills job with th
                  "retime": "retime (narration pauses / subtitle cues; rerun film)",
                  "remix": "remix (rebalance the score bed; rerun film)",
                  "rerender": "rerender (rerun film)",
-                 "listen": "the owner looks or listens (advisory)",
+                 "listen": "an independent review looks or listens (advisory)",
                  "review": "review the stills and clips by eye (eav still-review sheet, then record)"}
 
 
@@ -2892,7 +2944,7 @@ def scene_state(rec, root, i, sid) -> tuple:
         cmd = f"{PROG} scene-voice {pv['job_id']} {r} --film {i}"
         why = ("" if pv["ok"] else
                f"; the owner's approval names other takes than the current ones (now {pv['current'][:12]}, approved "
-               f"{(pv['approved'] or 'none')[:12]}): the owner approves the current takes first")
+               f"{(pv['approved'] or 'none')[:12]}): the current takes need their review first")
         if not voice.is_file():
             return "voice", (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}")
     man_path = _scene_voice_manifest_path(film_dir, sid)
@@ -2908,7 +2960,7 @@ def scene_state(rec, root, i, sid) -> tuple:
                              "than the current ones; "
                              + (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}"
                                 if pv is not None else f"{PROG} scene-voice <the film's current narration job> {r} "
-                                f"--film {i} once the owner approves its takes"))
+                                f"--film {i} once its takes are approved"))
     if not voice.is_file():
         if not (root / VOICE_SETTINGS).is_file():
             return "voice", (f"Eleven v4 narration (references/earnalism-voice.md): write {root / VOICE_SETTINGS} "
@@ -3065,12 +3117,12 @@ def _scene_after_mix(rec, root, i, sid) -> tuple:
                                 f"episodes and their scores. The whole film: {PROG} status {r} (without --scene)")
         return "scene_ready", (f"Scene {sid} is cut and passed qc ({art['path']}); nobody waits on it. The owner approves "
                                f"the whole title once, after the whole-film cut, qc, film-score and episodes --score: "
-                               f"{PROG} episodes {r} --film {i} --approve --by <owner> --quote \"<words>\"")
+                               f"{PROG} episodes {r} --film {i} --approve --independent-review")
     if verdict is None:
         return "owner_review", (
-            f"Owner reviews scene {sid} ({art['path']}: picture, motion, sound; listening stays unassessed until "
-            f"then). The whole film: {PROG} status {r} (without --scene). On the owner's stated verdict only: "
-            f"{PROG} review {r} --film {i} --scene {sid} --verdict accept|changes --by <owner> --notes \"<notes>\"")
+            f"An independent reviewer checks scene {sid} ({art['path']}: picture, sound and frames; no person is asked, "
+            f"and what nobody can judge stays named). The whole film: {PROG} status {r} (without --scene). Then: "
+            f"{PROG} review {r} --film {i} --scene {sid} --verdict accept --independent-review")
     if verdict["verdict"] == "accept":
         return "accepted", (f"Scene {sid} accepted by {verdict['by']} ({art['path']}). The whole film: "
                             f"{PROG} status {r} (without --scene)")
@@ -3082,7 +3134,7 @@ def _scene_after_mix(rec, root, i, sid) -> tuple:
         return "cue", (f"{PROG} cue {r} --film {i} --scene {sid} --stems {stems} (the re-mix applies the owner's "
                        "recorded feedback), then the scene is filmed again")
     return "owner_changes", (
-        f"Owner asked for changes to scene {sid} ({art['path']}): {verdict['notes']}. Record the sound notes on the "
+        f"Changes were asked for scene {sid} ({art['path']}, by {verdict['by']}): {verdict['notes']}. Record the sound notes on the "
         f"mix ({PROG} cue {r} --film {i} --scene {sid} --feedback <feedback.json>) and fix the shots the notes name; "
         f"the re-mix and the re-film follow, then {PROG} qc {r}")
 
@@ -3099,6 +3151,13 @@ def _scene_route(rec, root, sid) -> str:
     return scene_state(rec, root, i, sid)[1]
 
 
+def _takes_now(rec, job) -> str:
+    """The digest of a narration job's takes as recorded at import (redone units included): what a review or an
+    approval names."""
+    rows, _ = _job_units(rec, job)
+    return _takes_digest(_takes_sha256(rec, job, list(rows)))
+
+
 def _approved_voice(rec, root, t):
     """The owner-approved narration of film t (any engine the quality gate holds), read cheaply for status (scene-voice does the full gate on the
     actual takes): {"job_id", "current" (the digest of the takes as recorded at import, redone units included),
@@ -3107,8 +3166,7 @@ def _approved_voice(rec, root, t):
     job = _latest_job(rec, "narration", t)
     if job is None:
         return None
-    rows, _ = _job_units(rec, job)
-    current = _takes_digest(_takes_sha256(rec, job, list(rows)))
+    current = _takes_now(rec, job)
     ap = _owner_approval(root, job["job_id"], current)
     if not ap["exists"]:
         return None
@@ -3121,7 +3179,8 @@ _parler_voice = _approved_voice   # the name before the narration became engine-
 
 def _scene_voice_argv(rec, root, i, t):
     """orchestrate's local scene-voice step of film i: its argv when the owner approved exactly the current takes,
-    else None (the owner approves first; without an approved narration the voice is the operator's)."""
+    else None (the takes are approved first, by an independent review or the owner; without an approved narration the
+    voice is the operator's)."""
     pv = _approved_voice(rec, root, t)
     if pv is None or not pv["ok"]:
         return None
@@ -3151,6 +3210,10 @@ def next_action(root, scene=None, prefer=None) -> str:
     if not (root / "record.json").is_file():
         return f"{PROG} init <source.json> --root {root} --slug <maison-edition-slug>"
     rec = Record.load(root)
+    if (rec.data.get("source") or {}).get("kind") == "original_script":   # init-original: no book text, no plan
+        return (f"{PROG} job music --root {root} --film 1 --rates <rates.json> --spec <stems.json> (a spec with no "
+                "\"scene\"), or run the built job; its outputs and manifest are the sound row's generation record "
+                "(references/release-compliance.md)")
     if not (root / "plan.json").is_file():
         return f"{PROG} plan --root {root}"
     jobs = _jobs(rec)
@@ -3459,7 +3522,7 @@ def cmd_init(args):
           f"language {src['language']}, pipeline {rec.data.get('pipeline', 'legacy')}.")
     if not audio_read:
         print("Maison audio is not cleared on this revision yet: production continues; Maison audio "
-              "publication waits for the per-title evidence (bundle-audio drafts it, the owner approves it).")
+              "publication waits for the per-title evidence (bundle-audio drafts it; the release decision is the owner's).")
 
 
 def _rebase_plan(plan, old_src, new_src, amap, umap, lang):
@@ -3531,6 +3594,40 @@ def _rebase_plan(plan, old_src, new_src, amap, umap, lang):
     return new_plan, changed_scenes, changed_units
 
 
+def _against_real_source(args, cur, new, cur_path, new_path) -> dict:
+    """Owner rule, 16 Dec 2026: a manuscript is corrected only after it is compared with the real source text. A
+    revision that changes a word needs --against <a saved copy of the printed or scan-backed text> and --against-name
+    <which printing it is>; every changed reading, with a few letters on each side, must stand in that text. A reading
+    the source does not have is refused whoever proposed it: a word that sounds wrong is not evidence. Returns the
+    comparison record (eav/sourcecompare.py); nothing is written here."""
+    from . import prove, sourcecompare
+    against, name = getattr(args, "against", None), (getattr(args, "against_name", None) or "").strip()
+    usage = (f'{PROG} rebase-source {new_path} --root {args.root} --reason "<why>" --against <saved real source text> '
+             '--against-name "<which printing: title, year, where it was read>"')
+    if not against or not name:
+        raise Stop("this revision changes the text, and a manuscript is corrected only against the real source text "
+                   "(owner, 16 Dec 2026): save the page or text of the printed or scan-backed source to a file and "
+                   "name it", usage)
+    if not Path(against).is_file():
+        raise Stop(f"{against} is not a file", usage)
+    try:
+        source = sourcecompare.source_text(against)
+    except (OSError, UnicodeDecodeError) as e:
+        raise Stop(f"{against} cannot be read as text ({type(e).__name__})", usage) from None
+    old_text, new_text = prove.edition_text(cur), prove.edition_text(new)
+    if not sourcecompare.compare(new_text, source)["found"]:
+        raise Stop(f"{against} does not hold this work: no run of 30 letters of the corrected text stands in it",
+                   "Save the right page of the real source and pass it with --against")
+    unsupported = sourcecompare.unsupported_changes(old_text, new_text, source)
+    if unsupported:
+        shown = "; ".join(f"{u['old']!r} -> {u['new']!r} near {u['near']!r}" for u in unsupported[:5])
+        raise Stop(f"{len(unsupported)} changed reading(s) are not in {name}: {shown}"
+                   + (" ..." if len(unsupported) > 5 else "") + "; nothing was changed",
+                   "Keep the edition as printed, or compare with the printing that has these readings and name it")
+    return sourcecompare.record(new_path, new_text, against, name, url=getattr(args, "against_url", None),
+                                changes=unsupported, now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+
+
 def cmd_rebase_source(args):
     """Move this title root to a corrected revision of the same edition (references/
     production-record.md, "Correcting a published text"). Everything is checked before any write."""
@@ -3587,6 +3684,8 @@ def cmd_rebase_source(args):
         mapping.append({"unit": ui, "old_unit_id": ou["unit_id"], "new_unit_id": nu["unit_id"],
                         "paragraphs": paras})
 
+    comparison = _against_real_source(args, cur, new, cur_path, new_path) if changed else None
+
     plan_path = rec.root / "plan.json"
     new_plan, changed_scenes, changed_units = None, [], []
     if plan_path.is_file():
@@ -3640,6 +3739,11 @@ def cmd_rebase_source(args):
               "narration_stale": stale_text, "superseded_narration_jobs": superseded,
               "stale_narration_jobs": stale,
               "kept": "stills and music (text-independent: scene ids and still keys unchanged)"}
+    if comparison is not None:
+        cmp_path = _write_json(rec.root / "review" / f"source-comparison-{new_rev}.json", comparison)
+        detail["source_comparison"] = {"file": cmp_path.relative_to(rec.root).as_posix(),
+                                       "sha256": sha256_file(cmp_path),
+                                       "compared_with": comparison["compared_with"]}
     diff_path = _write_json(rec.root / "rebases" / f"{old_rev}-to-{new_rev}.json",
                             {"schema": "earnalism.audiovisual-source-rebase.v1", **detail})
     if new_plan is not None:
@@ -3678,6 +3782,9 @@ def cmd_rebase_source(args):
         print(f"Superseded never-run narration from the old text: {', '.join(superseded)}.")
     if stale:
         print(f"Imported narration now stale (film refuses it): {', '.join(stale)}.")
+    if comparison is not None:
+        print(f"Every changed reading stands in {comparison['compared_with']['name']} "
+              f"({detail['source_comparison']['file']}).")
     print("Stills and music kept: they are text-independent."
           + (" Narration is rebuilt from the corrected text." if stale_text else ""))
 
@@ -3688,6 +3795,8 @@ def _rebase_usage(root) -> str:
 
 def cmd_plan(args):
     rec = _record(args.root)
+    if (rec.data.get("source") or {}).get("kind") == "original_script":
+        raise Stop("an original-script title has no book text to plan", "Only a scene-less music job is built here")
     if _jobs(rec):
         raise Stop("jobs were already built from the current plan; re-planning would desynchronise them",
                    f"Correct the text with {_rebase_usage(rec.root)} (the plan is kept by position); "
@@ -3716,9 +3825,28 @@ def cmd_plan(args):
         print("Flagged scenes: " + ", ".join(flags))
 
 
+def _scene_less_original_music(rec, args, kind) -> bool:
+    """A music job with no "scene" under an original-script title (`init-original`): it needs no scene plan, only the
+    owner's commissioned authorisation, re-verified now. Any other job of such a title still needs the plan."""
+    from . import originaltitle
+    if kind != "music" or not originaltitle.is_original(rec) or not getattr(args, "spec", None):
+        return False
+    try:
+        spec = _json(args.spec)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(spec, dict) or "scene" in spec or "scenes" in spec:
+        return False
+    why = originaltitle.rights_problems(rec)
+    if why:
+        raise Stop("job not built: the commissioned authorisation does not hold: " + "; ".join(why),
+                   "The owner re-authorises the script as it is (references/release-compliance.md)")
+    return True
+
+
 def _job_spec(rec, args, kind, target):
-    plan = _plan(rec)
-    lang = plan["language"]
+    plan = None if _scene_less_original_music(rec, args, kind) else _plan(rec)
+    lang = plan["language"] if plan else None
     if kind == "narration" and args.audition:
         spec = _audition_spec(rec, args, plan)
     elif kind == "narration":
@@ -3743,7 +3871,7 @@ def _job_spec(rec, args, kind, target):
         if args.directions and not args.expressive:
             raise Stop("--directions needs --expressive (the direction mode)",
                        "Rerun with --expressive --directions <file>")
-        preset = (_voice_preset(_production_storyteller(lang, args.voice)) if args.voice
+        preset = (_voice_preset(_production_storyteller(lang, args.voice, rec.root)) if args.voice
                   else _plan_preset(plan))
         spec = {"scenes": todo, "preset": preset,
                 "language": lang, "clause": args.clause}
@@ -4557,10 +4685,10 @@ def _audition_report(rec, job):
                     f"{x['passage']} ({', '.join(x['reasons'])})" for x in st["suspect"])
                    if st["suspect"] else "; no truncation suspect"))
     if data["audition"].get("style"):
-        print(f"The owner listens to the expressive layer and approves it (or the table "
+        print(f"An independent review checks the expressive layer (or the table "
               f"{table_file} is adjusted) before the full run; no title's narration changed.")
     else:
-        print(f"The owner listens and records 2 male + 2 female voices ([primary, secondary]) in "
+        print(f"An independent review records 2 male + 2 female voices ([primary, secondary]) in "
               f"{voices_file}; no title's narration changed.")
 
 
@@ -4825,6 +4953,17 @@ def _pilot_first(rec, spec, items):
         print(f"Pilot {got['job']} passed {got['passed']} of {got['shots']} shots ({got['review']}): the batch may run.")
 
 
+def _brief_lint(rec, spec, job_id):
+    """After a sheets job is built: the brief rules over its spec (eav/sheetlint.py), printed as "brief-lint:" lines
+    and saved as jobs/<job>/brief-lint.json. Advisory: the job is built already and nothing here changes it or fails it."""
+    try:
+        from . import sheetlint
+        for line in sheetlint.advisory(spec, rec.root / "jobs" / job_id, root=rec.root):
+            print(line)
+    except Exception as e:   # noqa: BLE001 -- an advisory check never fails a build
+        print(f"brief-lint: not run ({e})")
+
+
 def _cmd_job(args):
     rec = _record(args.root)
     kind = args.kind
@@ -4951,6 +5090,8 @@ def _cmd_job(args):
     if result.get("rate_basis"):   # a forecast row is never shown as measured (L1 M1)
         b = result["rate_basis"]
         print(f"Rate basis: {b['basis']} ({b.get('note') or b.get('source')}); this forecast is not a measurement.")
+    if kind == "sheets":
+        _brief_lint(rec, spec, result["job_id"])
 
 
 def _print_cast(rec, spec, items):
@@ -5049,6 +5190,11 @@ def cmd_import(args):
     job = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
     if job is None:
         raise Stop(f"unknown job {args.job_id}", f"{PROG} status --root {rec.root}")
+    try:   # R3-02: a return of the section S job spends its run even when the job is imported, closed or superseded
+        colab_jobs.mark_section_s_return(rec, args.job_id)
+    except ValueError as e:
+        raise Stop(f"job {args.job_id}: the section S run register could not be updated for this return: {e}",
+                   "Hold for the owner: nothing was imported", code=4)
     if job["imported"]:
         raise Stop(f"job {args.job_id} is already imported", f"{PROG} status --root {rec.root}")
     if _ended(job) or job["unfinished"]:
@@ -5081,6 +5227,8 @@ def cmd_import(args):
     print(f"Imported {len(arts)} verified file(s) from {job['kind']} job {args.job_id}; "
           + ("composed locally, 0 CU and 0 US$ (no ledger row)." if local else
              f"{_settled_as(ledger, args.job_id, units)}."))
+    if not local:
+        _envelope_settle_import(rec, args.job_id, ledger)
     if job["kind"] == "edit":   # lessons 1 and 9: every edit candidate is checked at import, before any pick
         _print_import_check(rec, job)
     if job["kind"] == "stills":   # lesson 17: a gate that was intended but did not run is said at import
@@ -5499,7 +5647,7 @@ def _import_passages(args, rec, plan, lang, credits):
             note = f"attempt {attempts} of {MAX_PASSAGE_ATTEMPTS}"
             if attempts >= MAX_PASSAGE_ATTEMPTS:
                 held.append(pid)
-                note += ": HELD for the owner, do not regenerate"
+                note += ": HELD for review, do not regenerate"
             failed.setdefault(sc["key"], []).append(f"{pid} ({', '.join(res['failures'])}; {note})")
         prev, last_key = dst, sc["key"]
     if saved_prof and tdata is not None:   # only takes accepted in this run enter the saved profile's median
@@ -5595,8 +5743,9 @@ def _import_passages(args, rec, plan, lang, credits):
         listing = "; ".join(f"{k}: {', '.join(v)}" for k, v in failed.items())
         raise Stop(f"passage(s) {', '.join(held)} failed voicecheck on {MAX_PASSAGE_ATTEMPTS} different takes: "
                    f"{listing}. Those scenes were not joined; no further take is generated",
-                   "Stop regenerating and ask the owner: listen to the take and the voicecheck.json values, then "
-                   f"either rerun the same import-take call with --accept <passage id>=\"<the owner's reason>\" "
+                   "Stop regenerating: an independent review reads the voicecheck.json values (and listens through a "
+                   f"validated audio check where one exists), then either rerun the same import-take call with "
+                   f"--accept <passage id>=\"<the reason>\" "
                    "(recorded in the passage manifest) or change the passage's tagged script")
     if failed:
         listing = "; ".join(f"{k}: {', '.join(v)}" for k, v in failed.items())
@@ -5687,6 +5836,18 @@ def cmd_exchange_stage(args):
                    f"Fetch it once its request is done: {PROG} modal-fetch {args.job_id} --root {rec.root}; or "
                    f"{PROG} status --root {rec.root}")
     known = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
+    if args.job_id in _section_s_ids(rec.data) or (known is not None and _is_section_s_job(rec, known)):
+        # The Colab leg of the one section S run: allocated -> armed and identified -> start mark -> stage -> execute ->
+        # stop. Neither half of staging (the upload, the signed exchange file) happens unless the one gate of owner
+        # section AK holds (colab_jobs.section_s_colab_gate), so nothing can execute without it.
+        try:
+            colab_jobs.section_s_colab_ready(rec, args.job_id)
+        except (ValueError, OSError, KeyError, TypeError) as e:
+            raise Stop(f"job {args.job_id} is the section S job and is not staged: {e}. Nothing was uploaded or "
+                       "staged.", "Order on Colab: allocate with scripts/colab_section_s_allocate.py --allocate-only (it "
+                       "arms the watchdog, identifies the runtime and writes the start mark), then stage, then "
+                       "--execute, which stops the identified endpoint and verifies it. A stopped or unresolved run "
+                       "is never staged") from None
     if known is None or not (_ended(known) or known["unfinished"]):   # superseded/closed keep their own refusal
         _refuse_done(rec, _ledger(rec, args), args.job_id, known["kind"] if known else "<kind>")   # before any upload
     job = _exchange_job(rec, args.job_id)
@@ -5912,7 +6073,7 @@ def _record_redo(rec, job, review):
         else:
             rec.event("narration", "unit_redo_suspect", {**detail, "suspect": review[k]["suspect"]})
             _print_suspects([review[k]["suspect"]], f"Unit {k}: the redone take is itself suspect")
-            print(f"  {k} keeps {detail['previous_path']} and stays flagged: listen, then "
+            print(f"  {k} keeps {detail['previous_path']} and stays flagged: check it by a validated audio check, then "
                   f"--accept-qc {k} or redo it again (--redo-units {src['job_id']}:{k}).")
     if any(review[k]["suspect"] is None for k in redo["unit_keys"]):
         print(f"Films assembled before this are no longer current: re-assemble, qc, then bundle-audio.")
@@ -5947,7 +6108,449 @@ def _import_advisory(rec, job):
                   + f": {'; '.join(r['reasons'])}")
 
 
-def _modal_job(rec, job_id, ledger) -> dict:
+def _section_s_ids(data) -> set:
+    """Job ids the record's durable evidence ties to the section S exception: the run register, an artifact's
+    meta or an event's detail carrying the section S authority hash. Read only."""
+    auth = colab_jobs._SECTION_S_AUTHORITY
+    ids = set()
+    register = data.get("section_s_run")
+    for run in (register.get("runs") if isinstance(register, dict) and isinstance(register.get("runs"), list) else []):
+        if isinstance(run, dict) and isinstance(run.get("job_id"), str):
+            ids.add(run["job_id"])
+    for a in data.get("artifacts", []):
+        meta = a.get("meta") or {}
+        if isinstance(meta, dict) and meta.get("section_s_authority") == auth and isinstance(meta.get("job_id"), str):
+            ids.add(meta["job_id"])
+    for e in data.get("events", []):
+        d = e.get("detail") or {}
+        if isinstance(d, dict) and isinstance(d.get("job_id"), str) \
+                and (d.get("authority_sha256") == auth or d.get("section_s_authority") == auth):
+            ids.add(d["job_id"])
+    return ids
+
+
+def _is_section_s_job(rec, job) -> bool:
+    """True when the job is the one-time section S job: its job.json or build manifest carries "section_s", or the
+    record's register / authority marks its id. An ordinary job is False and nothing else is read."""
+    if job["job_id"] in _section_s_ids(rec.data):
+        return True
+    if "section_s" in _job_json(job):
+        return True
+    try:
+        manifest = _json(job["manifest"]) if job.get("manifest") else {}
+    except (OSError, ValueError):
+        manifest = {}
+    return isinstance(manifest, dict) and "section_s" in manifest
+
+
+def _section_s_run_of(rec, job_id):
+    """(register, this job's run) read through colab_jobs; Stop when the register cannot be read or does not know it."""
+    try:
+        register, run = colab_jobs._section_s_registered_job(rec, job_id)
+    except ValueError as e:
+        raise Stop(f"job {job_id} is a section S job and its run register cannot be read: {e}. Nothing was requested.",
+                   "Hold for the owner: never run a section S job without its register")
+    if run is None:
+        raise Stop(f"job {job_id} carries section S but the record's run register has no entry for it. Nothing was "
+                   "requested.", "Hold for the owner: never run a section S job without its register")
+    return register, run
+
+
+def _section_s_recheck_void(rec, register, ledger):
+    """R4-02, SR5E-01: at request time the void under the RunPod replacement is still what it was when it was recorded.
+    The register's own full check (colab_jobs._section_s_void_recheck: readings, outcome file, events, folder, progress
+    and the pinned ledger entry) runs under the ledger lock, also after the voided job was closed at exactly 0 units.
+    The start mark runs the same check again (mark_section_s_attempt_started)."""
+    try:
+        pinned = colab_jobs._section_s_void_ledger(rec, ledger)
+        with pinned.locked():
+            colab_jobs._section_s_void_recheck(rec, register, pinned)
+    except (ValueError, OSError, KeyError, TypeError) as e:
+        raise Stop(f"the void under section S job {register['runs'][-1]['job_id']} no longer verifies against the "
+                   f"pinned ledger: {e}. Nothing was requested.",
+                   "Hold for the owner: a void contradicted by the ledger is never repaired in code")
+
+
+def _section_s_run_gate(rec, job_id, backend, stage, ledger=None):
+    """The section S exception CHECK of modal-request ("request") and modal-run ("run"; "dry" = its --dry-run):
+    Modal is refused outright; RunPod only for THIS job id as the register's runpod run, with its packet verified
+    and the run in state built ("request", "dry") or attempt_started ("run", set by modal-request). Nothing is
+    marked here; modal-request marks the run after it wrote the request under a temporary name and before that file
+    is renamed into place (_section_s_mark_started). At "request" the void evidence is re-checked (R4-02)."""
+    register, run = _section_s_run_of(rec, job_id)
+    if backend != "runpod":
+        raise Stop(f"job {job_id} is the section S job: Modal is never used for it (only the RunPod fallback after "
+                   "the recorded void). Nothing was requested.", "Hold for the owner: section S has one generation run")
+    if run["route"] != "runpod":
+        raise Stop(f"job {job_id} is the section S Colab run, not the RunPod replacement; it is not run on RunPod. "
+                   "Nothing was requested.", "Hold for the owner: the Colab run is dispatched from Colab only")
+    try:   # owner section AK: after a void the code waits; no RunPod request by any path
+        colab_jobs._section_s_fallback_wait(rec)
+        colab_jobs._section_s_refuse_uncertain(rec, register["runs"][0]["job_id"], "fallback")
+    except ValueError as e:
+        raise Stop(f"{e}. Nothing was requested.", "Report RunPod's eligibility to the owner; dispatch nothing")
+    want = "attempt_started" if stage == "run" else "built"
+    if run["state"] != want:
+        raise Stop(f"job {job_id} is the section S RunPod run in state {run['state']}, not {want}; its one attempt is "
+                   "not available again. Nothing was requested.", "Hold for the owner: never rerun or redispatch section S")
+    try:
+        colab_jobs._section_s_packet(rec, run)
+    except ValueError as e:
+        raise Stop(f"section S packet of {job_id} does not verify: {e}. Nothing was requested.",
+                   "Never run a bundle that changed since it was built")
+    if stage == "request":   # R4-02: the void is checked again against the pinned ledger, not only at its recording
+        if len(register["runs"]) < 2 or register["runs"][0]["state"] != "void":
+            raise Stop(f"job {job_id} is the section S RunPod run but the register holds no void run before it. Nothing "
+                       "was requested.", "Hold for the owner: section S has one generation run")
+        _section_s_recheck_void(rec, register, ledger)
+
+
+def _section_s_refuse_contacted(rec, job, req_path):
+    """R4-08: the run stage refuses a section S request whose provider was already contacted: the one run was
+    already started. Ordinary jobs and requests without a contact time are not touched."""
+    if not req_path.is_file() or not _is_section_s_job(rec, job):
+        return
+    contacted = modal_requests.read_request(req_path).get("modal_contacted_at")
+    if contacted:
+        raise Stop(f"section S job {job['job_id']} already contacted its provider at {contacted}: its one run was "
+                   "already started and is never started again. Nothing was run.",
+                   "Hold for the owner: reconcile the run by hand (modal-fetch, then import or close)")
+
+
+def _section_s_mark_started(root, job_id):
+    """The one mark of the exception, made by modal-request as its last step before the request file is written."""
+    try:
+        marked = colab_jobs.mark_section_s_attempt_started(
+            Record.load(root), job_id, f"eav modal-request --backend runpod {job_id}")
+    except ValueError as e:
+        raise Stop(f"section S attempt of {job_id} was not marked started: {e}. Nothing was requested.",
+                   "Hold for the owner: never start section S without its register mark")
+    if marked is not True:
+        raise Stop(f"section S attempt of {job_id} was not marked started. Nothing was requested.",
+                   "Hold for the owner: never start section S without its register mark")
+
+
+_VOID_CONFIRMATION = "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"
+_VOID_FLAGS = ("gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible")
+_VOID_ATTEMPT_GAP_S, _VOID_LISTING_DELAY_S, _VOID_CLOSE_DELAY_S = 210, 30, 60
+
+
+def _void_refuse(why):
+    return Stop(f"section S void refused: {why}. Nothing was recorded, settled or started.",
+                "Hold for the owner: the one run is not released without the six confirmed no-GPU attempts")
+
+
+def _void_time(value, what):
+    from datetime import datetime, timedelta
+    try:
+        at = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        raise _void_refuse(f"{what} has no readable time") from None
+    if at.utcoffset() != timedelta(0):
+        raise _void_refuse(f"{what} is not a UTC time")
+    return at
+
+
+def _client_sha256() -> str:
+    """The sha256 of the allocation client integrated in this tree, read at run time."""
+    import hashlib
+    path = Path(__file__).resolve().parent.parent / "scripts" / "colab_cli_job.py"
+    try:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError as e:
+        raise _void_refuse(f"the allocation client {path.name} cannot be read ({e})") from None
+
+
+def _void_events(rec, job_id, result):
+    return [e.get("detail") or {} for e in rec.data.get("events", [])
+            if e.get("stage") == "job" and e.get("result") == result and (e.get("detail") or {}).get("job_id") == job_id]
+
+
+def _section_s_void_proof(rec, job_id, outcome_rel):
+    """Everything the void needs that colab_jobs._section_s_void_evidence does not check: the client's start, six
+    allocation attempts and the closing listing, read from the Record's events (each attempt: started_at <=
+    request_ended_at <= at, the listing at least 30 s after the request ended, 210 s between one confirmation and the
+    next request, the closing listing 60 s after the sixth), and the outcome file's agreement with them (start_id,
+    client_sha256, closing_observation time and hash, and per attempt the three times and the evidence hash). Read
+    only. Returns (dispatcher, evidence ref). The register state, the ledger entry, the dispatch mark, the
+    outcome file's own fields, the folder and the closed/imported/runtime evidence stay with the register's own check."""
+    from datetime import timedelta
+    from eav import colab_jobs as jobs
+    import hashlib
+    import re
+    authority = jobs._SECTION_S_AUTHORITY
+    if _void_events(rec, job_id, "section_s_void"):
+        raise _void_refuse("this job is already voided")
+    starts = _void_events(rec, job_id, "section_s_colab_start")
+    if len(starts) != 1:
+        raise _void_refuse(f"the job needs exactly one section_s_colab_start event, found {len(starts)}")
+    start = starts[0]
+    if start.get("route") != "colab" or start.get("allocation_only") is not True:
+        raise _void_refuse("the start event is not an allocation-only Colab start")
+    if start.get("client_sha256") != _client_sha256():
+        raise _void_refuse("the start event names an allocation client that is not the one integrated in this tree "
+                           "(client_sha256 differs)")
+    start_id = start.get("start_id")
+    if not isinstance(start_id, str) or not start_id:
+        raise _void_refuse("the start event has no start_id")
+    dispatches = _void_events(rec, job_id, "section_s_dispatch")
+    if len(dispatches) != 1:
+        raise _void_refuse("the job needs exactly one section_s_dispatch mark")
+    dispatcher = dispatches[0].get("dispatcher")
+    identity = {k: start.get(k) for k in ("job_id", "authority_sha256", "input_zip_sha256", "dispatcher", "route",
+                                           "allocation_only", "client_sha256", "start_id")}
+    if identity["authority_sha256"] != authority or not isinstance(dispatcher, str) or not dispatcher.strip():
+        raise _void_refuse("the start event's authority or dispatcher is missing or not this authority's")
+    if any(dispatches[0].get(k) != identity[k] for k in ("job_id", "authority_sha256", "input_zip_sha256",
+                                                          "dispatcher", "route", "allocation_only")):
+        raise _void_refuse("the dispatch mark and the start event disagree on the job, authority, input hash or "
+                           "dispatcher")
+    started = _void_time(start.get("started_at"), "the start event")
+    # every allocation event of the job belongs to this one start, with the same identity
+    raw = [e.get("detail") or {} for e in rec.data.get("events", []) if e.get("stage") == "job"
+           and e.get("result") in ("section_s_allocation_attempt", "section_s_allocation_close")
+           and (e.get("detail") or {}).get("job_id") == job_id]
+    for detail in raw:
+        if any(detail.get(k) != v for k, v in identity.items()):
+            raise _void_refuse("an allocation event does not carry the start event's identity "
+                               "(job, authority, input hash, dispatcher, client or start_id)")
+    attempts = _void_events(rec, job_id, "section_s_allocation_attempt")
+    closes = _void_events(rec, job_id, "section_s_allocation_close")
+    for a in attempts:
+        if a.get("outcome") in ("UNKNOWN", "GPU_ALLOCATED") or a.get("gpu_allocated") is True:
+            raise _void_refuse(f"attempt {a.get('attempt')} is {a.get('outcome')}: a runtime may exist and the job "
+                               "stays on Colab")
+    if len(attempts) != 6:
+        raise _void_refuse(f"six allocation attempts are required, found {len(attempts)}")
+    previous_at, times = None, []
+    for number, a in enumerate(attempts, 1):
+        if a.get("attempt") != number or type(a.get("attempt")) is not int:
+            raise _void_refuse(f"the attempts are not recorded in order 1 to 6 (position {number} holds "
+                               f"{a.get('attempt')!r})")
+        if (a.get("outcome") != "NO_GPU_CONFIRMED" or a.get("evidence_status") != "CONFIRMED"
+                or any(a.get(k) is not False for k in _VOID_FLAGS)):
+            raise _void_refuse(f"attempt {number} is not a confirmed no-GPU, no-model outcome")
+        if a.get("confirmation") != _VOID_CONFIRMATION:
+            raise _void_refuse(f"attempt {number} has the confirmation method {a.get('confirmation')!r}, not "
+                               f"{_VOID_CONFIRMATION}")
+        if not isinstance(a.get("evidence_sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", a["evidence_sha256"]):
+            raise _void_refuse(f"attempt {number} has no listing evidence hash")
+        began = _void_time(a.get("started_at"), f"attempt {number}")
+        ended = _void_time(a.get("request_ended_at"), f"attempt {number}'s request end")
+        at = _void_time(a.get("at"), f"attempt {number}")
+        if began < started:
+            raise _void_refuse(f"attempt {number} began before the start event")
+        if not began <= ended <= at:
+            raise _void_refuse(f"attempt {number}'s times are not ordered started_at <= request_ended_at <= at")
+        if at - ended < timedelta(seconds=_VOID_LISTING_DELAY_S):
+            raise _void_refuse(f"attempt {number}'s listing was taken less than {_VOID_LISTING_DELAY_S} s after its "
+                               "request ended")
+        if previous_at is not None and began - previous_at < timedelta(seconds=_VOID_ATTEMPT_GAP_S):
+            raise _void_refuse(f"attempt {number} began {(began - previous_at).total_seconds():g} s after attempt "
+                               f"{number - 1}'s confirmation; at least {_VOID_ATTEMPT_GAP_S} s are required")
+        previous_at = at
+        times.append((began, ended, at))
+    if len(closes) != 1:
+        raise _void_refuse("the job needs exactly one section_s_allocation_close event"
+                           + (" (missing)" if not closes else f" (found {len(closes)})"))
+    close = closes[0]
+    if close.get("assignments_empty") is not True or close.get("confirmation") != _VOID_CONFIRMATION \
+            or not isinstance(close.get("evidence_sha256"), str) \
+            or not re.fullmatch(r"[0-9a-f]{64}", close["evidence_sha256"]):
+        raise _void_refuse("the closing listing does not confirm an empty account-wide assignment list")
+    close_at = _void_time(close.get("at"), "the closing listing")
+    if close_at - previous_at < timedelta(seconds=_VOID_CLOSE_DELAY_S):
+        raise _void_refuse(f"the closing listing was taken less than {_VOID_CLOSE_DELAY_S} s after the sixth "
+                           "confirmation")
+    # the outcome file agrees with the events: identity, start_id, client hash, closing observation and, per attempt,
+    # the three times and the evidence hash
+    try:
+        path = jobs._section_s_root_file(rec, outcome_rel)
+        data = path.read_bytes()
+        body = jobs._section_s_strict_json(data)
+    except (ValueError, OSError) as e:
+        raise _void_refuse(f"the outcome file {outcome_rel} cannot be read ({e})") from None
+    if (not isinstance(body, dict) or body.get("job_id") != job_id or body.get("authority_sha256") != authority
+            or body.get("input_zip_sha256") != identity["input_zip_sha256"] or body.get("dispatcher") != dispatcher):
+        raise _void_refuse("the outcome file names another job, authority, input hash or dispatcher than the events")
+    if body.get("start_id") != start_id:
+        raise _void_refuse("the outcome file's start_id differs from the start event's")
+    if body.get("client_sha256") != start.get("client_sha256"):
+        raise _void_refuse("the outcome file's client_sha256 differs from the start event's")
+    closing = body.get("closing_observation")
+    if not isinstance(closing, dict):
+        raise _void_refuse("the outcome file has no closing_observation")
+    if _void_time(closing.get("at"), "the outcome file's closing observation") != close_at:
+        raise _void_refuse("the outcome file's closing observation time differs from the closing event's")
+    if closing.get("evidence_sha256") != close["evidence_sha256"]:
+        raise _void_refuse("the outcome file's closing observation evidence_sha256 differs from the closing event's")
+    rows = body.get("attempts")
+    if not isinstance(rows, list) or len(rows) != 6 or any(not isinstance(r, dict) or r.get("attempt") != n
+                                                           for n, r in enumerate(rows, 1)):
+        raise _void_refuse("the outcome file's six attempts differ from the recorded allocation events (numbers)")
+    for n, (row, event) in enumerate(zip(rows, attempts), 1):
+        for key, recorded in zip(("started_at", "request_ended_at", "at"), times[n - 1]):
+            if _void_time(row.get(key), f"outcome attempt {n}") != recorded:
+                raise _void_refuse(f"the outcome file's attempt {n} {key} differs from the recorded allocation event")
+        if row.get("evidence_sha256") != event["evidence_sha256"]:
+            raise _void_refuse(f"the outcome file's attempt {n} evidence_sha256 differs from the recorded "
+                               "allocation event")
+    # early diagnostics only: the same validator runs again inside the register's locked core, which decides
+    try:
+        jobs._section_s_void_sdk_and_readings(rec, job_id, outcome_rel, start, attempts, close, body)
+    except ValueError as e:
+        raise _void_refuse(str(e)) from None
+    return dispatcher, {"path": outcome_rel, "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def cmd_section_s_void(args):
+    """Record the one section S void: six confirmed no-GPU Colab attempts, so the RunPod fallback may be built.
+    Read-only checks first (cli.py: the client's events and the outcome file; colab_jobs: the register state, the
+    open authority-tagged reservation in the pinned ledger, the dispatch mark, the outcome file's fields, the folder and
+    the closed/imported/runtime evidence), then one colab_jobs.record_section_s_void with the pinned ledger. It builds,
+    starts, releases and settles nothing."""
+    from eav import colab_jobs as jobs
+    rec = _record(args.root)
+    ledger = _ledger(rec, args)   # the pinned ledger only: a different --ledger or EAV_LEDGER is refused here
+    job_id = args.job_id
+    rel = args.outcome or f"jobs/{job_id}/section-s-allocation-outcome.json"
+    try:
+        _, run = jobs._section_s_registered_job(rec, job_id)
+    except ValueError as e:
+        raise _void_refuse(f"the run register cannot be read ({e})") from None
+    if run is None:
+        raise _void_refuse(f"{job_id} is not a registered section S job")
+    if run["state"] != "built" or run["route"] != "colab":
+        raise _void_refuse(f"the run is in state {run['state']} on route {run['route']}; only the single built Colab "
+                           "run can be voided (a spent, closed, returned or already voided run never)")
+    dispatcher, evidence = _section_s_void_proof(rec, job_id, rel)
+    try:
+        jobs.section_s_reservation(rec, ledger, job_id)
+        jobs.record_section_s_void(rec, job_id, dispatcher, evidence, ledger=ledger)
+    except ValueError as e:
+        raise _void_refuse(str(e)) from None
+    print(f"Section S void recorded for {job_id}: six conclusive refusals (each with an empty listing by a reader "
+          f"that has a positive control on record) and an empty closing listing ({evidence['path']}, sha256 "
+          f"{evidence['sha256'][:12]}). The Colab run is void. Nothing was started, settled or released.")
+    print("Next: WAIT (owner section AK). No further Colab attempt and no RunPod build, request or start: report "
+          f"RunPod's eligibility to the owner once the reservations settle. Commit {rec.path.name} with "
+          f"{jobs._section_s_authority_file(rec).name}")
+
+
+def _section_s_plan_lint(rec):
+    """The reference-v1 shot rules plan-shots --approve applies, as a callable for the section S plan approval:
+    the hard codes of shotlint (learned rules included) and the film's hosted-motion cap, against film-01."""
+    pipeline = rec.data.get("pipeline")
+    learned = (learnrules.load(rec.root) or {}).get("lint") or []
+    film_dir = rec.root / "film" / "film-01"
+
+    def lint(sp):
+        linted = shotlint.lint(sp, pipeline=pipeline, learned=learned)
+        if pipeline == motionplan.PIPELINE:
+            linted += [(c, m) for c, m in motionplan.check(_plan_shot_rows(film_dir, sp), orchestra.load_routing())
+                       if c == "M1"]
+        return [f"{c} {m}" for c, m in linted if pipeline == motionplan.PIPELINE and not c.endswith("?")]
+    return lint
+
+
+def cmd_section_s_approve_plans(args):
+    """Write the two approved candidate plans of the one section S run from a reviewed request (colab_jobs.
+    approve_section_s_plans): every check and every refusal is there; this reads the request file, supplies the
+    pinned ledger and the shot rules, and prints the two plan file hashes the edit spec's plan_approvals needs."""
+    rec = _record(args.root)
+    ledger = _ledger(rec, args)   # the pinned ledger only
+    path = Path(args.request)
+    refuse = "Nothing was written, approved, reserved or started."
+    if path.is_symlink() or not path.is_file():
+        raise Stop(f"the request {path.name} is not a regular file. {refuse}", "Pass --request <the reviewed request>")
+    try:
+        raw = path.read_bytes()
+        request = colab_jobs._section_s_strict_json(raw)
+    except (OSError, ValueError) as e:
+        raise Stop(f"the request {path.name} cannot be read as JSON ({e}). {refuse}", "Fix the request file")
+    try:
+        result = colab_jobs.approve_section_s_plans(rec, ledger, request, base_dir=path.resolve().parent,
+                                                    lint=_section_s_plan_lint(rec))
+    except shotplan.NotApproved as e:
+        raise Stop(f"section S plans not approved: {e}. {refuse}", "The baseline plan of f01s008 must be approved "
+                   "and unchanged first") from None
+    except (ValueError, OSError, KeyError, TypeError) as e:
+        raise Stop(f"section S plans not approved: {e}. {refuse}",
+                   "Hold: correct the request with its makers and reviewers; never edit a plan file by hand") from None
+    print(f"Section S: wrote the two approved candidate plans of f01s008 shot 4 (approved by {result['by']} with "
+          f"{result['reviewer']}; request sha256 {hashlib.sha256(raw).hexdigest()}).")
+    for variant in ("neighbour", "kailas"):
+        ref = result["plan_approvals"][variant]
+        print(f"  {variant}: {ref['film_dir']}/shots/f01s008.json  plan_file_sha256 {ref['plan_file_sha256']}")
+    print("Put these two entries, unchanged, into the edit spec's section_s.plan_approvals:")
+    print(json.dumps(result["plan_approvals"], sort_keys=True))
+    print("Nothing was built, reserved or started. This command records the approval its request states; it is not "
+          "a review and not media acceptance.")
+
+
+_SECTION_S_RECEIPT_NAMES = ("section-s-attempt.json", "model-pin-receipt.json")
+
+
+def _refuse_section_s_folder(rec, src, folder=None):
+    """R3-04: a raw pilot folder never passed import_job, so it cannot carry section S outputs into this record,
+    whatever its self-attested job.json says: refused when its job id is in the record's section S register or
+    authority evidence, when an item carries a section S marker (variant, native_size, source_derivative, a "--v-"
+    key), or when one of its files or its inputs.zip is a packet hash of the register."""
+    reasons = []
+    if src.job_id in _section_s_ids(rec.data):
+        reasons.append("its job id is registered as a section S job in this record")
+    items = (src.job or {}).get("items") if isinstance(src.job, dict) else None
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        marks = [k for k in ("variant", "native_size", "source_derivative") if k in item]
+        if isinstance(item.get("key"), str) and "--v-" in item["key"]:
+            marks.append("a --v- key")
+        if marks:
+            reasons.append(f"item {item.get('key')!r} carries section S markers ({', '.join(marks)})")
+            break
+    register = rec.data.get("section_s_run")
+    packet_hashes = set()
+    for run in (register.get("runs") if isinstance(register, dict) and isinstance(register.get("runs"), list) else []):
+        for ref in ((run or {}).get("packet") or {}).values() if isinstance(run, dict) else []:
+            if isinstance(ref, dict) and isinstance(ref.get("sha256"), str):
+                packet_hashes.add(ref["sha256"])
+    seen = {sha for _, sha in src.files.values()} | {src.prov.get("input_zip_sha256")}
+    if packet_hashes & seen:
+        reasons.append("a file or its inputs.zip is a registered section S packet hash")
+    # R4-03: what a relabelled return still carries: the run's two receipts, its variant file names, a packet hash
+    # named in a receipt or manifest. A folder stripped of all of these is a hand-made pilot folder and stays
+    # accepted: that is the limit of the self-attested folder route.
+    roots = {Path(p).parent for p, _ in src.files.values()}
+    if folder is not None:
+        roots.add(Path(folder))
+        roots.add(Path(folder) / "out")
+    roots |= {r.parent for r in roots if r.name == "out"}
+    receipts, texts = set(), []
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for found in root.rglob("*.json"):
+            if found.name in _SECTION_S_RECEIPT_NAMES:
+                receipts.add(found.name)
+        for name in _SECTION_S_RECEIPT_NAMES + ("manifest.json",):
+            if (root / name).is_file():
+                try:
+                    texts.append((root / name).read_text(encoding="utf-8", errors="replace"))
+                except OSError:
+                    pass
+    if receipts:
+        reasons.append(f"it holds {' and '.join(sorted(receipts))}, the receipts of a section S run")
+    if any("--v-" in str(name) for name in src.files):
+        reasons.append("a listed output name carries the section S variant marker (--v-)")
+    if any(h in text for h in packet_hashes for text in texts):
+        reasons.append("a receipt or manifest names a registered section S packet hash")
+    if reasons:
+        raise adopt.Refused(f"{src.job_id}: a raw folder cannot be adopted as section S output ({'; '.join(reasons)}); "
+                            "section S outputs enter only through import_job into this record")
+
+
+def _modal_job(rec, job_id, ledger, backend="modal", stage="run") -> dict:
     """The checks before Modal is ever contacted (modal-run, modal-request): the job exists, is
     neither imported nor ended, is runnable there and its inputs.zip matches the build manifest.
     The re-run guard ported from the HTTPS route: a job id already settled on the pinned ledger, or
@@ -5995,6 +6598,8 @@ def _modal_job(rec, job_id, ledger) -> dict:
         raise Stop(f"job {job_id} already finished on Modal (done, not imported yet); it is imported, "
                    "never run again", f"{how}. If it can never be imported: {PROG} close {job_id} "
                    f"--root {rec.root} --reason \"<what happened>\", then rebuild it")
+    if _is_section_s_job(rec, job):   # R3-01: the register decides (checks only; modal-request marks later)
+        _section_s_run_gate(rec, job_id, backend, stage, ledger)
     return dict(job, built_sha256=built)
 
 
@@ -6205,9 +6810,11 @@ def cmd_modal_run(args):
                    "and push it to the integration branch. Nothing was run, contacted or recorded.",
                    f"{PROG} modal-request {args.job_id} --root {args.root} --colab-units <CU>", code=3)
     rec = _record(args.root)
-    job = _modal_job(rec, args.job_id, _ledger(rec, args))
     req_path = modal_requests.request_path(rec.root, args.job_id)
     backend = modal_requests.backend(modal_requests.read_request(req_path)) if req_path.is_file() else "modal"
+    job = _modal_job(rec, args.job_id, _ledger(rec, args), backend, "dry" if args.dry_run else "run")
+    if args.request and not args.dry_run:
+        _section_s_refuse_contacted(rec, job, req_path)   # R4-08
     if args.dry_run:  # checks and the exact remote plan only; nothing is executed or contacted
         plan = _plan_or_stop(args, _ledger(rec, args), job, backend)
         print(json.dumps({**plan, "dry_run": True, "forecast_usd": round(plan["forecast_usd"], 4),
@@ -6229,6 +6836,15 @@ def cmd_modal_run(args):
                        "contacted.",
                        "Add the HF_TOKEN repository secret, then make a new request", code=3)
         raise Stop(f"{why}. Modal was not contacted.", "Export HF_TOKEN, then rerun", code=3)
+    if args.request and backend == "runpod" and _open_request(rec, args.job_id):
+        why = _envelope_runner_refusal(args, rec, job, modal_requests.read_request(req_path))
+        if why:
+            ledger = _ledger(rec, args)
+            _refuse_request(ledger, req_path, why)
+            raise Stop(f"{why}. The request is refused, its pending row released and the job's CU reservation "
+                       f"restored{_restored(ledger, args.job_id)}; RunPod was not contacted.",
+                       f"Make a new request with {PROG} modal-request --backend runpod (it reserves the envelope)",
+                       code=3)
     if args.request:
         ledger, run_id, colab_units = _requested_run(args, rec, req_path, job)
     else:
@@ -6312,8 +6928,10 @@ def cmd_modal_request(args):
     if not modal_requests.valid_job_id(args.job_id):
         raise Stop(f"job id {args.job_id!r} does not match {modal_requests.JOB_ID_RE.pattern}; the "
                    "workflow refuses such a request", f"{PROG} status --root {rec.root}")
-    job = _modal_job(rec, args.job_id, _ledger(rec, args))
+    backend = getattr(args, "backend", None) or "modal"
+    job = _modal_job(rec, args.job_id, _ledger(rec, args), backend, "request")
     path = modal_requests.request_path(rec.root, args.job_id)
+    old = None
     if path.is_file():
         old = modal_requests.read_request(path)
         if old["status"] in modal_requests.OPEN:
@@ -6340,23 +6958,63 @@ def cmd_modal_request(args):
     if inputs["sha256"] != job["built_sha256"]:
         raise Stop(f"inputs.zip of {args.job_id} changed while it was stored; nothing was requested",
                    "Never run a bundle that changed since it was built; supersede it and rebuild")
-    backend = getattr(args, "backend", None) or "modal"
     if backend == "runpod" and job["kind"] not in modal_run.RUNNABLE_KINDS:
         raise Stop(f"{job['kind']} jobs cannot run on RunPod", f"{PROG} status --root {rec.root}")
     if job["kind"] in LEARN_KINDS:   # spec 3.5: `eav learn` before every generation request
         _learn_first(rec)
+    envelope = None
     if backend == "runpod":   # spec 3.7 / lesson 3 of 14 Dec: 17 jobs failed with "balance too low"
-        _runpod_preflight(rec, job, _plan_or_stop(args, _ledger(rec, args), job, backend), path)
-    ledger, run_id, worst, plan = _reserve_modal(args, rec, job, colab_units, backend=backend)
+        plan0 = _plan_or_stop(args, _ledger(rec, args), job, backend)
+        _runpod_preflight(rec, job, plan0, path)
+        # 16 Dec 2026: the pilot envelope (provider ledger) is counted by this command, before the title ledger's row
+        # and the request file; a refusal here writes nothing
+        envelope = _envelope_reserve(args, rec, job, plan0, old)
     try:
-        modal_requests.write_request(path, {
-            "schema": modal_requests.SCHEMA, "job_id": args.job_id, "title_root": title_root,
-            "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "status": "requested", "colab_units": colab_units, "pending_run_id": run_id,
-            "worst_case_usd": round(worst, 6),
-            "gpu": plan["gpu"], "inputs": inputs, "backend": backend,
-            "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)})
+        ledger, run_id, worst, plan = _reserve_modal(args, rec, job, colab_units, backend=backend)
+    except BaseException:   # the title ledger refused or failed: the envelope row must not stay reserved
+        _envelope_undo(envelope, "the title ledger did not take the request")
+        raise
+    # Order of this last part: preflight and ledger reservation (above), then the temporary request file, then the
+    # run mark (section S), then the rename into place. Ordinary jobs write the request file directly.
+    marked = False
+    tmp = None
+    section_s = _is_section_s_job(rec, job)
+    document = {
+        "schema": modal_requests.SCHEMA, "job_id": args.job_id, "title_root": title_root,
+        "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "status": "requested", "colab_units": colab_units, "pending_run_id": run_id,
+        "worst_case_usd": round(worst, 6),
+        "gpu": plan["gpu"], "inputs": inputs, "backend": backend,
+        **({"provider_key": envelope["key"]} if envelope else {}),
+        "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)}
+    try:
+        if section_s:
+            # R4-05: the request is written under a temporary name the workflow never lists (it reads *.json only),
+            # then the run is marked started, then the file is renamed into place. A failed write or mark uses up
+            # nothing; only a failed rename leaves a marked run, and the finished request waits under its
+            # temporary name for root to rename by hand.
+            tmp = path.with_name(f".{args.job_id}.json.new")
+            modal_requests.write_request(tmp, document)
+            _section_s_mark_started(rec.root, args.job_id)   # the very last check
+            marked = True
+            _publish_request(tmp, path)
+        else:
+            modal_requests.write_request(path, document)
     except BaseException:  # no request file: the row it would carry must not stay pending
+        if marked:   # the run is spent: keep the reservation counted in full and never un-mark in code
+            print(f"The section S run of {args.job_id} is MARKED STARTED but there is no request file ({path}) and "
+                  f"nothing was sent. Its reservation stays counted; the finished request is kept as {tmp}. Root "
+                  "must reconcile this by hand.")
+            raise
+        if tmp is not None:   # nothing was marked: the temporary request goes, the reservation is released below
+            try:
+                Path(tmp).unlink()
+            except FileNotFoundError:
+                pass
+            except OSError:
+                print(f"The temporary request {tmp} could not be removed; delete it by hand (the workflow never "
+                      "lists it).")
+        _envelope_undo(envelope, "the request file was not written")
         try:
             ledger.release_pending_modal(run_id)
             if ledger.undo_move_to_modal(args.job_id):
@@ -6370,8 +7028,16 @@ def cmd_modal_request(args):
     print(f"{name} request written: {path} (worst case {worst:.4f} USD pending on the ledger as "
           f"{run_id}; {colab_units:g} CU of Colab work kept on the Colab caps). {name} was not "
           "contacted.")
+    if envelope:
+        print(f"Pilot envelope: US${envelope['units']} reserved as {envelope['key']} on the provider ledger "
+              f"({envelope['ledger']}); commit it and its .anchor file with the request.")
     print(f"Then: commit {path} with the ledger {ledger.path} and push to {modal_requests.BRANCH}; "
           f"the {flow} workflow runs it; then {PROG} modal-fetch {args.job_id} --root {rec.root}")
+
+
+def _publish_request(tmp, path):
+    """The last step of a section S request: the finished temporary file becomes the request (one atomic rename)."""
+    os.replace(tmp, path)
 
 
 def _runpod_preflight(rec, job, plan, path):
@@ -6401,6 +7067,272 @@ def _runpod_preflight(rec, job, plan, path):
     if result["providers"]["runpod"]["status"] == "unread":
         print("RunPod balance unread in this session; the runpod-jobs workflow reads it (preflight-spend --require "
               "runpod --runpod-requests) and refuses the request before any pod if it does not cover the need.")
+
+
+ENVELOPE_LEDGER_ENV, ENVELOPE_POLICY_ENV = "EAV_PROVIDER_LEDGER", "EAV_PROVIDER_POLICY"
+
+
+_DRILL_SAID = [None]
+
+
+def _ceil_cent(x) -> Decimal:
+    """The true value rounded up to the cent (never through a six-place rounding first)."""
+    return Decimal(repr(float(x))).quantize(Decimal("0.01"), rounding=ROUND_CEILING)
+
+
+def _envelope_paths():
+    """(provider ledger, policy) of the pilot envelope: the shared defaults (provider_spend.DEFAULT_LEDGER and
+    DEFAULT_POLICY). EAV_PROVIDER_LEDGER / EAV_PROVIDER_POLICY (empty = default) are refused when they differ from the
+    defaults, unless the code runs under pytest (PYTEST_CURRENT_TEST) or EAV_PROVIDER_LEDGER_DRILL=1 is set; a drill
+    names the file in use on every command, so an exported variable can never quietly move a production reservation."""
+    from . import provider_spend as ps
+    ledger = Path(os.environ.get(ENVELOPE_LEDGER_ENV) or ps.DEFAULT_LEDGER)
+    policy = Path(os.environ.get(ENVELOPE_POLICY_ENV) or ps.DEFAULT_POLICY)
+    if (ledger, policy) == (ps.DEFAULT_LEDGER, ps.DEFAULT_POLICY):
+        return ledger, policy
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return ledger, policy
+    if os.environ.get("EAV_PROVIDER_LEDGER_DRILL") != "1":
+        raise Stop(f"{ENVELOPE_LEDGER_ENV} or {ENVELOPE_POLICY_ENV} points the pilot envelope away from the programme's "
+                   "ledger and policy; that is refused outside tests. Nothing was reserved or written.",
+                   f"Unset them, or set EAV_PROVIDER_LEDGER_DRILL=1 for a drill", code=3)
+    if _DRILL_SAID[0] != (ledger, id(sys.stdout)):
+        _DRILL_SAID[0] = (ledger, id(sys.stdout))
+        print(f"DRILL: provider ledger {ledger}, not the programme's ledger")
+    return ledger, policy
+
+
+_SECTION_S_ENVELOPE_MARK = " | section_s authority "
+
+
+def _section_s_envelope_suffix(rec, job_id) -> str:
+    """SR5-05: the section S authority tag of the RunPod dollar reservation, in the closed shape of the title ledger's tag
+    (budget.check_authority: kind section_s, authority_sha256, contract_sha256 of the run), written as the last part of the
+    reservation's model_version (the provider ledger's row has no field of its own for it). ValueError when the register
+    holds no such run."""
+    from . import budget
+    _, run = colab_jobs._section_s_registered_job(rec, job_id)
+    if run is None or run.get("route") != "runpod":
+        raise ValueError(f"{job_id} is not the registered section S RunPod run")
+    tag = budget.check_authority({"kind": "section_s", "authority_sha256": colab_jobs._SECTION_S_AUTHORITY,
+                                  "contract_sha256": run.get("contract_sha256")})
+    return _SECTION_S_ENVELOPE_MARK + json.dumps(tag, sort_keys=True, separators=(",", ":"))
+
+
+def _envelope_runner_refusal(args, rec, job, req):
+    """The runner's check, read-only (it never writes the provider ledger): a RunPod request runs only with a
+    provider_key that is an open reservation in this checkout's provider ledger, and a worst case (rounded up to the
+    cent) not above the reserved amount. Returns the reason to refuse, or None."""
+    from . import provider_spend as ps
+    key = req.get("provider_key")
+    if not key:
+        return ("the RunPod request carries no provider ledger key (made before the request counted the pilot "
+                "envelope), so the envelope has not counted it")
+    ledger_path, _ = _envelope_paths()
+    try:
+        st = ps.read_states(ledger_path, lock=False).get(key)
+    except ps.Refusal as e:
+        return f"the provider ledger cannot be read ({e})"
+    if st is None:
+        return f"{key} is not on the committed provider ledger of this checkout (commit the ledger with the request)"
+    if st["released"] or st["settles"]:
+        return f"{key} is not an open reservation on the provider ledger ({'released' if st['released'] else 'settled'})"
+    res = st["reserve"]   # the row must be this job's own: an open reservation of another job carries nothing
+    try:
+        want = {"provider": "runpod", "project": "earnalism", "request_id": args.job_id,
+                "candidate_sha256": sha256_file(job["notebook"]), "source_sha256": job["built_sha256"]}
+    except (OSError, KeyError) as e:
+        return f"the job's notebook or built inputs cannot be identified ({e})"
+    wrong = [k for k, v in want.items() if not v or res.get(k) != v]
+    if _is_section_s_job(rec, job):   # SR5-05: the section S tag is re-checked before the RunPod request is built
+        try:
+            suffix = _section_s_envelope_suffix(rec, args.job_id)
+        except (ValueError, KeyError, TypeError, OSError) as e:
+            return f"the section S authority tag of {key} cannot be computed ({e})"
+        version = res.get("model_version")
+        if not isinstance(version, str) or not version.endswith(suffix) or version.count(_SECTION_S_ENVELOPE_MARK) != 1:
+            return f"{key} does not carry the section S authority tag; it is not a reservation under this authority"
+    if wrong or key.rpartition("#")[0] != args.job_id:
+        return (f"{key} is not this job's reservation: it differs in {', '.join(wrong) or 'its key'} (provider, "
+                "project, request id, the notebook's hash and the built inputs' hash must all be this job's)")
+    try:
+        worst = _ceil_cent(_plan_or_stop(args, _ledger(rec, args), job, "runpod")["worst_usd"])
+    except Stop as e:
+        return f"the run's worst case cannot be computed ({e.args[0] if e.args else e})"
+    reserved = Decimal(st["reserve"]["worst_case_usd"])
+    if worst > reserved:
+        return f"the run's worst case US${worst} is above the US${reserved} reserved as {key}"
+    return None
+
+
+def _envelope_open(ledger_path, key) -> bool:
+    """True when `key` is reserved on the provider ledger and neither settled nor released."""
+    from . import provider_spend as ps
+    try:
+        st = ps.read_states(ledger_path).get(key)
+    except ps.Refusal:
+        return False
+    return bool(st) and not st["released"] and not st["settles"]
+
+
+def _envelope_reserve(args, rec, job, plan, old=None) -> dict:
+    """RunPod only: reserve the job's worst case (rounded up to the cent, priced at the dearest GPU class of the
+    job) on the shared provider ledger (provider runpod, request id = the job id, the next attempt) before anything
+    else is written. A refusal (no receipt, no baseline, hard limit, attempts used up, an open earlier attempt)
+    stops with the ledger's reasons. An earlier request of this job that was refused before any pod could exist has
+    its open row released first (the attempt number it used stays used)."""
+    from . import provider_spend as ps
+    ledger_path, policy_path = _envelope_paths()
+    if old is not None:
+        _envelope_release_unstarted(old)
+    try:
+        tag_suffix = _section_s_envelope_suffix(rec, args.job_id) if _is_section_s_job(rec, job) else ""
+        policy = ps.load_policy(policy_path)
+        table = runpod_run.usd_rates(_modal_rates(args, _ledger(rec, args)))
+        gpu = max(plan["gpus"], key=lambda c: table[c])   # the class whose ceiling prices the worst case
+        units = _ceil_cent(plan["worst_usd"])
+        done = [int(k.rpartition("#")[2]) for k in ps.read_states(ledger_path)
+                if k.rpartition("#")[0] == args.job_id and k.rpartition("#")[2].isdigit()]
+        r = ps.reserve(ledger_path, policy, provider="runpod", project="earnalism", request_id=args.job_id,
+                       attempt=max(done, default=0) + 1, model=gpu,
+                       model_version=f"runpod secure cloud; classes {', '.join(plan['gpus'])}; worst case priced at "
+                                     "the dearest ceiling" + tag_suffix,
+                       candidate_sha256=sha256_file(job["notebook"]), source_sha256=job["built_sha256"],
+                       request={"units": format(units, "f")}, readiness=None)
+    except (OSError, ValueError, KeyError, ps.Refusal) as e:
+        raise Stop(f"not requested: the pilot envelope cannot be counted ({e}). Nothing was reserved or written.",
+                   f"Fix it, then rerun; see docs/media-studio/spend/README.md", code=3)
+    if r["verdict"] == "refused" or r.get("duplicate"):
+        why = "; ".join(r["reasons"]) or "this attempt was reserved already"
+        raise Stop(f"not requested: the pilot envelope (provider ledger) refused it: {why}. Nothing was reserved or "
+                   "written.", "Hold the job and ask the owner; never run a RunPod job the envelope has not counted",
+                   code=3)
+    return {"key": r["key"], "units": format(units, "f"), "ledger": ledger_path, "policy": policy_path}
+
+
+def _envelope_undo(envelope, why):
+    """The command failed after the envelope reservation and before any pod could exist: release it. Best effort;
+    the original error is what the operator sees."""
+    if not envelope:
+        return
+    from . import provider_spend as ps
+    try:
+        r = ps.release(envelope["ledger"], envelope["key"], reason=f"never sent: {why}")
+        print(f"Pilot envelope: {envelope['key']} released ({why})." if r["ok"] else
+              f"Pilot envelope: {envelope['key']} could not be released ({'; '.join(r['reasons'])}); release it with "
+              f"`{PROG} provider-spend release --key {envelope['key']} --reason \"<why>\"`.")
+    except Exception as e:
+        print(f"Pilot envelope: {envelope['key']} could not be released ({e}); it stays counted at its worst case.")
+
+
+def _envelope_request(rec, job_id):
+    """(request, key) of a RunPod request that carries a provider ledger key; (None, None) otherwise; (request, None)
+    for a RunPod request made before the envelope was counted by the request (no key)."""
+    path = modal_requests.request_path(rec.root, job_id)
+    try:
+        req = modal_requests.read_request(path) if path.is_file() else None
+    except (OSError, ValueError):
+        req = None
+    if req is None or modal_requests.backend(req) != "runpod":
+        return None, None
+    if _envelope_foreign_key(req):
+        return None, None
+    return req, req.get("provider_key")
+
+
+def _envelope_foreign_key(req) -> bool:
+    """True, with one printed line, when the request's provider key names another job's reservation (a request file
+    edited by hand): nothing on the provider ledger is released, settled or billed through such a key."""
+    key = req.get("provider_key")
+    if not key or key.rpartition("#")[0] == req.get("job_id"):
+        return False
+    print(f"Pilot envelope: request {req.get('job_id')} carries the provider key {key}, which is not its own; the "
+          "provider ledger is not touched through it. Tell the owner.")
+    return True
+
+
+def _envelope_release_unstarted(req) -> bool:
+    """A request refused before any pod could exist (no modal_contacted_at, not an abandoned one) frees its open
+    provider row. Anything else stays counted at its worst case."""
+    key = req.get("provider_key")
+    if (not key or modal_requests.backend(req) != "runpod" or req.get("status") != modal_requests.REFUSED
+            or req.get("modal_contacted_at") or str(req.get("error") or "").startswith("abandoned")):
+        return False
+    if _envelope_foreign_key(req):
+        return False
+    from . import provider_spend as ps
+    ledger_path, _ = _envelope_paths()
+    if not _envelope_open(ledger_path, key):
+        return False
+    r = ps.release(ledger_path, key, reason="request refused before any pod could exist")
+    print(f"Pilot envelope: {key} released (the request was refused before RunPod was contacted)." if r["ok"] else
+          f"Pilot envelope: {key} could not be released: {'; '.join(r['reasons'])}")
+    return r["ok"]
+
+
+def _envelope_settle_import(rec, job_id, ledger):
+    """import, RunPod request with a key: settle the provider row at the run's recorded estimate (outcome ok, usage =
+    the estimate rounded up to the cent, not reconciled). A run that did not end ok keeps its worst case."""
+    req, key = _envelope_request(rec, job_id)
+    if req is None:
+        return
+    if not key:
+        print(f"Request {job_id} was made before the request counted the pilot envelope (no provider ledger key): "
+              "the provider ledger is not touched here.")
+        return
+    from . import provider_spend as ps
+    ledger_path, policy_path = _envelope_paths()
+    row = next((r for r in ledger.modal_rows(job_id=job_id) if r["run_id"] == req.get("pending_run_id")), None)
+    if row is None or row["status"] != "ok":
+        print(f"Pilot envelope: {key} stays counted at its worst case (the run did not end ok on the ledger).")
+        return
+    try:
+        st = ps.read_states(ledger_path).get(key)
+        if st is None or st["released"]:
+            print(f"Pilot envelope: {key} is {'released' if st else 'not on the provider ledger'}; nothing settled.")
+            return
+        if st["settles"] and st["settles"][-1]["outcome"] == "ok":
+            print(f"Pilot envelope: {key} is already settled; nothing settled again.")
+            return
+        units = _ceil_cent(row["usd"])
+        r = ps.settle(ledger_path, ps.load_policy(policy_path), key, outcome="ok", usage={"units": format(units, "f")})
+    except (OSError, ValueError, ps.Refusal) as e:
+        r = {"ok": False, "reasons": [str(e)]}
+    print(f"Pilot envelope: {key} settled at the recorded estimate US${r['counted_usd']} (not yet reconciled with the "
+          f"console bill; modal-settle records it)." if r["ok"] else
+          f"Pilot envelope: {key} was NOT settled ({'; '.join(r['reasons'])}); it stays counted at its worst case. "
+          f"Settle it: {PROG} provider-spend settle --key {key} --outcome ok --usage '{{\"units\": \"<US$>\"}}'")
+
+
+def _envelope_bill(rec, ledger, job_id, changed, usd):
+    """modal-settle, RunPod request with a key: the console bill goes on the provider row (billed_usd)."""
+    req, key = _envelope_request(rec, job_id)
+    if req is None:
+        return
+    if req.get("pending_run_id") not in changed:
+        print(f"Pilot envelope: the bill was entered for run {', '.join(changed)}, not this request's run "
+              f"{req.get('pending_run_id')}; nothing was recorded on the provider ledger"
+              + (f". If it belongs to {key}: {PROG} provider-spend settle --key {key} --outcome ok --billed-usd <billed>"
+                 if key else "."))
+        return
+    if not key:
+        print(f"Request {job_id} was made before the request counted the pilot envelope (no provider ledger key): "
+              "the provider ledger is not touched here.")
+        return
+    from . import provider_spend as ps
+    ledger_path, policy_path = _envelope_paths()
+    row = next((r for r in ledger.modal_rows(job_id=job_id) if r["run_id"] == req["pending_run_id"]), None)
+    try:
+        r = ps.settle(ledger_path, ps.load_policy(policy_path), key,
+                      outcome="ok" if row and row["status"] == "ok" else "failed", billed_usd=format(Decimal(str(usd)), "f"))
+    except (OSError, ValueError, ps.Refusal) as e:
+        r = {"ok": False, "reasons": [str(e)]}
+    print(f"Pilot envelope: {key} billed US${r['billed_usd']} recorded; it now counts US${r['counted_usd']}." if r["ok"]
+          else f"Pilot envelope: {key} bill NOT recorded ({'; '.join(r['reasons'])})."
+          + (f" The provider ledger keeps the earlier reconciled bill and cannot be rewritten; the title ledger now holds "
+             f"US${usd:.4f}, so the two ledgers differ. Tell the owner: the correction is a decision of theirs, "
+             "recorded with the evidence in docs/media-studio/spend/README.md." if any("reconciled" in x for x in r["reasons"])
+             else ""))
 
 
 def _rates_doc(rec) -> dict:
@@ -6619,6 +7551,7 @@ def cmd_modal_fetch(args):
               "variant named in the workflow log: the request and the ledger rows of this run) "
               "before import.")
     if req["status"] == modal_requests.REFUSED:
+        _envelope_release_unstarted(req)
         raise Stop(f"request {args.job_id} was refused before Modal was contacted: {req.get('error')}",
                    f"Hold for the owner; then {PROG} modal-request {args.job_id} --root {rec.root} ...")
     if not req.get("files"):
@@ -6684,6 +7617,7 @@ def cmd_modal_settle(args):
                      if r.get("run_id") in changed})
     print(f"Reconciled Modal run(s) {', '.join(changed)} of job {args.job_id} at {args.usd:.4f} USD "
           f"billed (counts against the Modal dollar caps only, in {', '.join(months)}).")
+    _envelope_bill(rec, ledger, args.job_id, changed, args.usd)
 
 
 _ENDINGS = {"supersede": ("superseding", "superseded"), "close": ("closing", "closed")}
@@ -6725,6 +7659,11 @@ def _end_job(args, how, job_id=None):
     job = next((j for j in _jobs(rec) if j["job_id"] == job_id), None)
     if job is None:
         raise Stop(f"unknown job {job_id}", f"{PROG} status --root {rec.root}")
+    section_s = _is_section_s_job(rec, job)
+    if how == "supersede" and section_s:
+        raise Stop(f"job {job_id} is the section S job; it is never superseded. The only way to release its one run is "
+                   "the recorded six-attempt no-GPU void (colab_jobs.record_section_s_void), then the RunPod replacement",
+                   f"Nothing was changed: {PROG} status --root {rec.root}")
     if how == "supersede" and job["chunk"] and not getattr(args, "group", False):
         raise Stop(f"job {job_id} is chunk {job['chunk']['index']} of {job['chunk']['of']} of group "
                    f"{job['chunk']['group']}; one chunk is never superseded alone (the group would "
@@ -6751,8 +7690,37 @@ def _end_job(args, how, job_id=None):
                    "for jobs that never ran)", f"{PROG} status --root {rec.root}, then {PROG} "
                    f"close {job_id} --root {rec.root} --reason \"<what happened>\" once its request has finished")
     ledger = _ledger(rec, args)
+    void_never_ran = False   # SR5F-01: only the voided section S Colab run, which can only close at 0 units
     if how == "close":
         _no_pending_modal(rec, ledger, job_id, "closed")
+        if section_s:   # R3-02: a closed section S job has run: spend the register before any CU is settled
+            register, run = _section_s_run_of(rec, job_id)
+            if run["state"] == "void":   # R4-01, R4-02: a void run never ran
+                void_never_ran = True
+                if len(register["runs"]) < 2:
+                    raise Stop(f"job {job_id} is the voided section S Colab run and its RunPod replacement is not "
+                               "built yet; closing it now would make the replacement impossible and lose the one "
+                               "run with nothing generated. Nothing was settled.",
+                               "Build the RunPod replacement first, then close this job at 0 units; or hold for the "
+                               "owner")
+                try:
+                    void_units = budget._check_units(_modal_units(ledger, job_id, args.units))
+                except ValueError as e:   # unknown or unparsable units fail closed
+                    raise Stop(f"job {job_id} is a voided section S run and its units are not a valid number: {e}. "
+                               "Nothing was settled.", "Pass --units 0, or hold for the owner")
+                if void_units > 0:
+                    raise Stop(f"job {job_id} is a voided section S run (it never ran) and cannot be closed with "
+                               "units above 0: that contradicts the void. Nothing was settled.",
+                               "Hold for the owner: units spent on a voided run contradict the six no-GPU attempts")
+            if run["state"] != "void":   # a void run never ran; closing it must not spend the replacement
+                try:
+                    if not pending:   # an interrupted close is finished with its recorded units, never re-decided
+                        colab_jobs.section_s_settle_check(
+                            rec, ledger, job_id, budget._check_units(_modal_units(ledger, job_id, args.units)))
+                    colab_jobs.mark_section_s_closed(rec, job_id)
+                except ValueError as e:
+                    raise Stop(f"job {job_id} is a section S job and its run could not be marked spent: {e}. Nothing "
+                               "was settled.", "Hold for the owner: never close section S without spending its register")
     if how == "supersede" and ledger.is_modal_job(job_id):
         raise Stop(f"job {job_id} ran on Modal; supersede is for never-run jobs",
                    f"{PROG} close {job_id} --root {rec.root} --reason \"...\" (--units only for "
@@ -6798,8 +7766,17 @@ def _end_job(args, how, job_id=None):
         rec.event("job", final, {"job_id": job_id, "reason": reason})
         print(f"Superseded {job['kind']} job {job_id}: reservation of {entry['units']:.2f} CU "
               "released (settled at 0). Do not run its notebook.")
+        req, _ = _envelope_request(rec, job_id)
+        if req is not None:
+            _envelope_release_unstarted(req)
     else:
-        detail = {"job_id": job_id, "units": units, "ran": True, "imported": False, "reason": reason}
+        if void_never_ran and units != 0:   # unreachable past the checks above; never record a contradiction
+            raise Stop(f"job {job_id} is a voided section S run and would close at {units:g} units. Nothing more was "
+                       "recorded.", "Hold for the owner: units spent on a voided run contradict the six no-GPU attempts")
+        # SR5F-01: a voided section S run was never allocated a GPU; its close at 0 units says so (`ran: false`)
+        # SRE-13: nor did a section S Colab run whose execution never began (refused, held, or stopped before it)
+        never_began = void_never_ran or _section_s_never_began(rec, job_id, section_s)
+        detail = {"job_id": job_id, "units": units, "ran": not never_began, "imported": False, "reason": reason}
         if ledger.is_modal_job(job_id):
             detail.update(runner="modal", usd=round(ledger.modal_job_usd(job_id)[0], 6))
             how_much = (f"{_settled_as(ledger, job_id, units)} (CU reservation "
@@ -6810,8 +7787,31 @@ def _end_job(args, how, job_id=None):
                 detail["usd"] = float(usd or 0.0)
                 how_much += f" and US${float(usd or 0.0):.2f} of Modal spend (its recorded forecast)"
         rec.event("job", final, detail)
-        print(f"Closed {job['kind']} job {job_id}: it ran but is not imported; {how_much}. "
-              "Its outputs are not on record.")
+        if void_never_ran:
+            print(f"Closed {job['kind']} job {job_id}: it never ran (the section S Colab run is void: six confirmed "
+                  f"no-GPU attempts); {how_much}. It has no outputs.")
+        elif never_began:
+            print(f"Closed {job['kind']} job {job_id}: no execution of it ever began (the section S Colab run was "
+                  f"refused, held or stopped before generation); {how_much}. It has no outputs, and its one run is "
+                  "spent.")
+        else:
+            print(f"Closed {job['kind']} job {job_id}: it ran but is not imported; {how_much}. "
+                  "Its outputs are not on record.")
+        req, key = _envelope_request(rec, job_id)
+        if key:
+            print(f"Pilot envelope: {key} stays counted at its worst case until the console bill is recorded "
+                  f"({PROG} modal-settle).")
+
+
+def _section_s_never_began(rec, job_id, section_s) -> bool:
+    """True for the section S Colab run when no execution of it was ever begun on record (SRE-13)."""
+    if not section_s:
+        return False
+    try:
+        _, run = colab_jobs._section_s_registered_job(rec, job_id)
+        return bool(run) and run["route"] == "colab" and not colab_jobs.section_s_colab_runtime(rec, job_id)["begun"]
+    except (ValueError, KeyError, TypeError):
+        return False
 
 
 def _failed_on_modal(rec, ledger, job) -> bool:
@@ -7975,7 +8975,8 @@ def cmd_episodes(args):
 def _episodes_plan(rec, args, t):
     held = episodes.approval_in_force(rec, t)
     if held:
-        raise Stop(f"episodes --plan: the owner already approved {t}'s episodes ({held.get('by')}: \"{held.get('quote')}\"; "
+        raise Stop(f"episodes --plan: {t}'s episodes are already approved ({held.get('by')}"
+                   + (f": \"{held.get('quote')}\"" if held.get("quote") else ", independent review") + "; "
                    f"cut {str(held.get('mp4_sha256'))[:12]}); planning again would silently replace the plan that was approved",
                    f"Only the owner may withdraw the approval: {PROG} episodes --root {rec.root} --film {args.film} "
                    f"--supersede --by <owner> --reason \"<why>\"; then rerun --plan, film --shots, qc, film-score and "
@@ -8078,13 +9079,24 @@ def _spend_of(rec, n) -> dict:
 
 def _episodes_approve(rec, args, t):
     n, r = args.film, f"--root {rec.root}"
-    if not ((args.by or "").strip() and (args.quote or "").strip()):
-        raise Stop("--approve is the owner's decision on the title: it needs --by <owner> and --quote \"<the owner's words>\"",
-                   "Add --by and --quote (the owner's own words); orchestrate never records it")
+    by_review = bool(args.independent_review)
+    if by_review and ((args.by or "").strip() or (args.quote or "").strip()):
+        raise Stop("--independent-review takes no --by and no --quote: the review record names its reviewer",
+                   "Drop --by and --quote")
+    if not by_review and not ((args.by or "").strip() and (args.quote or "").strip()):
+        raise Stop("--approve needs --independent-review (an independent review of this cut; no person is asked to watch), "
+                   "or the owner's own --by <owner> and --quote \"<the owner's words>\"",
+                   "Add --independent-review (or the owner's --by and --quote); orchestrate never records it")
     plan, art, cue, cur = _episodes_inputs(rec, n, t, actual=True)
     if cur["mp4_sha256"] != art["sha256"]:
         raise Stop(f"{art['path']} changed since film --shots made it", f"{PROG} film {r} --film {n} --shots ..., then qc, "
                    f"film-score and episodes --score")
+    review = None
+    if by_review:
+        review, why = indreview.find(rec.root, "film_master", cur["mp4_sha256"])
+        if not review:
+            raise Stop(f"{t}: no independent review accepts this cut ({why})",
+                       f"{indreview.how('film_master', cur['mp4_sha256'])}; then rerun")
     cue_doc = _json(rec.root / "film" / t / "film.episodes.json")
     if cur["episodes_sha256"] != cue["sha256"] or cue["meta"].get("mp4_sha256") != cur["mp4_sha256"]:
         raise Stop(f"film.episodes.json changed since film --shots wrote it, or it is not of this cut",
@@ -8095,7 +9107,7 @@ def _episodes_approve(rec, args, t):
                    "then film --shots")
     ph = episodes.placeholder_titles(cue_doc)
     if ph:
-        raise Stop(f"episode name(s) {', '.join(map(str, ph))} are still placeholders: the owner approves the names",
+        raise Stop(f"episode name(s) {', '.join(map(str, ph))} are still placeholders: the names are written first",
                    f"Root writes {rec.root / 'film' / t / 'episode-names.json'} ({{\"1\": \"<phrase>\", ...}}), then film --shots, "
                    f"qc, film-score, episodes --score")
     fs = _film_score_state(rec, art, actual=True)
@@ -8118,6 +9130,9 @@ def _episodes_approve(rec, args, t):
     given = args.accept_episode_score
     accepted = None
     if not episodes.passes(doc):
+        if by_review:   # a score below the gate is a lowered pass mark: only the owner's own words accept it
+            raise Stop(f"the episode score of {t} is {doc['score']:.1f}/100, below {episodes.GATE}; a review never accepts "
+                       "a score below the gate", "Fix the film, then score and review the new cut", code=5)
         if given is None or round(float(given), 1) != round(float(doc["score"]), 1):
             raise Stop(f"the episode score of {t} is {doc['score']:.1f}/100, below {episodes.GATE}"
                        + (f" (--accept-episode-score {given:g} is not its exact score)" if given is not None else ""),
@@ -8129,14 +9144,17 @@ def _episodes_approve(rec, args, t):
         raise Stop(f"--accept-episode-score {given:g}: the episode score is {doc['score']:.1f}, not below {episodes.GATE}",
                    "Drop it and rerun")
     spend = _spend_of(rec, n)
-    rec.event("episodes", "owner_approved", {
-        "target": t, "film": n, "by": args.by.strip(), "quote": args.quote.strip(), "episode_score": doc["score"],
+    who = {"by": review["reviewer"], "independent_review": review} if by_review \
+        else {"by": args.by.strip(), "quote": args.quote.strip()}
+    rec.event("episodes", "review_approved" if by_review else "owner_approved", {
+        "target": t, "film": n, **who, "episode_score": doc["score"],
         "accepted_episode_score": accepted, "film_score": fs["score"], "film_score_accepted": fs["accepted"],
         "mp4_sha256": cur["mp4_sha256"], "episodes_sha256": cur["episodes_sha256"],
         "shot_score_report_sha256": cur["shot_score_report_sha256"],
         "episode_score_sha256": ev["json_sha256"], "review_sha256": cur["review_sha256"], "plan_sha256": cur["plan_sha256"],
         **{k: cur[k] for k in ("adopted_shot_scores_sha256",) if k in cur}, "spend": spend})
-    print(f"Recorded the owner's approval of {t} ({args.by.strip()}): the film {cur['mp4_sha256'][:12]}, its "
+    print(f"Recorded {'the independent review of' if by_review else 'the owner' + chr(39) + 's approval of'} {t} "
+          f"({who['by']}): the film {cur['mp4_sha256'][:12]}, its "
           f"{len(plan['episodes'])} episodes, the shot score report and the episode score {doc['score']:.1f}"
           + (" (accepted below the gate)" if accepted is not None else "")
           + (f"; spend: figure US${spend['figure']['figure_usd']:.2f}, {spend['used']['cu']:.2f} CU of the reserve used"
@@ -8510,8 +9528,8 @@ def cmd_pick(args):
     paste_over = _reasons(getattr(args, "override_ref_paste", None), "--override-ref-paste")
     if paste_over and job["kind"] != "edit":
         raise Stop("--override-ref-paste goes with an edit job only", "Drop it")
-    checked = _import_check(rec, job) if job["kind"] == "edit" else {}
-    masked = _masked_stems(rec, job)
+    checked = _import_check(rec, job) if job["kind"] == "edit" else {}   # current check_version rows only, or a Stop
+    masked = _masked_stems(rec, job) or {}   # None (unknown here): the current rows above say which were masked
     banded = []
     for key in list(review_over) + list(fail_over) + list(paste_over):
         if key not in choices:
@@ -8635,8 +9653,24 @@ def cmd_pick(args):
                   "(film --shots ignores an edit pick until it is adopted)")
 
 
+def _warn_reference_precision(rec, job):
+    """At import and exchange-collect of a reference fix (an edit job of the title's sheets and plates): one WARNING
+    line when its manifest does not record a bf16 run (refsheets.precision_problem: no precision recorded, or a
+    quantized one). A warning, never a refusal: a quantized leg is imported on purpose, to compare (15 Dec 2026);
+    the freeze is what refuses it."""
+    from . import refsheets
+    row = next((j for j in _jobs(rec) if j["job_id"] == job["job_id"]), None)
+    if row is None or row["kind"] != "edit" or row["target"] != REFS_TARGET:
+        return
+    problem = refsheets.precision_problem(rec, job["job_id"])
+    if problem:
+        print(f"WARNING: reference fix {job['job_id']}: {problem}. It is imported all the same (to look at or to "
+              "compare); refpipe-freeze refuses every candidate of it.")
+
+
 def _print_import_check(rec, job):
     from . import importcheck
+    _warn_reference_precision(rec, job)
     try:
         rows = _import_check(rec, job).values()
     except Stop as e:
@@ -8663,24 +9697,35 @@ def _job_model(rec, job_id):
     return None
 
 
-def _masked_stems(rec, job) -> dict:
-    """{candidate stem: mask} of an edit job's masked items, read from its inputs.zip ({} for any other job, or when
-    the zip cannot be read: pick then still refuses an edit candidate that is not in the import check)."""
+def _masked_stems(rec, job):
+    """{candidate stem: mask} of an edit job's masked items ({} for any other job), read from its inputs.zip. The zip
+    is built for the run and is not kept in git, so a checkout may lack it: the job's own record then says which
+    candidates were masked (the mask_items of its run manifest's model block, which the importer copies onto every
+    candidate; the edit cell has listed them since its first masked edit). None when neither the zip nor the record
+    says: masked or not is then unknown, and no caller may pass a candidate on it (audit of 16 Dec 2026)."""
     from . import importcheck
     if job["kind"] != "edit":
         return {}
     try:
         return importcheck.masked_stems(rec.root / job["inputs_zip"])
     except (OSError, ValueError, KeyError, zipfile.BadZipFile):
-        return {}
+        model = _job_model(rec, job["job_id"])
+        if model is None:
+            return None
+        items = model.get("mask_items")
+        return dict(items) if isinstance(items, dict) else {}
 
 
 def _import_check(rec, job) -> dict:
-    """{sha256: candidate row} of an edit job's import check (lessons 1 and 9), run now when the report is missing, or
-    when it predates the exact mask check (check_version) and the job has masked items."""
+    """{sha256: candidate row} of an edit job's import check (lessons 1 and 9). Only a report of the current
+    check_version counts, for any edit job, whether or not this checkout holds its inputs.zip: an older report may hold
+    no mask row, or a pass from before the check was exact, and it cannot say that an item was not masked. A missing
+    or older report is run again now; where that cannot be done (the zip is built for the run and is not kept in git)
+    this stops, and the caller is never handed the older rows (audit of 16 Dec 2026: pick took a leaked candidate)."""
     from . import checkline, importcheck
     doc = importcheck.load(rec.root, job["job_id"])
-    if doc is not None and doc.get("check_version") != importcheck.CHECK_VERSION and _masked_stems(rec, job):
+    stale = doc is not None and doc.get("check_version") != importcheck.CHECK_VERSION
+    if stale:
         doc = None
     if doc is None:
         try:
@@ -8688,8 +9733,19 @@ def _import_check(rec, job) -> dict:
                                           _stills_files(rec, job["job_id"], "edit"), checkline.plan_resolver(rec.root),
                                           _job_model(rec, job["job_id"]))
         except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
-            raise Stop(f"the import check of {job['job_id']} cannot run: {e}",
-                       "Fix the job's inputs.zip or candidate files; a pick of an unchecked edit candidate is refused")
+            report = importcheck.report_path(rec.root, job["job_id"]).relative_to(rec.root).as_posix()
+            no_zip = not (rec.root / job["inputs_zip"]).is_file()
+            raise Stop(f"the import check of {job['job_id']} cannot run: {e}"
+                       + (f"; {report} is from before the exact mask check (it is not check version "
+                          f"{importcheck.CHECK_VERSION}) and is no verdict" if stale else f"; there is no {report}")
+                       + (f"; the job's {job['inputs_zip']} is not in this checkout (it is built for the run and is "
+                          "not kept in git)" if no_zip else ""),
+                       (f"Get a current check from the checkout that holds the zip (where the job was built, imported "
+                        f"or collected): there, {PROG} check-candidates --root <title root> --job {job['job_id']} "
+                        f"runs the import check again and writes {report}; bring that report here (it is kept in "
+                        "git), or put the zip back in its place and rerun"
+                        if no_zip else "Fix the job's inputs.zip or candidate files")
+                       + "; a pick of an unchecked edit candidate is refused")
     return importcheck.by_sha(doc)
 
 
@@ -9867,17 +10923,32 @@ def cmd_owner_sitting(args):
 
 
 def cmd_heard(args):
-    """Lesson 10: record that a person listened to an approved plan's cut inside a phrase and that it holds."""
+    """Lesson 10: record that an approved plan's cut inside a phrase was checked and holds: by an independent review of
+    that approved plan (subject split_cut; "nobody" listened where no validated audio check exists), or by --by."""
     rec = _record(args.root)
     film_dir = rec.root / "film" / _film_target(args.film)
+    by, cited = args.by, None
+    if args.independent_review:
+        if by:
+            raise Stop("--independent-review takes no --by: the record names its reviewer", "Drop --by")
+        try:
+            sha = _json(shotplan.paths(film_dir, args.scene)["plan"])["approved"]["plan_sha256"]
+        except (OSError, ValueError, KeyError, TypeError):
+            raise Stop(f"scene {args.scene} has no approved shot plan", f"{PROG} plan-shots --root {rec.root}") from None
+        cited, why = indreview.find(rec.root, "split_cut", sha, _narration_language(rec.root))
+        if not cited:
+            raise Stop(f"no independent review accepts the splits of {args.scene} ({why})", indreview.how("split_cut", sha))
+        by = cited["reviewer"]
     try:
-        row = shotplan.mark_heard(film_dir, args.scene, args.shot, args.by)
+        row = shotplan.mark_heard(film_dir, args.scene, args.shot, by, review=cited)
     except ValueError as e:
         raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film} --scene {args.scene} (it lists the "
                            "unheard splits)")
-    rec.event("split_heard", f"{args.scene} shot {args.shot}", row)
+    nobody = bool(cited) and cited["listening"] == indreview.NOBODY
+    rec.event("split_reviewed" if nobody else "split_heard", f"{args.scene} shot {args.shot}", row)
     left = shotplan.unheard(film_dir, args.scene)
-    print(f"Heard: {args.scene} shot {args.shot} (cut at {row['at_s']:.2f} s) by {row['by']}; "
+    print(f"{'Reviewed (nobody listened)' if nobody else 'Heard'}: {args.scene} shot {args.shot} "
+          f"(cut at {row['at_s']:.2f} s) by {row['by']}; "
           f"{len(left)} unheard split(s) left in {args.scene}.")
 
 
@@ -9894,8 +10965,8 @@ def cmd_qc(args):
     film_scores = _film_score_gate(rec, args, "qc")  # every film: a current film score >= 80 (or accepted)
     out = rec.root / "qc"
     out.mkdir(exist_ok=True)
-    report = {"advisory_only": ["contact sheets need a human/visual check"],
-              "listening": "unassessed until the owner reviews the package", "items": {}}
+    report = {"advisory_only": ["contact sheets need an independent visual check"],
+              "listening": "unassessed by qc: a validated audio check, else judged by nobody", "items": {}}
     failed = []
     for target, a in sorted(latest.items()):
         video = rec.root / a["path"]
@@ -10536,6 +11607,26 @@ def cmd_preview(args):
           "revision.validation_evidence['audio_preview'].")
 
 
+def _status_section_s(rec, j):
+    """R4-05: a section S run marked started whose request file does not exist is a state only root can reconcile:
+    its one attempt is used and nothing was sent. Ordinary jobs print nothing here."""
+    if j["job_id"] not in _section_s_ids(rec.data):
+        return
+    try:
+        _, run = colab_jobs._section_s_registered_job(rec, j["job_id"])
+    except ValueError:
+        return
+    if run and run["state"] == "attempt_started" and run["route"] == "colab":
+        print("    SECTION S: Colab attempt STARTED (a GPU was allocated, the watchdog is armed, the runtime is "
+              "identified and the start mark is written). Next: stage, then the driver's --execute, which stops the "
+              "identified endpoint and verifies it; never allocate or execute it a second time")
+        return
+    if run and run["state"] == "attempt_started" and not modal_requests.request_path(rec.root, j["job_id"]).is_file():
+        print(f"    SECTION S: attempt STARTED, no request file ({modal_requests.request_path(rec.root, j['job_id']).name}); "
+              "the one run is used and nothing was sent. Root reconciles this by hand (a finished request may wait "
+              f"as .{j['job_id']}.json.new); never request or run it again")
+
+
 def cmd_status(args):
     root = Path(args.root)
     if (root / "record.json").is_file():
@@ -10581,6 +11672,7 @@ def cmd_status(args):
                         f"{', '.join(j['redo']['unit_keys'])}")
             print(f"  {j['job_id']} {j['kind']} {j['target']}{part}: {state} "
                   f"(forecast {j['forecast_units']:.2f} CU)")
+            _status_section_s(rec, j)
         for g in _logical(rec):
             if "of" in g:
                 done = sum(c["imported"] for c in g["chunks"])
@@ -10592,6 +11684,10 @@ def cmd_status(args):
                          else "incomplete")
                 print(f"  group {g['job_id']} {g['kind']} {g['target']}: {done} of {g['of']} chunks "
                       f"imported ({state})")
+        if _section_s_ids(rec.data):   # read-only: the register's own status (never repairs or dispatches)
+            ss = colab_jobs.section_s_status(rec, ledger=ledger)
+            if ss["state"] != "unused":
+                print(f"  {ss['message']}")
         _status_redos(rec)
         _status_quality(rec)
         _status_cast(rec)
@@ -11306,15 +12402,18 @@ def _cue_mix(rec, args, t, film_dir, job, stems_dir, roles, composed, sp, steer,
 
 
 def cmd_review(args):
-    """D7: record the owner's verdict on one scene film, bound to the film's sha256 (and the mix it was cut from).
-    Run only on the owner's stated verdict, as `pick` is; a re-filmed scene needs a new review."""
+    """D7: record a verdict on one scene film, bound to the film's sha256 (and the mix it was cut from): an independent
+    review's, or the owner's own stated one; a re-filmed scene needs a new review."""
     rec = _record(args.root)
     films = _plan(rec)["plan"]["films"]
     if not 1 <= args.film <= len(films) or not any(sc["scene_id"] == args.scene for sc in films[args.film - 1]["scenes"]):
         raise Stop(f"scene {args.scene} is not in film {args.film}", f"{PROG} status --root {rec.root}")
     by, notes = (args.by or "").strip(), (args.notes or "").strip()
-    if not by:
-        raise Stop("review needs --by (the owner, whose verdict this is)", "Rerun with --by <owner>")
+    if args.independent_review and (by or args.verdict != "accept"):
+        raise Stop("--independent-review goes with --verdict accept and no --by: the record names its reviewer", "Drop --by")
+    if not args.independent_review and not by:
+        raise Stop("review needs --independent-review (accept), or --by (whose verdict this is)",
+                   "Rerun with --independent-review or --by <who>")
     if args.verdict == "changes" and not notes:
         raise Stop("--verdict changes needs --notes (what the owner asked to change)", "Rerun with --notes \"...\"")
     t = _film_target(args.film)
@@ -11326,8 +12425,15 @@ def cmd_review(args):
     if not path.is_file() or sha256_file(path) != art["sha256"]:
         raise Stop(f"{art['path']} changed since it was assembled (or is missing); nothing was recorded",
                    f"Re-assemble it: {PROG} film --root {rec.root} --film {args.film} --scene {args.scene} --shots ...")
+    cited = None
+    if args.independent_review:
+        cited, why = indreview.find(rec.root, "scene_film", art["sha256"])
+        if not cited:
+            raise Stop(f"no independent review accepts {art['path']} ({why})", indreview.how("scene_film", art["sha256"]))
+        by = cited["reviewer"]
     mix_wav = rec.root / "film" / t / "audio" / f"{args.scene}.mix.wav"
-    rec.event("review", "scene_reviewed", {"target": t, "scene": args.scene, "film": art["path"],
+    rec.event("review", "scene_reviewed", {**({"independent_review": cited} if cited else {}),
+                                           "target": t, "scene": args.scene, "film": art["path"],
                                            "film_sha256": art["sha256"],
                                            "mix_sha256": sha256_file(mix_wav) if mix_wav.is_file() else None,
                                            "verdict": args.verdict, "by": by, "notes": notes})
@@ -11400,7 +12506,7 @@ def _plan_rates(args, cfg):
         raise Stop(f"rates.json {path} cannot be read: {e}", "Pass --rates <rates.json> or fix orchestrate.json") from None
 
 
-STILLS_CANDIDATES_PER_SHOT = 3   # the runbook's stills job: 3 candidates per shot (the owner picks one)
+STILLS_CANDIDATES_PER_SHOT = 3   # the runbook's stills job: 3 candidates per shot (one is picked)
 
 
 def _scene_usd(sp: dict, rates: dict) -> float:
@@ -11522,11 +12628,12 @@ def cmd_plan_shots(args):
                    "the owner allows more (--allow-wan-over)") from None
     inp = _json(paths["input"])
     timing_sha = None
-    stale = _stale_timing(inp.get("timing"), _timing_path(film_dir, args.scene))
+    stale = _stale_timing(inp.get("timing"), _timing_path(film_dir, args.scene), inp.get("breath_min"))
     if stale:   # lesson 5 (14 Dec): seven scenes linted clean on an embedded timing older than the timing file
         raise Stop(f"the planner input's embedded \"timing\" does not match {_timing_path(film_dir, args.scene).name}: "
                    f"{stale}", f"Remove \"timing\" from {paths['input']} (the timing file is then read), or "
-                   "replace it with the timing file's rows, and rerun plan-shots")
+                   "replace it with the timing file's rows, and rerun plan-shots. Rows that split a timing-file row on a "
+                   "measured pause are accepted only with the scene's \"breath_min\" grant (scripts/grant_breath.py)")
     if not inp.get("timing"):   # I6: the measured clause timing of scene-timing, its length_s included
         tf = _timing_path(film_dir, args.scene)
         if not tf.is_file():
@@ -11575,8 +12682,8 @@ def cmd_plan_shots(args):
         print(f"{code}: {msg}")
     for u in unheard:   # lesson 10: a cut between words with less than breath_min of silence is listened to
         print(f"unheard split: shot {u['shot']} starts at {u['at_s']:.2f} s between {u['before']!r} and {u['after']!r} "
-              f"({u['pause_s']:.2f} s of silence); listen, then {PROG} heard --root {rec.root} --film {args.film} "
-              f"--scene {args.scene} --shot {u['shot']} --by <name>")
+              f"({u['pause_s']:.2f} s of silence); move the cut, or after an independent review: {PROG} heard --root "
+              f"{rec.root} --film {args.film} --scene {args.scene} --shot {u['shot']} --independent-review")
     hard = [c for c, _ in found if not c.endswith("?")] + [c for c, _ in refused]
     try:
         usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "
@@ -11593,20 +12700,53 @@ def cmd_plan_shots(args):
     return 1 if hard else 0
 
 
-def _stale_timing(embedded, timing_file: Path):
+def _stale_timing(embedded, timing_file: Path, breath_min=None):
     """Lesson 5: why an input's embedded clause timing differs from the scene's timing file, else None. Compared row by
-    row: the words of each clause, and start and end within TIMING_MATCH_S. No embedded timing or no file: None."""
+    row: the words of each clause, and start and end within TIMING_MATCH_S. No embedded timing or no file: None.
+
+    One difference is allowed, and only when the input records a `breath_min` grant: the grant's own recipe
+    (scripts/grant_breath.py) splits a timing-file row on a measured pause, so several embedded rows may stand for one
+    file row. Their words joined must be the file row's words, the first must start and the last end where the file row
+    does, they must follow each other in time, and each split must leave a gap no shorter than the grant's seconds.
+    Anything else still stops."""
     if not embedded or not timing_file.is_file():
         return None
     current = _json(timing_file).get("timing") or []
-    if len(embedded) != len(current):
-        return f"{len(embedded)} clauses embedded, {len(current)} in the file"
-    for i, (a, b) in enumerate(zip(embedded, current), 1):
-        if str(a.get("text") or "").split() != str(b.get("text") or "").split():
-            return f"clause {i} reads {a.get('text')!r} embedded, {b.get('text')!r} in the file"
-        for k in ("start", "end"):
+    try:
+        grant = float(breath_min["seconds"]) if isinstance(breath_min, dict) else None
+    except (KeyError, TypeError, ValueError):
+        grant = None
+    if grant is None or len(embedded) <= len(current):
+        if len(embedded) != len(current):
+            return f"{len(embedded)} clauses embedded, {len(current)} in the file"
+        groups = [[a] for a in embedded]
+    else:
+        groups, j = [], 0
+        for i, b in enumerate(current, 1):
+            want, got, k = str(b.get("text") or "").split(), [], j
+            while k < len(embedded) and len(got) < len(want):
+                got += str(embedded[k].get("text") or "").split()
+                k += 1
+            if k == j or got != want:
+                return (f"clause {i} of the file reads {b.get('text')!r}; the embedded rows from row {j + 1} do not "
+                        "join to those words")
+            groups.append(embedded[j:k])
+            j = k
+        if j != len(embedded):
+            return f"{len(embedded) - j} embedded rows are left over after the file's {len(current)} clauses"
+    for i, (rows, b) in enumerate(zip(groups, current), 1):
+        if " ".join(str(a.get("text") or "") for a in rows).split() != str(b.get("text") or "").split():
+            return f"clause {i} reads {rows[0].get('text')!r} embedded, {b.get('text')!r} in the file"
+        for k, a in (("start", rows[0]), ("end", rows[-1])):
             if abs(float(a.get(k) or 0) - float(b.get(k) or 0)) > TIMING_MATCH_S:
                 return f"clause {i} {k} is {float(a.get(k) or 0):.3f} s embedded, {float(b.get(k) or 0):.3f} s in the file"
+        for a, c in zip(rows, rows[1:]):
+            gap = float(c.get("start") or 0) - float(a.get("end") or 0)
+            if float(a.get("end") or 0) < float(a.get("start") or 0) or float(c.get("end") or 0) < float(c.get("start") or 0):
+                return f"clause {i} is split into rows that end before they start"
+            if gap < grant - 1e-9:
+                return (f"clause {i} is split at {float(a.get('end') or 0):.3f} s on a gap of {gap:.3f} s, shorter than "
+                        f"the breath_min grant of {grant:g} s")
     return None
 
 
@@ -12302,7 +13442,8 @@ def _adopt_sources(rec, spec, base):
                                     f'({{"{job_id}": {{"root": "<title root>"}}}} or {{"folder": "<pilot job folder>"}})')
             if row["adopted"]:
                 raise adopt.Refused(f"{job_id} is itself an adoption: adopt from the job that made the files")
-            src = adopt.record_source(rec.root, row, rec.data["artifacts"], _job_json(row), "this record")
+            src = adopt.record_source(rec.root, row, rec.data["artifacts"], _job_json(row), "this record",
+                                     destination_root=rec.root)
         elif isinstance(where, dict) and where.get("root"):
             root = (base / where["root"]).resolve()
             if not (root / "record.json").is_file():
@@ -12313,10 +13454,13 @@ def _adopt_sources(rec, spec, base):
             row = next((j for j in _jobs(other) if j["job_id"] == job_id), None)
             if row is None:
                 raise adopt.Refused(f"{job_id} is not a job of the record at {root}")
-            src = adopt.record_source(other.root, row, other.data["artifacts"], _job_json(row), _relpath(root, rec.root))
+            src = adopt.record_source(other.root, row, other.data["artifacts"], _job_json(row), _relpath(root, rec.root),
+                                     destination_root=rec.root)
         elif isinstance(where, dict) and where.get("folder"):
             folder = (base / where["folder"]).resolve()
-            src = adopt.folder_source(folder, job_id, _relpath(folder, rec.root))
+            src = adopt.folder_source(folder, job_id, _relpath(folder, rec.root),
+                                       destination_root=rec.root)
+            _refuse_section_s_folder(rec, src, folder)
         else:
             raise adopt.Refused(f'"sources" entry of {job_id} needs "root" or "folder"')
         cache[job_id] = src
@@ -13070,8 +14214,16 @@ def _public_text(text: str, where: str) -> str:
         raise Stop(str(e), "Remove the website's address from that text (contracts/public-site.json keeps it hidden)")
 
 
+def _draft_kit_text(text: str) -> str:
+    """A kit text under the draft line the upload checklist opens with (compliance review CR-01, 18 Dec 2026).
+
+    The kit is written before any release decision, so every text in it says so on its first line. The cleared
+    copy of a post is the one `release-gate --verify --export-package` writes for the exact candidate."""
+    return social.UPLOAD_CHECKLIST.splitlines()[0] + "\n\n" + text
+
+
 def cmd_social(args):
-    """Write the posting kit: tagged links, film descriptions, reel posts and quote cards."""
+    """Write the DRAFT posting kit: tagged links, film descriptions, reel posts and quote cards."""
     rec = _record(args.root)
     plan = _plan(rec)
     _film_score_gate(rec, args, "social")  # a film description ships the film: its score passes (or accepted)
@@ -13097,7 +14249,9 @@ def cmd_social(args):
         units = [u for u in src["units"] if u["unit_id"] in f["unit_ids"]]
         marks = social.chapters(units, f["scenes"], timing)
         music = _music_licence(art["meta"]["score"]["route"])
-        credits = [f"Text: {args.author}, public domain in our publishing regions.",
+        # No rights wording here (CR3-04, 18 Dec 2026): a draft is written before any release decision, so it names
+        # the author and claims nothing; the rights line of the cleared post comes from the gate's export package.
+        credits = [f"Text: {args.author}.",
                    "Narration: Earnalism Voice (AI narration).",
                    f"Music: {music['source_and_licence'].split(',')[0]}, {music['licence']}.",
                    "Visuals: AI-generated illustrations.",
@@ -13107,8 +14261,8 @@ def cmd_social(args):
             links[f"youtube-{t}"] = link
         path = out / f"youtube-{t}.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(_public_text(social.film_description(args.title, args.author, link, marks, credits, tags),
-                                     path.name), encoding="utf-8")
+        path.write_text(_draft_kit_text(_public_text(
+            social.film_description(args.title, args.author, link, marks, credits, tags), path.name)), encoding="utf-8")
         written.append((path, {"target": t, "chapters": len(marks)}))
         checklist = out / f"youtube-{t}-checklist.md"
         checklist.write_text(_public_text(social.upload_checklist(t, path.name), checklist.name), encoding="utf-8")
@@ -13124,7 +14278,8 @@ def cmd_social(args):
                 links[key] = link
             path = out / f"{key}.txt"
             text = site.strip_tags(caption.read_text(encoding="utf-8"))   # reel.caption keeps every brand tag
-            path.write_text(_public_text(social.reel_post(text, link, clickable), path.name), encoding="utf-8")
+            path.write_text(_draft_kit_text(_public_text(social.reel_post(text, link, clickable), path.name)),
+                            encoding="utf-8")
             written.append((path, {"target": folder.name, "platform": platform}))
     for i, quote in enumerate(args.quote or [], 1):
         text = social.verify_quote(quote, src["units"])
@@ -13144,8 +14299,9 @@ def cmd_social(args):
         rec.add_artifact("social_kit", path, meta)
     rec.event("social", "kit_written", {"files": len(written), "site": args.site if public else None,
                                         "website_public": public})
-    print(f"Social kit: {len(written)} file(s) in {out}. Nothing is posted; posting needs the owner's "
-          "destination instruction and turning on each platform's AI-content label.")
+    print(f"Social kit (DRAFT, no publication clearance): {len(written)} file(s) in {out}. Nothing is posted; "
+          "posting needs the owner's destination instruction and turning on each platform's AI-content label, and "
+          "the cleared copy comes only from `release-gate --verify --export-package` for the exact candidate.")
 
 
 def _retouch_target(args) -> str:
@@ -13558,14 +14714,23 @@ def cmd_sound_cues(args):
     return rc
 
 
-SELF_NEXT = ("sound-cues", "make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
-             "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve",
+SELF_NEXT = ("init-original", "sound-cues", "make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
+             "benchmark", "season", "analytics", "release-pack", "critique", "critique-loop", "choose", "retro", "evolve",
              "modal-inputs", "media-push", "media-pull", "media-check", "schedule", "motion-samples")   # these print their own single Next: line (main adds none)
 
-COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
+ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare", "ref-compare")   # acceptance records sit beside the film route: its Next: line is not theirs
+
+COMMANDS = {"make": cmd_make, "init": cmd_init, "init-original": lambda a: _growth("originaltitle", "cmd", a), "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
-            "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
+            "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven, "provider-spend": lambda a: _growth("provider_spend", "cmd", a),
+            "gemini-review": lambda a: _growth("gemini_review", "cmd", a),
+            "film-check": lambda a: _growth("filmcheck", "cmd_film_check", a),
+            "intelligence-check": lambda a: _growth("intelligence", "cmd_check", a),
+            "intelligence-query": lambda a: _growth("intelligence", "cmd_query", a),
+            "audio-check": lambda a: _growth("audiocheck", "cmd", a),
+            "release-gate": lambda a: _growth("releasegate", "cmd", a),
+            "bench-plan": lambda a: _growth("benchplan", "cmd", a),
             "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "edgegate": cmd_edgegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "sound-cues": cmd_sound_cues, "plan-shots": cmd_plan_shots, "heard": cmd_heard, "owner-sitting": cmd_owner_sitting, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
@@ -13575,7 +14740,8 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
             "supersede": cmd_supersede, "close": cmd_close, "retire": cmd_retire,
             "modal-run": cmd_modal_run, "modal-settle": cmd_modal_settle,
-            "modal-request": cmd_modal_request, "r2-upload": cmd_r2_upload,
+            "modal-request": cmd_modal_request, "section-s-void": cmd_section_s_void, "r2-upload": cmd_r2_upload,
+            "section-s-approve-plans": cmd_section_s_approve_plans,
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
             "modal-inputs": cmd_modal_inputs,
             "media-push": lambda a: _growth("mediastore", "cmd_media_push", a),
@@ -13594,6 +14760,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "benchmark": lambda a: _growth("benchmark", "cmd_benchmark", a),
             "season": lambda a: _growth("season", "cmd_season", a),
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
+            "release-pack": lambda a: _growth("releasepack", "cmd", a),
             "critique": lambda a: _growth("critique", "cmd_critique", a),
             "critique-loop": lambda a: _growth("critique", "cmd_critique", a),
             "choose": cmd_choose, "retro": cmd_retro, "evolve": cmd_evolve, "claims": cmd_claims,
@@ -13642,6 +14809,10 @@ def _parser():
     s = add("rebase-source")
     s.add_argument("source", help="the corrected export of the same edition")
     s.add_argument("--reason", required=True, help="why the text was corrected (owner approval)")
+    s.add_argument("--against", help="a saved copy (text or HTML) of the real source text; needed when the revision "
+                                     "changes a word: every changed reading must stand in it")
+    s.add_argument("--against-name", help="which printing or transcription --against is (title, year, where read)")
+    s.add_argument("--against-url", help="where --against was read, for the record")
     s = add("job")
     s.add_argument("kind", choices=colab_jobs.KINDS)
     s.add_argument("--rates", required=True)
@@ -13732,6 +14903,49 @@ def _parser():
     s.add_argument("--title", help="the spoken title, exactly (default: the source's title)")
     s.add_argument("--author", help="the spoken author, exactly (required when the source names none)")
     s.add_argument("--closing", help="the spoken closing words, exactly (required; never defaulted)")
+    from . import provider_spend
+    sp = sub.add_parser("provider-spend", help="hosted-provider spend ledger (Gemini, Runway, Runpod): reserve the "
+                                              "worst case before a billable call, settle or release after; status")
+    spsub = sp.add_subparsers(dest="spend_command", required=True)
+
+    def spend(name, help):
+        s = spsub.add_parser(name, help=help)
+        s.add_argument("--ledger", default=str(provider_spend.DEFAULT_LEDGER))
+        s.add_argument("--policy", default=str(provider_spend.DEFAULT_POLICY))
+        return s
+    s = spend("reserve", "reserve one attempt's worst case (refused: exit 1, nothing written)")
+    for flag in ("provider", "project", "request-id", "model", "model-version", "candidate-sha256", "source-sha256"):
+        s.add_argument(f"--{flag}", required=True)
+    s.add_argument("--attempt", type=int, default=1)
+    s.add_argument("--request", required=True, help='JSON: {"input_tokens": {...}, "max_output_tokens": n, ...} '
+                                                    'or {"units": "..."}')
+    s.add_argument("--readiness", help="the provider's readiness receipt (default: beside the ledger)")
+    s.add_argument("--purpose", choices=provider_spend.PURPOSES, default="work",
+                   help="smoke: the policy's owner-authorised smoke allowance (default work: the full gate)")
+    s = spend("settle", "record an attempt's usage and/or displayed bill (outcome unknown keeps the worst case)")
+    s.add_argument("--key", required=True)
+    s.add_argument("--outcome", required=True, choices=provider_spend.OUTCOMES)
+    s.add_argument("--usage", help="JSON usage object")
+    s.add_argument("--gemini-usage-metadata", help="JSON usageMetadata from a Gemini response")
+    s.add_argument("--grounding-requests", type=int, default=0)
+    s.add_argument("--billed-usd")
+    s = spend("release", "free an attempt that was never sent")
+    s.add_argument("--key", required=True)
+    s.add_argument("--reason", required=True)
+    spend("status", "totals, open and unreconciled attempts, readiness, and the ledger's limitation")
+    s = spend("month", "record the provider's displayed spend outside this ledger (billing baseline) for a UTC month")
+    for flag in ("provider", "project", "month", "baseline-usd", "read-at", "source"):
+        s.add_argument(f"--{flag}", required=True)
+    from . import gemini_review
+    gemini_review.add_parsers(sub)
+    from . import benchplan
+    benchplan.add_parsers(sub)
+    from . import audiocheck
+    audiocheck.add_parsers(sub)
+    from . import releasegate
+    releasegate.add_parsers(sub)
+    from . import originaltitle
+    originaltitle.add_parsers(sub)
     e = sub.add_parser("eleven", help="the ElevenLabs credit ledger: reserve before, settle after, status")
     esub = e.add_subparsers(dest="eleven_command", required=True)
     r = esub.add_parser("reserve", help="reserve one ledger row per tagged script not yet generated")
@@ -13841,6 +15055,13 @@ def _parser():
     s.add_argument("--backend", choices=modal_requests.BACKENDS, default="modal",
                    help="the GPU host: modal (the modal-jobs workflow) or runpod (the runpod-jobs workflow; "
                         "references/runpod-route.md); same caps, ledger rows and R2 exchange")
+    s = add("section-s-approve-plans")
+    s.add_argument("--request", required=True, help="the reviewed approval request "
+                   "(schema eav.section-s-plan-approval-request/1); its paths are read relative to its own folder")
+    s = add("section-s-void")
+    s.add_argument("job_id")
+    s.add_argument("--outcome", help="the allocation outcome file the client wrote, relative to the title root "
+                   "(default jobs/<job_id>/section-s-allocation-outcome.json)")
     s = add("r2-upload")
     s.add_argument("job_id")
     s.add_argument("--from", dest="source", required=True, help="the downloaded job folder")
@@ -13880,8 +15101,8 @@ def _parser():
     s.add_argument("--override-fail", action="append", metavar="KEY=reason",
                    help="pick a candidate whose gate is a certain fail (repeatable; the reason is recorded)")
     s.add_argument("--override-ref-paste", action="append", metavar="KEY=reason",
-                   help="pick an edit candidate the import check flagged as a reference paste, after a person looked "
-                        "at it (repeatable; the reason is recorded in the pick)")
+                   help="pick an edit candidate the import check flagged as a reference paste, after a reviewer that did "
+                        "not make it looked at it (repeatable; the reason is recorded in the pick)")
     s = add("import-hosted", help="import vidIQ hosted clips (MiniMax H3 768p, Veo 3.1 Lite/Fast 720p) for the hosted shots of "
                                   "one scene's approved plan, by hash, with recorded terms, credit caps and the Wan gates; 0 CU")
     s.add_argument("--spec", required=True, help=f"hosted.json {{\"schema\": \"{hosted.SPEC_SCHEMA}\", \"scene\", \"clips\": "
@@ -13996,19 +15217,23 @@ def _parser():
     s.add_argument("--quote", required=True, help="the owner's words, exactly")
     s.add_argument("--by", required=True, help="the owner")
     s.add_argument("--replace", action="store_true", help="replace an earlier sitting")
-    s = add("heard", help="record that a person listened to an approved plan's cut inside a phrase (lesson 10: qc "
+    s = add("heard", help="record that an approved plan's cut inside a phrase was checked (lesson 10: qc "
                           "refuses the film while any approved unheard split is not heard or moved)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--scene", required=True)
     s.add_argument("--shot", type=int, required=True, help="the shot whose start is the cut")
-    s.add_argument("--by", required=True, help="who listened")
-    s = add("review", help="record the owner's verdict on one scene film (bound to its sha256); only on the owner's "
-                           "stated verdict")
+    s.add_argument("--by", help="who listened (not with --independent-review)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="review/independent/*.json accepts the approved plan's splits (subject split_cut, its plan_sha256)")
+    s = add("review", help="record a verdict on one scene film (bound to its sha256): an independent review's, or the "
+                           "owner's own stated one")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--scene", required=True)
     s.add_argument("--verdict", required=True, choices=("accept", "changes"))
-    s.add_argument("--by", required=True, help="the owner, whose verdict this is")
-    s.add_argument("--notes", default="", help="what the owner said (required with --verdict changes)")
+    s.add_argument("--by", help="whose verdict this is (not with --independent-review)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="with --verdict accept: review/independent/*.json accepts the scene film (subject scene_film)")
+    s.add_argument("--notes", default="", help="what was said (required with --verdict changes)")
     s = add("orchestrate", help="the title coordinator: every scene's state, waiting on whom; with --run it advances "
                                 "each scene until it waits on someone (eav/orchestrate.py)")
     s.add_argument("--run", action="store_true", help="advance the scenes (without it: status only, nothing runs)")
@@ -14028,10 +15253,14 @@ def _parser():
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--plan", action="store_true", help="partition the scenes (needs scene-timing for every scene)")
     s.add_argument("--score", action="store_true", help="the episode score E1-E4 (gate 80) of the whole-film cut")
-    s.add_argument("--approve", action="store_true", help="the owner's one approval of the title (needs --by and --quote)")
+    s.add_argument("--approve", action="store_true",
+                   help="the title's one approval: --independent-review, or the owner's --by and --quote")
     s.add_argument("--supersede", action="store_true", help="the owner withdraws the approval (needs --by and --reason)")
     s.add_argument("--by", help="with --approve or --supersede: the owner's name")
     s.add_argument("--quote", help="with --approve: the owner's own words")
+    s.add_argument("--independent-review", action="store_true",
+                   help="with --approve: the approval is the independent review of this cut (review/independent/*.json, "
+                        "subject film_master); no --by, no --quote, no person; never below the score gate")
     s.add_argument("--reason", help="with --supersede: why the approval is withdrawn")
     s.add_argument("--accept-episode-score", type=float, help="with --approve: the exact score below the gate the owner accepts")
     s = add("shot-score", help="the 0-100 shot score (pass 75) from the gates and root's adherence review; --request "
@@ -14094,7 +15323,10 @@ def _parser():
                                  "read-only unless --record")
     s.add_argument("--slot", required=True, choices=("treatment+style_pack", "treatment", "style_pack", "cast", "score_arc"),
                    help="the owner's step: treatment+style_pack is one approval of both (treatment and style_pack are aliases)")
-    s.add_argument("--record", action="store_true", help="the owner's confirmation of this proposal (needs --sha, --by, --quote)")
+    s.add_argument("--record", action="store_true",
+                   help="confirm this proposal (needs --sha and --independent-review, or the owner's --by and --quote)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="with --record: review/independent/*.json accepts this sha (subject make_input); no person picks")
     s.add_argument("--sha", help="with --record: the sha256 the owner read (printed by make-confirm)")
     s.add_argument("--by")
     s.add_argument("--quote")
@@ -14111,6 +15343,8 @@ def _parser():
     s.add_argument("--by")
     s.add_argument("--quote")
     s.add_argument("--reason", help="with --waive: why (optional, recorded as given)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="--slot promo with --record: review/independent/*.json accepts this manifest (subject promo_manifest)")
     s = add("promo", help="cut the local promo drafts (trailer, reel with soft captions, thumbnail) of a film the owner "
                           "watched into a new make/promo/<lang>/draft-NNN; nothing is uploaded, staged or published")
     s.add_argument("--lang", help="the root's language (default: the title root's own language)")
@@ -14284,13 +15518,16 @@ def _parser():
     s.add_argument("--subject", action="append", help="the one subject of each --still, in the same order")
     s.add_argument("--options", help="an authored eav.packaging-input/1 file (3 titles, 3 thumbnails, reasons)")
     s.add_argument("--fonts-dir")
-    s = add("packaging-pick", help="OWNER ONLY: record the owner's title and thumbnail pick (make never runs it)")
+    s = add("packaging-pick", help="record the title and thumbnail pick: the skill's (--delegated --reason; owner "
+                                   "delegation 2026-12-23) or the owner's (--by --quote); make never runs it")
     s.add_argument("--film", required=True)
     s.add_argument("--title", type=int, required=True)
     s.add_argument("--thumbnail", type=int, required=True)
-    s.add_argument("--by", required=True)
-    s.add_argument("--quote", required=True)
-    s.add_argument("--sha", required=True, help="the sha256 of the options.json the owner picked on")
+    s.add_argument("--by", help="an owner's pick: the owner's name")
+    s.add_argument("--quote", help="an owner's pick: the owner's words")
+    s.add_argument("--delegated", action="store_true", help="the skill's pick: recorded as the skill's, never the owner's")
+    s.add_argument("--reason", help="why the skill picked these (with --delegated)")
+    s.add_argument("--sha", required=True, help="the sha256 of the options.json picked on")
     s = add("retention", help="the retention plan of one film (make/retention/<film>.json)")
     s.add_argument("--film", required=True)
     s.add_argument("--input", required=True, help="the eav.retention-input/1 file")
@@ -14310,6 +15547,10 @@ def _parser():
     s.add_argument("--out")
     s.add_argument("--record", action="store_true",
                    help="also write <root>/analytics/<week>.json and one decision row in <root>/decisions.jsonl (needs --week)")
+    s = add("release-pack", help="the Shorts, Reels, thumbnails, covers and metadata a film ships with "
+                                 "(make/release-pack/<film>/pack.json); check is completeness only")
+    s.add_argument("action", choices=("init", "check"))
+    s.add_argument("--film", required=True, help="the film's id (any film line)")
     from . import critique   # the critique step (critique, critique-loop): its own command, never run by make
     critique.add_parsers(add)
     s = add("evolve", help="the bounded, resumable loop: orchestrate, critique, retro, accept one bounded policy change; stops "
@@ -14361,6 +15602,44 @@ def _parser():
     s = add("retro", help="what happened to root's autonomous picks afterwards: outcome rows into learning/ledger.jsonl, "
                           "the overrule and rework rates, a lesson candidate for any pattern seen twice (eav/learn_ledger.py)")
     s.add_argument("--film", type=int, required=True, help="the film number whose picks are read")
+    from . import filmcheck as _filmcheck   # light: json, re, hashlib only until a check runs
+    s = sub.add_parser("film-check", help="run the lessons registry's deterministic checks of one stage of a film on "
+                                          "the files given (eav/filmcheck.py); non-zero on a failure or when none ran")
+    s.add_argument("--stage", required=True, choices=_filmcheck.STAGES)
+    for flag, text in (("input", "a file a render or mix reads (map, still, photograph, font, audio), checked against --rights"),
+                       ("manifest", "a hand-off or inputs JSON (assets[] or rows[])"),
+                       ("media-root", "where the manifest's files are (default: beside the manifest)"),
+                       ("review", "a review record that accepts clips"), ("set", "a matched-set JSON"),
+                       ("laid", "what the cut laid: {\"laid\": [sha256]} or a manifest"),
+                       ("box", "a declared paint box x0,y0,x1,y1"),
+                       ("picture", "a clip or master WITHOUT the watermark, read for text under the mark"),
+                       ("mark-off", "frames that carry no mark, e.g. 72-198,450-470"),
+                       ("master", "a finished master, its sound read for near silence"),
+                       ("record", "a JSON that lists files by sha256 (thumbnails.json, a release pack)"),
+                       ("strings", "the on-screen strings: a text file or a JSON spec"),
+                       ("rights", "the title's rights/assets.json"),
+                       ("versions", "the title's prove/versions.json")):
+        s.add_argument(f"--{flag}", action="append", help=text + "; repeatable")
+    s.add_argument("--plan", help="the assembler file that holds SHOT_FILE")
+    s.add_argument("--edl", help="the edit list ({\"shots\": [{shot, source: {sha256}}]})")
+    s.add_argument("--source", help="the still before the repaint")
+    s.add_argument("--painted", help="the still after the repaint")
+    from . import intelligence as _intelligence   # light: json, re and pathlib only
+    s = sub.add_parser("intelligence-check", help="check the production-intelligence ledger (references/intelligence/): "
+                                                 "schema, ids, status and default rules, evidence paths and "
+                                                 "pointers, candidates, typed dispositions, supersede links")
+    s.add_argument("--ledger", help="the ledger file (default: the skill's references/intelligence/ledger.jsonl)")
+    s = sub.add_parser("intelligence-query", help="the ledger entries for one stage, one compact JSON line each "
+                                                 "(id, statement, applies_when, status, default_eligible, "
+                                                 "automation_ref, and a default's scope and provenance); the "
+                                                 "whole ledger is checked first and nothing is printed if it fails")
+    s.add_argument("--ledger", help="the ledger file (default: the skill's references/intelligence/ledger.jsonl)")
+    s.add_argument("--stage", required=True, choices=_intelligence.STAGES)
+    s.add_argument("--profile", help="a section profile id, or all (entries for every profile always match)")
+    s.add_argument("--defaults-only", action="store_true",
+                   help="only validated entries with a verified typed independent disposition (ACCEPT_DEFAULT)")
+    s.add_argument("--status", nargs="+", choices=_intelligence.STATUSES,
+                   help="only these statuses (default: every status except superseded)")
     for module in LANE_MODULES:   # reference pipeline lanes (14 Dec 2026): each registers its own commands
         try:
             lane = importlib.import_module(f"eav.{module}")
@@ -14374,7 +15653,7 @@ def _parser():
 
 # The reference pipeline (owner, 14 Dec 2026) is built in lanes that each own one module; a lane's module defines
 # register(add, commands): add(name, **kw) makes a subcommand with --root, and commands maps its name to cmd(args).
-LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion")
+LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion", "cli_prove", "cli_refcompare")
 
 
 BUILD_NEXT = ("job", "supersede", "close")   # lesson 13: their "Next:" names the job this run built, else the newest open one
@@ -14426,7 +15705,7 @@ def main(argv=None) -> int:
         print(f"Next: fix the input it names, then rerun; {PROG} status --root {args.root}"
               if hasattr(args, "root") else "Next: fix the input it names, then rerun")
         return 2
-    if hasattr(args, "root") and args.command not in SELF_NEXT:
+    if hasattr(args, "root") and args.command not in SELF_NEXT and not args.command.startswith(ACCEPTANCE_PREFIXES):
         print(f"Next: {next_action(args.root, _route_scene(args), prefer=_built_now(args, before))}")
     return 0
 

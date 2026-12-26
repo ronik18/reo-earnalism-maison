@@ -1,0 +1,1 @@
+And the satellites. Today a satellite 35,786 kilometres above the equator hovers over one spot. Kepler's third law ties an orbit's period to its size, so over a stopped Earth that satellite would still circle once in 23 hours 56 minutes, sweeping past every place on the equator instead of hovering.

@@ -1,0 +1,31 @@
+{
+ "schema": "eav.prove-versions/1",
+ "versions": [
+  {
+   "version": "v1",
+   "film_sha256": "8df59ffcf3938860779edfe84318a3464957388fff0588d5410fc930c00cdbbb",
+   "film_path": null,
+   "duration_s": 1707.652,
+   "registered_at": "2026-12-16T04:41:35Z",
+   "by": "root (Claude session, 16 Dec 2026)",
+   "contract_version": 1,
+   "predates_contract": true,
+   "manifest": [
+    {
+     "path": "prove/evidence/v1-objective-20261216.json",
+     "sha256": "30191af72a9b88d0550a4e00b9d48e92c10138e162d4f2947510c583504130e6"
+    },
+    {
+     "path": "quality/film-01.json",
+     "sha256": "770bf64c6a159173d2fb827be20c3c8b53683d23617fcd373fd1e9f3f8df8ca9"
+    },
+    {
+     "path": "film/film-01/timing.json",
+     "sha256": "c27c4107c545e37c1af2548c79286117de7995b2bbfd12526ca0276e3cd80e3c"
+    }
+   ],
+   "spend": {},
+   "note": "film-01-live-1080p-full.mp4, private R2 deliverables/thakurda/2026-12-14j; delivered 14 Dec 2026, before the contract was written; the first draft of the contract was committed before any review of this master was read"
+  }
+ ]
+}

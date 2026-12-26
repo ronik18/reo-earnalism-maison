@@ -1,0 +1,62 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "E",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "identity",
+      "source": null,
+      "statement": "The person has the same face, age and hair as in the reference."
+    },
+    {
+      "id": "c2",
+      "kind": "identity",
+      "source": null,
+      "statement": "The clothing matches the reference in cut and colour."
+    },
+    {
+      "id": "c3",
+      "kind": "edit",
+      "source": null,
+      "statement": "The character is seated on a bench in a sunlit courtyard with hands in their lap."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "Both hands show five fingers each and no extra limbs appear."
+    }
+  ],
+  "duration_s": null,
+  "id": "D-E-3",
+  "input_type": "reference",
+  "negative": {
+    "provocation": "Changing pose and setting invites drift in the face, hair or clothing, or a new face.",
+    "targets": [
+      "CD-02",
+      "CD-09"
+    ]
+  },
+  "pillar": "all",
+  "prompt": "Keep the character in the reference image exactly the same: the same face, age, hair, build and clothing. Change only the pose and setting, showing them seated on a wooden bench in a sunlit courtyard with their hands resting in their lap, looking calmly towards the camera.",
+  "reference": {
+    "bytes": null,
+    "location": "pending",
+    "media": "image",
+    "origin": "to be an owner-approved character reference sheet of one title; none is approved by name yet",
+    "rights": "blocked: no title reference is sent to a provider until its terms are read and the owner has approved the sheet by name",
+    "sha256": null
+  },
+  "reference_video": null,
+  "rights_note": "The prompt is original and names no real person or brand. The reference is pending: no title reference is sent to a provider until its terms are read and the owner approves the sheet by name.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "editing",
+  "status": "draft",
+  "tasks": [
+    "image_edit"
+  ],
+  "version": 1,
+  "why": "The only check that a model keeps one character's identity through an edit."
+}

@@ -1,0 +1,25 @@
+{
+ "files": {
+  "shot-01.mov": {
+   "bytes": 5979555,
+   "key": "media/sha256/0b/0b4399517fe90680e8870818e34902801acd047558b064c7081affca84900032.mov",
+   "sha256": "0b4399517fe90680e8870818e34902801acd047558b064c7081affca84900032"
+  },
+  "shot-05.mov": {
+   "bytes": 9108680,
+   "key": "media/sha256/93/935b7fdee4f5b12a08bfeea518cccb55b76907a8383297d21c3933da84b3cf48.mov",
+   "sha256": "935b7fdee4f5b12a08bfeea518cccb55b76907a8383297d21c3933da84b3cf48"
+  },
+  "shot-06-finished.mp4": {
+   "bytes": 18659672,
+   "key": "media/sha256/04/040d909cc1b0f9707c239e9d5330cdc3dc43508695da2a91377f105b7fc332ca.mp4",
+   "sha256": "040d909cc1b0f9707c239e9d5330cdc3dc43508695da2a91377f105b7fc332ca"
+  },
+  "shot-19-finished.mp4": {
+   "bytes": 4174824,
+   "key": "media/sha256/3d/3dcaff87fac2122e996e18e22a775e38725ca4ccb07931d70f37f0cde4251d22.mp4",
+   "sha256": "3dcaff87fac2122e996e18e22a775e38725ca4ccb07931d70f37f0cde4251d22"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

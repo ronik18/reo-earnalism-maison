@@ -1,0 +1,15 @@
+{
+ "place": "the head of the Gulf of Saint-Malo",
+ "lat": 48.65,
+ "lon": -1.6,
+ "screen_angle_deg": 184.59,
+ "radius_R": 0.7105,
+ "plate_xy": [
+  1223,
+  1136
+ ],
+ "plate": "PL-17",
+ "moon_ring_tilt_deg": 0.0001,
+ "moon_longitude_minus_coast_deg": -0.0,
+ "from": "rev_v10_plates.py (geo.PlateCamera on shots-v7/v10/plates/pl-17.json)"
+}

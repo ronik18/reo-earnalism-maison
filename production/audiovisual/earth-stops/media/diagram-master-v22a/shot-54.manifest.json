@@ -1,0 +1,25 @@
+{
+ "shot": 54,
+ "clip": "shot-54-finished.mp4",
+ "clip_sha256": "752357e50622db7f9fc2287aef5196f481d9161abb95d5d1a3809599116d6d70",
+ "bytes": 12987038,
+ "frames": 358,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "drivers": {
+  "shot54_p2.py": "bb578494ce9d69be595645ad586462773a8ec912c1a2065720cdb5845f4ce890",
+  "lib.py": "f8c33aa082c6235c31c55f9458a087583119bb6c5951df6f07e34d4327594e48",
+  "glyphs.py": "8ff5d4da24f55570b4f95f1a4ee5b2c10d37876ad3e1142ae7f883570d22ac50",
+  "shots_recap.py": "59e659882b05df67f53739073319c2f579814735f3bacb95075b6cd98b9c0283"
+ },
+ "state": "maker's build; not accepted",
+ "source": "day map (NASA-derived) and NASA cloud cover, the v20a diagram inputs; marks code-made",
+ "maps": {
+  "day-3840-from-derived-day-8192-jun-ice-v2.png": "d12a3da7ba3e310a4059820fe864e9c8a37d1f58258be197754b0309d54bd7f0",
+  "cover-2048-from-nasa-cloud-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c"
+ },
+ "globe_radius_px": 490
+}

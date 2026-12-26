@@ -1,0 +1,39 @@
+{
+ "shot": 7,
+ "clip": "shot-07.mov",
+ "clip_sha256": "7dac745b629fae2cd90d5e66f00376f01a2c466306043cab4afd61f659358686",
+ "bytes": 28707441,
+ "frames": 226,
+ "source": {
+  "file": "media/composite-master-v7-row07/shot-07.mov",
+  "sha256": "cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5"
+ },
+ "change": {
+  "D09": "speed card removed; picture behind it recovered from the E render",
+  "sister": {
+   "file": "media/received-ws-e-shot07-20261222/shot-07-E.mov",
+   "sha256": "84da1346621e52eea4558f53deed8e2feac2f6b895e0e5c118787b491daa117c"
+  },
+  "N11": [
+   "rendered from satellite data, not a live view or a photograph",
+   "cloud drift: time-lapse illustration, not a model; about 1,400\u00d7 real speed"
+  ],
+  "card_first_frame": 120
+ },
+ "encode": {
+  "codec": "libx264",
+  "crf": 8,
+  "pix_fmt": "yuv444p10le"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
+   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_shot07.py",
+   "sha256": "173ab44f64f423b7083595cbbd4f8e2bb9305f87671104eb1ddaf50b05653e5b"
+  }
+ ],
+ "state": "maker's build; not accepted"
+}

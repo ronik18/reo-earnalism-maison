@@ -1,0 +1,71 @@
+{
+ "shot": 54,
+ "state": "maker's state, not accepted",
+ "file": "shot-54.mov",
+ "bytes": 432888954,
+ "sha256": "a5990d7bdcd54ad19335025021651adf4199bf01f46e1fc24ddfff00e94bb6b8",
+ "spec": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/specs/v17/shot-54.json",
+  "sha256": "17fe9fd962a8d40ebddf87aeb1a2b4a57e943fa904b931e7da0afafdbf01ea9f"
+ },
+ "driver_sha256": "77378a9387702c6a033229f7e5a9462e593acd0e4270f98835b7616d2cd273ef",
+ "stage_sha256": "0dc035e4c62cb57e12c5651d1b1a28f6605ecf8bd2940664d67d4056a5f26d8a",
+ "sprites": {
+  "block": {
+   "file": "block.png",
+   "canvas": [
+    160,
+    150
+   ],
+   "scale": 3,
+   "elevation_deg": 16.0,
+   "sha256": "9263e620b6619d7a2a9730b0c2b8de8812acb25cf61fca079035a3b09a321878"
+  },
+  "car": {
+   "file": "car.png",
+   "canvas": [
+    254,
+    132
+   ],
+   "scale": 3,
+   "elevation_deg": 7.0,
+   "sha256": "b40a06746eec97c324b903d8424c11a3a3c4b6368250eff35d466b3033da9e88"
+  },
+  "boulder": {
+   "file": "boulder.png",
+   "canvas": [
+    170,
+    140
+   ],
+   "scale": 3,
+   "elevation_deg": 8.0,
+   "sha256": "f56c026b05f0b4d49e86544cd6d72690202d2dd7901945084a2ef444ccf2bd2e"
+  },
+  "person": {
+   "file": "person.png",
+   "canvas": [
+    80,
+    200
+   ],
+   "scale": 3,
+   "elevation_deg": 5.0,
+   "sha256": "463ba1a03d0154776ba0fff30498ab0f861c91021b4c06efadadeb06fdd3be50"
+  },
+  "bus": {
+   "file": "bus.png",
+   "canvas": [
+    420,
+    170
+   ],
+   "scale": 3,
+   "elevation_deg": 4.0,
+   "sha256": "13bf34a95ae962f0268c5615092c3eb5a4d35d4c58f6311e830c72c3a0eb0a10"
+  }
+ },
+ "findings": [
+  "D03"
+ ],
+ "driver": "production/audiovisual/earth-stops/master-v15/composite/rev_v18_style_54.py",
+ "v17_driver_sha256": "b683f5e0d9b151760ccaa91a35b3dbcf5dea20f1f627201cac8ecbc0994f1b06",
+ "land_plate_sha256": "ffe64066d8e937dc1d54e2b8a6f46c75a42cdd9e31011ef9e43b159da5d62a59"
+}

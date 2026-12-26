@@ -1,0 +1,84 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "6493fe0e1c14b457c1a9ab315d9022ea37c4abe1f971bbefa2b677c4411757a5"
+ },
+ "attempts": [
+  {
+   "key": "gr.th-end-d01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f15e665fb470c690dc128442d3cd43341072f34df06abf5f44590f7cdf1d0bf1"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.th-end-d01#1",
+ "identity": "14761ab6106d3e6728d9038582ec061ee296cd443a7872ac89a596919beb6444",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "hear",
+    "note": "একান্তমনে কামনা করিতেছে"
+   },
+   {
+    "answer": "yes",
+    "id": "last",
+    "note": "করিতেছে (ko-ri-te-chhe), end time ~1.8s"
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/th-end-d01/packet.json",
+  "sha256": "d4c8994eb510e4ba86c867fdf9fb34aa3514766daddec7154b6a647be01d3428"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "6493fe0e1c14b457c1a9ab315d9022ea37c4abe1f971bbefa2b677c4411757a5",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "baedab62dd9430db8a3fe9ba6ca58bb268ba404029ce79eafd9a6acae2b712c5",
+ "result_sha256": "3e1f05ab68f85002cf19e76dc5fae123b17507857dd81d2bb4546ab8d1fd74ba",
+ "review_id": "th-end-d01",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 175,
+   "text": 588
+  },
+  "output_tokens": 1796
+ },
+ "usage_usd": "0.007308",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:50:00Z"
+}

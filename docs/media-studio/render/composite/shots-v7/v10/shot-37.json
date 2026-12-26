@@ -1,0 +1,232 @@
+{
+ "shot": 37,
+ "revision": "shot-37-v10",
+ "kind": "moving",
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Today",
+ "plan_row": "37, V10 revision (finding V8-05) of the revision for timing v6 and script v7.6 (owner's wording of 22 December 2026, OWNER_AMENDMENTS_20261222.md section X): today's turning Earth (MV-3 files 70 to 260, one constant spin, the accepted build's window); the plain text line carrying the spoken sentence, not set as a quotation and with no speaker; a cross-section inset captioned 'schematic, not to scale' that shows, in the spoken order, the liquid outer core [Liquid], motion in it [flowing], the electric currents drawn in it and labelled [electric], then the label 'magnetic field' [magnetic]; no field lines (contract v5 draft, es09). Revision 2 after the independent review (RV-01, RV-02): a larger cut-away with its caption under the panel, fewer and thicker flow marks, the ring of current in the middle of the outer core with its far arc behind the inner core. No plan amendment carries this row yet: MAKER'S PROPOSAL.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "Liquid",
+   "action": "liquid"
+  },
+  {
+   "t": 0.8,
+   "anchor": "flowing",
+   "action": "flow"
+  },
+  {
+   "t": 3.2,
+   "anchor": "electric",
+   "action": "currents"
+  },
+  {
+   "t": 6.8,
+   "anchor": "magnetic",
+   "action": "field"
+  }
+ ],
+ "duration": 7.6,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "time_lapse_label": false,
+ "source": {
+  "clip": "MV-3",
+  "file_first": 70,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-3.json",
+  "window": {
+   "zoom": 1.04,
+   "origin": [
+    49,
+    20
+   ]
+  },
+  "admission": "provisional: second-host conditional production admission (temporal condition checked on 11 of 24 reference frames, all within limits)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   730
+  ],
+  "lead_k": 1.12,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "sent",
+   "type": "text",
+   "sentence": true,
+   "role": "credit",
+   "lines": [
+    "Liquid iron flowing in",
+    "Earth's outer core",
+    "drives electric",
+    "currents, and those",
+    "currents make",
+    "most of our",
+    "magnetic field"
+   ],
+   "xy": [
+    1820,
+    86
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "lead_k": 1.12
+  },
+  {
+   "id": "core",
+   "type": "inset",
+   "dynamo": {
+    "liquid": "liquid",
+    "flow": "flow",
+    "currents": "currents",
+    "cols": [
+     [
+      -0.3,
+      1
+     ],
+     [
+      0.3,
+      -1
+     ]
+    ],
+    "dash": [
+     0.24,
+     0.16
+    ],
+    "dash_speed": 0.42,
+    "mark_w": 18,
+    "mark_key": 3,
+    "ring": [
+     0.368,
+     0.13
+    ],
+    "ring_w": 9,
+    "ring_key": 2.5,
+    "far_behind": true,
+    "stream": {
+     "half_w": 10,
+     "rise": 9,
+     "stroke": 5,
+     "period": 0.2,
+     "speed": 0.42,
+     "end_fade": 0.16,
+     "key": 2,
+     "key_a": 0.7
+    }
+   },
+   "box": [
+    1518,
+    406,
+    1820,
+    708
+   ],
+   "c": [
+    1669,
+    557
+   ],
+   "r": 143
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "role": "credit",
+   "lines": [
+    "schematic,",
+    "not to scale"
+   ],
+   "xy": [
+    1518,
+    748
+   ],
+   "align": "left",
+   "colour": "#AEB8C6",
+   "attached": "panel",
+   "lead_k": 1.15
+  },
+  {
+   "id": "currents",
+   "type": "text",
+   "cue": "currents",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "electric currents"
+   ],
+   "xy": [
+    1820,
+    844
+   ],
+   "align": "right",
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "curleader",
+   "type": "leader",
+   "cue": "currents",
+   "from": [
+    1812,
+    806
+   ],
+   "to": [
+    1669,
+    576
+   ],
+   "dot_key": 2.5
+  },
+  {
+   "id": "chain",
+   "type": "chain",
+   "cue": "field",
+   "from": [
+    1669,
+    851
+   ],
+   "to": [
+    1669,
+    879
+   ],
+   "w": 5,
+   "head": 16
+  },
+  {
+   "id": "magfield",
+   "type": "text",
+   "cue": "field",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "magnetic field"
+   ],
+   "xy": [
+    1820,
+    916
+   ],
+   "align": "right",
+   "colour": "#F3EFE6"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. Revision shot-37-v10 of shot 37 for the V10 master; it follows the full-master reviews' finding V8-05 (the white shapes in the core inset jump about once a second and read as broken bars). The builds before it stand by hash; shots-v6/shot-37-r2.json is not touched. Built by rev_v10_37.py from this file, with timing v7 (shot 37's row and words are the same in v6 and v7) and the plain-text line of the frozen contract v6.",
+  "Unchanged from shot-37-v6r2: the footage (MV-3 files 70 to 260, one constant spin, the accepted window), the printed sentence and its seven lines, the four cues (liquid, flow, currents, field), the unit, the tag, the card, its caption and labels, the ring of current and its order of drawing, the chords and the directions of the flow (left side up, right side down), the flow's speed, the length (191 frames).",
+  "V8-05: the flow is drawn on each chord as a file of chevrons (the `stream` block) that point the way the liquid moves and travel along the chord. A chevron fades to nothing towards the chord's ends and nothing is clipped: no shape appears, vanishes or wraps in one frame. The `dash`, `mark_w` and `mark_key` values are revision 2's and are not read by this revision.",
+  "No field lines are drawn; no direction is drawn on the ring of current."
+ ],
+ "required_sentence": "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field"
+}

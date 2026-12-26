@@ -1,0 +1,62 @@
+{
+ "requirement": "R-ref-R03",
+ "reference": {
+  "id": "R03",
+  "sha256": "b39d04f397514c23585bd31a86a5f7de9bcc257d9c90c2d5dc348cd407fe5246"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "composite/clips-shot24-rev2/shot-24.mov",
+   "sha256": "35f79779d08ae6430c69b6e24c2ed6e072d100e02dc413d278b6a7ab8f721e71",
+   "shots": [
+    24
+   ]
+  }
+ ],
+ "framing": "Shot 24 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words of this framing bind, not a later edit of the amendment) frames it: NASA photograph ISS071-E-067117 (International Space Station, 8 May 2024, an orbital sunset; source file sha256 cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd), full frame, a 16:9 window 5120 px wide of the photograph reduced to the film's size by crop and resampling only, never enlarged, with the plan's slow 2D drift, the corner tag 'Today' and the caption of R-E7; the view and the lens are the photograph's own (411 km and 116 mm by NASA's archive record); judged on the still and again on the finished shot, and it passes only with the finished shot judged.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the shot)",
+  "independent": true,
+  "maker": false
+ },
+ "at": "2026-12-18T08:34:29Z",
+ "attributes": [
+  {
+   "name": "sophisticated twilight gradients",
+   "verdict": "COMPARABLE",
+   "evidence": "Revision 2 clip; photograph layer unchanged from revision 1 (same window 5120 of the source, same drift of 384 source px, crop and Lanczos resampling only, ungraded). Re-derived on all 88 frames: the maker's per-frame composite sha256 reproduced from the archive copy of the source, and an independent rebuild equals the photograph region of every lossless frame (0 differing pixels). Gradient from deep red at the horizon through orange and yellow to a cool upper blue, smooth vertical transitions; measures as round 13 for this window (extrema per column 2-8 against 2-5; along-limb fall 1.85 against 1.61). Upper blue band paler and cooler than the reference's (median saturation 0.31 against 0.92), the photograph's own. The new inset box covers no glow: the brightest photograph code value under it is 4 of 255 on frames 0, 43 and 87."
+  },
+  {
+   "name": "natural atmospheric glow",
+   "verdict": "COMPARABLE",
+   "evidence": "Glow falls off naturally upward and along the limb away from the Sun; clipped area 0.93 per cent (reference 3.1 per cent); no added bloom (crop and resample only, re-derived on every frame)."
+  },
+  {
+   "name": "restrained, realistic limb without artificial outlines",
+   "verdict": "COMPARABLE",
+   "evidence": "Limb is the photograph's own: monotonic luminance edge, no undershoot or overshoot at the top of the bright band; no drawn line; no overlay touches the limb (overlays occupy rows 56-340 at columns 110-331 and 1200-1824, and the caption glyphs at rows 812-899)."
+  },
+  {
+   "name": "physically thin limb",
+   "verdict": "COMPARABLE",
+   "evidence": "At 4.27 px per km (5120 window of an 11.4 px/km native frame, 411 km, 116 mm) the bright layering stays a thin band across the frame; thickness unchanged by the treatment."
+  },
+  {
+   "name": "no neon halo",
+   "verdict": "COMPARABLE",
+   "evidence": "No saturated halo or glow ring along the limb or around the overlays: decoded photograph region against the rebuild max 28, 99.9th percentile 6.0 at most per frame; no ringing seen in 4x crops of the inset border, tag and caption."
+  },
+  {
+   "name": "no hard outline",
+   "verdict": "COMPARABLE",
+   "evidence": "No hard outline: edge profile monotonic, no sharpening undershoot (source not sharpened, Lanczos reduction 2.67x only)."
+  },
+  {
+   "name": "finished shot 24 as cut and encoded keeps the photograph's gradients, glow and limb, with no banding, ringing, halo or block artefact added by resampling, overlays or encoding",
+   "verdict": "COMPARABLE",
+   "evidence": "All 88 encoded frames decoded (bt709 limited to full, accurate rounding) and compared with an independent rebuild in the photograph region: mean 0.274, 99.9th percentile at most 6.0, max 28 at frame 74 (600,736), a dark red fringe pixel, 4:2:2 chroma; 92 pixels of 12 or more in that frame, rows 576-609 plus caption-edge pixels; not visible at 1x, slight chroma softening only in a 4x crop. Temporal second difference: red band 2.46 encoded against 3.43 rebuild, dark sky 1.39 against 1.53, ground 0.097 against 0.097: no added shimmer. Longest identical-luma run in the sky gradient unchanged by the encode (median 6, max 10 on frame 40): no added banding. Maker's block-boundary ratio 1.09-1.20 after encode against 1.00 before, no block pattern visible. Drift 384 source px over 87 frames, steady, reads as a slow camera move."
+  }
+ ],
+ "verdict": "COMPARABLE"
+}

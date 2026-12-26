@@ -1,0 +1,259 @@
+{
+  "read_at": "2026-12-16T09:13Z",
+  "subscription": {
+    "configured_model": "claude-fable-5-2",
+    "last_served_model": "claude-fable-5-2",
+    "effort": "high",
+    "limit_type_reported": "seven_day",
+    "limit_status": "allowed",
+    "resets_at": "2026-12-23T07:00Z",
+    "using_overage": false,
+    "remaining_percent_general": "unknown (not reported to the session)",
+    "remaining_percent_principal_model": "unknown (not reported to the session)",
+    "five_hour_limit": "unknown (not reported to the session)",
+    "owner_observation": "about 10% of the principal-model allowance used in one hour on 16 Dec"
+  },
+  "this_session_totals_at_read": {
+    "input_tokens": 2733477,
+    "output_tokens": 3857399,
+    "cache_write_tokens": 16284955,
+    "cache_read_tokens": 689467895,
+    "reported_cost_figure_usd": "figure not kept in the repository",
+    "note": "The cost figure is what the session reports; how it maps onto the subscription allowance is not known from here. Cache reads dominate: each step re-reads the conversation.",
+    "context_window_tokens": 400000,
+    "context_used_before_last_compaction": 363353,
+    "auto_compaction_at": 367000
+  },
+  "wp0_measured": "The session's own counters did not change between two reads inside one turn, so the principal's cost of package A0 could not be measured.",
+  "claude_platform_api": {
+    "key_in_environment": false,
+    "balance": "unknown",
+    "metered_use_authorised": false
+  },
+  "external_generation": {
+    "elevenlabs": {
+      "credits_left": "figure not kept in the repository",
+      "limit": "figure not kept in the repository",
+      "resets": "2027-01-02T03:59Z"
+    },
+    "vidiq": {
+      "credits_left": "figure not kept in the repository",
+      "plan_credits": "used up until 2027-01-06 (figure not kept in the repository)"
+    },
+    "runway": {
+      "balance": "read on 16 Dec 2026; covers the pilot cap (figure not kept in the repository)"
+    },
+    "runway_balance_read": {
+      "at": "2026-12-16T10:04Z",
+      "credit_balance": "figure not kept in the repository",
+      "tier_max_monthly_credit_spend": "figure not kept in the repository",
+      "daily_generations_used": 0,
+      "cap_usd": 50,
+      "cap_in_credits": 5000,
+      "spent_usd": 0,
+      "credit_price_usd": 0.01,
+      "credit_price_source": "docs.dev.runwayml.com/guides/pricing/ read 16 Dec 2026 and spot-checked by the principal",
+      "balance_usd_computed": "figure not kept in the repository",
+      "cap_rule": "Pilot cap US$50 = 5,000 credits. Before every job: credits already spent + this job's worst case (including its retries and every concurrent job) must be at or under 5,000, else the job is not submitted. Anything in the account beyond the cap is not authorised.",
+      "spent_credits": 0
+    },
+    "gemini": {
+      "smoke_tests_20261216": {
+        "requests": 4,
+        "reserved_usd": "0.002459",
+        "settled_from_usage_usd": "0.000407",
+        "billed_usd": "not read",
+        "cap_usd": "0.02"
+      },
+      "month_limits_usd": {
+        "soft": "8",
+        "hard": "10"
+      }
+    }
+  },
+  "gpu": {
+    "colab_units": "figure not kept in the repository",
+    "colab_note": "shared with another session, which holds a G4 at 12.35 units an hour at the time of reading",
+    "thakurda_version_2_contract_units": 60,
+    "modal": "off by owner instruction of 15 Dec; repository ceilings are the US$100000 code ceiling, no cap in practice (owner, 9 Dec, confirmed 16 Dec); the workspace spend limit is a provider setting only the owner can change"
+  },
+  "pilot_envelope_usd": {
+    "status": "AUTHORISED by the owner on 16 Dec 2026 (\"Yes, authorized.\" to: Is the US$75 pilot envelope (Runway 50, Gemini 10, managed GPU 15) authorised now?). Each provider's part is usable once its funded balance has been read. Runway: key stored, balance read, covers the cap; no generation ordered. Gemini: key stored, prepaid by the owner, four authorised smoke requests made on 16 Dec; further paid calls were blocked by the owner until 17 Dec, when the owner authorised quality reviews (audio, visual, audiovisual, claims against supplied evidence) inside US$8 soft and US$10 a month hard with US$2.00 kept for release reviews, one budget shared by both agents, only through eav gemini-review and the shared ledger; every other Gemini use stays unauthorised. Managed GPU: Runpod named by the owner on 16 Dec; key stored and account read the same day, balance below the cap, no job. The authoritative record is spend/provider-ledger.jsonl; the figures below are a summary of it.",
+    "runway": {
+      "cap": 50,
+      "committed": 0,
+      "estimated": 0,
+      "actual": 0,
+      "note": "no generation task created by the programme; ledger month row of 16 Dec",
+      "summary_of": "spend/provider-ledger.jsonl",
+      "summarised_at": "2026-12-17T20:15Z"
+    },
+    "gemini": {
+      "cap": 10,
+      "software_limits": {
+        "soft": 8,
+        "hard_month": 10
+      },
+      "committed": 0,
+      "estimated": 1.202212,
+      "actual": null,
+      "note": "estimated is the ledger's counted amount for December at 2026-12-17T20:15Z: the four smoke rows of 16 Dec (0.000407), the narration review rounds r1 to r14 and two claims calibration requests of 17 Dec, each computed from the usage the provider reported; no reservation is open and no outcome is unknown. actual is null: the billed amount has not been read from the provider's console and the rows are marked reconciled false. Spend outside the ledger this month was taken as 0 on the owner's and the supervisor's word, not read first-hand.",
+      "summary_of": "spend/provider-ledger.jsonl",
+      "summarised_at": "2026-12-16T17:00Z"
+    },
+    "managed_gpu": {
+      "cap": 15,
+      "committed": 0,
+      "estimated": 0,
+      "actual": 0,
+      "note": "Runpod key stored by the owner on 16 Dec; account read at 2026-12-16T17:11:52Z: idle, balance read and below the cap (figure not kept), so the balance is the working limit; no job",
+      "receipt": "runpod/account-read-20261216.json"
+    },
+    "aggregate_cap": 75
+  },
+  "policy": {
+    "principal_reserve": "15-20% for integration and final acceptance",
+    "parallel_agents_max": 2,
+    "new_session_per_phase": true,
+    "figures_rule": "Owner, 16 Dec 2026: \"Keep figures out\". Account balances and the session usage-cost figure are not written to repository files (the repository is public). Caps, public prices, token counts per package and each job's logged cost stay."
+  },
+  "measured_packages": [
+    {
+      "package": "A2",
+      "model": "Haiku 5.5",
+      "agent_tokens": 270931,
+      "tool_uses": 12,
+      "minutes": 7.7,
+      "output": "514 traceability rows",
+      "principal_steps_to_review": 2
+    },
+    {
+      "package": "D1",
+      "model": "Sonnet 5.5",
+      "agent_tokens": 257388,
+      "tool_uses": 77,
+      "minutes": 9.6,
+      "output": "stack evidence (105 rows), manifest (50 candidates), benchmark draft"
+    },
+    {
+      "package": "B2+B3+C1",
+      "model": "Sonnet 5.5",
+      "agent_tokens": 325142,
+      "tool_uses": 46,
+      "minutes": 14.9,
+      "output": "revenue model with script, 40 evidence rows, 62-topic backlog, 90-day calendar, plans"
+    },
+    {
+      "package": "G1 pass 1 (sources, script v0, manifest, contract draft)",
+      "model": "Sonnet",
+      "tokens": 186887,
+      "tool_uses": 31,
+      "minutes": 5.9
+    },
+    {
+      "package": "Runway prices first-hand",
+      "model": "Haiku",
+      "tokens": 152789,
+      "tool_uses": 12,
+      "minutes": 1.5
+    },
+    {
+      "package": "A3 reference-fix re-verification",
+      "model": "Sonnet",
+      "tokens": 169939,
+      "tool_uses": 24,
+      "minutes": 2.5
+    },
+    {
+      "package": "G1 pass 2 (first-hand re-read, script v1)",
+      "model": "Sonnet",
+      "tokens": 210942,
+      "tool_uses": 39,
+      "minutes": 7.1
+    },
+    {
+      "package": "G1 pass 3 (claim classes, script v2)",
+      "model": "Sonnet",
+      "tokens": 274650,
+      "tool_uses": 45,
+      "minutes": 10.6
+    },
+    {
+      "package": "G1 independent review of script v2",
+      "model": "Opus",
+      "tokens": 217456,
+      "tool_uses": 20,
+      "minutes": 7.6
+    },
+    {
+      "package": "G1 pass 4 (script v3 after review)",
+      "model": "Sonnet",
+      "tokens": 313309,
+      "tool_uses": 46,
+      "minutes": 13.1
+    },
+    {
+      "package": "S1 provider spend ledger",
+      "model": "Opus",
+      "tokens": 242232,
+      "tool_uses": 39,
+      "minutes": 21.1
+    },
+    {
+      "package": "D4 render lane",
+      "model": "Sonnet",
+      "tokens": 173911,
+      "tool_uses": 48,
+      "minutes": 57.7
+    },
+    {
+      "package": "G1 re-review of script v3",
+      "model": "Opus",
+      "tokens": 172502,
+      "tool_uses": 16,
+      "minutes": 4.0
+    },
+    {
+      "package": "G1 pass 5 (script v4 after re-review)",
+      "model": "Sonnet",
+      "tokens": 215209,
+      "tool_uses": 39,
+      "minutes": 8.0
+    },
+    {
+      "package": "G1 independent review of script v4",
+      "model": "Opus",
+      "tokens": 238739,
+      "tool_uses": 26,
+      "minutes": 5.8
+    },
+    {
+      "package": "G1 pass 6 (script v5 after review)",
+      "model": "Sonnet",
+      "tokens": 243614,
+      "tool_uses": 38,
+      "minutes": 7.1
+    },
+    {
+      "package": "S2 Gemini reviewer adapter",
+      "model": "Opus",
+      "tokens": 337971,
+      "tool_uses": 50,
+      "minutes": 29.3
+    },
+    {
+      "package": "G1 narrow independent review of script v5",
+      "model": "Opus",
+      "tokens": 199899,
+      "tool_uses": 34,
+      "minutes": 4.6
+    },
+    {
+      "package": "G1 pass 7 (script v6, review-v5 low fixes)",
+      "model": "Sonnet",
+      "tokens": 164614,
+      "tool_uses": 19,
+      "minutes": 1.9
+    }
+  ]
+}

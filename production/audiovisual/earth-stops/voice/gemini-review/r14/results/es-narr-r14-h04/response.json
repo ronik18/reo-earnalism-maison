@@ -1,0 +1,34 @@
+{
+ "body_bytes": 25066,
+ "body_sha256": "03afead9e61fe17b5f0f595381810982f8a03c2a53cdc12b13e3356ee945b1b3",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r14-h04#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"h1\",\n      \"answer\": \"yes\",\n      \"note\": \"All words in the recording match the script in order with no additions, omissions, repetitions, or changes.\"\n    },\n    {\n      \"id\": \"h2\",\n      \"answer\": \"yes\",\n      \"note\": \"All twelve passages are spoken once, complete, and in the exact order of the text.\"\n    },\n    {\n      \"id\": \"h3\",\n      \"answer\": \"yes\",\n      \"note\": \"Silences between passages are roughly 1 second, under 2.5 seconds, with clean joins and no clicks, pops, cut-offs, or overlaps.\"\n    },\n    {\n      \"id\": \"h4\",\n      \"answer\": \"yes\",\n      \"note\": \"The same voice maintains consistent loudness and pace across all twelve passages.\"\n    },\n    {\n      \"id\": \"h5\",\n      \"answer\": \"yes\",\n      \"note\": \"No stutters, repeated syllables, garbled or metallic artifacts, noise dissolution, or voice shifts were heard.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 293,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 293
+   }
+  ],
+  "promptTokenCount": 20101,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4463
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 15638
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 4398,
+  "totalTokenCount": 24792
+ }
+}

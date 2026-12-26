@@ -1,0 +1,1034 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "g5",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "answers": [
+  "repair-clip-review-g4-20261223.md (M-01 to M-05)",
+  "j4-g3-context-review-20261223.md (J4G-1, J4G-2, J4G-6, J4G-7, J4G-8, J4G-9)",
+  "the director's task for batch g5, items 1 to 5"
+ ],
+ "not_seen": "No clip was seen laid in a cut, with sound, with captions or in real time. The maker looked at decoded frames only. Shot 4's frames in the cut were not seen at all.",
+ "cost": "none: no generator, GPU or paid call",
+ "shot_4_in_the_cut": {
+  "frames": [
+   32325,
+   32388
+  ],
+  "how_known": "the scene plan's durations on cut j's arithmetic (scene 23 starts at 32050; shots 1 to 3 take 275 frames); the cut at 32510/32511 measured in the draft agrees with that arithmetic to one frame",
+  "seen": false,
+  "why_not_seen": "The private draft cut covers film frames 32500 to 33260 only, and no copy of cut j covering 32325 to 32499 is on this machine. The maker therefore did not see what the cut shows in shot 4.",
+  "records": "The pick record, the identity check and the still record all name candidate 1 (sha256 50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f) for shot 4. That still shows her lying on her back, face up, dry-eyed, in a rounder manner than the sheet. The timeline owner states the cut uses the original picture of cut j and cannot name the still; this was not verified by sight.",
+  "originals_seen_in_the_draft": {
+   "32500 to 32510 (shot 5)": "the candidate's full picture: face lifted above her hand and plait, dry eyes, looking at the viewer; not face down",
+   "32511 to 32598 (shot 6)": "close startled face, dry, hair in a bun, an earring, no bindi; off the frozen sheet",
+   "33058 to 33102 (shot 12)": "the young man from behind: tan collared shirt, high quiff, no shawl",
+   "33161 to 33260 (shot 14)": "a girl at the shutters with a grey cable and switch beside her; matches the picked still through the plan's camera"
+  },
+  "rule": "If frames 32325 to 32388 of the cut already show her lying face down, do not replace them: start the set at 32389 with S5a-wide-v1 (its room is then a second room and the reviewer should see that cut first). If they show the picked still, S4-wide-v1 replaces exactly those 64 frames."
+ },
+ "frames_against_narration": [
+  {
+   "words": "একটি বালিকা (the plan gives shot 4 the words হঠাৎ দেখি, একটি বালিকা; the start of the first cue was not measured)",
+   "cue_frames": [
+    32353,
+    32381
+   ],
+   "picture": "S4-wide-v1, 32325 to 32388",
+   "replaces": "shot 4"
+  },
+  {
+   "words": "তক্তপোষের উপর উপুড় হইয়া পড়িয়া",
+   "cue_frames": [
+    32385,
+    32444
+   ],
+   "picture": "S4-wide-v1 to 32388, then S5a-wide-v1, 32389 to 32448",
+   "replaces": "shot 5, first 60 frames"
+  },
+  {
+   "words": "ফুলিয়া ফুলিয়া কাঁদিতেছে।",
+   "cue_frames": [
+    32449,
+    32504
+   ],
+   "picture": "S5b-detail-v2, 32449 to 32510",
+   "replaces": "shot 5, last 62 frames"
+  },
+  {
+   "words": "আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে",
+   "cue_frames": [
+    32504,
+    32589
+   ],
+   "picture": "S6-wide-v1, 32511 to 32598",
+   "replaces": "shot 6"
+  },
+  {
+   "words": "তৎক্ষণাৎ তক্তা ছাড়িয়া দাঁড়াইল—",
+   "cue_frames": [
+    32597,
+    32650
+   ],
+   "picture": "S7-v5, 32599 to 32665",
+   "replaces": "S7-v3 / S7-v4"
+  }
+ ],
+ "perspective": "The room takes the figure. The bed in the picked still is seen from the front and a little above, wide enough for a lying figure, and the still's own figure lay in the same place, so the new one sits on the same ground line, inside the same rail and cloth, with a soft shadow. This is the maker's judgement from decoded frames at full size and at 390 px; it is not an acceptance.",
+ "young_man": {
+  "matched_by_colour": [
+   "K2a: kurta to S9's cream (v6, batch g4)",
+   "K2a: trousers to S9's cream lower garment (v7, this batch)"
+  ],
+  "nothing_to_match": [
+   "S9-v3 is the reference and is unchanged",
+   "K1-v5: he is outside the frame (its box ends left of him); checked on a decoded frame"
+  ],
+  "cannot_be_matched_by_colour": [
+   "K2a has no shawl or draped cloth over the shoulder; S9 has one. Adding it is drawing a garment at about 40 px, not a colour change: not done.",
+   "K2a's trousers are cut as trousers with turn-ups over shoes; S9 shows a draped lower cloth.",
+   "K2a's kurta has a chest pocket and a red line at the collar; S9's has neither.",
+   "Moustache: S9 has a thin one, as his frozen sheet says (clean-shaven with only a thin moustache); K2a has none. K2a is the one off the sheet. A stroke of a few pixels could be drawn if the director asks; it is a feature, so it was not painted on without the ruling.",
+   "Hair: side-parted in S9, a short crop in K2a.",
+   "Shot 12 (original, 33058 to 33102): tan collared shirt, high quiff, seen from behind, a slight smile. Not a repair clip; it needs a new picture or a recolour of its own by whoever holds that shot."
+  ]
+ },
+ "assets": [
+  {
+   "id": "THK-F5-S4-kusum-wide-v1",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "M-01",
+    "M-02",
+    "task item 1(a)"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
+   "derived_from": "stills/f01s023-4-room-empty.png, stills/f01s023-4-face-down-wide-rest.png and -sob.png",
+   "box0": [
+    96.0,
+    54.0,
+    1248.0,
+    702.0
+   ],
+   "box1": [
+    138.16,
+    89.39,
+    1242.15,
+    710.38
+   ],
+   "j_in": 32325,
+   "j_out": 32388,
+   "head": 12,
+   "tail": 12,
+   "words": "হঠাৎ দেখি, একটি বালিকা",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-S4-kusum-wide-v1.mp4",
+    "sha256": "c2a8ed052442bf5a0e73ca7844df958b5faea5bebabf0bff5ddc9aee21fa2483",
+    "bytes": 1104085,
+    "frames": 88,
+    "slot_frames": 64,
+    "raw_frames_sha256": "d5c648fdbcac12c36f2aa2d31cc32e561071fdb12e43ce2acce41e8b2dc67114",
+    "decoded_frames": 88,
+    "repeated_frames": 0,
+    "max_luma_step": 0.078,
+    "enlargement_max": 1.739,
+    "edge_width_px": [
+     1.68,
+     1.72
+    ]
+   },
+   "replaces": "scene 23 shot 4, film frames 32325 to 32388 (the plan's slot; see 'Shot 4 in the cut')",
+   "film_time": [
+    "22:26.875",
+    "22:29.542"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in at 32325; S5a-wide-v1 continues it at 32389 with no cut in the picture.",
+   "conditions": [
+    "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+    "The three wide clips are frames of one shot: one camera push (frames 32313 to 32610) and one clock of sobs, both functions of the film frame. Do not retime or slip any of them; cut between them and the detail only at the frames given.",
+    "Replace shot 4 only if the cut's frames 32325 to 32388 show her on her back or with a dry lifted face. If they already show her face down, keep them and start this set at 32389.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "Drawn by hand, no generator: the picked still of shot 4 gives the room (wall, shuttered window, plank bed with its rail and cream cloth, dark doorway edges). Its figure, on her back, is painted out and the bed rebuilt behind her; a new small figure is drawn lying face down along the bed: head to the left turned into her far arm (back of the head and hair only, no face), sleeved blouse, the faded blue sari over back, hip and legs with a strip of bare waist, soles at the right, near arm bent with the hand on the bed's edge, and the plait from her nape over the shoulder down to that hand.",
+    "Head to the left, not feet to the left as the retest sketched: the detail shot shows the hand at the mat's edge with the plait straight down over it and the blue of her back to the right, and the wide is laid out so that the detail is a piece of it.",
+    "Flat drawing in the still's own manner (ink line, two tones). It is the maker's drawing, simpler than the sheet's girl: no bangles (the sheet has them), plait tie brown, the brown shape beyond her head is her far forearm and could be read as a cheek.",
+    "Graded down (red 0.61, green 0.58, blue 0.47 of the still) toward the evening of the shots that follow; the still is a day picture and its window is still bright at the top of the first frames.",
+    "Her back heaves from the first frame: the top line of her back travels 12.7 px of 1080 here (largest step 5.4 px); her figure is 883 px long of 1920 at the first frame, about 179 px on a 390 px phone.",
+    "Words over it: the narrator sees a girl (cue 32353 to 32381); 'face down on the plank bed' starts at 32385, three frames before this clip ends."
+   ]
+  },
+  {
+   "id": "THK-F5-S5a-kusum-wide-v1",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "M-01",
+    "task item 1(a)"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
+   "derived_from": "as S4-wide-v1",
+   "box0": [
+    115.32,
+    70.22,
+    1245.32,
+    705.84
+   ],
+   "box1": [
+    230.41,
+    166.82,
+    1229.36,
+    728.73
+   ],
+   "j_in": 32389,
+   "j_out": 32448,
+   "head": 12,
+   "tail": 12,
+   "words": "তক্তপোষের উপর উপুড় হইয়া পড়িয়া",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-S5a-kusum-wide-v1.mp4",
+    "sha256": "c95c42d5b303eb8be2bb9ee3d5f92c71a4271bae380c5db3b3195faac4536fc9",
+    "bytes": 1264545,
+    "frames": 84,
+    "slot_frames": 60,
+    "raw_frames_sha256": "4d07f8ba842d1dba35baa3c4bcb3662e859ecf98acdfb8e1cede10bbe4281997",
+    "decoded_frames": 84,
+    "repeated_frames": 0,
+    "max_luma_step": 0.113,
+    "enlargement_max": 1.922,
+    "edge_width_px": [
+     1.7,
+     1.8
+    ]
+   },
+   "replaces": "scene 23 shot 5, film frames 32389 to 32448 (its first 60 frames)",
+   "film_time": [
+    "22:29.542",
+    "22:32.042"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Continues S4-wide-v1; hard cut out to S5b-detail-v2 at 32449.",
+   "conditions": [
+    "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+    "The three wide clips are frames of one shot: one camera push (frames 32313 to 32610) and one clock of sobs, both functions of the film frame. Do not retime or slip any of them; cut between them and the detail only at the frames given.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "The same shot as S4-wide-v1, pushing in. Under 'face down on the plank bed' (cue 32385 to 32444). Back line travels 14.0 px of 1080; four sobs, with a quick shallow breath between.",
+    "Original shot 5 (seen in the draft from 32500) is the candidate's full picture: her face lifted above her hand, dry-eyed, looking at the viewer."
+   ]
+  },
+  {
+   "id": "THK-F5-S5b-kusum-detail-v2",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "task item 1(b)"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-5--c1.png",
+   "source_sha256": "428f3de228cf05a495651efe90bad85acc1279efc5bfd988873519b975a41b45",
+   "derived_from": "batch g4's layers (stills f01s023-5-6-hand-plait-back-rest/-sob of batch g4), unchanged, 10 per cent darker",
+   "box0": [
+    578.23,
+    334.26,
+    1344.0,
+    765.0
+   ],
+   "box1": [
+    590.41,
+    341.1,
+    1344.0,
+    765.0
+   ],
+   "j_in": 32449,
+   "j_out": 32510,
+   "head": 12,
+   "tail": 12,
+   "words": "ফুলিয়া ফুলিয়া কাঁদিতেছে।",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-S5b-kusum-detail-v2.mp4",
+    "sha256": "fd1684da75d0c584158cbf0e1e00d075355640bba4d2bab46b2235ad5efe0c0f",
+    "bytes": 1103078,
+    "frames": 86,
+    "slot_frames": 62,
+    "raw_frames_sha256": "b1590be029f923e3ada3795c0e2df1e10627037e2d5eb72c96ee0fceecd6a28c",
+    "decoded_frames": 86,
+    "repeated_frames": 0,
+    "max_luma_step": 0.075,
+    "enlargement_max": 2.567,
+    "edge_width_px": [
+     1.94,
+     1.98
+    ]
+   },
+   "replaces": "scene 23 shot 5, film frames 32449 to 32510 (and batch g4's S5-v1 and S6-v2 as laid alone)",
+   "film_time": [
+    "22:32.042",
+    "22:34.625"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in from the wide at 32449, hard cut back to the wide at 32511.",
+   "conditions": [
+    "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+    "Only as the detail after the wide; never alone.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "Batch g4's close framing, clock and glide (the frames batch g4's clips had at these film frames), 62 frames, under 'sobbing and heaving' (cue 32449 to 32504). The sob runs on the same clock as the wide, so the heave continues across both cuts.",
+    "The detail's wall is dark wood and its cloth edge differs from the wide's plaster wall and bed; the hand, plait and blue back agree in place and colour. No bangle. Enlargement 2.5.",
+    "Step of mean luma: 4.5 in, -2.2 out."
+   ]
+  },
+  {
+   "id": "THK-F5-S6-kusum-wide-v1",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "M-01",
+    "J4G-1",
+    "J4G-6"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
+   "derived_from": "as S4-wide-v1; stills/f01s023-4-face-down-wide-rising.png",
+   "box0": [
+    295.16,
+    221.18,
+    1220.38,
+    741.61
+   ],
+   "box1": [
+    370.0,
+    284.0,
+    1210.0,
+    756.5
+   ],
+   "j_in": 32511,
+   "j_out": 32598,
+   "head": 12,
+   "tail": 12,
+   "words": "আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-S6-kusum-wide-v1.mp4",
+    "sha256": "35449d571e9a55488bdf503fe6543b2dfebeadbde1f9258df40f365b049af347",
+    "bytes": 1461434,
+    "frames": 112,
+    "slot_frames": 88,
+    "raw_frames_sha256": "61c3fa2c5aedd843fbfde23d6ade3fd7fe7cb52498df7b32719aa2d37aee7e8c",
+    "decoded_frames": 112,
+    "repeated_frames": 0,
+    "max_luma_step": 0.059,
+    "enlargement_max": 2.286,
+    "edge_width_px": [
+     1.85,
+     1.91
+    ]
+   },
+   "replaces": "scene 23 shot 6, film frames 32511 to 32598 (the cut measured in the draft at 32510/32511)",
+   "film_time": [
+    "22:34.625",
+    "22:38.292"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in from the detail at 32511; hard cut out to S7-v5 at 32599.",
+   "conditions": [
+    "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+    "The three wide clips are frames of one shot: one camera push (frames 32313 to 32610) and one clock of sobs, both functions of the film frame. Do not retime or slip any of them; cut between them and the detail only at the frames given.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "Back to the wide, nearer (figure 1211 px of 1920). Two more sobs, then she hears him and holds her breath (about 32555); from 32574 her shoulders and head begin to lift from the bed (7 degrees by the cut), so the cut to her standing is on the move.",
+    "Original shot 6 is a close startled face, dry, with a bun and an earring and no bindi: off the frozen sheet. Her lifted face is not shown here at all; she is next seen standing, wet-eyed, in S7-v5.",
+    "The rise is slight and she is not seen getting up: the cut carries it. Step of mean luma into S7-v5: -7.4. The room changes at that cut (plank bed and plaster wall to the carved bed, wooden wall and orange doorway of S8 and S9): the stills' own difference, not cured."
+   ]
+  },
+  {
+   "id": "THK-F5-S7-kusum-v5",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "M-03",
+    "J4G-7",
+    "task item 2"
+   ],
+   "source": "clip-sources/f01s023-10-r2.png",
+   "source_sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366",
+   "derived_from": "stills/f01s023-7-standing-first-frame.png; batch g3's painted states of the adopted standing drawing",
+   "box0": [
+    110.0,
+    60.0,
+    1234.0,
+    692.25
+   ],
+   "box1": [
+    40.0,
+    22.5,
+    1304.0,
+    733.5
+   ],
+   "j_in": 32599,
+   "j_out": 32665,
+   "head": 12,
+   "tail": 12,
+   "words": "তৎক্ষণাৎ তক্তা ছাড়িয়া দাঁড়াইল—",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-S7-kusum-v5.mp4",
+    "sha256": "f09de560dcd6e2c8603a417c9fe2bec872a165eae5da2f5805afb92a1f2162e2",
+    "bytes": 1397899,
+    "frames": 91,
+    "slot_frames": 67,
+    "raw_frames_sha256": "e227b88d6eb4b3b4aec87f748f880add531cbeb3fafe4f87ebbec5eb3e589463",
+    "decoded_frames": 91,
+    "repeated_frames": 0,
+    "max_luma_step": 0.35,
+    "enlargement_max": 1.708,
+    "edge_width_px": [
+     2.41,
+     2.21
+    ]
+   },
+   "replaces": "THK-F5-S7-kusum-v4 94e379bd (rejected) and THK-F5-S7-kusum-v3 9cc34539",
+   "film_time": [
+    "22:38.292",
+    "22:41.083"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends.",
+   "conditions": [
+    "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "Changed method: nothing of the seated still is used. This is the standing drawing of shots 8 and 9, in the state batch g3 gave shot 8's first frame: brows drawn down, mouth set, water standing in both lids and one short tear under her right eye (screen left) from the first frame. Its lids are that drawing's own single lids; there is no repainted lid and no notch at the hairline.",
+    "She stands from the first frame, beside the bed, the young man in the lit doorway behind her. The camera rises 37.2 px of 1080 in the first half second and widens, as if coming up with her, and ends on the whole picture.",
+    "S8-v3 follows without a change of posture: it is the same drawing (she stands in it too), cut in on the same axis to 1.6 times nearer. No change to S8 is needed. The two share one clock of water, so the tear does not jump.",
+    "The face does not change during the shot: it is one painted state with the camera moving. Whether brows and mouth read as rage is the reviewer's call. Shots 7, 8 and 9 are now three framings of one drawing (wide, near, wide with tears): L-03 of the earlier retest, sameness, is made worse by this.",
+    "Enlargement 1.52 to 1.71, unfiltered; edge width 2.2 to 2.4 px, the softest of the set."
+   ]
+  },
+  {
+   "id": "THK-F5-S10-kusum-eyes-v8",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "M-04",
+    "J4G-9",
+    "task item 4"
+   ],
+   "source": "stills/adopt-f01s023-stills-bfc148277a/f01s023-9--c1.png",
+   "source_sha256": "64e2de60a2d2f0550adaa048caa1fd4491cf6593b3910eb14b8cea4803e215ec",
+   "derived_from": "stills/f01s023-10-tears-v8.png (1344x832)",
+   "box0": [
+    0.0,
+    76.0,
+    1344.0,
+    832.0
+   ],
+   "box1": [
+    32.0,
+    100.0,
+    1312.0,
+    820.0
+   ],
+   "j_in": 32828,
+   "j_out": 32917,
+   "head": 12,
+   "tail": 12,
+   "words": "সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল—",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-S10-kusum-eyes-v8.mp4",
+    "sha256": "05a69c733961701aa0d5781fd709955fdb429d81c29865c3d0f18b367671cce4",
+    "bytes": 1071173,
+    "frames": 114,
+    "slot_frames": 90,
+    "raw_frames_sha256": "adf8029985d0153ad8ad0d4d5bce578d6d2300733557306a04b77a2fb0316c24",
+    "decoded_frames": 114,
+    "repeated_frames": 0,
+    "max_luma_step": 0.057,
+    "enlargement_max": 1.5,
+    "edge_width_px": [
+     1.94,
+     2.02
+    ]
+   },
+   "replaces": "THK-F5-S10-kusum-eyes-v7 1d67c23b",
+   "film_time": [
+    "22:47.833",
+    "22:51.583"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends. Do not retime.",
+   "conditions": [
+    "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "Only the water is changed: against v7 at frame 60 the pixels that differ by more than 12 of 255 lie inside the box [929, 418, 1588, 825] of the frame (eyes to cheeks); outside it the mean difference is 0.383.",
+    "Tears are now an opaque pale blue, broad where they leave the lid and tapering, each with one long light and a drop with one glint; no broken or beaded light. Median colour RGB [124, 143, 154], light tone [158, 179, 192]; S9-v3 measures [126, 144, 156] and [164, 183, 197], K1-v5 [133, 160, 173] and [184, 207, 219]; v7 measured [120, 131, 136].",
+    "Still four long streams on a face drawn in another hand and far larger than S9's: they are longer than S9's short drops. Timing, framing, chin and the two running drops are v7's."
+   ]
+  },
+  {
+   "id": "THK-F5-K2a-kusum-over-v7",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "J4G-8",
+    "M-05",
+    "task item 5"
+   ],
+   "source": "clip-sources/f01s023-10.png",
+   "source_sha256": "d3ba000de71e643b954e3f67722abe7587f8f31c3d7f0566cb504d81205f0375",
+   "derived_from": "stills/f01s023-k2a-cream-kurta-trousers.png",
+   "box0": [
+    200.0,
+    0.0,
+    1344.0,
+    643.5
+   ],
+   "box1": [
+    420.0,
+    50.0,
+    1340.0,
+    567.5
+   ],
+   "j_in": 32995,
+   "j_out": 33057,
+   "head": 12,
+   "tail": 12,
+   "words": "কেন তোমরা তাঁকে ঠকাতে এসেচ—",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-K2a-kusum-over-v7.mp4",
+    "sha256": "a5019b1ee031a1defbe175d64ad61a70482a058051ecab4d1a82d83d68690693",
+    "bytes": 1636787,
+    "frames": 87,
+    "slot_frames": 63,
+    "raw_frames_sha256": "3d5314f4e611a6c8eb5e4136f37dae5468aba8012348509cbf51d36f3080407b",
+    "decoded_frames": 87,
+    "repeated_frames": 0,
+    "max_luma_step": 0.325,
+    "enlargement_max": 2.087,
+    "edge_width_px": [
+     1.77,
+     2.0
+    ]
+   },
+   "replaces": "THK-F5-K2a-kusum-over-v6 6bde97c8",
+   "film_time": [
+    "22:54.792",
+    "22:57.417"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends.",
+   "conditions": [
+    "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "Only the young man's trousers are changed, from dark green to the cream of his lower garment in S9, shaded for the dark doorway: median Lab [5.3, -3.8, 3.7] before, [25.0, 1.2, 17.9] after; S9's lower garment measures [27.1, 3.3, 16.8]. Outside the trousers' box at most 1 pixel of the frame differs from v6 by more than 14 of 255.",
+    "Their cut is still trousers with turn-ups over shoes; S9 shows a draped cloth. See 'The young man' for what colour cannot match."
+   ]
+  },
+  {
+   "id": "THK-F5-S14-kusum-nocable-v1",
+   "repair": "F5 Kusum, batch g5",
+   "status": "PROPOSED",
+   "answers": [
+    "J4G-2 (the cable only)",
+    "task item 3"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-14--c1.png",
+   "source_sha256": "5c0e50e43de4f2f93db12db4f06342de1c631a1c1916b0bf25506790f92a5ce4",
+   "derived_from": "stills/f01s023-14-no-cable.png",
+   "camera": {
+    "move": "pull_out",
+    "zoom0": 1.17,
+    "zoom": -0.05,
+    "base": 1.03,
+    "ease": "both",
+    "layers": 1
+   },
+   "j_in": 33161,
+   "j_out": 33298,
+   "head": 12,
+   "tail": 12,
+   "words": "কাপড় দিয়া কঁদিয়া উঠিল।",
+   "clip": {
+    "file": "media/repair-assets-20261223g5/THK-F5-S14-kusum-nocable-v1.mp4",
+    "sha256": "db57d795beb0bc26a27bac115c3119a9a04aced9455b47299d30f65047d16a1b",
+    "bytes": 2536889,
+    "frames": 162,
+    "slot_frames": 138,
+    "raw_frames_sha256": "02788a67f769baab407deab5a7f6013916b904cd94c1abdff0852dbd0d3f45f8",
+    "decoded_frames": 162,
+    "repeated_frames": 0,
+    "max_luma_step": 0.121,
+    "enlargement_max": 1.722,
+    "edge_width_px": [
+     2.24,
+     2.16
+    ]
+   },
+   "replaces": "scene 23 shot 14 as laid, film frames 33161 to 33298 (the plan's slot; the draft ends at 33260)",
+   "film_time": [
+    "23:01.708",
+    "23:07.458"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail; hard cuts both ends. Lay only if the timeline's own glide of the painted still is not used instead (see Remains).",
+   "conditions": [
+    "Better route for the timeline owner: put the painted still (f01s023-14-no-cable.png, in the private store with the clips, sha256 in the table below) through the film's own glide in place of the picked still; that keeps the two-layer parallax, which this clip does not have.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "In the still only the cable, its switch and their shadow are painted out, by hand: 14690 pixels change, all inside columns 806 to 856 and rows 22 to 496 of the 1344x768 picture (1.42 per cent of it). Nothing else is touched: her face, hair, dress and the shutters are the picked still's.",
+    "Where the cable crossed in front of the slats the wood is carried across from the slats beside it; faint outlines can be found at 4 times enlargement beside her hair (rows about 116 to 134 and 222 to 290).",
+    "The clip is the plan's pull-out (zoom 1.17, minus 0.05, eased) as one flat layer. Against the draft's own frames left of the cable the mean difference is 1.74 of 255 at 33161 and 6.22 at 33260 (median 2.0): the framing agrees, the near layer's small parallax is absent, and the clip is about 2 of 255 darker.",
+    "Not cured and not attempted, by direction: she is another girl here (no bindi, sleeveless red blouse, short plait), she does not cover her face or weep, and the level jumps. That needs a new picture and stays with the owner."
+   ]
+  }
+ ],
+ "kept_not_made_again": [
+  {
+   "id": "THK-F5-S8-kusum-v3",
+   "sha256": "4e72f8ced6d3ba6fa8d14070f44f3411e86dff587fef4efa2db5473ede00f79c",
+   "batch": "g3"
+  },
+  {
+   "id": "THK-F5-S9-kusum-tears-v3",
+   "sha256": "f8958219a431e4da8d152a12ab93abe1db3f08ed755e92ec13d8861072f833ba",
+   "batch": "g2"
+  },
+  {
+   "id": "THK-F5-K1-kusum-v5",
+   "sha256": "11674eb1bbbdebb355d5d1b92c96f73f73816b579a1a4df266334561e87c561d",
+   "batch": "g3"
+  },
+  {
+   "id": "THK-F5-S13-kusum-v2",
+   "sha256": "507769895f1d83d7b7042d9a4a3b4f2c689d21426a3fbc40a206e5ca0c240350",
+   "batch": "g3"
+  }
+ ],
+ "review_findings": [
+  {
+   "id": "M-01 / J4G-1",
+   "disposition": "FIXED by maker with the changed method, UNTESTED by review",
+   "what": "Establish then detail: a hand-drawn prone figure in shot 4's own room (S4-wide, S5a-wide, S6-wide) with the close framing as a 62-frame detail between."
+  },
+  {
+   "id": "M-02",
+   "disposition": "FIXED by maker if the cut shows the picked still; shot 4's frames UNTESTED (not seen)",
+   "what": "S4-wide-v1 replaces 32325 to 32388. See 'Shot 4 in the cut'."
+  },
+  {
+   "id": "M-03 / J4G-7",
+   "disposition": "FIXED by maker with the changed method, UNTESTED by review",
+   "what": "S7-v5 from the standing drawing; no repainted lids; she stands on 'stood up'."
+  },
+  {
+   "id": "M-04 / J4G-9",
+   "disposition": "FIXED by maker, UNTESTED by review",
+   "what": "S10-v8: tear colour [124, 143, 154] against S9's [126, 144, 156]; one light per tear."
+  },
+  {
+   "id": "M-05 / J4G-8",
+   "disposition": "PARTLY: garment colour only",
+   "what": "K2a-v7 trousers. Shawl, moustache, pocket, hair and shot 12 listed as not matchable by colour."
+  },
+  {
+   "id": "J4G-2",
+   "disposition": "PARTLY: the cable only, by direction",
+   "what": "S14-nocable-v1 and the painted still. Identity and the missing weeping stay OPEN with the owner."
+  },
+  {
+   "id": "J4G-6",
+   "disposition": "for the timeline owner",
+   "what": "The clips here cut at 32510/32511, the measured cut. The caption's start is the timeline's."
+  },
+  {
+   "id": "L-03, L-05, L-07 (earlier retest)",
+   "disposition": "OPEN, not in this batch",
+   "what": "Sameness of S8, S9 and K1 (now with S7); K1's pupils; S13's blush."
+  }
+ ],
+ "lay_as_one_set": "Lay as one set: S4-wide-v1, S5a-wide-v1, S5b-detail-v2, S6-wide-v1, S7-v5, S8-v3 (batch g3), S9-v3 (batch g2), S10-v8, K1-v5 (batch g3), K2a-v7, S13-v2 (batch g3); S14-nocable-v1 stands alone.",
+ "derived_stills": [
+  {
+   "file": "stills/f01s023-10-tears-v8.png",
+   "sha256": "2fb3a5774fcf48ed32bbe77d72919539a57df070562f513de9c2c79b3e4254ca"
+  },
+  {
+   "file": "stills/f01s023-14-no-cable.png",
+   "sha256": "df32eea0f4ab492cbb378e701562e25feca23cbddf57141673a8a78097755599"
+  },
+  {
+   "file": "stills/f01s023-4-face-down-wide-rest.png",
+   "sha256": "1624ca99093e529d555a62b0c32cb4b1953c469c44cb2ae756d57fcd84ca95b9"
+  },
+  {
+   "file": "stills/f01s023-4-face-down-wide-rising.png",
+   "sha256": "af8b2e9fa79a2a37011635976d746c2fe99f2cdbe5a7eac1f990bd55908aff37"
+  },
+  {
+   "file": "stills/f01s023-4-face-down-wide-sob.png",
+   "sha256": "18e5515266a1bda005ecde1e7485888629c616ce4295140f4281cafe7e4e47a0"
+  },
+  {
+   "file": "stills/f01s023-4-room-empty.png",
+   "sha256": "5187e896902dd7646bd768c13690b8eba3806770b45fee47fb2bb042d4097ade"
+  },
+  {
+   "file": "stills/f01s023-7-standing-first-frame.png",
+   "sha256": "875dcdfa16888e3a21a49c87c28229690c2b69f82e25c372db85b96aacf20052"
+  },
+  {
+   "file": "stills/f01s023-k2a-cream-kurta-trousers.png",
+   "sha256": "4982642391f124514d17eebd7c58c0d425ccfaf1a0b3ddbc7d246ee1b13487b0"
+  }
+ ],
+ "measurements": {
+  "how": "decoded from the clips; luma 0 to 255; edge width is the median 10 to 90 per cent rise across strong edges, by this maker's own script; the back line is the row where blue first exceeds brown in the column of her shoulder blades, against its resting row; water colour is the median and 90th percentile of pixels bluer than red by 6 in the eye and cheek area",
+  "cuts": [
+   {
+    "cut": "THK-F5-S4-kusum-wide-v1 to THK-F5-S5a-kusum-wide-v1",
+    "frames": "32388/32389",
+    "mean_luma_out": 47.3,
+    "mean_luma_in": 47.3,
+    "step": -0.0,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-S5a-kusum-wide-v1 to THK-F5-S5b-kusum-detail-v2",
+    "frames": "32448/32449",
+    "mean_luma_out": 49.9,
+    "mean_luma_in": 54.4,
+    "step": 4.5,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-S5b-kusum-detail-v2 to THK-F5-S6-kusum-wide-v1",
+    "frames": "32510/32511",
+    "mean_luma_out": 54.7,
+    "mean_luma_in": 52.5,
+    "step": -2.2,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-S6-kusum-wide-v1 to THK-F5-S7-kusum-v5",
+    "frames": "32598/32599",
+    "mean_luma_out": 53.2,
+    "mean_luma_in": 45.7,
+    "step": -7.4,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-S7-kusum-v5 to THK-F5-S8-kusum-v3",
+    "frames": "32665/32666",
+    "mean_luma_out": 41.1,
+    "mean_luma_in": 44.9,
+    "step": 3.8,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-S8-kusum-v3 to THK-F5-S9-kusum-tears-v3",
+    "frames": "32762/32763",
+    "mean_luma_out": 44.7,
+    "mean_luma_in": 39.0,
+    "step": -5.7,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-S9-kusum-tears-v3 to THK-F5-S10-kusum-eyes-v8",
+    "frames": "32827/32828",
+    "mean_luma_out": 44.9,
+    "mean_luma_in": 38.6,
+    "step": -6.4,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-S10-kusum-eyes-v8 to THK-F5-K1-kusum-v5",
+    "frames": "32917/32918",
+    "mean_luma_out": 40.4,
+    "mean_luma_in": 40.9,
+    "step": 0.5,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-K1-kusum-v5 to THK-F5-K2a-kusum-over-v7",
+    "frames": "32994/32995",
+    "mean_luma_out": 41.2,
+    "mean_luma_in": 41.5,
+    "step": 0.3,
+    "adjacent": true
+   },
+   {
+    "cut": "THK-F5-K2a-kusum-over-v7 to THK-F5-S13-kusum-v2",
+    "frames": "33057/33103",
+    "mean_luma_out": 37.5,
+    "mean_luma_in": 35.9,
+    "step": -1.6,
+    "adjacent": false
+   }
+  ],
+  "edge_width": [
+   {
+    "id": "THK-F5-S4-kusum-wide-v1",
+    "edge_width_px_first_slot_frame": 1.68,
+    "edge_width_px_last_slot_frame": 1.72
+   },
+   {
+    "id": "THK-F5-S5a-kusum-wide-v1",
+    "edge_width_px_first_slot_frame": 1.7,
+    "edge_width_px_last_slot_frame": 1.8
+   },
+   {
+    "id": "THK-F5-S5b-kusum-detail-v2",
+    "edge_width_px_first_slot_frame": 1.94,
+    "edge_width_px_last_slot_frame": 1.98
+   },
+   {
+    "id": "THK-F5-S6-kusum-wide-v1",
+    "edge_width_px_first_slot_frame": 1.85,
+    "edge_width_px_last_slot_frame": 1.91
+   },
+   {
+    "id": "THK-F5-S7-kusum-v5",
+    "edge_width_px_first_slot_frame": 2.41,
+    "edge_width_px_last_slot_frame": 2.21
+   },
+   {
+    "id": "THK-F5-S10-kusum-eyes-v8",
+    "edge_width_px_first_slot_frame": 1.94,
+    "edge_width_px_last_slot_frame": 2.02
+   },
+   {
+    "id": "THK-F5-K2a-kusum-over-v7",
+    "edge_width_px_first_slot_frame": 1.77,
+    "edge_width_px_last_slot_frame": 2.0
+   },
+   {
+    "id": "THK-F5-S14-kusum-nocable-v1",
+    "edge_width_px_first_slot_frame": 2.24,
+    "edge_width_px_last_slot_frame": 2.16
+   }
+  ],
+  "wide_is_one_shot": {
+   "s4_last_slot/s5a_first_slot_mean_abs_diff": 1.139,
+   "s4_two_slot_frames_before": 1.028,
+   "s4_tail_handle_first_equals_s5a_slot_first": 0.474,
+   "s5a_head_handle_last_equals_s4_slot_last": 0.467
+  },
+  "back_line": {
+   "s4": {
+    "highest_px_of_1080": 15.2,
+    "lowest_px_of_1080": 2.5,
+    "largest_step_px": 5.4,
+    "frames_with_no_move": 29,
+    "slot_frames": 64,
+    "scale_last": 1.716
+   },
+   "s5a": {
+    "highest_px_of_1080": 16.1,
+    "lowest_px_of_1080": 2.1,
+    "largest_step_px": 5.2,
+    "frames_with_no_move": 4,
+    "slot_frames": 60,
+    "scale_last": 1.878
+   },
+   "s6": {
+    "highest_px_of_1080": 31.8,
+    "lowest_px_of_1080": 2.9,
+    "largest_step_px": 4.9,
+    "frames_with_no_move": 18,
+    "slot_frames": 88,
+    "scale_last": 2.285
+   }
+  },
+  "figure_size": {
+   "first_frame": {
+    "px_of_1920": 883,
+    "share_of_width": 0.46,
+    "px_on_a_390_wide_phone": 179
+   },
+   "last_frame": {
+    "px_of_1920": 1211,
+    "share_of_width": 0.631,
+    "px_on_a_390_wide_phone": 246
+   }
+  },
+  "s10_v8_against_v7": {
+   "changed_pixels_over_12": 25667,
+   "changed_box_xyxy": [
+    929,
+    418,
+    1588,
+    825
+   ],
+   "mean_abs_diff_outside_box": 0.383,
+   "frames_v7": 114,
+   "frames_v8": 114
+  },
+  "water_colour": {
+   "S9-v3 frame 60": {
+    "pixels": 1754,
+    "median_rgb": [
+     126,
+     144,
+     156
+    ],
+    "p90_rgb": [
+     164,
+     183,
+     197
+    ]
+   },
+   "K1-v5 frame 50": {
+    "pixels": 5865,
+    "median_rgb": [
+     133,
+     160,
+     173
+    ],
+    "p90_rgb": [
+     184,
+     207,
+     219
+    ]
+   },
+   "S10-v7 frame 60": {
+    "pixels": 8602,
+    "median_rgb": [
+     120,
+     131,
+     136
+    ],
+    "p90_rgb": [
+     168,
+     176,
+     181
+    ]
+   },
+   "S10-v8 frame 60": {
+    "pixels": 24193,
+    "median_rgb": [
+     124,
+     143,
+     154
+    ],
+    "p90_rgb": [
+     158,
+     179,
+     192
+    ]
+   }
+  },
+  "k2a_v7_against_v6": {
+   "frame_12": {
+    "trousers_box_xyxy": [
+     1417,
+     773,
+     1556,
+     1049
+    ],
+    "changed_pixels_over_14_inside": 12967,
+    "changed_pixels_over_14_outside": 0,
+    "mean_abs_diff_outside_box": 0.209,
+    "max_diff_outside_box": 12,
+    "trousers_lab_v6": [
+     5.3,
+     -3.8,
+     3.7
+    ],
+    "trousers_lab_v7": [
+     25.0,
+     1.2,
+     17.9
+    ]
+   },
+   "frame_74": {
+    "trousers_box_xyxy": [
+     1309,
+     853,
+     1479,
+     1079
+    ],
+    "changed_pixels_over_14_inside": 15664,
+    "changed_pixels_over_14_outside": 1,
+    "mean_abs_diff_outside_box": 0.523,
+    "max_diff_outside_box": 15,
+    "trousers_lab_v6": [
+     5.3,
+     -3.8,
+     3.6
+    ],
+    "trousers_lab_v7": [
+     25.0,
+     1.2,
+     17.9
+    ]
+   }
+  },
+  "s9_lower_garment_lab": [
+   27.1,
+   3.3,
+   16.8
+  ],
+  "shot_14_still": {
+   "changed_pixels": 14690,
+   "changed_box_xyxy": [
+    806,
+    22,
+    856,
+    496
+   ],
+   "share_of_picture": 0.01423
+  },
+  "shot_14_clip_against_draft": {
+   "33161": {
+    "mean_abs_diff_left_of_the_cable": 1.74,
+    "median": 1.33,
+    "mean_luma_draft": 68.0,
+    "mean_luma_clip": 65.8
+   },
+   "33210": {
+    "mean_abs_diff_left_of_the_cable": 5.46,
+    "median": 2.0,
+    "mean_luma_draft": 68.0,
+    "mean_luma_clip": 65.9
+   },
+   "33260": {
+    "mean_abs_diff_left_of_the_cable": 6.22,
+    "median": 2.0,
+    "mean_luma_draft": 67.5,
+    "mean_luma_clip": 65.5
+   }
+  },
+  "s7_v5": {
+   "mean_luma_first/last_slot": [
+    45.7,
+    41.1
+   ],
+   "camera_rise_px_of_1080_first_12_slot_frames": 37.2,
+   "last_slot_frame_vs_s8_first_slot_frame": "same drawing, same state clock (Face3.s8); S8-v3 is a cut in on the axis"
+  }
+ },
+ "superseded_by_this_batch": [
+  "THK-F5-S5-kusum-v1 e83fc6db and THK-F5-S6-kusum-v2 682e8711 as laid alone (their framing lives on as S5b-detail-v2)",
+  "THK-F5-S7-kusum-v4 94e379bd",
+  "THK-F5-S7-kusum-v3 9cc34539",
+  "THK-F5-S10-kusum-eyes-v7 1d67c23b",
+  "THK-F5-K2a-kusum-over-v6 6bde97c8"
+ ],
+ "method": "Builder repair-assets-20261223g5/make.py on top of batch g4's, which is not changed. Wide: the picked still of shot 4 with its figure removed and the bed rebuilt, enlarged twice; the prone figure drawn per frame as filled shapes and ink lines with the back's heave and the final lift, then one affine glide. Detail: batch g4's own frames, darker. S7: batch g3's painted standing drawing under a new camera. S10: batch g4's picture and timetable with a new water painter. K2a: batch g4's picture with the trousers recoloured in Lab. Shot 14: the picked still with the cable's columns redrawn from the wood beside them, under the plan's camera as one layer. 1920x1080, 24 fps, libx264 crf 15, silent.",
+ "set_aside": [
+  "A first prone figure drawn as one tube with a round head: it read as a bedroll. Redrawn with shoulders, waist, hip, legs, feet and a bent arm.",
+  "A first framing of S7-v5 that started lower and cut the top of her head.",
+  "Shot 14: a row-interpolation fill that left steps at the slat edges, and an inpaint that smeared the tip of her hair.",
+  "K2a: a trousers mask that bled into the door and left a green band under the kurta."
+ ],
+ "open": [
+  "Independent review of the eight clips with the four kept ones, in the cut, with sound and in real time, cold and at phone size.",
+  "Shot 4's frames in the cut: to be looked at by whoever holds the cut, before S4-wide-v1 is laid.",
+  "Whether the sobs sit with the sobbing in the sound: timing is the maker's own.",
+  "Shot 14's girl, shot 12's young man, and the rooms of the scene need new pictures: the owner's decision.",
+  "A native listener and the text owner are not replaced by any of this."
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "shot": 34,
+ "kind": "photograph",
+ "template": "T1 Photograph + T8 Inset",
+ "case_tag": "Today",
+ "ref": "R04",
+ "plan_row": "Case 3, the weather. NASA's 2012 composite of satellite observations of 4 January 2012 in place of plate PL-11 (direction-manifest-v4-amendment-8.md, adopted under contract v4, rows R-E8, R-E5, R-ref-R04, scene es08). Plan v4 row 34 cues: 0.0 [t] lower third 'textbook picture: assumes today's heating' (contract v10, scene es08); 2.4 [planet] ~words 'heated as ours is today' highlighted; no strike-through (contract v10); 6.8 [day] words 'a day that lasts a year: not that picture'. Amendment 8 item 4: the lower third sits in a marked inset of the textbook cell of shot 33 ('textbook picture') in the black space beyond the limb glow at the upper left, on screen from the cut. Slow 2D drift to the right.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "lower"
+  },
+  {
+   "t": 2.4,
+   "anchor": "planet",
+   "action": "highlight"
+  },
+  {
+   "t": 6.8,
+   "anchor": "day",
+   "action": "day",
+   "text": "day"
+  }
+ ],
+ "duration": 8.4,
+ "plates": [],
+ "elements": [],
+ "plan_text": [],
+ "strings": {},
+ "photo": {
+  "source": "production/audiovisual/earth-stops/media/shot34-composite/bluemarbleearth_npp_8000.jpg",
+  "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+  "bytes": 6418120,
+  "size": [
+   8000,
+   8000
+  ],
+  "ops": [
+   "crop",
+   "resample"
+  ],
+  "resample": "lanczos",
+  "window": {
+   "w": 3328,
+   "x0": 0,
+   "y0": 840,
+   "drift_px": 128,
+   "law": "linear"
+  }
+ },
+ "caption": {
+  "text": "NASA composite of satellite observations, 4 January 2012 — today's rotating Earth.",
+  "lines": [
+   "NASA composite of",
+   "satellite observations,",
+   "4 January 2012 —",
+   "today's rotating Earth."
+  ],
+  "role": "credit",
+  "x": 372,
+  "baselines": [
+   86,
+   130,
+   174,
+   218
+  ],
+  "margin": 24,
+  "black_code_max": 2
+ },
+ "inset": {
+  "box": [
+   96,
+   252,
+   648,
+   510
+  ],
+  "heading": "",
+  "heading_xy": [
+   114,
+   302
+  ],
+  "glyph": {
+   "kind": "textbook cell of shot 33 (quarter planet, one loop: up at the equator end, poleward aloft, down at the pole end, back along the surface); no text",
+   "size": 72,
+   "xy": [
+    558,
+    258
+   ]
+  },
+  "statements": [
+   {
+    "key": "lower",
+    "text": "textbook picture: assumes today's heating",
+    "lines": [
+     "textbook picture:",
+     "assumes today's heating"
+    ],
+    "x": 114,
+    "baselines": [
+     330,
+     374
+    ],
+    "cue": "lower"
+   },
+   {
+    "key": "day",
+    "text": "a day that lasts a year: not that picture",
+    "lines": [
+     "a day that lasts a year:",
+     "not that picture"
+    ],
+    "x": 114,
+    "baselines": [
+     434,
+     478
+    ],
+    "cue": "day"
+   }
+  ],
+  "highlight": {
+   "statement": 0,
+   "line": 1,
+   "words": "assumes today's heating",
+   "cue": "highlight",
+   "colour": "AMBER"
+  },
+  "role": "credit",
+  "margin": 24,
+  "black_code_max": 2
+ },
+ "notes": [
+  "Maker's state (revision 2), not accepted. The picture layer is crop and Lanczos resampling only (a reduction: 3328 source px to 1920, 1.733 source px per output px on every frame); the window moves right 128 source px over the 156 frames at a constant rate (the law of every other still drift in this lane, shot 24 included), so the planet slides left about 74 px.",
+  "Revision 2 (root's ruling of 18 December: the caption leaves the planet): the caption is one unit with no panel, stacked in four lines (broken at spaces; '4 January 2012' and 'today's rotating Earth.' each on one line), to the right of the corner tag at the top, on the black space beyond the limb glow; the inset 'textbook picture' is under it at the left. Both are measured on every frame: the picture under the box grown by 24 px stays at code 2 or less.",
+  "Window moved: revision 1's window (x 0, y 936) cannot hold the tag, the caption and the inset on black space with their margins (an exhaustive search on a 4 px grid over the two legal line breaks found no layout); the window now starts at y 840 (96 source px, about 55 output px, higher), the smallest round move found to leave a margin above 24 px at the inset's lower right corner. Same size (3328 x 1872), same drift, never enlarged; the limb band and the west coast stay in frame. The stills review was made on revision 1's crop.",
+  "The 'day' cue is anchored to the narration's word 'day', word 720 of timing v5 (the 18th of shot 34's 21 words, 703 to 723: 'That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year.'), at 4.9333 s from the shot start; the lane's reading tail (entrance 0.25 s + 1.5 s read) starts it at 4.75 s, a forced move recorded in the retime log. 'planet' is word 709 (1.3733 s), 'not' word 715 (3.8133 s).",
+  "V16 (finding V15F-03; contract v10, scene es08 and row R-E8; owner, 24 December 2026, section CE): the struck-through line 'a picture of a planet heated as ours is today' is replaced by 'textbook picture: assumes today's heating', not struck; the inset stays at the same upper-left place, 35 px wider so the new line fits and 34 px shorter so that its lower right corner stays on black beyond the limb glow on every frame, and its own words now open with 'textbook picture:' in place of the separate heading. Picture, caption, corner tag, cue times of the three remaining cues and the drift are unchanged."
+ ],
+ "rulings": {
+  "rows": "the caption is stacked in four lines to stand on the black space beyond the glow, under root's instruction of 18 December for revision 2 ('You may re-stack it over more lines'); the lane convention counts each caption line, so the rows rise from revision 1's 5 to 7 (9 baselines). Root's ruling on the rows is open."
+ }
+}

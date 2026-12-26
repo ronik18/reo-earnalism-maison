@@ -1,0 +1,38 @@
+# Who does what. "principal" is the session's own model at high effort.
+# Sub-agents share the account's allowance: parallel agents are not extra capacity.
+principal:
+  effort: high          # xhigh or max only for a named hard problem, recorded in EXECUTION_EVENTS.jsonl
+  use_for:
+    - architecture and trade-off decisions
+    - acceptance contracts, verdicts and final acceptance
+    - safety, rights and commercial decisions
+    - defects two cheaper attempts could not resolve
+  reserve: keep 15-20% of the principal allowance for integration and final acceptance
+opus:
+  use_for: [hard debugging, difficult model integration, adversarial review, blind whole-film review]
+sonnet:
+  use_for: [implementation, API adapters, orchestration, tests, documentation, editorial plans, job collection, commits]
+haiku:
+  use_for: [file discovery, inventory, classification, extraction of requirements into rows, metadata, simple validation]
+scripts:
+  use_for: [test runs, media processing, job queues on the owner's Mac, signing, hashing, pixel checks, schedulers]
+rules:
+  - one owner per file set; a second agent on the same files only in its own worktree
+  - an agent's report is at most a short evidence list with file paths; raw logs stay on disk
+  - record the model an agent actually ran on; a mismatch is logged and the package re-routed
+  - >-
+    independent work runs in parallel (owner, 17 Dec 2026, amendments section E: "Parallelize all independent work"); this replaces the two-agents-at-once rule of 16 Dec; rendering stays within the machine's four cores, and one writer per file set stays
+  - no threshold is lowered to save tokens
+verified:
+  agent_tool_accepts_model: true      # tool schema, 16 Dec 2026
+  served_model_confirmed:
+    haiku: true                     # package A2, 16 Dec 2026, agent reported Haiku 5.5
+    sonnet: true                    # package D1, 16 Dec 2026, agent reported Sonnet 5.5
+    opus: true                      # package D2 review, 16 Dec 2026, agent reported Opus 5.5
+# Owner mandate, 22 December 2026 (amendments section AP): permanent model efficiency, unchanged quality bar.
+owner_mandate_ap:
+  reference: skills/earnalism-audiovisual/references/model-routing.md
+  benchmark_seed: skills/earnalism-audiovisual/references/calibration/regression-benchmark-seed-20261222.json
+  order: script or existing tool first, then the cheapest qualified model, premium only for the reserved categories
+  qualified_categories: []   # none until a blind comparison has run
+effort_default_for_workers: medium

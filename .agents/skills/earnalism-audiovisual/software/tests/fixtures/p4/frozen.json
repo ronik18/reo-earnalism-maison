@@ -9,10 +9,10 @@
    }
   },
   "voice_listen": {
-   "next": "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-the\\-selfish\\-giant\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+   "next": "An\\ independent\\ reviewer\\ that\\ did\\ not\\ make\\ the\\ narration\\ takes\\ of\\ narration\\-the\\-selfish\\-giant\\-stub\\ checks\\ them\\ and\\ records\\ it\\ \\(review/independent/\\*\\.json,\\ eav\\.independent\\-review/1,\\ subject\\ narration_takes;\\ narration\\-the\\-selfish\\-giant\\-stub:\\ narration_takes\\ [0-9a-f]{64}\\);\\ no\\ person\\ is\\ asked\\ to\\ listen",
    "waiting": {
     "gate": "G3",
-    "on": "owner",
+    "on": "reviewer",
     "stage": "voice_listen"
    }
   }
@@ -65,7 +65,7 @@
  ],
  "quality_next": {
   "capped": {
-   "film": "Quality 70.0/100 is below 80 and none of its 2 flagged line(s) is left to voice again (quality/narration-elevenlabs-0000aaaa.json). The owner listens to them; to go ahead on that listen: eav film film-01 --root R --accept-score 70.0",
+   "film": "Quality 70.0/100 is below 80 and none of its 2 flagged line(s) is left to voice again (quality/narration-elevenlabs-0000aaaa.json). Below the pass mark only the owner may go ahead: eav film film-01 --root R --accept-score 70.0",
    "plain": null
   },
   "pass": {
@@ -73,11 +73,11 @@
    "plain": null
   },
   "redo": {
-   "film": "Quality 62.5/100 is below 80 and none of its 5 flagged line(s) is left to voice again (quality/narration-elevenlabs-0000aaaa.json). The owner listens to them; to go ahead on that listen: eav film film-01 --root R --accept-score 62.5",
+   "film": "Quality 62.5/100 is below 80 and none of its 5 flagged line(s) is left to voice again (quality/narration-elevenlabs-0000aaaa.json). Below the pass mark only the owner may go ahead: eav film film-01 --root R --accept-score 62.5",
    "plain": "Quality 62.5/100 is below 80: voice the flagged lines again: python3 -m eav.cli eleven reserve --ledger <elevenlabs-ledger.json> --plan <takes-plan.json> --scripts <scripts> --remaining <credits left> --redo f01-t01=owner:score-dropout+pacing --redo f01-t02=owner:score-dropout --redo f01-t06=owner:score-dropout; generate and settle each, download it over its old file, then python3 -m eav.cli import-take film-01 --root <ROOT> --manifest <takes-plan.json> --scripts <scripts> --audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json> --redo-of narration-elevenlabs-0000aaaa; run and import them, then score again"
   },
   "words": {
-   "film": "Quality 74.0/100 is below 80 and none of its 3 flagged line(s) is left to voice again (quality/narration-elevenlabs-0000aaaa.json). The owner listens to them; to go ahead on that listen: eav film film-01 --root R --accept-score 74.0",
+   "film": "Quality 74.0/100 is below 80 and none of its 3 flagged line(s) is left to voice again (quality/narration-elevenlabs-0000aaaa.json). Below the pass mark only the owner may go ahead: eav film film-01 --root R --accept-score 74.0",
    "plain": null
   }
  },
@@ -167,7 +167,7 @@
  "redo": {
   "cap": {
    "max_rounds": 2,
-   "reason": "take cap reached (3 takes): the owner listens"
+   "reason": "take cap reached (3 takes): an independent review decides"
   },
   "lines": [
    [
@@ -185,13 +185,13 @@
    [
     "s01-003",
     "listen",
-    "take cap reached (3 takes): the owner listens",
+    "take cap reached (3 takes): an independent review decides",
     2
    ],
    [
     "s01-004",
     "listen",
-    "take cap reached (3 takes): the owner listens",
+    "take cap reached (3 takes): an independent review decides",
     3
    ],
    [
@@ -216,7 +216,7 @@
    "redo:owner:take"
   ],
   "redo_never_generated": "--redo f01s001-t01: it has never been generated. Nothing was reserved",
-  "round_four": "f01s001-t01 would reach round 4: at most 3 takes, then the owner listens. Nothing was reserved",
+  "round_four": "f01s001-t01 would reach round 4: at most 3 takes; one more needs the owner's own words (--owner-round). Nothing was reserved",
   "rounds": [
    1,
    2,
@@ -241,20 +241,20 @@
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ science\\-explainer\\ for\\ this\\ source\\ \\(genre\\ Science\\ explainer,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ treatment\\ and\\ its\\ style\\ pack\\ are\\ confirmed\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ science\\-explainer\\ for\\ this\\ source\\ \\(genre\\ Science\\ explainer,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ cast\\ is\\ confirmed\\ next:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1052205313,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ score\\ arc\\ is\\ confirmed\\ next:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1052205313,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
@@ -271,8 +271,8 @@
    [
     "voice_listen",
     "G3",
-    "owner",
-    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-series\\-tides\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)"
+    "reviewer",
+    "An\\ independent\\ reviewer\\ that\\ did\\ not\\ make\\ the\\ narration\\ takes\\ of\\ narration\\-series\\-tides\\-stub\\ checks\\ them\\ and\\ records\\ it\\ \\(review/independent/\\*\\.json,\\ eav\\.independent\\-review/1,\\ subject\\ narration_takes;\\ narration\\-series\\-tides\\-stub:\\ narration_takes\\ [0-9a-f]{64}\\);\\ no\\ person\\ is\\ asked\\ to\\ listen"
    ],
    [
     "film",
@@ -325,7 +325,7 @@
    [
     "film",
     null,
-    "owner",
+    "reviewer",
     "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/series\\-tides\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ series\\-tides\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ series\\-tides\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22"
    ],
    [
@@ -367,8 +367,8 @@
    [
     "watch",
     "G5",
-    "owner",
-    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\."
+    "reviewer",
+    "film\\-01:\\ an\\ independent\\ reviewer\\ checks\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend;\\ the\\ title\\ is\\ then\\ approved\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-independent\\-review\\."
    ],
    [
     "publish",
@@ -393,20 +393,20 @@
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>"
+    "reviewer",
+    "The\\ treatment\\ and\\ its\\ style\\ pack\\ are\\ confirmed\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ reviewer\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ cast\\ is\\ confirmed\\ next:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1620287272,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ score\\ arc\\ is\\ confirmed\\ next:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1620287272,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
@@ -423,8 +423,8 @@
    [
     "voice_listen",
     "G3",
-    "owner",
-    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-text\\-giant\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)"
+    "reviewer",
+    "An\\ independent\\ reviewer\\ that\\ did\\ not\\ make\\ the\\ narration\\ takes\\ of\\ narration\\-text\\-giant\\-stub\\ checks\\ them\\ and\\ records\\ it\\ \\(review/independent/\\*\\.json,\\ eav\\.independent\\-review/1,\\ subject\\ narration_takes;\\ narration\\-text\\-giant\\-stub:\\ narration_takes\\ [0-9a-f]{64}\\);\\ no\\ person\\ is\\ asked\\ to\\ listen"
    ],
    [
     "film",
@@ -477,7 +477,7 @@
    [
     "film",
     null,
-    "owner",
+    "reviewer",
     "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/text\\-giant\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ text\\-giant\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ text\\-giant\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26"
    ],
    [
@@ -519,8 +519,8 @@
    [
     "watch",
     "G5",
-    "owner",
-    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\."
+    "reviewer",
+    "film\\-01:\\ an\\ independent\\ reviewer\\ checks\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend;\\ the\\ title\\ is\\ then\\ approved\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-independent\\-review\\."
    ],
    [
     "publish",
@@ -539,20 +539,20 @@
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ classic\\-literature\\ for\\ this\\ source\\ \\(genre\\ Classic\\ literature,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ treatment\\ and\\ its\\ style\\ pack\\ are\\ confirmed\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ classic\\-literature\\ for\\ this\\ source\\ \\(genre\\ Classic\\ literature,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ cast\\ is\\ confirmed\\ next:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2482494832,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ score\\ arc\\ is\\ confirmed\\ next:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2482494832,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
@@ -569,8 +569,8 @@
    [
     "voice_listen",
     "G3",
-    "owner",
-    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-thakurda\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)"
+    "reviewer",
+    "An\\ independent\\ reviewer\\ that\\ did\\ not\\ make\\ the\\ narration\\ takes\\ of\\ narration\\-thakurda\\-stub\\ checks\\ them\\ and\\ records\\ it\\ \\(review/independent/\\*\\.json,\\ eav\\.independent\\-review/1,\\ subject\\ narration_takes;\\ narration\\-thakurda\\-stub:\\ narration_takes\\ [0-9a-f]{64}\\);\\ no\\ person\\ is\\ asked\\ to\\ listen"
    ],
    [
     "film",
@@ -623,7 +623,7 @@
    [
     "film",
     null,
-    "owner",
+    "reviewer",
     "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/thakurda\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ thakurda\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ thakurda\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26,\\ f01s001\\-27,\\ f01s001\\-28"
    ],
    [
@@ -665,8 +665,8 @@
    [
     "watch",
     "G5",
-    "owner",
-    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\."
+    "reviewer",
+    "film\\-01:\\ an\\ independent\\ reviewer\\ checks\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend;\\ the\\ title\\ is\\ then\\ approved\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-independent\\-review\\."
    ],
    [
     "publish",
@@ -685,20 +685,20 @@
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>"
+    "reviewer",
+    "The\\ treatment\\ and\\ its\\ style\\ pack\\ are\\ confirmed\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ reviewer\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ cast\\ is\\ confirmed\\ next:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
     null,
-    "owner",
-    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1332947073,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+    "reviewer",
+    "The\\ score\\ arc\\ is\\ confirmed\\ next:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1332947073,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review"
    ],
    [
     "quote",
@@ -715,8 +715,8 @@
    [
     "voice_listen",
     "G3",
-    "owner",
-    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-the\\-selfish\\-giant\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)"
+    "reviewer",
+    "An\\ independent\\ reviewer\\ that\\ did\\ not\\ make\\ the\\ narration\\ takes\\ of\\ narration\\-the\\-selfish\\-giant\\-stub\\ checks\\ them\\ and\\ records\\ it\\ \\(review/independent/\\*\\.json,\\ eav\\.independent\\-review/1,\\ subject\\ narration_takes;\\ narration\\-the\\-selfish\\-giant\\-stub:\\ narration_takes\\ [0-9a-f]{64}\\);\\ no\\ person\\ is\\ asked\\ to\\ listen"
    ],
    [
     "film",
@@ -769,7 +769,7 @@
    [
     "film",
     null,
-    "owner",
+    "reviewer",
     "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/the\\-selfish\\-giant\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ the\\-selfish\\-giant\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ the\\-selfish\\-giant\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25"
    ],
    [
@@ -811,8 +811,8 @@
    [
     "watch",
     "G5",
-    "owner",
-    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\."
+    "reviewer",
+    "film\\-01:\\ an\\ independent\\ reviewer\\ checks\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend;\\ the\\ title\\ is\\ then\\ approved\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-independent\\-review\\."
    ],
    [
     "publish",

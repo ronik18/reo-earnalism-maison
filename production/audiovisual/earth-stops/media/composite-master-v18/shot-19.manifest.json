@@ -1,0 +1,79 @@
+{
+ "shot": 19,
+ "clip": "shot-19.mov",
+ "clip_sha256": "37be203a33e5b5b5d32106e250d07503cc7b36677f8be35af6dfa1edd43c9308",
+ "bytes": 4676401,
+ "frames": 279,
+ "source": {
+  "file": "media/composite-master-v16/shot-19.mov",
+  "sha256": "4f572446c995877903311c3c41a63ee7f0b6277bfeb48565c19bd5809bc7186a"
+ },
+ "change": [
+  {
+   "op": "retype",
+   "box": [
+    1290,
+    368,
+    1830,
+    536
+   ],
+   "lines": [
+    [
+     "faster than rock can flow",
+     1559,
+     412,
+     "centre"
+    ],
+    [
+     "(schematic, not to scale,",
+     1559,
+     464,
+     "centre"
+    ],
+    [
+     "not a prediction)",
+     1559,
+     516,
+     "centre"
+    ]
+   ],
+   "fs": 43,
+   "colour": "#D6DEE8"
+  },
+  {
+   "op": "follow",
+   "box": [
+    1480,
+    180,
+    1640,
+    326
+   ],
+   "lines": [
+    [
+     "spin",
+     1472,
+     266,
+     "right"
+    ]
+   ],
+   "fs": 44,
+   "colour": "#F3EFE6",
+   "weight": "Medium",
+   "delay": 0,
+   "ramp": 1,
+   "start": 0
+  }
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 8,
+  "pix_fmt": "yuv422p10le"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
+   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+  }
+ ],
+ "state": "maker's build; not accepted"
+}

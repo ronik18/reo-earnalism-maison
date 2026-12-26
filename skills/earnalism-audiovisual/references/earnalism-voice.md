@@ -1,5 +1,7 @@
 # The Earnalism Voice
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 One recognisable narrator per language, in every film and reel: one chosen voice per title, driven by a
 direction method, never a different voice per scene.
 
@@ -53,12 +55,12 @@ failure (a uniformly mis-paced scene is then not caught on length; the other gat
 with a failed passage is not joined**, with the passages and failure codes listed (the other scenes of the call
 still are): regenerate only those passages from the same tagged script, download over the old
 `<passage id>.mp3` and rerun the same call. **At most 3 different takes of a passage**: after a third failed
-take the tool stops asking for regeneration and holds the passage for the owner, who listens to it and its
-`voicecheck.json` values and either rewrites its tagged script or has it joined with
+take the tool stops asking for regeneration and holds the passage for an independent review, which reads its
+`voicecheck.json` values (and listens through a validated audio check where one exists) and either rewrites its tagged script or has it joined with
 `--accept <passage id>="<reason>"` (recorded in the passage manifest and the `passages_checked` event; an
 accepted passage is joined but never counted as a pass). **Credits:** every run, passing or failing, records a
 `passages_checked` event with its `--credits`, so on a redo give the credits of that regeneration only (the
-account sums the events against the 60,000 monthly limit). When a scene passes it is joined to
+account sums the events; the plan's included credits are the limit, owner 17 Dec 2026). When a scene passes it is joined to
 `film/film-NN/voice/<scene>.wav` (the file `cue` reads; `film --shots` and `cue` need no narration job): the
 seam between passages is the take's own room tone (`eav.retime.room_tone`, −62 to −68 dBFS) sized by the
 punctuation that ends the passage (`।` or `?` 0.8–1.0 s, `!` 1.4–1.6 s, before a heading 2.5–3.0 s, each
@@ -77,15 +79,15 @@ they are, and the flag is recorded (`"retime"` in the passage manifest and the `
 `retimed_by_import: false` per passage); retiming a retimed take again would move its pauses. The bound
 Eleven v4 model id is `eleven_v4` (owner, 27 Nov): `voice.json` is `{"model_id": "eleven_v4"}`.
 **One-take-per-scene `eleven_v3` import is unchanged** (the 24 Nov route below). Not certified: the judgement that a passage sounds natural stays
-with `voicecheck` and the owner's ear.
+with `voicecheck` and an independent review (a validated audio check where one exists).
 
 3. **One take, redo only the failures** (owner choice, 26 Nov; best-of-three costs 45k credits per film
    and was rejected). Budget about 15,000–20,000 credits per 20-minute film (v4 costs about one
    credit per character: a 47 s Bengali scene take is about 656). A failed passage is regenerated from
-   the same tagged script (or a corrected one) as a new generation within the monthly 60,000 credits
+   the same tagged script (or a corrected one) as a new generation within the plan's included credits
    (a plan resets on the 23rd), never "retried" blindly.
 4. **Pauses are re-timed by punctuation (`retime`)** and filled with real room tone.
-5. **The redo gate (`voicecheck`)** decides which takes are redone; the owner's ear decides the film.
+5. **The redo gate (`voicecheck`)** decides which takes are redone; an independent review of the film decides the rest.
 
 ### `retime`: pauses by punctuation, room tone, no digital zero
 
@@ -153,11 +155,11 @@ what no listener forgives blocks: a wrong voice (`pitch_median`: the take's medi
 expected seconds + 4 s, or under 0.55x and at least 1 s short), `silent` and `corrupt` audio (`voicecheck.ELEVEN_LIMITS`). Pitch (1.5 st), brightness
 (2 dB), join and jumps beyond the Parler numbers are recorded as `takes[].voicecheck.flags` `[{code, t_s, value}]`
 (t_s: seconds into the take) and listed in `bundle-audio --review`'s `review.json` (`voicecheck_flags`, with
-`unit_key` and `start_s` in the mix) for the owner's full listen, which is the gate; the mix normalises loudness.
+`unit_key` and `start_s` in the mix) for the independent review of the whole mix, which is the gate; the mix normalises loudness.
 
 One narration feeds both the film and the audiobook, so the stricter audiobook limits (joins 1.5 LU
 and ±1.5 semitones, 30–50 ms crossfades) apply to both. Measurement is not listening: a PASS means
-"not flagged", and the owner's review is the listening assessment (see Never).
+"not flagged", and the independent review is the listening assessment (see Never).
 
 **Word check (built, Task 14; failure code `words`).** A Whisper (MIT) transcript of each take is compared with
 the book's untagged source text, to catch dropped, added or misread words that tags and punctuation hide.
@@ -190,12 +192,12 @@ the book's untagged source text, to catch dropped, added or misread words that t
   re-export. A transcript of other bytes is not applied and the CLI warns "made for different file bytes". The
   standalone `--sources` text may carry audio tags: they are stripped before the CER.
 - *Limit.* Whisper's Bengali is imperfect: a `words` failure is a prompt to listen to that take, a clean
-  result does not replace the owner's listening review.
+  result does not replace the independent review.
 
 ## Scene voice from the approved narration (decision C, 30 Nov 2026; Parler or ElevenLabs)
 
 The owner chose "C: Full films, approved Parler voice" (spec `docs/superpowers/specs/2026-11-30-parler-scene-voice-design.md`).
-For a title with an owner-approved narration, the film's voice is cut from that narration, not voiced again on Eleven v4. The narration may be Parler's expressive layer or ElevenLabs takes (the one narration of the title that also serves Listen, spec `docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md`); no ElevenLabs credit is spent for the film:
+For a title with an approved narration, the film's voice is cut from that narration, not voiced again on Eleven v4. The narration may be Parler's expressive layer or ElevenLabs takes (the one narration of the title that also serves Listen, spec `docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md`); no ElevenLabs credit is spent for the film:
 - `eav scene-voice <narration job> --root R --film N [--rates rates.json]` renders the film track once with the same
   function Listen uses (tidy, levelling, room tone), slices each scene from its first to its last unit, and adds the
   0.85 s lead-in and 2 s tail as room tone. It writes `film/film-NN/voice/<scene>.wav`, `<scene>.scene-voice.json`
@@ -206,8 +208,8 @@ For a title with an owner-approved narration, the film's voice is cut from that 
   flow and orchestrate use the same check (an owner line alone, with no approval file, counts). A job the owner's
   record names in a `- withdrawn: <job_id> (<slug>)` line (the owner's "Withdraw them", 30 Nov 2026; whole id) is never
   approved, whatever the approval file or an owner line says: scene-voice refuses it and no flow offers it. Listen's truncation
-  gates apply too (exit 5): a line the score flags `truncation` or a suspect_truncated unit passes only when the owner
-  heard and accepted it (`--accept-qc k1,k2`, or recorded for these takes by `bundle-audio --narration-only`). A redo or retire changes
+  gates apply too (exit 5): a line the score flags `truncation` or a suspect_truncated unit passes only when a validated
+  audio check (or the owner) has accepted it (`--accept-qc k1,k2`, or recorded for these takes by `bundle-audio --narration-only`). A redo or retire changes
   the digest: every scene voice is then stale and `status` says to rebuild it. Unchanged takes rewrite nothing.
 - Inside a unit, a clause mark is a timing boundary only where it matches a measured pause; a breath of 0.15 s or more is
   a boundary recorded `"split": "position"` (plan review checks the vo column). `scene-timing` re-derives from the manifest.
@@ -252,7 +254,7 @@ story-telling". Three causes, all from how we drove Parler (model card
 
 The fix is the **storyteller style** plus **storyteller presets chosen by audition**.
 
-## Storyteller presets (candidates until the owner picks)
+## Storyteller presets (candidates until an audition picks)
 
 `references/storyteller-voices.json` (skill-local; the go-live roster is not edited):
 Bengali `arjun::storyteller`, `aditi::storyteller`, `arnav::storyteller`; English
@@ -263,13 +265,15 @@ very clear audio, close up, no background noise. Same `temperature: 0.91` as the
 so an audition compares descriptions only.
 
 Every entry is `"status": "CANDIDATE — owner audition required"`. `job narration --voice
-<preset_key>` refuses any entry whose status is not exactly `OWNER_SELECTED`; production keeps
-the story preset until the owner picks. Only the owner's selection changes a status.
+<preset_key>` accepts an entry whose status is `OWNER_SELECTED`, or one that an independent review in the title
+root accepts from an audition (`review/independent/*.json`, subject `voice_preset` with the digest the refusal
+prints; a validated audio check where one exists, else "nobody"). No person is asked to listen; production keeps
+the story preset until a preset is selected.
 
 ## Audition: the required step before any voice change
 
 This amends the old "never re-audition" rule (owner, 24 Nov 2026). A voice change is always:
-audition → owner listens → owner selects → the entry is marked `OWNER_SELECTED`.
+audition → independent review (validated audio check where one exists) → selection → the entry is marked `OWNER_SELECTED` (the status keeps its old name; the record says who selected).
 
 ```
 python3 -m eav.cli job narration --root <title root> --rates <rates.json> --audition audition.json
@@ -289,8 +293,8 @@ three passages in every candidate (storyteller style) plus `control` (the curren
 rendered exactly as production does today). Files are `<variant>__<unit_key>.wav`, e.g.
 `mary-storyteller__dialogue-001.wav`. It runs, exchanges (`exchange-stage` / `exchange-collect`)
 and imports like any narration job, under target `audition`: it is never film or reel narration,
-and film narration is still a separate job. Present the imported files to the owner by variant;
-the owner's choice, not a waveform or ASR score, decides.
+and film narration is still a separate job. An independent review hears the imported files by variant through a
+validated audio check; a waveform or ASR score alone does not decide.
 
 ## Multi-voice casting (owner decision, 28 Nov 2026)
 
@@ -305,7 +309,7 @@ single-voice exactly as above: its `job.json` is byte-for-byte what it was, and
   Aditi, Rashmi, Riya.
 - **Voices.** `references/voices.json` names the owner's pick, `male` / `female` =
   `[primary, secondary]`, each with its full description: the `bn_arnav::story` wording with the
-  speaker's name substituted (`description_template`). Until the owner picks it holds the
+  speaker's name substituted (`description_template`). Until one is selected it holds the
   placeholder, and `job narration` refuses every cast title: "voices not chosen yet — run the
   audition".
 - **Rules.** The narrator takes its gender's primary (`narrator_voice: "secondary"` in
@@ -331,7 +335,7 @@ single-voice exactly as above: its `job.json` is byte-for-byte what it was, and
 - **QC.** The truncation check measures a joined unit per segment (from that report, when it
   matches the WAV's length within 0.25 s), each against its voice's median (the job median for
   a voice heard in fewer than 5 rows), so a segment cut off inside a joined unit is caught; the
-  owner accepts or redoes the unit (`--accept-qc` / `--redo-units` name the unit once).
+  review accepts or redoes the unit (`--accept-qc` / `--redo-units` name the unit once).
   `--redo-units` copies the rows, segments and descriptions unchanged.
 - **Provenance.** Film `timing.json`, the film artifact and bundle-audio `timing.json` record
   the cast and, per unit, the voice of every segment (`unit_voices`). `status` shows the cast in
@@ -342,7 +346,7 @@ single-voice exactly as above: its `job.json` is byte-for-byte what it was, and
   first narration-only sentence of 60-160 characters and its first male and female line of
   dialogue of 20-160 characters. It never narrates a title. After import the takes are copied to
   `audition/<job_id>/<Speaker>/<passage>.wav` with `listening-set.json`, and per-speaker
-  seconds, rates and truncation suspects are printed. The owner listens and records the choice.
+  seconds, rates and truncation suspects are printed. An independent review records the choice.
 - **English voices (Aesop's fables, spec 2026-11-29 §7).** An English root with `specs/cast.json`
   reads `references/voices-en.json` instead (`eav.cast.voices_path(language)`; the plan language
   picks the file, `cast.LANGUAGES = ("bn", "en")`); Bengali roots read `references/voices.json`
@@ -351,7 +355,7 @@ single-voice exactly as above: its `job.json` is byte-for-byte what it was, and
   no genders: assumed, risk R4, confirmed by listening). `description_template` is the
   `en_tisha::story` wording with the speaker's name substituted. It starts as `status:
   "placeholder"` with `measured_wpm: null`; Claude picks the English cast from the English
-  audition (owner decision 28 Nov 2026: Claude picks; the owner hears the result) and records
+  audition (owner decision 28 Nov 2026: Claude picks; since 24 December 2026 no person is asked to listen) and records
   `chosen_by`, `audition_job_id`, `male` / `female` as [primary, secondary] and `measured_wpm`
   (the median words per minute of the chosen voices' takes, for `plan --wpm`). A Bengali speaker
   in the English file, or an English one in the Bengali file, is refused. `eav audition` runs in
@@ -421,7 +425,7 @@ trailing `...` `…` `—` `–`, closers including `"`).
 - **Style audition.** `audition --style-audition [--from <title>]` renders four of the story's own
   lines in the chosen voices with their composed descriptions (calm narration, a sad/fear
   narration line, two character lines with different emotions) as job `style-audition-<hash>`
-  (target `audition`, same forecast, caps, ledger and modal-request flow), so the owner hears the
+  (target `audition`, same forecast, caps, ledger and modal-request flow), so the reviewer checks the
   layer before the full run.
 
 ## The performance we want
@@ -490,13 +494,18 @@ The owner approved ElevenLabs (Eleven v3, his Creator plan, whose paid tier carr
 commercial licence for generated audio) as the narration engine for these and future books,
 after the free Parler storyteller audition fell short of a natural, dramatic storytelling voice.
 
-- **Credits only, never money.** Use only the plan's included credits; at most 60,000 credits in a
-  calendar month without asking again; no top-ups, no overage, no usage-based billing.
+- **Credits only, never money.** Use only the plan's included credits; no top-ups, no overage, no
+  usage-based billing. Owner, 17 December 2026: "Allow narration credits, consider no monthly cap but
+  spend judiciously." That replaces the 24 November figure of at most 60,000 credits in a calendar
+  month without asking again: there is no monthly figure now, inside the plan's included credits.
+  Judicious means: read the account's usage before a batch, one generation per take, a short risky
+  passage first, a title's own ceiling (its contract's `hosted_credits_max`) still binds, and every
+  take's credits are logged.
 - **Words are the book's, exactly.** Eleven v3 audio tags (`[softly]`, `[sad]`, `[whispers]`,
   `[trembling voice]`, `[pause]` …) are inserted between the words as performance direction;
   no word is added, dropped, changed or reordered, and tags are stripped before any text check.
-- **Voice by audition.** Library storyteller voices are auditioned on the same passages; the owner
-  picks one per language. The pick is recorded here before narration.
+- **Voice by audition.** Library storyteller voices are auditioned on the same passages; an independent review
+  (a validated audio check where one exists) picks one per language. The pick is recorded here before narration.
 - **Audio is fetched from `elevenlabsusercontent.com`** (allowed in this environment) and imported
   with its sha256 like every other output.
 - **Owner picks (24 Nov 2026).** বিচারক: "Subhajit – Grounded Bengali Storyteller"
@@ -519,7 +528,7 @@ after the free Parler storyteller audition fell short of a natural, dramatic sto
    of the book text stay exactly where they are.
 3. **Generate one take per scene** with the owner-picked voice, `model eleven_v3`,
    generations 1 (never a second generation as a "retry": each one spends credits), the whole
-   tagged script in one call. Check the month stays within 60,000 credits first.
+   tagged script in one call. Read the account's usage first: the month must stay within the plan's included credits.
 4. **Download** each take as `<scene_id>.mp3` (a reel: `reel-N.mp3`) into one folder, and
    note the credits the generations used (account usage before and after).
 5. **Import:**
@@ -580,17 +589,17 @@ many silences as boundaries and had to use all of them. The take audio does not 
 3. Run `import-take --manifest ... --redo-of <job>`. With the take in use's own file it re-slices that take: the same
    generation, 0 credits, `derived` method `eav.take.slice_take`, and boundary method `override`.
 
-Every route above changes the take set digest. scene-voice then waits for the owner's full listen and a new approval.
+Every route above changes the take set digest. scene-voice then waits for a new independent review of the new takes.
 
 ## Never
 
 - Add, drop, repeat or reorder words. Stage directions are never spoken.
-- Change voice without an audition and the owner's selection, or reopen speaker search outside
+- Change voice without an audition and a recorded selection, or reopen speaker search outside
   an owner-ordered audition (the multi-voice cast audition above is one, among the model's own
   named speakers); clone or retrain voices; use a candidate preset for production narration.
-- Claim a listening result from a waveform, ASR score or a successful run. Owner review
-  of the first package (or of an audition) is the listening assessment; other dimensions stay
-  `unassessed`.
+- Claim a listening result from a waveform, ASR score or a successful run. A validated audio check
+  of the first package (or of an audition) is the listening assessment where one exists for the language;
+  otherwise hearing is **nobody**, and other dimensions stay `unassessed`.
 
 ## Dry first, then measure
 
@@ -606,7 +615,7 @@ stopped and text was probably lost. The ratio test (and the median) leaves out u
 characters (`eav.qc.MIN_RATIO_CHARS`: their rate is mostly breath); a unit with no audio is always
 suspect. `import` lists them (advisory: the import stands), `qc` lists them in
 `qc/report.json`, and `film`, `bundle-audio` and the reel assembly (`reel N`) refuse to build
-from narration holding one until the owner has listened and names it with
+from narration holding one until a validated audio check (or the owner) has accepted it and names it with
 `--accept-qc <unit_key,...>` (recorded with the film / bundle / reel). Only keys on the current
 suspect list are accepted, so an acceptance never covers a later regeneration. Otherwise
 voice just those units again, never accept unheard:
@@ -656,7 +665,7 @@ single-voice lines of at least 40 characters; the rate tests judge lines of at l
   preview record), only after listening to the flagged lines. Titles without `tone` (বিচারক) are
   never gated and behave exactly as before. `status` shows each job's latest score.
 - **What it is not.** The score is signal-level: it cannot hear a mispronounced, wrong or repeated
-  word, the wrong emotion or a voice mix-up. It finds lines worth redoing; the owner's listen of the
+  word, the wrong emotion or a voice mix-up. It finds lines worth redoing; the independent review of the
   first package stays the final approval, and every other dimension stays `unassessed`.
 
 ## Pause edits inside an ElevenLabs take (14 Dec 2026)
@@ -676,4 +685,4 @@ records the file's sha256 and the edits used under `take_track.pause_edits`.
 Find candidates with a pause audit of the review mix (Kabuliwala `quality/pause-audit-20261214`): list every
 sentence end, check the cut lands on the real sentence end by speech time, and skip any whose cut is uncertain
 (more than about 0.3 s off) or that the owner already accepted. Aim for about 0.6 s after `।`, less inside a
-quotation that runs on. The owner's listen stays the approval.
+quotation that runs on. The independent review is the approval.

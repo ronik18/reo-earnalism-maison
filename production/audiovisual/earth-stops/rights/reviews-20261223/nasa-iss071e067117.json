@@ -1,0 +1,41 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. source file downloaded by this review; sha256 equals the row; NASA astronaut-photography FAQ conditions read 2026-12-23: no endorsement, not misleading, credit line equals the row, 'may be reproduced and distributed without further permission' if not marked copyrighted, no territorial limit stated; archive record page: 8256x5504, not cropped or annotated, matching the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/nasa-iss071e067117.checks.json",
+   "sha256": "780e8179af1047fe9a53fc49990acf6fe6e02281a82571cbc7d2f807c21d55bf"
+  }
+ ],
+ "conditions": [
+  "licence evidence file named on the row is not on this host",
+  "the page bytes differ today (a490f89a) from the recorded 413348e0, which is not held here; re-capture and re-bind",
+  "territory and whether a monetised film is a commercial use in NASA sense: lawyer or owner decision",
+  "no non-endorsement review of the final picture and publication package"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

@@ -1,0 +1,14 @@
+{
+ "shot": 65,
+ "state": "maker's state, not accepted",
+ "file": "shot-65-finished.mp4",
+ "bytes": 51788932,
+ "sha256": "5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed",
+ "spec": {
+  "path": "docs/media-studio/render/vector/shots-v7/shot-65.json",
+  "sha256": "527af0d6b88dfed08b1ada36f9cb152900282534a056823c32bfa0965e9a5361"
+ },
+ "driver_sha256": "79b676dc531ce931fbd9c1dcdfe7255409ea3cae6ef794ba6d5a7485152eb9cd",
+ "vector_driver_sha256": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+ "variant": "review (no corner tag, as contract v5 es15)"
+}

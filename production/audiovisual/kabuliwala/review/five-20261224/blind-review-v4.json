@@ -1,0 +1,106 @@
+[
+ {
+  "key": "anchor-constables-default--c1",
+  "sha256": "a350f46fe61b4bc47bfa4ed39a29bcb3043ee4d1e56bddccf5b0714bdee9c7ab",
+  "verdict": "defect",
+  "defects": [
+   {
+    "severity": "high",
+    "kind": "object",
+    "detail": "Both constables hold a long green knotted pole with a split frayed top (reads as a sugarcane stalk or walking staff) that runs from the paving to above ear height, several forearm lengths, held raised at chest level and planted on the ground. The brief asks for a short bamboo baton no longer than the forearm, held down by the side."
+   },
+   {
+    "severity": "medium",
+    "kind": "off_canon",
+    "detail": "Both wear large thick curled handlebar moustaches spanning the whole width of the face; the brief asks for a thin short black moustache."
+   },
+   {
+    "severity": "medium",
+    "kind": "anatomy",
+    "detail": "Both right arms: the wrist leaves the fist from its bottom (little-finger side) into a round cuff opening turned to the viewer, inside a pouch-like bent sleeve with no readable forearm; the hand looks stuck on top of the elbow."
+   },
+   {
+    "severity": "low",
+    "kind": "hands",
+    "detail": "Both hanging left hands are shapeless mitten forms with only a couple of crease lines, no readable thumb, tucked behind the tunic skirt."
+   },
+   {
+    "severity": "low",
+    "kind": "off_canon",
+    "detail": "Grey stubble-like shading covers the jaw and chin of both (strongest on the viewer's right); the brief asks for a clean-shaven chin."
+   },
+   {
+    "severity": "low",
+    "kind": "composition",
+    "detail": "Both look up and to one side with raised, worried brows instead of looking at the viewer; poor neutral reference expression."
+   },
+   {
+    "severity": "low",
+    "kind": "off_canon",
+    "detail": "Shoes carry crossing strap or seam lines, not quite plain black shoes."
+   },
+   {
+    "severity": "low",
+    "kind": "patch",
+    "detail": "Pale patch in the trousers at the tunic split (viewer's left figure, about x380 y880) and a small pale nub at the foot of the left-hand pole (about x198 y1384)."
+   }
+  ]
+ },
+ {
+  "key": "anchor-rahamat-default--c1",
+  "sha256": "4e17adc442559b1d57432c0e93036f5e348c589f51b070edf94127f2799152a7",
+  "verdict": "defect",
+  "defects": [
+   {
+    "severity": "high",
+    "kind": "anatomy",
+    "detail": "Each foot shows only four toes (big toe plus three small toes), with the outer edge of the foot in view; visible on enlargement at about y1550."
+   },
+   {
+    "severity": "medium",
+    "kind": "off_canon",
+    "detail": "Hair does not hang to the shoulders on both sides: on his right (viewer's left) there is only a small tuft below the ear; on his left it curls off at jaw level. The brief asks for long thick hair to the shoulders on both sides of the neck."
+   },
+   {
+    "severity": "medium",
+    "kind": "object",
+    "detail": "The turban's hanging end is not joined to the turban: the turban stops above the ear (about y298), then there is ear and bare background, and the fringed cloth starts lower down from under the hair and beard (about y340). It reads as a loose scarf hanging from the beard."
+   },
+   {
+    "severity": "medium",
+    "kind": "object",
+    "detail": "Bag mouth is broken: the back rim is missing over its middle and right, and the waistcoat corner and shirt drop down inside the open bag (about x270-390 y780-860), so body and bag interpenetrate."
+   },
+   {
+    "severity": "low",
+    "kind": "composition",
+    "detail": "Both hands and most of both forearms are hidden behind the back, so the sheet gives no reference for the hands or how he carries things."
+   },
+   {
+    "severity": "low",
+    "kind": "off_canon",
+    "detail": "The bag reads as a rigid rounded basket with a plaited rim rather than a soft woven cloth bag."
+   },
+   {
+    "severity": "low",
+    "kind": "off_canon",
+    "detail": "Shirt reaches mid-shin rather than the knees, leaving the trousers as two short balloon shapes like bloomers above bare ankles."
+   },
+   {
+    "severity": "low",
+    "kind": "patch",
+    "detail": "Blurred red smudge bleeding into the cloth between the two trouser legs (about x465 y1390)."
+   },
+   {
+    "severity": "low",
+    "kind": "patch",
+    "detail": "Stray drawing lines on the shirt: a long U-shaped loop down the skirt from waist to thigh (about y880-1150) and broken dashed lines round the neck placket."
+   },
+   {
+    "severity": "low",
+    "kind": "object",
+    "detail": "The two front sandal straps on each foot merge into a notched heart shape over the toes, an unclear construction."
+   }
+  ]
+ }
+]

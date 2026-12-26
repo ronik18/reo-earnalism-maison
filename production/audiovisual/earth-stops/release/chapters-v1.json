@@ -1,0 +1,199 @@
+{
+ "schema": "earth-stops.chapters/1",
+ "status": "DRAFT v1, not reviewed, not approved",
+ "made_at": "2026-12-18T08:51:39Z",
+ "note": "Planned times from timing-v5.json (the plan of the assembled film), not measured on a master: no master exists. Redo against the master before upload.",
+ "inputs": {
+  "timing": {
+   "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+   "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+  },
+  "contract": {
+   "path": "production/audiovisual/earth-stops/prove/contract-v3.json",
+   "sha256": "00278967d8baafce98f69786f28cc50ed6b25a1795b7b0bf15655d8fd80a22cb"
+  }
+ },
+ "fps": 24,
+ "film_end_s": 535.583333,
+ "film_end_label": "8:55",
+ "rules": {
+  "min_chapters": 3,
+  "min_chapter_s": 10.0,
+  "max_title_chars": 50,
+  "first_label": "0:00",
+  "label_rounding": "down to whole seconds",
+  "merge_rule": "a scene under 10 s between labels is merged into the next scene (title of the earlier scene); a short last scene is merged into the one before"
+ },
+ "chapters": [
+  {
+   "index": 1,
+   "start_s": 0.0,
+   "label": "0:00",
+   "title": "Standing on the equator",
+   "scenes": [
+    "es01"
+   ],
+   "first_shot": 1,
+   "last_shot": 2,
+   "length_s_at_labels": 14
+  },
+  {
+   "index": 2,
+   "start_s": 14.916667,
+   "label": "0:14",
+   "title": "The question, exactly",
+   "scenes": [
+    "es02"
+   ],
+   "first_shot": 3,
+   "last_shot": 4,
+   "length_s_at_labels": 19
+  },
+  {
+   "index": 3,
+   "start_s": 33.208333,
+   "label": "0:33",
+   "title": "Case one: the ground stops",
+   "scenes": [
+    "es03"
+   ],
+   "first_shot": 5,
+   "last_shot": 14,
+   "length_s_at_labels": 83
+  },
+  {
+   "index": 4,
+   "start_s": 116.041667,
+   "label": "1:56",
+   "title": "Case two: a slow fade",
+   "scenes": [
+    "es04"
+   ],
+   "first_shot": 15,
+   "last_shot": 19,
+   "length_s_at_labels": 57
+  },
+  {
+   "index": 5,
+   "start_s": 173.375,
+   "label": "2:53",
+   "title": "Case three: no spin left",
+   "scenes": [
+    "es05",
+    "es06"
+   ],
+   "first_shot": 20,
+   "last_shot": 28,
+   "length_s_at_labels": 56
+  },
+  {
+   "index": 6,
+   "start_s": 229.583333,
+   "label": "3:49",
+   "title": "Case three: how hot and how cold",
+   "scenes": [
+    "es07"
+   ],
+   "first_shot": 29,
+   "last_shot": 32,
+   "length_s_at_labels": 30
+  },
+  {
+   "index": 7,
+   "start_s": 259.666667,
+   "label": "4:19",
+   "title": "Case three: the weather",
+   "scenes": [
+    "es08"
+   ],
+   "first_shot": 33,
+   "last_shot": 35,
+   "length_s_at_labels": 25
+  },
+  {
+   "index": 8,
+   "start_s": 284.583333,
+   "label": "4:44",
+   "title": "Case three: the magnetic field",
+   "scenes": [
+    "es09"
+   ],
+   "first_shot": 36,
+   "last_shot": 42,
+   "length_s_at_labels": 54
+  },
+  {
+   "index": 9,
+   "start_s": 338.166667,
+   "label": "5:38",
+   "title": "Case three: the sea and the Moon",
+   "scenes": [
+    "es10"
+   ],
+   "first_shot": 43,
+   "last_shot": 48,
+   "length_s_at_labels": 52
+  },
+  {
+   "index": 10,
+   "start_s": 390.291667,
+   "label": "6:30",
+   "title": "Case three: the satellites",
+   "scenes": [
+    "es11"
+   ],
+   "first_shot": 49,
+   "last_shot": 50,
+   "length_s_at_labels": 25
+  },
+  {
+   "index": 11,
+   "start_s": 415.125,
+   "label": "6:55",
+   "title": "Could anything do this?",
+   "scenes": [
+    "es12"
+   ],
+   "first_shot": 51,
+   "last_shot": 52,
+   "length_s_at_labels": 25
+  },
+  {
+   "index": 12,
+   "start_s": 440.958333,
+   "label": "7:20",
+   "title": "The answer",
+   "scenes": [
+    "es13"
+   ],
+   "first_shot": 53,
+   "last_shot": 58,
+   "length_s_at_labels": 40
+  },
+  {
+   "index": 13,
+   "start_s": 480.541667,
+   "label": "8:00",
+   "title": "The real Earth today",
+   "scenes": [
+    "es14"
+   ],
+   "first_shot": 59,
+   "last_shot": 63,
+   "length_s_at_labels": 39
+  },
+  {
+   "index": 14,
+   "start_s": 519.416667,
+   "label": "8:39",
+   "title": "The ending",
+   "scenes": [
+    "es15"
+   ],
+   "first_shot": 64,
+   "last_shot": 65,
+   "length_s_at_labels": 16
+  }
+ ],
+ "youtube_text": "0:00 Standing on the equator\n0:14 The question, exactly\n0:33 Case one: the ground stops\n1:56 Case two: a slow fade\n2:53 Case three: no spin left\n3:49 Case three: how hot and how cold\n4:19 Case three: the weather\n4:44 Case three: the magnetic field\n5:38 Case three: the sea and the Moon\n6:30 Case three: the satellites\n6:55 Could anything do this?\n7:20 The answer\n8:00 The real Earth today\n8:39 The ending"
+}

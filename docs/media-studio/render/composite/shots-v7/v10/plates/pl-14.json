@@ -1,0 +1,131 @@
+{
+ "name": "pl-14",
+ "seed": 314,
+ "notes": "PL-14 (V10, finding E15): the North Atlantic side, for the tide shots 45 and 46. 4.2 R over 57 N 32 W, aimed at the planet's centre, disc the size of PL-6's; Sun as PL-6's (subsolar latitude 23.44 N) at 20 W, 12 degrees east of the camera's meridian, so the light comes from below and a little to the right, both shores of the ocean are in daylight and the night is a thin arc beyond the pole. The camera is turned about its own axis so that the coast at the Bay of Fundy (45.0 N 64.5 W) lies at 184.6 degrees on screen, where shot 45's coast marker already stands (so the Moon's angles of shots 45 and 46 are unchanged); north is therefore a few degrees right of screen-up. PL-6's maps (June day map with the MENDED sea-ice composite), surface values, atmosphere pass and grade; no clouds, lights or stars.",
+ "maps": {
+  "day": "day_8k_june_ice",
+  "clouds": "clouds"
+ },
+ "camera": {
+  "position": [
+   3.454029046,
+   -0.475594655,
+   2.341685947
+  ],
+  "target": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 37.64718,
+  "up": [
+   -0.535995355,
+   0.174369416,
+   0.826017122
+  ],
+  "roll_deg": 12.4335
+ },
+ "sun": {
+  "direction": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": -32.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "clouds": false,
+  "cloud_shadows": false,
+  "night_lights": false,
+  "specular": false,
+  "stars": false,
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.2,
+  "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
+  "night_side_floor": 0.0,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": false,
+  "dither_8bit": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "exposure": -0.4
+}

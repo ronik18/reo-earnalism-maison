@@ -17,14 +17,16 @@
   {"key": "f01s020-7", "media": "still", "reviewer": "people", "severity": "medium", "detail": "The crowd reads younger than the elders the narration describes.", "kind": null, "rule": "people-other"},
   {"key": "plate-novel-vision-night--c3", "media": "still", "reviewer": "faces", "severity": "high", "detail": "The full moon has a cartoon eye and nose, an anthropomorphic face in an empty plate.", "kind": "face_in_object", "rule": "faces-in-objects"},
   {"key": "plate-inner-courtyard-day--c2", "media": "still", "reviewer": "faces", "severity": "high", "detail": "The open wooden door has a pair of cartoon eyes and brows drawn on it, a face on an object in a plate that must hold no figures.", "kind": "face_in_object", "rule": "faces-in-objects"},
-  {"key": "anchor-kusum-default--c1", "media": "still", "reviewer": "face", "severity": "medium", "detail": "Two stacked black dots on the forehead instead of one small bindi.", "kind": null, "rule": "face-other"},
-  {"key": "anchor-suppliants-default--c3", "media": "still", "reviewer": "other", "severity": "low", "detail": "Street and doorway setting despite 'plain background' in the prompt.", "kind": null, "rule": "other"},
-  {"key": "plate-narrator-house-day--c3", "media": "still", "reviewer": "geometry", "severity": "low", "detail": "The safe's upper keyhole reads like a cartoon eye.", "kind": null, "rule": "other"},
+  {"key": "anchor-kusum-default--c1", "media": "still", "reviewer": "face", "severity": "medium", "detail": "Two stacked black dots on the forehead instead of one small bindi.", "kind": "off_canon", "rule": "departs-from-brief"},
+  {"key": "anchor-suppliants-default--c3", "media": "still", "reviewer": "other", "severity": "low", "detail": "Street and doorway setting despite 'plain background' in the prompt.", "kind": "off_canon", "rule": "departs-from-brief"},
+  {"key": "plate-narrator-house-day--c3", "media": "still", "reviewer": "geometry", "severity": "low", "detail": "The safe's upper keyhole reads like a cartoon eye.", "kind": "face_in_object", "rule": "face-in-object-by-wording"},
   {"key": "anchor-boy-default--c1", "media": "still", "reviewer": "hands", "severity": "low", "detail": "The right hand is a simplified mitten with merged fingers; the finger count is not readable.", "kind": "hands", "rule": "taxonomy-exact"},
   {"key": "plate-gate-platform-dawn--c1", "media": "still", "reviewer": "anatomy", "severity": "medium", "detail": "The two door leaves stand free in front of the wall, an impossible gate construction.", "kind": "limbs", "rule": "taxonomy-exact"},
   {"key": "anchor-narrator-default--c2", "media": "still", "reviewer": "text", "severity": "high", "detail": "Garbled letters on the signboard above the door.", "kind": "lettering", "rule": "taxonomy-exact"},
   {"key": "anchor-chaprasi-default--c1", "media": "still", "reviewer": "identity", "severity": "medium", "detail": "Both peons wear grey chin beards; canon is black moustaches only, men about 35.", "kind": "identity", "rule": "taxonomy-exact"},
   {"key": "f01s023-10-t3", "media": "clip", "reviewer": "motion", "severity": "high", "detail": "The face edge tears while the camera glides.", "kind": "edge_tear", "rule": "taxonomy-exact"},
-  {"key": "f01s024-4", "media": "still", "reviewer": "violence", "severity": "high", "detail": "The shot shows blood on the floor.", "kind": "blood_violence", "rule": "taxonomy-exact"}
+  {"key": "f01s024-4", "media": "still", "reviewer": "violence", "severity": "high", "detail": "The shot shows blood on the floor.", "kind": "blood_violence", "rule": "taxonomy-exact"},
+  {"key": "anchor-deputy-default--c1", "media": "still", "reviewer": "seam", "severity": "medium", "detail": "The new whiskers stop in a flat, blurred line at the lower edge of the edit box.", "kind": "edge_tear", "rule": "edit-seam"},
+  {"key": "anchor-father-default--c1", "media": "still", "reviewer": "instruction", "severity": "high", "detail": "A buttoned waistcoat rather than the plain vest the edit asked for.", "kind": "off_canon", "rule": "edit-instruction-missed"}
  ]
 }

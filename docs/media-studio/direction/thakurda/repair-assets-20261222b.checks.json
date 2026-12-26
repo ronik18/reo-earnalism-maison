@@ -1,0 +1,100 @@
+[
+ {
+  "id": "THK-F1-W1-lane",
+  "frames_decoded": 115,
+  "frames_expected": 115,
+  "max_mean_diff_vs_still": 2.38,
+  "max_luma_step": 0.171
+ },
+ {
+  "id": "THK-F1-W2-elder",
+  "frames_decoded": 197,
+  "frames_expected": 197,
+  "max_mean_diff_vs_still": 2.23,
+  "max_luma_step": 0.15
+ },
+ {
+  "id": "THK-F1-W3-mansion",
+  "frames_decoded": 108,
+  "frames_expected": 108,
+  "max_mean_diff_vs_still": 2.34,
+  "max_luma_step": 0.191
+ },
+ {
+  "id": "THK-F1-W4-houses",
+  "frames_decoded": 72,
+  "frames_expected": 72,
+  "max_mean_diff_vs_still": 2.33,
+  "max_luma_step": 0.213
+ },
+ {
+  "id": "THK-F1-W5-window",
+  "frames_decoded": 137,
+  "frames_expected": 137,
+  "max_mean_diff_vs_still": 1.39,
+  "max_luma_step": 0.086
+ },
+ {
+  "id": "THK-F5-S10-kusum-eyes",
+  "frames_decoded": 114,
+  "frames_expected": 114,
+  "max_mean_diff_vs_still": 2.27,
+  "max_luma_step": 0.109
+ },
+ {
+  "id": "THK-F6-S3-canon",
+  "frames_decoded": 89,
+  "frames_expected": 89,
+  "max_mean_diff_vs_still": 2.36,
+  "max_luma_step": 0.198
+ },
+ {
+  "id": "THK-F6-S8-canon",
+  "frames_decoded": 151,
+  "frames_expected": 151,
+  "max_mean_diff_vs_still": 2.26,
+  "max_luma_step": 0.19
+ },
+ {
+  "id": "THK-F6-S15-canon",
+  "frames_decoded": 159,
+  "frames_expected": 159,
+  "max_mean_diff_vs_still": 2.32,
+  "max_luma_step": 0.097
+ },
+ {
+  "id": "THK-RF-0824-elder-hookah",
+  "frames_decoded": 98,
+  "frames_expected": 98,
+  "max_mean_diff_vs_still": 2.24,
+  "max_luma_step": 0.179
+ },
+ {
+  "id": "THK-F3-R-speaker",
+  "frames_decoded": 131,
+  "frames_expected": 131,
+  "max_mean_diff_vs_still": 2.22,
+  "max_luma_step": 0.148
+ },
+ {
+  "id": "THK-NB-s010-5",
+  "frames_decoded": 154,
+  "frames_expected": 154,
+  "max_mean_diff_vs_still": 2.2,
+  "max_luma_step": 0.186
+ },
+ {
+  "id": "THK-NB-s023-6",
+  "frames_decoded": 113,
+  "frames_expected": 113,
+  "max_mean_diff_vs_still": 2.29,
+  "max_luma_step": 0.168
+ },
+ {
+  "id": "THK-NB-s028-13",
+  "frames_decoded": 63,
+  "frames_expected": 63,
+  "max_mean_diff_vs_still": 2.22,
+  "max_luma_step": 0.122
+ }
+]

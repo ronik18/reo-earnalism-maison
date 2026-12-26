@@ -1,0 +1,35 @@
+{
+ "files": {
+  "THK-F4-S14-guest-v5.mp4": {
+   "bytes": 3451275,
+   "key": "media/sha256/d3/d327b942d529a25a6001e4827a35a7cf4480224e85a16b448f71e67e009ef1ba.mp4",
+   "sha256": "d327b942d529a25a6001e4827a35a7cf4480224e85a16b448f71e67e009ef1ba"
+  },
+  "THK-S23-12-head-bowed-v1.mp4": {
+   "bytes": 884139,
+   "key": "media/sha256/4d/4d2e9527887a78e83d5b64fd399ed8855489adc479fb67852dc4092eebbe6559.mp4",
+   "sha256": "4d2e9527887a78e83d5b64fd399ed8855489adc479fb67852dc4092eebbe6559"
+  },
+  "THK-S23-14-kusum-veiled-v1.mp4": {
+   "bytes": 2490357,
+   "key": "media/sha256/9c/9c1a97726dc7341dff97725bdb73e2bd594a758cf9e4d49f7577279ce4750e3b.mp4",
+   "sha256": "9c1a97726dc7341dff97725bdb73e2bd594a758cf9e4d49f7577279ce4750e3b"
+  },
+  "f01s023-12-head-bowed.png": {
+   "bytes": 975555,
+   "key": "media/sha256/17/17438805ea1f5881f82f15f3b2d3250ce4b5c5f871824ac85ac0d365b20e2680.png",
+   "sha256": "17438805ea1f5881f82f15f3b2d3250ce4b5c5f871824ac85ac0d365b20e2680"
+  },
+  "f01s023-12-head-up.png": {
+   "bytes": 978036,
+   "key": "media/sha256/ef/ef29dcf94714e17b80bc542f52c402e25de9af2866e6cd37c51c9d217c8ede01.png",
+   "sha256": "ef29dcf94714e17b80bc542f52c402e25de9af2866e6cd37c51c9d217c8ede01"
+  },
+  "f01s023-14-kusum-veiled.png": {
+   "bytes": 804330,
+   "key": "media/sha256/0d/0da84b750575ad236e5cd6cf2441452ddf4d387b1d4d07441bb8d2ff917ee8f3.png",
+   "sha256": "0da84b750575ad236e5cd6cf2441452ddf4d387b1d4d07441bb8d2ff917ee8f3"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

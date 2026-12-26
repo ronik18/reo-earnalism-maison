@@ -1,0 +1,36 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "derived_by": "paint.py (deterministic)",
+ "assets": [
+  {
+   "id": "THK-F1-W1-lane-v3",
+   "repair": "F1 (E-01)",
+   "status": "PROPOSED",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222f/stills/f01s001-15-nowire-v3.png",
+   "source_sha256": "8ba714de83c530600a3c5a9e7e6f98e83051f21b3a0e8e49b965860592088220",
+   "box0": [
+    0.0,
+    0.0,
+    1344.0,
+    756.0
+   ],
+   "box1": [
+    25.85,
+    14.54,
+    1318.15,
+    741.46
+   ],
+   "ease": "both",
+   "j_in": 84,
+   "j_out": 174,
+   "head": 12,
+   "tail": 12,
+   "words": "cue 1-2 (greeting)",
+   "note": "wires and switch plates painted out with roofs, brackets and chains untouched",
+   "derived_from": "fcf13722"
+  }
+ ]
+}

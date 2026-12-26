@@ -32,6 +32,7 @@ def test_snapshot_and_diff(tmp_path):
 ROLE_SAMPLES = [
     ("owner/rights.json", "owner"), ("root/maison/narration-only-approval.json", "owner"),
     ("docs/OWNER_TASKS.md", "owner"), ("choices-stills.json", "owner"),
+    ("root/review/independent/film_master-0123456789ab.json", "reviewer"), ("reviewer-choices-stills.json", "reviewer"),
     ("root/film/film-01/shots/s01.approved.json", "reviewer"),
     ("root/quality/shots/review-stills-1.json", "root"), ("root/quality/episode-review-01.json", "root"),
     ("root/film/film-01/episode-names.json", "root"), ("production/audiovisual/elevenlabs-ledger.json", "root"),

@@ -1,0 +1,121 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r1-a01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 1,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r1-a01#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "The narrator added the word 'and' before the figure '1,674 kilometres an hour'."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words were pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is natural and free of synthetic artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pace is appropriate for a documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are well-placed and natural."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaging and reflects the content."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clear and free of background noise."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:11",
+    "observation": "Narrator adds the word 'and' before '1,674 kilometres'.",
+    "severity": "low"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 4096,
+ "media_resolution": "default",
+ "model": "gemini-3.1-flash-lite",
+ "model_version": "3.1-flash-lite-05-2026",
+ "packet": {
+  "path": "../../packets/es-narr-r1-a01/packet.json",
+  "sha256": "6f3911e1dd2da3c82f5368850302970825d35479d64faf09545dfa4e99417058"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "8cabf766839ac8dfa9bb7389877491e4f5961af6b39c91151d8fe8810c83762a",
+ "response_model_version": "gemini-3.1-flash-lite",
+ "response_sha256": "7b6aeacacc207c1b65893464540b03fd179093adb0dc24c16e1b46068bf2a05e",
+ "result_sha256": "33eb183874364a43353bcba6f1bceef847b3f92f1d8f268e62319c2d23d70a95",
+ "review_id": "es-narr-r1-a01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "7c5eb23c36e823c7adb1a127518a4d35befa1c99c347cef4e019ea3cc683d9b4",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "minimal",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 2112,
+   "text": 1507
+  },
+  "output_tokens": 402
+ },
+ "usage_usd": "0.002036",
+ "worst_case_usd": "0.530432",
+ "written_at": "2026-12-17T18:03:36Z"
+}

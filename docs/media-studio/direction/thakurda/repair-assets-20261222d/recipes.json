@@ -1,0 +1,63 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "derived_by": "paint.py (deterministic); stills/ is git-ignored and rebuilt by it",
+ "assets": [
+  {
+   "status": "PROPOSED",
+   "ease": "both",
+   "head": 12,
+   "tail": 12,
+   "id": "THK-F5-S10-kusum-eyes-v2",
+   "repair": "F5 (C-01)",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222d/stills/f01s023-s10-graded.png",
+   "source_sha256": "1d8e5284896aa27c6e7c1cc41a3405d5530ad050809f8700ab278a38e1e84bf2",
+   "derived_from": "64e2de60",
+   "box0": [
+    0,
+    0,
+    1344,
+    756
+   ],
+   "box1": [
+    19.57,
+    11.01,
+    1324.43,
+    744.99
+   ],
+   "j_in": 32828,
+   "j_out": 32917,
+   "words": "sharp lightning glance, she said",
+   "note": "bindi and tear tracks added, room and skin graded to S9; lay with S9 d26b09bb"
+  },
+  {
+   "status": "PROPOSED",
+   "ease": "both",
+   "head": 12,
+   "tail": 12,
+   "id": "THK-RF-0824-tobacco-tin-v2",
+   "repair": "R-FACES (C-03)",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222d/stills/f01s008-6-nodoor.png",
+   "source_sha256": "2b7f0d8adad9ff9933078a6ea6ba43f6f024d45e538767c21ce955b8fa336b52",
+   "derived_from": "3784b573",
+   "box0": [
+    0,
+    180,
+    900,
+    686.25
+   ],
+   "box1": [
+    18,
+    190,
+    882,
+    676
+   ],
+   "j_in": 12115,
+   "j_out": 12188,
+   "words": "বেশ ভাই, বেশ তামাক।",
+   "note": "glazed door, handle and lock covered by the mirrored curtain"
+  }
+ ]
+}

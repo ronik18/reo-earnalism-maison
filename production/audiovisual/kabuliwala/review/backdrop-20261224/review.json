@@ -1,0 +1,178 @@
+{
+ "reviewer": "canon-subagent-kbbd-20261224",
+ "made_the_pictures": false,
+ "picture_version": "bd (record.json)",
+ "results": [
+  {
+   "key": "anchor-mini-default",
+   "sha256": "6c752b6bd10dd4cb6e919cfc13179b01ae96eb505572e267e27d83f02cb11373",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off canon: bangle count",
+     "detail": "Three thin red bangles on each wrist (6 in all); canon says two thin red glass bangles."
+    },
+    {
+     "severity": "high",
+     "kind": "finger count",
+     "detail": "Hand on viewer's left: thumb, a curled tip behind it and one finger block with a single crease, so at most 3 fingers plus thumb (mirrored hand has two creases). A finger hidden or fused cannot be ruled out; by visible count one is missing."
+    },
+    {
+     "severity": "medium",
+     "kind": "neckline smear",
+     "detail": "At the neck, right of centre (about x 485-505, y 730-775), skin bleeds in a soft wedge into the yellow sari and the neckline outline breaks off."
+    },
+    {
+     "severity": "medium",
+     "kind": "halo / leftover background",
+     "detail": "Pale crescent with a grey hairline outside the hair on viewer's right (crown to ear, about x 500-690, y 285-520), and a detached thin arc with pale sliver on viewer's left (x 230-280, y 380-470)."
+    },
+    {
+     "severity": "low",
+     "kind": "wrist fringes",
+     "detail": "Small white and pink flecks at the bangle ends, mostly on the inner side of the viewer's-left wrist next to the sari."
+    },
+    {
+     "severity": "low",
+     "kind": "shading",
+     "detail": "Hard, ruler-straight vertical shade edge down the viewer's-left side of the sari, chest to hem, cutting across the red borders."
+    },
+    {
+     "severity": "low",
+     "kind": "cut-out edge",
+     "detail": "Figure outline is stair-stepped and in places thin or absent (hands, sari sides); faint light fringe under the lower right hem."
+    },
+    {
+     "severity": "low",
+     "kind": "stray marks",
+     "detail": "Dot on the second toe and short detached stroke on the big toe of the viewer's-right foot."
+    },
+    {
+     "severity": "low",
+     "kind": "floor-line seam",
+     "detail": "A 1-2 px pale pink line runs the whole width where wall meets floor (y about 1300); wall and floor are otherwise flat."
+    }
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "sha256": "dacf1187769a936fad9c01bf1aaf010071774043882c9f4a62ba1cc164050e37",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "finger count",
+     "detail": "Hand on viewer's right: thumb plus only 3 fingers (two crease lines); the other hand shows thumb plus 4. A little finger hidden behind cannot be ruled out; by visible count one is missing."
+    },
+    {
+     "severity": "medium",
+     "kind": "veil border",
+     "detail": "The veil's inner edges carry soft, washed-out pale pink bands instead of a crisp red border; they blur and fade out before the crown (about x 345-370 and 548-560, y 280-420)."
+    },
+    {
+     "severity": "low",
+     "kind": "halo at foot",
+     "detail": "Lighter ragged fringe outside the outline along the bottom of the viewer's-left foot (about x 300-380, y 1540-1590)."
+    },
+    {
+     "severity": "low",
+     "kind": "toe line art",
+     "detail": "Stray cross-hatch strokes over the small toes of both feet and a loop-shaped mark on the viewer's-left big toe. Toe count is 5 and 5."
+    },
+    {
+     "severity": "low",
+     "kind": "bangles",
+     "detail": "White conch bangles are thick, much wider than the wrist and read as loose rings; count is one white and one red per wrist."
+    },
+    {
+     "severity": "low",
+     "kind": "line art",
+     "detail": "Dark-red turned fold of the hanging sari end (about x 595-660, y 1150-1215) is a flat blob with no outline, unlike the rest."
+    },
+    {
+     "severity": "low",
+     "kind": "ear fleck",
+     "detail": "Small pale dot on the lobe of the ear on viewer's left."
+    },
+    {
+     "severity": "low",
+     "kind": "cut-out edge",
+     "detail": "Outline is stair-stepped and very thin along the veil and arms."
+    },
+    {
+     "severity": "low",
+     "kind": "floor-line seam",
+     "detail": "A 1-2 px pale pink line runs the whole width where wall meets floor (y about 1300); wall and floor are otherwise flat."
+    }
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "sha256": "4d3a1d3f27afa6f59526605a81515c599cc6ee916fbdcc4825b25c1777af26d5",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "toe count",
+     "detail": "Foot on viewer's right (his left): big toe plus only 3 small toes (two crease lines), 4 in all. The other foot has 5."
+    },
+    {
+     "severity": "high",
+     "kind": "finger count",
+     "detail": "Hand on viewer's left, back of hand in full view: thumb plus only 3 fingers, 4 digits. A hidden little finger cannot be ruled out; none is drawn."
+    },
+    {
+     "severity": "medium",
+     "kind": "malformed far hand",
+     "detail": "Hand on viewer's right is a thin angular strip with nested ear-like curls, cut by the shirt edge and overlaid by the shawl fringe; fingers cannot be read or counted."
+    },
+    {
+     "severity": "medium",
+     "kind": "face blemish",
+     "detail": "Reddish scratch-like mark on the bridge of the nose (about x 497-510, y 362-372), visible at full size."
+    },
+    {
+     "severity": "low",
+     "kind": "garment merge",
+     "detail": "On viewer's left the grey back flap of the shirt runs into the trouser leg with no hem line (about x 290-330, y 1200-1300)."
+    },
+    {
+     "severity": "low",
+     "kind": "leg gap",
+     "detail": "Between the legs low down: outline on the right leg stops and ends in a soft grey smear (about y 1370-1400); pale speck at the gap's top."
+    },
+    {
+     "severity": "low",
+     "kind": "sandal",
+     "detail": "Ankle outline shows through the upper strap of the viewer's-left sandal."
+    },
+    {
+     "severity": "low",
+     "kind": "contact shadow",
+     "detail": "A strip of unshaded floor shows under the sole of the viewer's-right sandal, so it reads slightly lifted."
+    },
+    {
+     "severity": "low",
+     "kind": "stray marks",
+     "detail": "Speck on the viewer's-left forearm; zigzag notch in the shirt placket line."
+    },
+    {
+     "severity": "low",
+     "kind": "fringe softness",
+     "detail": "Blurred, soft-edged patch below the shawl fringe where it meets the shirt."
+    },
+    {
+     "severity": "low",
+     "kind": "cut-out edge",
+     "detail": "Stair-stepped, broken matte edge along the viewer's-left side of shirt and trousers."
+    },
+    {
+     "severity": "low",
+     "kind": "floor-line seam",
+     "detail": "A 1-2 px pale pink line runs the whole width where wall meets floor (y about 1300); wall and floor are otherwise flat."
+    }
+   ]
+  }
+ ]
+}

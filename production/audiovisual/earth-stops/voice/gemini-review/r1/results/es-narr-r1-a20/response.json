@@ -1,0 +1,27 @@
+{
+ "body_bytes": 3045,
+ "body_sha256": "29d8ffda3c9791f4d32936176dad4ed8bd11ff62a858a45b5ac830d0d2b75609",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a20#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:20\",\n      \"observation\": \"The narrator says 'twenty-one' instead of 'twenty-one kilometres' at that specific spot. Actually, checking the audio again, the narrator says 'twenty-one kilometres' as per script. Wait, checking again: '...about 21 kilometres.' The narrator actually says 'about 21 kilometres'. The script text says 'about twenty-one kilometres'. That is a match.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:06\",\n      \"observation\": \"Narrator adds 'instead' after 'slowly', but that is in the script. Wait, I see 'instead' is in the script. The script is 'Spin the planet down slowly instead'. Narrator says 'Spin the planet down slowly instead'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"info\",\n      \"locator\": \"00:05\",\n      \"observation\": \"The script uses numerical '21' in the text but the narrator says 'twenty-one'. This is a minor deviation from the text format.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the script accurately.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words are pronounced correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is free of synthetic artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are natural.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 603,
+  "promptTokenCount": 2796,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1422
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1374
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 3399
+ }
+}

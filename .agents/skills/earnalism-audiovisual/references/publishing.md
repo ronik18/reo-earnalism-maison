@@ -1,5 +1,7 @@
 # Publishing
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 Publish only when the owner says so, and only to the destinations the owner names.
 Root/Integration owns provider mutations; this skill prepares and stages.
 
@@ -12,15 +14,22 @@ Root/Integration owns provider mutations; this skill prepares and stages.
   GET after an entitlement check, never cached (`contracts/cache-policy.json`
   `private_r2_film`). Films built from stills and narration are small (the 21-minute
   বিচারক film-01 is about 13 MB), so adaptive streaming is not needed.
-- **YouTube and other social destinations get reels, Shorts and trailers**, each pointing to
-  the full film on Maison. Full films are not posted to social platforms.
+- **Full films are published on YouTube, for all four pillars** (owner decision,
+  16 December 2026: "Full films on YouTube"; this replaces the 24 November rule that kept
+  full films off social platforms). Long-form YouTube is the revenue engine of the
+  media-studio mandate (`docs/media-studio/MASTER_MANDATE.md`). A film still goes out only
+  when its rights and clearance are complete, its acceptance contract is met, and either the
+  owner says so or a standing publication authorisation approved by the owner covers it.
+  The Maison route above stays available.
+- **Instagram and other social destinations get reels, Shorts and trailers**, each pointing to
+  the full film on YouTube.
 - Maison's film delivery path (grant endpoint and player) is not built yet; until it is,
   films are produced, reviewed and archived but not offered on Maison.
 - Access defaults to `free`, matching the Reader offering.
 
 ### Steps
 
-1. After a passing `qc` of the assembled film (and the owner's review),
+1. After a passing `qc` of the assembled film (and its independent review),
    `python3 -m eav.cli bundle-audio --root <root> --out <bundle dir> --frame-dir <dir>
    [--score-dir <dir> --score-route vcsl|ace-step:<music job_id>]` (profile `audiobook`, the default)
    writes one mono 64 kbps MP3 per Maison unit with its own master (`eav.mix.master_audiobook`: −18 LUFS ±1,
@@ -71,7 +80,7 @@ Root/Integration owns provider mutations; this skill prepares and stages.
 
 ### Film bundle (full film to private R2)
 
-After the film's `qc` passes (and the owner's review):
+After the film's `qc` passes (and its independent review):
 `python3 -m eav.cli bundle-film --root <root> --film film-NN --unit-id <Maison unit UUID>
 --out <bundle dir>` writes `film.mp4` (copy), `film.vtt` (the SRT with WebVTT timestamps)
 and `film.json` (schema `earnalism.audiovisual-film-bundle.v1`: unit id, file names, SHA-256
@@ -97,8 +106,8 @@ the owner's quote and a `recorded_in` file such as `docs/OWNER_TASKS.md` holding
 the job id and the digest's first 12 characters). Any re-take voids it. The truncation gate
 and `--accept-qc` apply as before, and a line the current narration score flags with category
 `truncation` (silent, "no speech", or cut off at a far-too-fast rate) is refused with exit 5,
-naming its unit keys, unless the owner accepted exactly that unit with `--accept-qc <unit>` after
-listening (the event records them as `score_truncated`). The evidence draft gets `dry_narration: true` and a
+naming its unit keys, unless exactly that unit was accepted with `--accept-qc <unit>` after a
+validated audio check (or the owner's listen) (the event records them as `score_truncated`). The evidence draft gets `dry_narration: true` and a
 `narration_only_release` block, and the event is `bundle_audio` / `narration_only`.
 
 The CLI's `Next:` line still points to the film pipeline afterwards. The next Maison step is

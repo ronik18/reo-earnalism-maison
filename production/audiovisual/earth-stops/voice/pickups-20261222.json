@@ -1,0 +1,561 @@
+{
+ "schema": "earth-stops.narration-pickups/1",
+ "written_at": "2026-12-22T06:18:09Z",
+ "status": "PROPOSED: verified takes, not in the film. Timing v5, captions v5, script v7.5, the mix and the assembly are unchanged; the timeline owner adopts these.",
+ "authority": "owner's wording choice, 22 December 2026; narration credits amendment of 17 December 2026",
+ "corrections": [
+  {
+   "id": "R2",
+   "passage": "p08",
+   "script_sentence": "S46",
+   "timing_sentence": "S44",
+   "shot": 37,
+   "film_time_v5": "04:51.4",
+   "old": "Earth's field comes from its fast spin together with a core of molten iron and nickel.",
+   "new": "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field.",
+   "pickup": {
+    "id": "p08-s44-t01",
+    "file": "p08-s44-t01.mp3",
+    "sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+    "bytes": 140884,
+    "duration_s": 7.706,
+    "credits": 59
+   },
+   "joined": {
+    "id": "p08-t06",
+    "file": "p08-t06.mp3",
+    "sha256": "9236e2bd80ed3eebf646e560cde86a023381fda5371ab52314c62729f2ef9772",
+    "bytes": 877315,
+    "duration_s": 54.805,
+    "credits": 0,
+    "made_from": [
+     "p08-t05.mp3 0 to 6.6093 s",
+     "p08-s44-t01.mp3 whole (7.6800 s)",
+     "p08-t05.mp3 12.1531 s to end"
+    ]
+   },
+   "join": {
+    "base": "p08-t05",
+    "base_kept_s": [
+     [
+      0,
+      6.6093
+     ],
+     [
+      12.1531,
+      "end"
+     ]
+    ],
+    "joins_at_s": [
+     6.6093,
+     14.2893
+    ],
+    "level_at_joins_db": [
+     -88.6,
+     -85.8
+    ],
+    "new_sentence_sounds_s": [
+     6.674,
+     14.088
+    ],
+    "gap_before_s": 0.6,
+    "gap_before_old_s": 0.6,
+    "gap_after_s": 0.514,
+    "gap_after_old_s": 0.552
+   },
+   "change": {
+    "old_decoded_s": 52.64,
+    "new_decoded_s": 54.776,
+    "ms": 2136.2,
+    "frames_at_24": 51.26
+   },
+   "match": {
+    "new_lufs": -23.4,
+    "old_sentence_lufs": -24.0,
+    "neighbours_lufs": [
+     -24.2,
+     -24.1
+    ],
+    "new_pitch_hz": 105.9,
+    "old_pitch_hz": 105.9,
+    "neighbours_pitch_hz": [
+     105.0,
+     97.9
+    ],
+    "new_wpm": 152,
+    "old_wpm": 182,
+    "neighbours_wpm": [
+     189,
+     148
+    ],
+    "spectrum_correlation_old": 0.977,
+    "spectrum_correlation_neighbours": 0.986
+   }
+  },
+  {
+   "id": "R1",
+   "passage": "p12",
+   "script_sentence": "S73",
+   "timing_sentence": "S71",
+   "shot": 60,
+   "film_time_v5": "08:03.6",
+   "old": "By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not been exactly 86,400 seconds since around 1820.",
+   "new": "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds.",
+   "pickup": {
+    "id": "p12-s71-t01",
+    "file": "p12-s71-t01.mp3",
+    "sha256": "75b6d4e0276f15c55303ad9727595226cb2a8c6336d696d3c6a513733c4f4af4",
+    "bytes": 151333,
+    "duration_s": 8.359,
+    "credits": 39
+   },
+   "joined": {
+    "id": "p12-t03",
+    "file": "p12-t03.mp3",
+    "sha256": "330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b",
+    "bytes": 1268107,
+    "duration_s": 79.229,
+    "credits": 0,
+    "made_from": [
+     "p12-t02.mp3 0 to 42.3708 s",
+     "p12-s71-t01.mp3 whole (8.3200 s)",
+     "p12-t02.mp3 55.9731 s to end"
+    ]
+   },
+   "join": {
+    "base": "p12-t02",
+    "base_kept_s": [
+     [
+      0,
+      42.3708
+     ],
+     [
+      55.9731,
+      "end"
+     ]
+    ],
+    "joins_at_s": [
+     42.3708,
+     50.6908
+    ],
+    "level_at_joins_db": [
+     -87.4,
+     -86.7
+    ],
+    "new_sentence_sounds_s": [
+     42.436,
+     50.569
+    ],
+    "gap_before_s": 0.446,
+    "gap_before_old_s": 0.454,
+    "gap_after_s": 0.441,
+    "gap_after_old_s": 0.448
+   },
+   "change": {
+    "old_decoded_s": 84.48,
+    "new_decoded_s": 79.198,
+    "ms": -5282.3,
+    "frames_at_24": -126.77
+   },
+   "match": {
+    "new_lufs": -24.5,
+    "old_sentence_lufs": -26.3,
+    "neighbours_lufs": [
+     -24.5,
+     -24.8
+    ],
+    "new_pitch_hz": 111.7,
+    "old_pitch_hz": 102.8,
+    "neighbours_pitch_hz": [
+     97.6,
+     117.4
+    ],
+    "new_wpm_as_written": 95,
+    "new_wpm_spoken_about": 154,
+    "spectrum_correlation_old": 0.986,
+    "spectrum_correlation_neighbours": 0.981
+   },
+   "evidence_gap": "sources.md has no row for the 2015 mean: the sentence is tagged UNVERIFIED-2015-MEAN in script v7.6 until the factual review adds one"
+  }
+ ],
+ "join_method": "cut in the silent gaps, 5 ms fades, no gain, mp3 128k mono; peak within 20 ms of a join at most 6.7e-05; the unchanged parts are encoded a second time, difference about -49.5 dB RMS",
+ "credits": {
+  "this_job": 98,
+  "title_total": 8813,
+  "title_ceiling": 11700,
+  "generations": 2,
+  "second_takes": 0,
+  "usage_read": "usage read at 2026-12-22 05:20 UTC, covers the batch; included plan credits only"
+ },
+ "recognisers": {
+  "models": [
+   "whisper-small.en",
+   "parakeet-tdt-0.6b-v2"
+  ],
+  "pickup_sentences": "both hear both sentences word for word (one added comma)",
+  "whole_narration": "narration-verification-v6.json: 11 passages CLEAN, p12-t03 DEFECT",
+  "p12_defect": "both transcripts read \"1.3% ... 3 milliseconds\". The recogniser scripts cut the take into windows of at most 25 s, and one cut fell at 45.94 s, inside \"one point three\". The same file cut at sentence gaps (18.4, 37.4, 57.15, 72.95 s) is heard correctly by both.",
+  "p12_recut": "narration-verification-v6-p12-recut.json: verdict ONE-RECOGNISER, because Parakeet writes 2015 as \"twenty fifteen\", which the comparison does not match to the digits; no word is different",
+  "p12_recut_transcripts": {
+   "whisper": {
+    "A": "So, what would happen if Earth stopped rotating? If only the ground stopped, everything not fastened down would start out moving east at up to 1674 km/h, and the spin still held by the air, sea and core would pass some back to the rock.",
+    "B": "If the spin faded slowly enough for the rock to keep pace, it would round out along with the sea, and a faster collapse would send water toward the poles. If nothing at all were left spinning, the sun would rise in the west almost everywhere, a day would last a year, and the moon's tides would begin to spin Earth back up.",
+    "C": "None of this is a forecast. The real Earth is doing something much gentler. In 2015, the average day was about 1.3 milliseconds longer than 86,400 seconds. And although Earth's spin is slowing on average, the length of any single day cannot be forecast exactly.",
+    "D": "Tidal flows in the oceans are the main break, and the moon is the biggest influence on those tides. In records reaching back to ancient eclipses, the day has grown longer by a little under two thousandths of a second a century, though a shorter modern record gives less.",
+    "E": "Left alone, that braking would end only when a day matched a lengthened month, not at a standstill."
+   },
+   "parakeet": {
+    "A": "So what would happen if Earth stopped rotating? If only the ground stopped, everything not fastened down would start out moving east at up to one thousand six hundred seventy four kilometers an hour, and the spin still held by the air, sea and core would pass some back to the rock.",
+    "B": "If the spin faded slowly enough for the rock to keep pace, it would round out along with the sea, and a faster collapse would send water toward the poles. If nothing at all were left spinning, the sun would rise in the west almost everywhere, a day would last a year, and the moon's tides would begin to spin Earth back up.",
+    "C": "None of this is a forecast. The real Earth is doing something much gentler. In twenty fifteen the average day was about one point three milliseconds longer than eighty six thousand four hundred seconds. And although Earth's spin is slowing on average, the length of any single day cannot be forecast exactly.",
+    "D": "Tidal flows in the oceans are the main break, and the moon is the biggest influence on those tides. In records reaching back to ancient eclipses, the day has grown longer by a little under two thousandths of a second a century, though a shorter modern record gives less.",
+    "E": "Left alone, that breaking would end only when a day matched a lengthened month, not at a standstill."
+   }
+  },
+  "reused": "transcripts of the ten unchanged takes are the stored ones of the v5 verification"
+ },
+ "meters": {
+  "p08-t05": {
+   "crest_db": 22.93,
+   "peak_db": -1.528864,
+   "rms_db": -24.463458,
+   "noise_floor_db": -83.998125,
+   "duration_s": 52.69,
+   "pitch": {
+    "median_hz": 103.9,
+    "sd_semitones": 4.7,
+    "range_5_95_semitones": 15.22,
+    "voiced_frames": 2674
+   },
+   "wpm": 149,
+   "longest_pause_in_sentence_s": 0.28,
+   "longest_pause_where": "a | core, at 47.76 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p08-t06": {
+   "crest_db": 22.36,
+   "peak_db": -2.407114,
+   "rms_db": -24.767472,
+   "noise_floor_db": -84.473033,
+   "duration_s": 54.8,
+   "pitch": {
+    "median_hz": 104.2,
+    "sd_semitones": 4.75,
+    "range_5_95_semitones": 15.42,
+    "voiced_frames": 2829
+   },
+   "wpm": 147,
+   "longest_pause_in_sentence_s": 0.28,
+   "longest_pause_where": "a | core, at 49.90 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p12-t02": {
+   "crest_db": 22.33,
+   "peak_db": -2.786615,
+   "rms_db": -25.11264,
+   "noise_floor_db": -83.698115,
+   "duration_s": 84.51,
+   "pitch": {
+    "median_hz": 104.4,
+    "sd_semitones": 4.81,
+    "range_5_95_semitones": 14.91,
+    "voiced_frames": 4273
+   },
+   "wpm": 167,
+   "longest_pause_in_sentence_s": 0.32,
+   "longest_pause_where": "a | forecast. at 38.56 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p12-t03": {
+   "crest_db": 22.04,
+   "peak_db": -3.226599,
+   "rms_db": -25.270087,
+   "noise_floor_db": -84.221884,
+   "duration_s": 79.23,
+   "pitch": {
+    "median_hz": 105.2,
+    "sd_semitones": 4.81,
+    "range_5_95_semitones": 15.07,
+    "voiced_frames": 4099
+   },
+   "wpm": 168,
+   "longest_pause_in_sentence_s": 0.32,
+   "longest_pause_where": "a | forecast. at 38.56 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p07-t03": {
+   "crest_db": 23.23,
+   "peak_db": -1.27606,
+   "rms_db": -24.502945,
+   "noise_floor_db": -83.792947,
+   "duration_s": 23.95,
+   "pitch": {
+    "median_hz": 111.0,
+    "sd_semitones": 4.77,
+    "range_5_95_semitones": 15.6,
+    "voiced_frames": 1148
+   },
+   "wpm": 160,
+   "longest_pause_in_sentence_s": 0.32,
+   "longest_pause_where": "without | rotation, at 4.08 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p11-t01": {
+   "crest_db": 22.13,
+   "peak_db": -2.291265,
+   "rms_db": -24.420676,
+   "noise_floor_db": -83.920133,
+   "duration_s": 24.35,
+   "pitch": {
+    "median_hz": 113.4,
+    "sd_semitones": 5.12,
+    "range_5_95_semitones": 16.29,
+    "voiced_frames": 1261
+   },
+   "wpm": 145,
+   "longest_pause_in_sentence_s": 0.24,
+   "longest_pause_where": "whole | planet, at 16.88 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p09-t02": {
+   "crest_db": 21.35,
+   "peak_db": -3.705492,
+   "rms_db": -25.058608,
+   "noise_floor_db": -83.841313,
+   "duration_s": 51.15,
+   "pitch": {
+    "median_hz": 104.4,
+    "sd_semitones": 4.89,
+    "range_5_95_semitones": 15.48,
+    "voiced_frames": 2623
+   },
+   "wpm": 164,
+   "longest_pause_in_sentence_s": 0.2,
+   "longest_pause_where": "it | raises at 46.16 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  }
+ },
+ "evenness": {
+  "median_lufs": -24.6,
+  "median_wpm": 152.5,
+  "outside_limits": [
+   "p10 pace -0.159 against a limit of 0.15: unchanged take, the same in gemini-review/evenness-v5.json"
+  ],
+  "p08": {
+   "passage": "p08",
+   "words": 134,
+   "start_s": 283.151,
+   "seconds": 54.805,
+   "lufs": -24.6,
+   "wpm": 146.7,
+   "lu_from_median": 0.0,
+   "pace_from_median": -0.038,
+   "pace_rated": true,
+   "inside": true
+  },
+  "p12": {
+   "passage": "p12",
+   "words": 222,
+   "start_s": 440.526,
+   "seconds": 79.229,
+   "lufs": -25.0,
+   "wpm": 168.1,
+   "lu_from_median": -0.4,
+   "pace_from_median": 0.102,
+   "pace_rated": true,
+   "inside": true
+  }
+ },
+ "gemini": {
+  "model": "gemini-3.8-flash",
+  "round": "r17",
+  "rows": [
+   {
+    "review_id": "es-narr-r17-a01",
+    "take": "p08-t06",
+    "result": "voice/gemini-review/r17/results/es-narr-r17-a01/result.json",
+    "result_sha256": "2251c8c4117a5118daafcd916097b59fe0aa6b6bf3ebe84d318dcce9089126dc",
+    "verdict": "yes on all 10 checks, no findings",
+    "ledger_request_id": "gr.es-narr-r17-a01",
+    "cost_usd": 0.006946
+   },
+   {
+    "review_id": "es-narr-r17-a02",
+    "take": "p12-t03",
+    "result": "voice/gemini-review/r17/results/es-narr-r17-a02/result.json",
+    "result_sha256": "b1c12cb90f3ac1476578af2ab8a98c3cd7440e89968036874e823a3bc20f0ad8",
+    "verdict": "yes on all 10 checks, no findings",
+    "ledger_request_id": "gr.es-narr-r17-a02",
+    "cost_usd": 0.007869
+   }
+  ],
+  "cost_usd": 0.014815,
+  "cap_usd": 0.4,
+  "limits": "the number check (n1) and the join check (j1) have no known-answer controls; pace, noise and feeling are not validated for this model"
+ },
+ "script_proposal": {
+  "script-v7.6.md": "6077ff24861d9a3d168dd05fc5532a0c84f4529e9549e27991ec0d9088d0e532",
+  "script-v7.6-reading.md": "95bd7a7ba83f8487531c0a8bf757573192927e6737663dd48a0228afe2987dcb"
+ },
+ "passages_v7_sha256": "40cad3fbccb18ce17aba65d18fe7f54e49c0449f1cdfca7086e518044d109977",
+ "takes_v6_sha256": "3b607faa55a60b282455c833511c3a6da93c963bfd08eeb4809c289ce06c4e4f",
+ "master_v6": {
+  "sha256": "78e6b314383a3361822418d019f37b45c971b1509bb53b74cb290c387278e056",
+  "duration_s": 532.458333,
+  "frames": 12779,
+  "record": "voice/narration-master-v6.json",
+  "record_sha256": "41a224a8f1d9f5e5aa5334babea8b3d00e740e9e10ad6bda11d8ba2dc172463a",
+  "speech_against_v5": "the ten unchanged passages are sample-identical to master v5; a build with the v5 takes and the new fill is sample-identical inside all twelve passages",
+  "checks": {
+   "length_samples": 25558000,
+   "length_s": 532.458333,
+   "length_frames_at_24": 12779.0,
+   "worst_passage_start_error_ms": 0.0,
+   "no_clipped_sample": true,
+   "sample_peak_dbfs": -1.3,
+   "digital_zero_longest_run_ms_before_the_final_fade_ends": 0.17,
+   "silent_after_s": 523.944,
+   "integrated_lufs": -24.7,
+   "true_peak_dbtp": -1.3,
+   "loudness_range_lu": 4.0,
+   "highest_repetition_in_a_filled_gap": 0.055
+  }
+ },
+ "room_tone": {
+  "fault": "the fill looped the quietest 0.25 s of a take (period 0.22 s) and raised it to about -68 dBFS, some 17 dB above the takes' own silence of about -85 dBFS",
+  "fix": "voice/room_tone.py: noise shaped to the take's own silence at its own level, new for every gap; fade to silence over 1.5 s after the last word, exact silence after it",
+  "limit": 0.5,
+  "before_v5": {
+   "p03": {
+    "from_s": 31.89,
+    "to_s": 33.39,
+    "rms_dbfs": -68.0,
+    "peak_dbfs": -53.4,
+    "repetition": 0.991,
+    "at_lag_s": 0.22
+   },
+   "p04": {
+    "from_s": 114.75,
+    "to_s": 116.25,
+    "rms_dbfs": -68.2,
+    "peak_dbfs": -52.9,
+    "repetition": 0.986,
+    "at_lag_s": 0.22
+   },
+   "p05": {
+    "from_s": 172.07,
+    "to_s": 173.57,
+    "rms_dbfs": -68.3,
+    "peak_dbfs": -52.7,
+    "repetition": 0.985,
+    "at_lag_s": 0.22
+   },
+   "p12": {
+    "from_s": 439.64,
+    "to_s": 441.14,
+    "rms_dbfs": -68.1,
+    "peak_dbfs": -53.3,
+    "repetition": 0.991,
+    "at_lag_s": 0.22
+   },
+   "end": {
+    "from_s": 525.59,
+    "to_s": 535.583,
+    "rms_dbfs": -68.1,
+    "peak_dbfs": -53.3,
+    "repetition": 0.999,
+    "at_lag_s": 0.22
+   }
+  },
+  "after_v6": {
+   "p03": {
+    "from_s": 31.89,
+    "to_s": 33.39,
+    "rms_dbfs": -85.8,
+    "peak_dbfs": -73.5,
+    "repetition": 0.032,
+    "at_lag_s": 0.967
+   },
+   "p04": {
+    "from_s": 114.75,
+    "to_s": 116.25,
+    "rms_dbfs": -85.5,
+    "peak_dbfs": -71.8,
+    "repetition": 0.034,
+    "at_lag_s": 0.88
+   },
+   "p05": {
+    "from_s": 172.07,
+    "to_s": 173.57,
+    "rms_dbfs": -84.9,
+    "peak_dbfs": -71.9,
+    "repetition": 0.038,
+    "at_lag_s": 0.843
+   },
+   "p12": {
+    "from_s": 441.776,
+    "to_s": 443.276,
+    "rms_dbfs": -86.6,
+    "peak_dbfs": -72.8,
+    "repetition": 0.043,
+    "at_lag_s": 0.949
+   },
+   "end": {
+    "from_s": 522.444,
+    "to_s": 532.458,
+    "rms_dbfs": -91.0,
+    "peak_dbfs": -75.0,
+    "repetition": 0.044,
+    "at_lag_s": 0.982
+   }
+  },
+  "gap_names": {
+   "0:31": "p03",
+   "1:54": "p04",
+   "2:52": "p05",
+   "7:20": "p12",
+   "film end": "end"
+  }
+ },
+ "retime_note": {
+  "basis": "arithmetic with timing-v5's rule (reproduces 64 of its 64 shot starts); not an output of make_timing.py",
+  "shot_37_frames": [
+   140,
+   192
+  ],
+  "shot_60_frames": [
+   332,
+   208
+  ],
+  "shots_39_to_59_shift_frames": "+51 or +52",
+  "shots_61_to_65_shift_frames": "-75 or -76",
+  "total_frames": [
+   12854,
+   12779
+  ],
+  "R2_in_master_s": [
+   291.454,
+   298.868
+  ],
+  "R1_in_master_s": [
+   485.712,
+   493.845
+  ],
+  "shot_37_motion": "192 frames from clip frame 69 of MV-3 reach frame 261 of 419, past the boundary at 223: the timeline owner checks this",
+  "shot_60_text": "the on-screen bar and timeline still carry the old figures"
+ },
+ "not_checked": [
+  "no person has listened to the pickups, the joined passages or the master: a listen is owed",
+  "delivery and feeling have been judged by nobody",
+  "factual verification of both sentences is a separate decision",
+  "make_timing.py was not run and there is no timing v6 or captions v6",
+  "the mix, the levelled narration and the film were not rebuilt; the old loop is still in them"
+ ]
+}

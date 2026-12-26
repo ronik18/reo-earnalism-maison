@@ -1,0 +1,541 @@
+{
+ "schema": "earth-stops.master-v23.joins/1",
+ "joins": [
+  {
+   "from": 9,
+   "to": 10,
+   "kind": "cut",
+   "from_sha256": "d7c7f65776839c0604f1369934580316a884621960ae36dcbc3f7e551fc93799",
+   "to_sha256": "52e0d7d10c6e59e33ec46d251c1bb74d5ff70e578f0133bf3344cd6b4e2ac980",
+   "v7": [
+    61.14,
+    53.42
+   ],
+   "v8": [
+    61.14,
+    53.42
+   ]
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "kind": "cut",
+   "from_sha256": "52e0d7d10c6e59e33ec46d251c1bb74d5ff70e578f0133bf3344cd6b4e2ac980",
+   "to_sha256": "55985025ec89894ef5ec92715e30a443b82f1d9e9ecbb8d5a727bad33bfef4c6",
+   "v7": [
+    20.65,
+    15.98
+   ],
+   "v8": [
+    21.01,
+    16.16
+   ]
+  },
+  {
+   "from": 11,
+   "to": 12,
+   "kind": "continuous",
+   "from_sha256": "55985025ec89894ef5ec92715e30a443b82f1d9e9ecbb8d5a727bad33bfef4c6",
+   "to_sha256": "d3a4b67d73fcfef1b612a789d3b748b0a8253295e58c20ed19b59ea5b789fdb1",
+   "v7": [
+    15.94,
+    12.79
+   ],
+   "v8": [
+    16.15,
+    12.8
+   ]
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "kind": "cut",
+   "from_sha256": "d3a4b67d73fcfef1b612a789d3b748b0a8253295e58c20ed19b59ea5b789fdb1",
+   "to_sha256": "857cabade4991d80e45c93a2672f3a42494b8f1b2884158c603b16444256df21",
+   "v7": [
+    51.2,
+    44.61
+   ],
+   "v8": [
+    30.77,
+    30.96
+   ]
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "kind": "cut",
+   "from_sha256": "857cabade4991d80e45c93a2672f3a42494b8f1b2884158c603b16444256df21",
+   "to_sha256": "1d4430ef589e4015252f9fecc797e983fa5c73eef72c149f67d8c096b3a5fdd0",
+   "v7": [
+    68.0,
+    78.37
+   ],
+   "v8": [
+    68.0,
+    78.37
+   ]
+  },
+  {
+   "from": 18,
+   "to": 19,
+   "kind": "continuous",
+   "from_sha256": "90a1a173505a697f71bb9711526983060e91080f2c2a29bf8883cabcad030084",
+   "to_sha256": "6e419f5eef59f51cb16f27c404562c269037cba512443a6299baee39540317e9",
+   "v7": [
+    2.66,
+    1.28
+   ],
+   "v8": [
+    2.66,
+    1.28
+   ]
+  },
+  {
+   "from": 19,
+   "to": 20,
+   "kind": "cut",
+   "from_sha256": "6e419f5eef59f51cb16f27c404562c269037cba512443a6299baee39540317e9",
+   "to_sha256": "86e64e7a188eddd39513c61f70561dfd418f7ecbe2766f0c9abeb3160bed4c42",
+   "v7": [
+    35.16,
+    36.75
+   ],
+   "v8": [
+    31.54,
+    37.15
+   ]
+  },
+  {
+   "from": 21,
+   "to": 22,
+   "kind": "cut",
+   "from_sha256": "ea3405635ecf1e9121aeaba91f89290d605bf1b562db092f377022c701bff75f",
+   "to_sha256": "a6a35e380dd6e90a51a4dd7d2904b4fd9682287b34fce9735484817ea2156c43",
+   "v7": [
+    29.72,
+    23.54
+   ],
+   "v8": [
+    30.25,
+    23.99
+   ]
+  },
+  {
+   "from": 22,
+   "to": 23,
+   "kind": "cut",
+   "from_sha256": "a6a35e380dd6e90a51a4dd7d2904b4fd9682287b34fce9735484817ea2156c43",
+   "to_sha256": "2686dc43a68eb1e2223eef6d8f5cf5b541e55282c806e63402447aaf868bcac8",
+   "v7": [
+    21.93,
+    17.15
+   ],
+   "v8": [
+    22.61,
+    17.7
+   ]
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "kind": "cut",
+   "from_sha256": "2686dc43a68eb1e2223eef6d8f5cf5b541e55282c806e63402447aaf868bcac8",
+   "to_sha256": "7370412934c53b7b4f2f75f0b2eeed58c1934a9434dab4a7edd13f8a615347af",
+   "v7": [
+    25.59,
+    21.64
+   ],
+   "v8": [
+    27.23,
+    22.35
+   ]
+  },
+  {
+   "from": 24,
+   "to": 25,
+   "kind": "cut",
+   "from_sha256": "7370412934c53b7b4f2f75f0b2eeed58c1934a9434dab4a7edd13f8a615347af",
+   "to_sha256": "abd19b95cbecef5a27b9b58c2039839882c11695581ba35ac96ad0cc6dbbcd15",
+   "v7": [
+    26.06,
+    20.75
+   ],
+   "v8": [
+    27.06,
+    21.3
+   ]
+  },
+  {
+   "from": 25,
+   "to": 26,
+   "kind": "cut",
+   "from_sha256": "abd19b95cbecef5a27b9b58c2039839882c11695581ba35ac96ad0cc6dbbcd15",
+   "to_sha256": "12167d228a600d1541af2dafd7b6de0528e0a223a27c7746631e785dfeede7e9",
+   "v7": [
+    43.21,
+    39.54
+   ],
+   "v8": [
+    43.21,
+    39.54
+   ]
+  },
+  {
+   "from": 26,
+   "to": 27,
+   "kind": "continuous",
+   "from_sha256": "12167d228a600d1541af2dafd7b6de0528e0a223a27c7746631e785dfeede7e9",
+   "to_sha256": "a9fd8098b8090225ae0da5a56c69491be7301ebabf7b7cb13b9539a2494d7886",
+   "v7": [
+    0.31,
+    0.0
+   ],
+   "v8": [
+    0.31,
+    0.0
+   ]
+  },
+  {
+   "from": 27,
+   "to": 28,
+   "kind": "cut",
+   "from_sha256": "a9fd8098b8090225ae0da5a56c69491be7301ebabf7b7cb13b9539a2494d7886",
+   "to_sha256": "285e08c55b19e71d63b363572affa8a39497993e9b166d7c458d81ba011d8857",
+   "v7": [
+    32.04,
+    29.57
+   ],
+   "v8": [
+    32.06,
+    29.53
+   ]
+  },
+  {
+   "from": 28,
+   "to": 29,
+   "kind": "cut",
+   "from_sha256": "285e08c55b19e71d63b363572affa8a39497993e9b166d7c458d81ba011d8857",
+   "to_sha256": "741803cc7c2f0737f3c288a953485c464b2eadf825927a1872e1653c9bc29f45",
+   "v7": [
+    34.98,
+    32.73
+   ],
+   "v8": [
+    35.05,
+    32.64
+   ]
+  },
+  {
+   "from": 29,
+   "to": 30,
+   "kind": "cut",
+   "from_sha256": "741803cc7c2f0737f3c288a953485c464b2eadf825927a1872e1653c9bc29f45",
+   "to_sha256": "3c4e53fcffcd7ebb772e6ce8e720595f4c2934c95c2bff61a88ac759f172c69d",
+   "v7": [
+    33.41,
+    27.93
+   ],
+   "v8": [
+    32.53,
+    30.94
+   ]
+  },
+  {
+   "from": 30,
+   "to": 31,
+   "kind": "cut",
+   "from_sha256": "3c4e53fcffcd7ebb772e6ce8e720595f4c2934c95c2bff61a88ac759f172c69d",
+   "to_sha256": "4a8e9b8eacc984dd6d9ba3c5cdfbb9a9a3d0f4f40a6bc7436447628393d31039",
+   "v7": [
+    48.96,
+    39.36
+   ],
+   "v8": [
+    47.35,
+    41.47
+   ]
+  },
+  {
+   "from": 31,
+   "to": 32,
+   "kind": "cut",
+   "from_sha256": "4a8e9b8eacc984dd6d9ba3c5cdfbb9a9a3d0f4f40a6bc7436447628393d31039",
+   "to_sha256": "7d12d8c02752265320f4138dbdb7d953e5f9addad8eaa33597346214f9cf4872",
+   "v7": [
+    51.53,
+    44.2
+   ],
+   "v8": [
+    52.2,
+    44.72
+   ]
+  },
+  {
+   "from": 32,
+   "to": 33,
+   "kind": "cut",
+   "from_sha256": "7d12d8c02752265320f4138dbdb7d953e5f9addad8eaa33597346214f9cf4872",
+   "to_sha256": "4eb1473cc2019266b9e2a2ffea5d1055661a876b36a90dcee5a5df9122185f36",
+   "v7": [
+    24.37,
+    20.9
+   ],
+   "v8": [
+    25.04,
+    21.48
+   ]
+  },
+  {
+   "from": 34,
+   "to": 35,
+   "kind": "cut",
+   "from_sha256": "3496490f82fa2b86ac46a0d97ae905dde1a4545237cfb9cdce8864e0af6a95b6",
+   "to_sha256": "9af0e62b6ce64c035dbb82618f2bd2b31f60110bf81e0d5d149e649dc6405562",
+   "v7": [
+    82.64,
+    66.21
+   ],
+   "v8": [
+    82.38,
+    63.55
+   ]
+  },
+  {
+   "from": 35,
+   "to": 36,
+   "kind": "cut",
+   "from_sha256": "9af0e62b6ce64c035dbb82618f2bd2b31f60110bf81e0d5d149e649dc6405562",
+   "to_sha256": "d2e53f735fbf22bb102d324852ad89ad96182d08611fc85f04347d6517ea68a2",
+   "v7": [
+    44.74,
+    44.48
+   ],
+   "v8": [
+    43.42,
+    43.92
+   ]
+  },
+  {
+   "from": 37,
+   "to": 38,
+   "kind": "continuous",
+   "from_sha256": "a5ac94c9806c07d55b119ca2d61c176a70185859b8b8bab7e5418132b85bfc0b",
+   "to_sha256": "3e78077a2bc336dd85bb7e6a0ea9e5672e8ca5551d17bd6e5200d9365bfbd918",
+   "v7": [
+    3.09,
+    1.52
+   ],
+   "v8": [
+    1.28,
+    0.23
+   ]
+  },
+  {
+   "from": 38,
+   "to": 39,
+   "kind": "cut",
+   "from_sha256": "3e78077a2bc336dd85bb7e6a0ea9e5672e8ca5551d17bd6e5200d9365bfbd918",
+   "to_sha256": "82ebcc78a7aa1e8f019d75a6a11b40880264ae18459fae5da5503cfed4a7b5af",
+   "v7": [
+    37.61,
+    36.62
+   ],
+   "v8": [
+    35.8,
+    38.27
+   ]
+  },
+  {
+   "from": 39,
+   "to": 40,
+   "kind": "cut",
+   "from_sha256": "82ebcc78a7aa1e8f019d75a6a11b40880264ae18459fae5da5503cfed4a7b5af",
+   "to_sha256": "582c16a98ff0dedb5ccd9b233c0ce47925e6d5f7baa10e115d837526222fe5b2",
+   "v7": [
+    32.84,
+    30.7
+   ],
+   "v8": [
+    29.76,
+    31.86
+   ]
+  },
+  {
+   "from": 40,
+   "to": 41,
+   "kind": "cut",
+   "from_sha256": "582c16a98ff0dedb5ccd9b233c0ce47925e6d5f7baa10e115d837526222fe5b2",
+   "to_sha256": "ff34933314e484a198ef7a62137bbbc3e62beb4dae2eb70f604b5f241e5ad490",
+   "v7": [
+    32.21,
+    30.6
+   ],
+   "v8": [
+    32.2,
+    30.58
+   ]
+  },
+  {
+   "from": 41,
+   "to": 42,
+   "kind": "cut",
+   "from_sha256": "ff34933314e484a198ef7a62137bbbc3e62beb4dae2eb70f604b5f241e5ad490",
+   "to_sha256": "f422f3d7444e46b028d9419c061d8620e3add4cafe8e3d5913b37c764980d7f9",
+   "v7": [
+    37.47,
+    28.48
+   ],
+   "v8": [
+    37.48,
+    28.48
+   ]
+  },
+  {
+   "from": 45,
+   "to": 46,
+   "kind": "continuous",
+   "from_sha256": "22568d11df6893ee733a287ef7a51d1d4941ee8eb76df57f007c8b6b7d2d87d0",
+   "to_sha256": "33eb2db504f04e4c7915e8aae84e99c29f9dbf8f053cd72240217558de8fc772",
+   "v7": [
+    6.02,
+    4.08
+   ],
+   "v8": [
+    6.02,
+    4.08
+   ]
+  },
+  {
+   "from": 46,
+   "to": 47,
+   "kind": "cut",
+   "from_sha256": "33eb2db504f04e4c7915e8aae84e99c29f9dbf8f053cd72240217558de8fc772",
+   "to_sha256": "bd728fcc3ecf124276f9764d091f0709410b64b68d6e011ed352ece72e8d265e",
+   "v7": [
+    36.35,
+    35.47
+   ],
+   "v8": [
+    36.35,
+    35.47
+   ]
+  },
+  {
+   "from": 48,
+   "to": 49,
+   "kind": "continuous",
+   "from_sha256": "41a1328bb8c71605589b91f84c5142072fe2b6be0d8e5b860ebf1bc2d0248c5d",
+   "to_sha256": "1dcccecadf350300a8d2a2be6aedf0fd7c4168aac658e96ef14bb7b2c6621718",
+   "v7": [
+    7.33,
+    6.83
+   ],
+   "v8": [
+    7.33,
+    6.83
+   ]
+  },
+  {
+   "from": 49,
+   "to": 50,
+   "kind": "continuous",
+   "from_sha256": "1dcccecadf350300a8d2a2be6aedf0fd7c4168aac658e96ef14bb7b2c6621718",
+   "to_sha256": "06cf33e805f1ff852980afadb08f59f0ee10ffd79e6d856b29f831d37594dccf",
+   "v7": [
+    3.84,
+    2.4
+   ],
+   "v8": [
+    3.58,
+    2.3
+   ]
+  },
+  {
+   "from": 50,
+   "to": 51,
+   "kind": "continuous",
+   "from_sha256": "06cf33e805f1ff852980afadb08f59f0ee10ffd79e6d856b29f831d37594dccf",
+   "to_sha256": "23725b2f19b7d7ec845aa179250c65bdb2e88a612ae90fdc048d9b58f9e5b32c",
+   "v7": [
+    6.01,
+    4.05
+   ],
+   "v8": [
+    6.09,
+    4.04
+   ]
+  },
+  {
+   "from": 51,
+   "to": 52,
+   "kind": "continuous",
+   "from_sha256": "23725b2f19b7d7ec845aa179250c65bdb2e88a612ae90fdc048d9b58f9e5b32c",
+   "to_sha256": "b4a71bdfa128a0c7b155c742ff63696d1cdc6c119be45be1ba288de737753ae7",
+   "v7": [
+    11.74,
+    6.86
+   ],
+   "v8": [
+    12.1,
+    7.08
+   ]
+  },
+  {
+   "from": 59,
+   "to": 60,
+   "kind": "cut",
+   "from_sha256": "c46acae73fd120e362e8ed8338137e596621e45c91394ee20b02eecc37fb191f",
+   "to_sha256": "d6616b1d4f6731e2bf7fc14e0a3aa36399a15ea5f42d770c408a5803fb29ffb0",
+   "v7": [
+    46.85,
+    40.83
+   ],
+   "v8": [
+    46.85,
+    40.83
+   ]
+  },
+  {
+   "from": 60,
+   "to": 61,
+   "kind": "cut",
+   "from_sha256": "d6616b1d4f6731e2bf7fc14e0a3aa36399a15ea5f42d770c408a5803fb29ffb0",
+   "to_sha256": "dcb264372568872d4b13335bdcbfa73285bcadfc2d2f92cef59eae91b98d5794",
+   "v7": [
+    47.88,
+    42.61
+   ],
+   "v8": [
+    48.12,
+    42.74
+   ]
+  },
+  {
+   "from": 64,
+   "to": 65,
+   "kind": "continuous",
+   "from_sha256": "a05cf9e72eec74fd11b856ce8b0a6461a3133cc7a8e37cbaed06ab0738db4e94",
+   "to_sha256": "01a9a27bfbff827b8b8623f80c22632c47a940e9e35e2b7f5916af0313f2e29d",
+   "v7": [
+    9.59,
+    4.55
+   ],
+   "v8": [
+    4.11,
+    0.35
+   ]
+  },
+  {
+   "from": 65,
+   "to": "end",
+   "kind": "hold",
+   "from_sha256": "01a9a27bfbff827b8b8623f80c22632c47a940e9e35e2b7f5916af0313f2e29d",
+   "to_sha256": "a9dbcc5781f6045ecbeaaa6b1187dbb9198245bc9e682fedad7060bcd7a43cd6",
+   "hold_difference": [
+    1.04,
+    0.0
+   ]
+  }
+ ]
+}

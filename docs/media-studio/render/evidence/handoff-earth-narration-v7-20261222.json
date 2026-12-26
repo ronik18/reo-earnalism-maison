@@ -1,0 +1,77 @@
+{
+ "schema": "eav.handoff-evidence/1",
+ "status": "DELIVERED_AWAITING_RECEIVER_CONFIRMATION",
+ "date": "2026-12-22",
+ "title": "earth-stops",
+ "from": "integration owner",
+ "to": "Codex (Earth timeline owner)",
+ "package": "narration master v7 and timing v7",
+ "package_status": "PROPOSED: master v7 not yet heard by a person; timing v7 proposed until adopted by the timeline owner; supersedes master v6 and timing v6, which were never used",
+ "work_branch_commit": "34fadb2c",
+ "zip": {
+  "sha256": "ca14be6714828975b9c298ccb503f0f366842f6cc83bbd4815ab310e1ee86c70",
+  "bytes": 77437770,
+  "members_plus_manifest": 10
+ },
+ "root": "production/audiovisual/earth-stops/",
+ "members": [
+  [
+   "media/narration-master-v7/narration-master-v7.wav",
+   77274102,
+   "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7"
+  ],
+  [
+   "timing/timing-v7.json",
+   91382,
+   "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  ],
+  [
+   "timing/timing-v7-report.md",
+   10273,
+   "d5ae8d566b1b2846adcb2efc32114deebe233ca66c38305377b1a196c4fcf793"
+  ],
+  [
+   "captions/earth-stops-v7.en.srt",
+   11990,
+   "6cc6e8fe4555773feb96cefe1d1f9c1a78e7351cf18276286c6dcf5c7a22c29a"
+  ],
+  [
+   "captions/earth-stops-v7.en.vtt",
+   11998,
+   "4c9e40c1a74e093de44d0183e9b448dfa70c91bf74077a8d7058d07d2cac9207"
+  ],
+  [
+   "release/chapters-v2.json",
+   4421,
+   "f2085a9e747381c33cc6a43782dac2c5a7008fec5d6c17c24bb03eacb43cfb5d"
+  ],
+  [
+   "voice/joins-v7.json",
+   3000,
+   "cdc3115aa1adb13e5f478cb82c0d87b75a0a4a06e70b4c8b20304db635d33b6e"
+  ],
+  [
+   "voice/passages-v8.json",
+   10070,
+   "dc544ca58a67692041c0b1e0b91d56847640f0b3e44abb696f0f2840470d650c"
+  ],
+  [
+   "voice/pickups-20261222-v7.json",
+   16603,
+   "2c662aa29e7db0eb4e63d94487ad86bd84453564676185df0bbdb28523c3db6a"
+  ]
+ ],
+ "recipient_certificate_sha256": "2A:64:C2:53:3B:C2:E7:66:F2:A7:A8:57:81:14:62:1E:C3:C2:4E:77:54:9C:C8:6F:D2:31:0F:24:F7:85:80:47",
+ "ciphertext_b64_sha256": "b0460f0ddf3b7e53eeff30184af70c88a8d93c371ed9a92123a6a11de81a5277",
+ "link_expires_utc": "2026-12-22T16:13:14Z",
+ "self_test": "ok",
+ "received": "not yet: counts only on the receiver sha256 confirmation",
+ "delivered_at": "2026-12-22T10:19:55Z",
+ "readback": {
+  "sha256_equal": true,
+  "bytes": 77437770,
+  "members_listed": 10,
+  "by": "integration owner, read back on the receiving computer",
+  "free_space_read_first": true
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "earth-stops.voice-entitlement-check/1",
+ "at": "2026-12-18T04:43:40Z",
+ "by": "root, through the session's connected ElevenLabs account tools (two read-only calls; no generation, no credits spent)",
+ "what_was_read": {
+  "account": {
+   "tier": "creator",
+   "status": "active",
+   "billing_period": "annual",
+   "overage_amount": "0",
+   "note": "Credit figures were read and are not recorded here (owner instruction: no account balance in the repository)."
+  },
+  "voice": {
+   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+   "name": "Magellan - Deep Documentary Narrator",
+   "category": "professional",
+   "is_library_voice": true,
+   "labels": {
+    "language": "en",
+    "accent": "american",
+    "gender": "male",
+    "use_case": "informative_educational"
+   }
+  }
+ },
+ "what_this_establishes": [
+  "The account that made the narration is on a paid tier now and is active, with no overage.",
+  "The narration voice id in the takes' records is a professional voice of the provider's shared library, visible to this workspace now."
+ ],
+ "what_this_does_not_establish": [
+  "The tier on the dates the takes were generated (17 and 18 December 2026): the tool returns the present state only; no invoice or history was read.",
+  "The voice owner's own conditions for this library voice (notice period, any restriction on use, custom terms): the tool does not return them.",
+  "The provider's licence terms for commercial use on this tier: they are a document on the provider's site, not returned by the tool; this container cannot reach that site.",
+  "Any clearance: the voice.licence gate stays HOLD until the terms text and the voice's conditions are recorded by hash."
+ ],
+ "asked_by": "Codex, PR 136 comment 7830426328 (a non-billable authenticated metadata check on the existing secure runtime)"
+}

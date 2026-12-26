@@ -1,0 +1,78 @@
+{
+ "schema": "eav.disclosure/1",
+ "title": "earth-stops",
+ "version": "film version 7 (master-v22)",
+ "written_at": "2026-12-25T19:24:48Z",
+ "written_by": "independent release-records reviewer (AI model); made none of the film, script or narration; not the owner, not a lawyer",
+ "basis": {
+  "edit_list": {
+   "path": "master-v22/edl/edl-v22-master.json",
+   "sha256": "e0251e88747cfbe12a4e9daac22d96a3d66f21aeb0d44a523c124b69d0e65310"
+  },
+  "assets": {
+   "path": "rights/assets.json",
+   "sha256": "1396afbc464edfd71cbd779c2a0f492e07464021128d749491a867a140936e3a"
+  },
+  "description": {
+   "path": "release/description-youtube-v11.md",
+   "sha256": "ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654"
+  },
+  "checked": "Decoded still frames of the version 7 clips of shots 24, 34, 39 and 65 and of end sequence v11 were viewed. The finished master was not watched or heard for this record."
+ },
+ "synthetic_voice": true,
+ "synthetic_voice_detail": "The narration is a synthetic voice (ElevenLabs, voice Magellan, model eleven_v4) reading script v7.7: narration master v7, inside sound mix 7.",
+ "synthetic_or_altered_picture": "Earth views are computer renders made by Earnalism's code from NASA satellite maps; clouds are fixed maps and stars are generated. Diagrams, schematics, sprites and title cards are drawn by code. Shot 24 is a real NASA astronaut photograph (ISS071-E-67117, 8 May 2024), cropped and resampled, captioned on screen, with a drawn inset labelled as a schematic of a stopped Earth. Shot 34 is NASA's composite of satellite observations of 4 January 2012, cropped and resampled, captioned on screen. Both show today's rotating Earth. The next-film picture in the end sequence is Earnalism's own code render, captioned as a picture from the next film. The version 7 asset rows name no generative picture model; the earlier AI-generated next-film still is absent from this version.",
+ "synthetic_music_or_sound": true,
+ "synthetic_music_or_sound_detail": "The music is AI-generated (ACE-Step v1 3.5B stems, arranged and mixed by Earnalism); no exclusive human authorship or ownership is claimed. The interface sounds, accents and end-button sounds are synthesised by Earnalism's code.",
+ "platform_label": {
+  "required": true,
+  "platform": "YouTube",
+  "answer": "'AI use' (altered or synthetic content): Yes",
+  "decided_by": "owner",
+  "decided_on": "2026-12-24",
+  "decision": "docs/media-studio/OWNER_AMENDMENTS_20261223.md section BQ",
+  "page": "rights/pages/youtube-genai-disclosure-excerpt-20261224.txt",
+  "applied_on_an_upload": false
+ },
+ "platform_label_source": {
+  "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+  "page_sha256": "2f2d141bb7f060546a296c93cd2bf86468d06e2542a1579446a83d50174719f7",
+  "fetched_at": "2026-12-24T05:18:00Z",
+  "covers": "YouTube only. The setting is answered at upload; no upload has been made. Instagram and other platforms are outside this record."
+ },
+ "description_credits": [
+  "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+  "Blue Marble: Next Generation: NASA Earth Observatory.",
+  "Maps: NASA Visible Earth and NASA Earth Observatory.",
+  "Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data).",
+  "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
+  "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center).",
+  "Moon maps: NASA's Scientific Visualization Studio, CGI Moon Kit (Lunar Reconnaissance Orbiter data).",
+  "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
+  "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.",
+  "Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.",
+  "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+  "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
+  "Music: AI-generated.",
+  "No agency listed here reviewed or endorsed this film."
+ ],
+ "description_credits_source": "The Credits block of release/description-youtube-v11.md, line for line. Every attribution line of rights/assets.json is in it. The source list is in the same description.",
+ "on_screen_credits": [
+  "Maps: NASA Visible Earth and NASA Earth Observatory.",
+  "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center).",
+  "Moon maps: NASA's Scientific Visualization Studio, CGI Moon Kit (Lunar Reconnaissance Orbiter data).",
+  "Views rendered by Earnalism.",
+  "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
+  "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.",
+  "Synthetic narration. No NASA endorsement implied.",
+  "Shot 24 caption: NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.",
+  "Shot 34 caption: NASA composite of satellite observations, 4 January 2012 — today's rotating Earth.",
+  "Shot 39 citation: Deguen and Lasbleis, lecture notes."
+ ],
+ "on_screen_credits_note": "End card (two pages) and captions as read on the version 7 clips; they are kept because licences, contract v17 and earlier owner conditions ask for them. No other disclosure line is added.",
+ "open": [
+  "A registered review of the finished version 7 master for this disclosure is owed (review_evidence)."
+ ],
+ "review_evidence": [],
+ "history": "Earlier drafts of this record are in git history."
+}

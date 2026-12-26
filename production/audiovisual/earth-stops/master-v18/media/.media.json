@@ -1,0 +1,29 @@
+{
+ "files": {
+  "private-master-v18.mp4": {
+   "bytes": 346673236,
+   "key": "media/sha256/3b/3b5e337fdaaecb9b60240defc1fc4cb1f06dc3a134d6ba7c3b5afd0d7f063fd4.mp4",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "d0251505eb29abba43bf38932f0e10c656776179a718b79191a50282213019ed"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "f8c5a2a35bf0309c95e963f5064eb6bf97259a3c92311076ac72423d6680b17b"
+    },
+    {
+     "bytes": 78237780,
+     "sha256": "aa0d0687f98a985aaff0646eb0f1f83919ed940b262511f746c7e64ac6a6d7a9"
+    }
+   ],
+   "sha256": "3b5e337fdaaecb9b60240defc1fc4cb1f06dc3a134d6ba7c3b5afd0d7f063fd4"
+  },
+  "private-master-v18.sidecar.zip": {
+   "bytes": 7992,
+   "key": "media/sha256/9d/9dc36328078808bd74b326a8d6b96e8329cf7fdb40b7213c35b0fb074eadb0d2.zip",
+   "sha256": "9dc36328078808bd74b326a8d6b96e8329cf7fdb40b7213c35b0fb074eadb0d2"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

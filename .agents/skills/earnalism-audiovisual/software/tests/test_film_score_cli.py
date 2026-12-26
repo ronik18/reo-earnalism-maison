@@ -156,6 +156,76 @@ class FilmScoreCommandTests(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assertIn("no film below the gate", out)
 
+    # --- a lesson owed holds the score (spec 3.5): the defect ledger's consumer at the film gate -----------------
+    def high(self, score=95.0):
+        """film-score with a stubbed score_film well above the gate, with no finding of its own."""
+        fake = {"schema": film_quality.SCHEMA, "score": score, "gate": 80.0, "passed": True,
+                "categories": {c: 0.0 for c in film_quality.WEIGHTS}, "checks": {}, "duration_s": 1.0,
+                "delivery": "youtube", "unmeasured": [], "elapsed_s": 0.1, "findings": []}
+        with mock.patch.object(film_quality, "score_film", return_value=fake):
+            return run("film-score", "film-01", "--root", self.root)
+
+    def owe(self, incidents):
+        """`incidents` defect rows, each its own incident, of a kind this title's pipeline has no enforced gate for and
+        the lessons registry has no gated entry for; returns the kind."""
+        import shutil
+        from eav import defects, lessons_registry
+        pipeline = Record.load(self.root).data.get("pipeline")
+
+        def rows(kind, n):
+            return [{"kind": kind, "key": f"f01s00{i}-1", "source": "review", "at": "2026-12-14T10:00:00+00:00",
+                     "features": defects.features({"subject": "a plain wall", "framing": "wide"})} for i in range(n)]
+        kind = next(k for k in sorted(defects.kinds())
+                    if defects.owed(None, lessons_registry.load(), rows=rows(k, defects.OWED_AT), pipeline=pipeline))
+        self.addCleanup(shutil.rmtree, self.root / "learning", True)   # the title root is shared by the class
+        for r in rows(kind, incidents):
+            self.assertTrue(defects.append(self.root, r))
+        return kind
+
+    def scored(self):
+        return json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+
+    def test_a_lesson_owed_holds_the_film_score_below_the_gate(self):
+        from eav import defects
+        gate = film_quality.FILM_QUALITY_MIN
+        code, out = self.high()
+        self.assertEqual(code, 0, out)
+        free = self.scored()
+        self.assertGreaterEqual(free["score"], gate, out)            # the same film with nothing owed passes
+        self.assertEqual(free["lessons_owed"], [])
+        self.assertNotIn("lessons owed", out)
+        self.assertEqual(self.events("film_scored")[-1]["detail"]["lessons_owed"], [])
+
+        kind = self.owe(defects.OWED_AT)
+        code, out = run("qc", "--root", self.root)                   # the score above was made before the lesson was owed
+        self.assertEqual(code, 2, out)
+        self.assertIn("the lessons owed by this title changed since the film score of film-01", out)
+        self.assertIn(kind, out)
+
+        code, out = self.high()
+        self.assertEqual(code, 0, out)
+        held = self.scored()
+        self.assertEqual(held["lessons_owed"], [kind])
+        self.assertEqual(held["score"], round(min(free["score"], gate - stillreview.BLOCK_CAP_BELOW_GATE), 1))
+        self.assertLess(held["score"], gate)
+        [finding] = [f for f in held["findings"] if f["category"] == "lessons_owed"]
+        self.assertIn(kind, finding["detail"])
+        self.assertIn(f"lessons owed: {kind}: the score is held below {gate:g}", out)
+        self.assertIn(f"below {gate:g}", out)
+        detail = self.events("film_scored")[-1]["detail"]
+        self.assertEqual((detail["lessons_owed"], detail["passed"], detail["score"]), ([kind], False, held["score"]))
+        code, out = run("qc", "--root", self.root)
+        self.assertEqual(code, 5, out)
+        self.assertIn(f"film quality {held['score']:.1f}/100 is below {gate:g}", out)
+
+    def test_one_incident_owes_no_lesson_yet(self):
+        from eav import defects
+        self.owe(defects.OWED_AT - 1)
+        code, out = self.high()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.scored()["lessons_owed"], [])
+        self.assertGreaterEqual(self.scored()["score"], film_quality.FILM_QUALITY_MIN, out)
+
 
 class ShotsCutScoreTests(unittest.TestCase):
     """Episodic films Task 6: a `film --shots` cut is scored like any film, and qc and social gate it."""

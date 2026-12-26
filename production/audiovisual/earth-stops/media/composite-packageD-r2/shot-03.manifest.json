@@ -1,0 +1,307 @@
+{
+ "shot": 3,
+ "state": "maker's state, not accepted",
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/packageD-r2/clips/shot-03.mov",
+ "clip_sha256": "eef10ab439f5e4cedbf3adb5856d7babab44458dbd614cd81c1f445b46a121fd",
+ "frames": 221,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 241.2,
+ "source": {
+  "clip": "MV-1",
+  "size": [
+   1920,
+   1080
+  ],
+  "plate": "PL-2 = MV-1 file 358 (still)",
+  "window_first_frame": [
+   0.0,
+   0.0,
+   1920.0,
+   1080.0
+  ],
+  "window_last_frame": [
+   -4.0,
+   6.0,
+   1916.0,
+   1086.0
+  ],
+  "move": {
+   "from": {
+    "zoom": 1.0,
+    "shift": [
+     0,
+     0
+    ]
+   },
+   "to": {
+    "zoom": 1.0,
+    "shift": [
+     4,
+     -6
+    ]
+   }
+  },
+  "resampling": "none where the window is the whole frame, else Lanczos (PIL), one pass, window box over the plate padded with its own black",
+  "scale_source_to_delivery_first_last": [
+   1.0,
+   1.0
+  ],
+  "render_shot_file": {
+   "path": "docs/media-studio/render/shots/mv-1.json",
+   "sha256": "c36d32bfcb6302ab96552c4aae84e8d0c6772fb83c970565ca2e59915cdaf1f3"
+  },
+  "admission": "PL-2 = MV-1 file 358, the last frame of shot 02 (sha256 computed; the plate is held still, the cloud layer frozen)",
+  "first_input": 358,
+  "last_input": 358,
+  "input_numbers_consecutive": null,
+  "inputs_distinct": null,
+  "still_plate_sha256": "685647ebfed871bffe765fb920aafbc3aad179cd569e06fc26f340353bd2ad48",
+  "input_frame_sha256_in": "the frame-records file (one input per output frame)"
+ },
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-03.json",
+  "sha256": "1b407a94fd035662a4e34ab5cffbf8f70037faa2e9b30764236b128558cbf65d"
+ },
+ "carry_source": null,
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "precisely",
+   "t": 0.1933,
+   "word_t": 0.1933,
+   "frame": 5
+  },
+  {
+   "action": "turning",
+   "t": 2.2733,
+   "word_t": 2.2733,
+   "frame": 55
+  },
+  {
+   "action": "distant",
+   "t": 3.2333,
+   "word_t": 3.2333,
+   "frame": 78
+  },
+  {
+   "action": "not",
+   "t": 4.5933,
+   "word_t": 4.5933,
+   "frame": 110
+  },
+  {
+   "action": "gravity",
+   "t": 6.0333,
+   "word_t": 6.0333,
+   "frame": 145
+  },
+  {
+   "action": "moon",
+   "t": 6.9933,
+   "word_t": 6.9933,
+   "frame": 168
+  },
+  {
+   "action": "orbit",
+   "t": 7.4583,
+   "word_t": 7.7933,
+   "frame": 179
+  }
+ ],
+ "forced_moves": [
+  {
+   "cue": "orbit",
+   "word_t": 7.7933,
+   "t": 7.4583,
+   "latest": 7.4583,
+   "reason": "tail"
+  }
+ ],
+ "retime_log": [
+  "cue 6 (orbit) moved from 7.7933 to 7.4583: reading tail, a text cue starts at least 1.75 s before the end (entrance 0.25 s + 1.5 s read); its word is at 7.7933"
+ ],
+ "credit_lines": [
+  "rendered from",
+  "satellite data,",
+  "not a live view",
+  "or a photograph"
+ ],
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "strings_on_screen": [
+  "Earth held still",
+  "Today",
+  "for the question",
+  "gravity: left alone",
+  "not a live view",
+  "not the Sun",
+  "or a photograph",
+  "our orbit: left alone",
+  "rendered from",
+  "satellite data,",
+  "the Moon: left alone",
+  "the stars",
+  "turning against"
+ ],
+ "encoder": {
+  "name": "prores-hq-bpm8000",
+  "extra": "-bits_per_mb 8000",
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "declared": {
+  "rule": "24 px at VISIBLE_LUMA_8BIT applies to opaque panels and text standing in the sky; an element inside the halo or on the planet's ground is measured and declared here (no pass or fail)",
+  "text_worst_distance_px_floor_6": {
+   "unit:rendered from": {
+    "worst_distance_px": 29.0,
+    "frame": 180
+   },
+   "unit:satellite data,": {
+    "worst_distance_px": 29.1,
+    "frame": 220
+   },
+   "unit:not a live view": {
+    "worst_distance_px": 34.4,
+    "frame": 220
+   },
+   "unit:or a photograph": {
+    "worst_distance_px": 44.1,
+    "frame": 195
+   },
+   "caption": {
+    "worst_distance_px": 96.0,
+    "frame": 2
+   },
+   "panel:caption": {
+    "worst_distance_px": 96.0,
+    "frame": 2
+   },
+   "dial_label": {
+    "worst_distance_px": 25.7,
+    "frame": 140
+   },
+   "sun_label": {
+    "worst_distance_px": 96.0,
+    "frame": 108
+   },
+   "gravity": {
+    "worst_distance_px": 96.0,
+    "frame": 143
+   },
+   "moon": {
+    "worst_distance_px": 96.0,
+    "frame": 166
+   },
+   "orbit": {
+    "worst_distance_px": 96.0,
+    "frame": 177
+   }
+  },
+  "shapes_nearest_px": {
+   "floor_6": {
+    "dial": 96.0,
+    "sun": 96.0
+   },
+   "floor_10": {
+    "dial": 96.0,
+    "sun": 96.0
+   },
+   "floor_20": {
+    "dial": 96.0,
+    "sun": 96.0
+   }
+  }
+ },
+ "code": {
+  "git_head": "36cd939225e904df8f2567df8ffe037ed22a79d8",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "3624ff607192ded27b95511cde2ab3b8d4cb1e6084d914b8b6631975d41dd503",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_clearance.py": "b54e52ce7069b19f16918de398d9cd31dd0f930c649a381e6c4463eb85f652f8",
+   "docs/media-studio/render/composite/limb_measure.py": "06c52d63391d2ea705b154fe562fcdab9a3773e83becac184877f2f76e0a41ba",
+   "docs/media-studio/render/composite/limbshots.py": "ff3479113c61fb9385023fe9814a314f3aba1a76a9f40d9176a3d8792caa9fa4",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/moving.py": "105a9a6e8aff8b50ce2e8490722e351d62c464dd92480d5d01589445e1646d89",
+   "docs/media-studio/render/composite/moving_measure.py": "26fa66ecc73e99794d10aad14ba1268dd10ce5973707a358d7d6ffb16f01d3d4",
+   "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+   "docs/media-studio/render/composite/photo_measure.py": "8b5fcd0ac77254e97d3c1b060ca8a2394f2d55d11a40f9a0de4af0e8d65e7554",
+   "docs/media-studio/render/composite/pkgb.py": "073648ee2764ce9d561ebb7acb451c2531cc02b2b2f971d5cf1f7d52dc054a01",
+   "docs/media-studio/render/composite/pkgb_measure.py": "b2d7b37a6d1729a4b610390fbbab1fc46371e5df9aadb7372c15f2e373ca46d0",
+   "docs/media-studio/render/composite/pkgc.py": "63feeed06cfb8efac01cc6102ff2d0558acd1f456bfce20693c42fe85f99f013",
+   "docs/media-studio/render/composite/pkgc_measure.py": "7f56c6d4cf4281eeeea3d83e431c4e373ef6f61d08645f082b4ed66903520495",
+   "docs/media-studio/render/composite/pkgd.py": "7e4a6815e2aa47ed2a0c5910cadb47c382def7dd73612c2069e1966493c03e45",
+   "docs/media-studio/render/composite/pkgd_measure.py": "613748bd6786764c66a8f45560d68b0fe7aa9ef43d2152457590846d263bd6fe",
+   "docs/media-studio/render/composite/rules.py": "311514c86f4105f60357be7569183e677dd484f3b6b00a918915ce6fbbe39c91",
+   "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+  }
+ },
+ "code_files_read_by_the_build": {
+  "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+  "docs/media-studio/render/composite/credits.py": "3624ff607192ded27b95511cde2ab3b8d4cb1e6084d914b8b6631975d41dd503",
+  "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+  "docs/media-studio/render/composite/limbshots.py": "ff3479113c61fb9385023fe9814a314f3aba1a76a9f40d9176a3d8792caa9fa4",
+  "docs/media-studio/render/composite/moving.py": "105a9a6e8aff8b50ce2e8490722e351d62c464dd92480d5d01589445e1646d89",
+  "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+  "docs/media-studio/render/composite/pkgb.py": "073648ee2764ce9d561ebb7acb451c2531cc02b2b2f971d5cf1f7d52dc054a01",
+  "docs/media-studio/render/composite/pkgd.py": "7e4a6815e2aa47ed2a0c5910cadb47c382def7dd73612c2069e1966493c03e45",
+  "docs/media-studio/render/composite/rules.py": "311514c86f4105f60357be7569183e677dd484f3b6b00a918915ce6fbbe39c91",
+  "docs/media-studio/render/earth_spec.py": "a87fa668ecbddb8fddce7db8347991859056c3cd373922853aded185c1385b98",
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/limbparts.py": "2c3dd0864c44309edaae860177b3709072ef5936ffca67568209b09a9b6c56bd",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ },
+ "frame_records": {
+  "count": 221,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "rows": {
+   "rows": 5,
+   "baselines_plain": 6,
+   "words": 28,
+   "exception_b_statements": [
+    "caption"
+   ],
+   "uses_exception_b": true
+  },
+  "densest_frame": {
+   "frame": 177,
+   "items": 5,
+   "words": 29,
+   "words_include_tag": true,
+   "baselines_plain": 6,
+   "exception_b": [
+    "caption"
+   ],
+   "needs_real_time_viewing": true
+  },
+  "file_sha256": "429768db0243a548c77c76a365307830731ea51d9577fb6644a9eda646423f75"
+ }
+}

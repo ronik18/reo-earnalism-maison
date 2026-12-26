@@ -1,0 +1,18 @@
+{
+ "shot": 19,
+ "state": "maker's state, not accepted",
+ "file": "shot-19.mov",
+ "bytes": 214219035,
+ "sha256": "861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721",
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots-v7/fv2/shot-19.json",
+  "sha256": "f509398002386f8aac8085d69284d48abc0492bb7e23569604f85458b5a4f970"
+ },
+ "revision_driver_sha256": "ad1b5b389e026efdf58608884c3c9d9b3efa1253e56de4a85e789508b70f778f",
+ "driver_sha256": "2f0fe1cb63d17920770243e213cf7bdd3c561dcccbc6f5adbf1a9f642264b2de",
+ "waived_checks": [
+  "driver-drawn panel (150, 192, 900, 852) lies over the lit planet: it is not a spec element and the engine does not check its clearance; the sea and the four arrows are wholly inside it",
+  "frame 22: shape sea (214, 236, 836, 784) is within 24 px of the plate's visible content"
+ ],
+ "review": "docs/media-studio/direction/earth/fv1-full-master-review-b74621fb40b5.md"
+}

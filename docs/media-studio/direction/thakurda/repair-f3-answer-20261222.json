@@ -1,0 +1,78 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED by the direction lane; not reviewed, not accepted",
+ "answers": "production/audiovisual/thakurda/proposals/repair-f3-20261222/edit.HOLD.json at c7053e58",
+ "format": "1920x1080, 24 fps, H.264 (libx264 medium crf 15), yuv420p, no audio, no caption, no logo",
+ "renderer": "repair-tools/render_repairs.py",
+ "source_root": "production/audiovisual/thakurda",
+ "assets": [
+  {
+   "id": "THK-F3-S2-sandals",
+   "repair": "F3-E1 (the sandals insert of the direction)",
+   "scene": "f01s010",
+   "status": "PROPOSED",
+   "source": "edit/edit-thakurda-ownerfix-20261213q/f01s009-14--c3.png",
+   "source_sha256": "fc642625683c09a3e195160be301ec334192faad509221c29dc7377ae8ba937e",
+   "source_kind": "the picture cut j uses for scene f01s009 shot 14 (adopted 13 Dec), bytes taken from the inputs archive of the depth job that used it",
+   "box0": [
+    239.0,
+    255.0,
+    1151.0,
+    768.0
+   ],
+   "box1": [
+    250.0,
+    267.375,
+    1140.0,
+    768.0
+   ],
+   "ease": "both",
+   "j_in": 13422,
+   "j_out": 13480,
+   "slot": "09:19.250-09:21.708",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "সকলে বিদায় লইবার কালে বৃদ্ধ"
+   ],
+   "reason": "the guests are leaving: their sandals still at the threshold, closer than at 09:11.8 and moving the other way (in, where that shot pulls out)",
+   "source_bytes": "member f01s009-14.png of the inputs archive indexed at production/audiovisual/thakurda/jobs/film-clips-thakurda-depth-ownerfix-20261213v/.media.json (archive sha256 0567a20c1adc05b25c350ca4249fa078447b2246b1ac1a78c91f5df6972a32a0); place it at the recipe path under a source root to re-render"
+  },
+  {
+   "id": "THK-F3-S3e-invitation-early",
+   "repair": "F3 comparison asked by the timeline owner",
+   "scene": "f01s010",
+   "status": "PROPOSED",
+   "source": "stills/stills-thakurda-identity-redo/f01s010-3--c2.png",
+   "source_sha256": "ffab5e45590724a5db08695ff3d0b5b2db80b45bbb83d275c45f1d10ec94e795",
+   "source_kind": "j still (shot 3)",
+   "box0": [
+    19.57,
+    17.01,
+    1324.43,
+    750.99
+   ],
+   "box1": [
+    50.07,
+    27.39,
+    1292.79,
+    726.42
+   ],
+   "ease": "both",
+   "j_in": 13424,
+   "j_out": 13645,
+   "slot": "09:19.333-09:28.583",
+   "head": 14,
+   "tail": 12,
+   "words": [
+    "সকলে বিদায় লইবার কালে বৃদ্ধ",
+    "হঠাৎ বলিয়া উঠিতেন,",
+    "সে যেন হল,",
+    "তোমরা কবে আমার এখানে খাবে বলদেখি ভাই?"
+   ],
+   "reason": "the invitation picture entered 57 frames earlier, same start and end framing as THK-F3-S3-invitation, exit unchanged at 13646; the 14 head frames let the entry sit at 13422 as well"
+  }
+ ]
+}

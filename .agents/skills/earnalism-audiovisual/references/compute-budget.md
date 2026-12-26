@@ -412,7 +412,7 @@ limit is the hard backstop; without it, hold every Modal request.
 - Narration, stills, music, film_clips, retouch and edit run on Modal (the last three on the GPU their
   build manifest prefers, A100 first with its L4 fallback, refused past the 3-hour function timeout:
   [modal-route.md](modal-route.md)); `reel_clips` stays on Colab with the owner-signed
-  Wan authority file. The owner's listening review of the first narration package is still required
+  Wan authority file. The independent review of the first narration package is still required
   before narrations are spent at scale.
 - Hold on exit 3 from `modal-run` (cap), on a run that failed or hard-stopped (settle the pending
   row, then import, resume or `close`), and on an `INCOMPLETE` import (resume, or `close`).

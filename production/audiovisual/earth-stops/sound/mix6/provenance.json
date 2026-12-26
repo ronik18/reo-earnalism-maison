@@ -1,0 +1,629 @@
+{
+ "schema": "earth-stops.mix6-provenance/1",
+ "owner_words": [
+  {
+   "section": "BU",
+   "file": "docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+   "words": "Make the background instrumental very attractive to grab and retain user's interest."
+  },
+  {
+   "section": "BV",
+   "file": "docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+   "words": "Incorporate this background score mixing strategy for each AV content on Earnalism."
+  },
+  {
+   "section": "BX",
+   "file": "docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+   "words": "Use the new mix.",
+   "note": "the owner's pick between previews; not an attestation of hearing the whole film, not acceptance or a rights clearance"
+  }
+ ],
+ "output": {
+  "file": "media/sound-mix6/mix6-master-24bit.wav",
+  "sha256": "a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3",
+  "bytes": 154548044
+ },
+ "generative_calls_for_mix6": 0,
+ "new_samples_from_elsewhere": 0,
+ "spend": 0,
+ "narration": {
+  "stem_sha256": "f24d9e8cf162ecfaef69b5ceb7a018b29ea82740914d0b646312fc7476c86dbf",
+  "from": "mix 5's levelled narration stem, sample for sample",
+  "rights_row": "voice-narration-master-v7"
+ },
+ "music_stems": {
+  "made_by": "ACE-Step v1 3.5B (AI-generated music), job music-4285f52d; disclosed as AI music",
+  "model_rights_row": "model-ace-step-v1-3.5b",
+  "rows": [
+   {
+    "stem": "cold-drone",
+    "file": "cold-drone-2026121730.wav",
+    "sha256_as_mixed": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+    "sha256_in_music_folder": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-cold-drone",
+    "sha256_in_rights_row": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c"
+   },
+   {
+    "stem": "cold-phrase",
+    "file": "cold-phrase-2026121732.wav",
+    "sha256_as_mixed": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+    "sha256_in_music_folder": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-cold-phrase",
+    "sha256_in_rights_row": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc"
+   },
+   {
+    "stem": "cold-solo",
+    "file": "cold-solo-2026121731.wav",
+    "sha256_as_mixed": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
+    "sha256_in_music_folder": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-cold-solo",
+    "sha256_in_rights_row": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a"
+   },
+   {
+    "stem": "deep-drone",
+    "file": "deep-drone-2026121740.wav",
+    "sha256_as_mixed": "5c92458fc7ee7bfd3f6506f8384ec3b76c1db7ee37162a64d16817ec0fff85f8",
+    "sha256_in_music_folder": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-deep-drone",
+    "sha256_in_rights_row": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90"
+   },
+   {
+    "stem": "deep-solo",
+    "file": "deep-solo-2026121741.wav",
+    "sha256_as_mixed": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+    "sha256_in_music_folder": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-deep-solo",
+    "sha256_in_rights_row": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725"
+   },
+   {
+    "stem": "dry-drone",
+    "file": "dry-drone-2026121710.wav",
+    "sha256_as_mixed": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
+    "sha256_in_music_folder": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-dry-drone",
+    "sha256_in_rights_row": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0"
+   },
+   {
+    "stem": "dry-phrase",
+    "file": "dry-phrase-2026121712.wav",
+    "sha256_as_mixed": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
+    "sha256_in_music_folder": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-dry-phrase",
+    "sha256_in_rights_row": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e"
+   },
+   {
+    "stem": "dry-solo",
+    "file": "dry-solo-2026121711.wav",
+    "sha256_as_mixed": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+    "sha256_in_music_folder": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-dry-solo",
+    "sha256_in_rights_row": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e"
+   },
+   {
+    "stem": "round-drone",
+    "file": "round-drone-2026121720.wav",
+    "sha256_as_mixed": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
+    "sha256_in_music_folder": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-round-drone",
+    "sha256_in_rights_row": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393"
+   },
+   {
+    "stem": "round-phrase",
+    "file": "round-phrase-2026121722.wav",
+    "sha256_as_mixed": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+    "sha256_in_music_folder": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-round-phrase",
+    "sha256_in_rights_row": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236"
+   },
+   {
+    "stem": "round-solo",
+    "file": "round-solo-2026121721.wav",
+    "sha256_as_mixed": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+    "sha256_in_music_folder": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-round-solo",
+    "sha256_in_rights_row": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c"
+   },
+   {
+    "stem": "still-drone",
+    "file": "still-drone-2026121700.wav",
+    "sha256_as_mixed": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+    "sha256_in_music_folder": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-still-drone",
+    "sha256_in_rights_row": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060"
+   },
+   {
+    "stem": "still-solo",
+    "file": "still-solo-2026121701.wav",
+    "sha256_as_mixed": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
+    "sha256_in_music_folder": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-still-solo",
+    "sha256_in_rights_row": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804"
+   },
+   {
+    "stem": "tide-drone",
+    "file": "tide-drone-2026121750.wav",
+    "sha256_as_mixed": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+    "sha256_in_music_folder": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-tide-drone",
+    "sha256_in_rights_row": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969"
+   },
+   {
+    "stem": "tide-phrase",
+    "file": "tide-phrase-2026121752.wav",
+    "sha256_as_mixed": "6a0ca17670ebe047ec1ba30c2273456b3ce0b49e56e19002310cf220632c672e",
+    "sha256_in_music_folder": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-tide-phrase",
+    "sha256_in_rights_row": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0"
+   },
+   {
+    "stem": "warm-drone",
+    "file": "warm-drone-2026121760.wav",
+    "sha256_as_mixed": "9cb84597456e2a4baca31cdd114f29900800921328dd2bf3f7d9d159d66627db",
+    "sha256_in_music_folder": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-warm-drone",
+    "sha256_in_rights_row": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d"
+   },
+   {
+    "stem": "warm-phrase",
+    "file": "warm-phrase-2026121762.wav",
+    "sha256_as_mixed": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
+    "sha256_in_music_folder": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
+    "filtered_copy_of_the_original": false,
+    "rights_row": "music-ace-step-warm-phrase",
+    "sha256_in_rights_row": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d"
+   },
+   {
+    "stem": "warm-solo",
+    "file": "warm-solo-2026121761.wav",
+    "sha256_as_mixed": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+    "sha256_in_music_folder": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+    "filtered_copy_of_the_original": true,
+    "rights_row": "music-ace-step-warm-solo",
+    "sha256_in_rights_row": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b"
+   }
+  ],
+  "filter_record": "master-v7/records/mix-stems-stage-provenance-20261222.json; arrange_mix3 adds 86.06 Hz notches on deep-drone and warm-drone and extends tide-phrase (mix5-record.json)",
+  "placements_new_in_mix6": [
+   "M01 solo",
+   "M02 solo",
+   "M03 solo",
+   "M05 phrase",
+   "M06 solo",
+   "M07 solo",
+   "M10 solo",
+   "M11 solo"
+  ]
+ },
+ "interface_sounds": {
+  "from": "mix 5's effects stem, unchanged",
+  "stem_sha256": "f70b28d7786a55eb0b3c39a34de3779f919fc9948de255275454edbf29acb949",
+  "rights_rows": [
+   "sound-synth-interface-tick",
+   "sound-synth-soft-whoosh"
+  ]
+ },
+ "code_made_sounds": {
+  "made_by": "Earnalism's own deterministic code (numpy synthesis, seeded noise; no model, no sample)",
+  "generator": "skills/earnalism-audiovisual/software/eav/scoreaccents.py",
+  "generator_sha256": "27c92553f0dda24d8ca66e14c118f60e068323740d7c0aba8534b5ae12f1c2a3",
+  "spec": "sound/mix6/arc-earth-v1.json",
+  "spec_sha256": "7fd67f8395c046c453ce8e61f1f260ac7fa523f079cb6bd4c0857fe6edd7bc77",
+  "seed": 20261224,
+  "build_script": "sound/mix6/build_mix6.py",
+  "build_script_sha256": "f343ab7d9ca6519e4d6abca432d054e192f5d05126aac336b2c10f6d59de33f3",
+  "stem_sha256": "1a3c520de2f43f4c0880d2993416d6290478d026b2388db8cb5f216ba98e27bb",
+  "commissioned_by": "the owner's words above (BU)",
+  "items": [
+   {
+    "id": "hook-impact",
+    "type": "impact",
+    "from_s": 0.0,
+    "to_s": 2.2,
+    "level_lufs_momentary": -24.0
+   },
+   {
+    "id": "hook-motif",
+    "type": "motif",
+    "from_s": 0.05,
+    "to_s": 3.75,
+    "level_lufs_momentary": -28.0
+   },
+   {
+    "id": "hook-shimmer",
+    "type": "shimmer",
+    "from_s": 0.2,
+    "to_s": 5.7,
+    "level_lufs_momentary": -37.0
+   },
+   {
+    "id": "hook-pulse",
+    "type": "pulse",
+    "from_s": 0.0,
+    "to_s": 11.76,
+    "level_lufs_momentary": -32.0
+   },
+   {
+    "id": "stop-riser",
+    "type": "riser",
+    "from_s": 7.26,
+    "to_s": 11.76,
+    "level_lufs_momentary": -26.0
+   },
+   {
+    "id": "air-sea-shimmer",
+    "type": "shimmer",
+    "from_s": 12.43,
+    "to_s": 15.23,
+    "level_lufs_momentary": -32.0
+   },
+   {
+    "id": "cases-1",
+    "type": "motif",
+    "from_s": 25.71,
+    "to_s": 27.31,
+    "level_lufs_momentary": -30.0
+   },
+   {
+    "id": "cases-2",
+    "type": "motif",
+    "from_s": 27.99,
+    "to_s": 29.85,
+    "level_lufs_momentary": -32.0
+   },
+   {
+    "id": "cases-3",
+    "type": "motif",
+    "from_s": 29.483,
+    "to_s": 31.603,
+    "level_lufs_momentary": -34.0
+   },
+   {
+    "id": "case1-riser",
+    "type": "riser",
+    "from_s": 29.84,
+    "to_s": 32.64,
+    "level_lufs_momentary": -30.0
+   },
+   {
+    "id": "case1-impact",
+    "type": "impact",
+    "from_s": 32.64,
+    "to_s": 34.44,
+    "level_lufs_momentary": -28.0
+   },
+   {
+    "id": "case1-chime",
+    "type": "motif",
+    "from_s": 32.64,
+    "to_s": 34.44,
+    "level_lufs_momentary": -32.0
+   },
+   {
+    "id": "case2-riser",
+    "type": "riser",
+    "from_s": 112.5,
+    "to_s": 115.5,
+    "level_lufs_momentary": -30.0
+   },
+   {
+    "id": "case2-impact",
+    "type": "impact",
+    "from_s": 115.5,
+    "to_s": 117.3,
+    "level_lufs_momentary": -28.0
+   },
+   {
+    "id": "case2-chime",
+    "type": "motif",
+    "from_s": 115.5,
+    "to_s": 117.56,
+    "level_lufs_momentary": -32.0
+   },
+   {
+    "id": "case3-riser",
+    "type": "riser",
+    "from_s": 169.32,
+    "to_s": 172.72,
+    "level_lufs_momentary": -30.0
+   },
+   {
+    "id": "case3-impact",
+    "type": "impact",
+    "from_s": 172.72,
+    "to_s": 174.52,
+    "level_lufs_momentary": -28.0
+   },
+   {
+    "id": "case3-chime",
+    "type": "motif",
+    "from_s": 172.72,
+    "to_s": 175.04,
+    "level_lufs_momentary": -33.0
+   },
+   {
+    "id": "sky-riser",
+    "type": "riser",
+    "from_s": 180.24,
+    "to_s": 181.64,
+    "level_lufs_momentary": -37.0
+   },
+   {
+    "id": "sky-impact",
+    "type": "impact",
+    "from_s": 181.64,
+    "to_s": 183.44,
+    "level_lufs_momentary": -35.0
+   },
+   {
+    "id": "sky-shimmer",
+    "type": "shimmer",
+    "from_s": 181.64,
+    "to_s": 185.14,
+    "level_lufs_momentary": -41.0
+   },
+   {
+    "id": "weather-riser",
+    "type": "riser",
+    "from_s": 257.32,
+    "to_s": 259.32,
+    "level_lufs_momentary": -35.0
+   },
+   {
+    "id": "weather-impact",
+    "type": "impact",
+    "from_s": 259.32,
+    "to_s": 261.12,
+    "level_lufs_momentary": -33.0
+   },
+   {
+    "id": "magnetic-riser",
+    "type": "riser",
+    "from_s": 282.03,
+    "to_s": 284.23,
+    "level_lufs_momentary": -31.0
+   },
+   {
+    "id": "magnetic-impact",
+    "type": "impact",
+    "from_s": 284.23,
+    "to_s": 286.03,
+    "level_lufs_momentary": -29.0
+   },
+   {
+    "id": "moon-riser",
+    "type": "riser",
+    "from_s": 337.96,
+    "to_s": 339.96,
+    "level_lufs_momentary": -28.0
+   },
+   {
+    "id": "moon-impact",
+    "type": "impact",
+    "from_s": 339.96,
+    "to_s": 341.76,
+    "level_lufs_momentary": -26.0
+   },
+   {
+    "id": "satellites-riser",
+    "type": "riser",
+    "from_s": 390.08,
+    "to_s": 392.08,
+    "level_lufs_momentary": -36.0
+   },
+   {
+    "id": "satellites-impact",
+    "type": "impact",
+    "from_s": 392.08,
+    "to_s": 393.88,
+    "level_lufs_momentary": -34.0
+   },
+   {
+    "id": "could-riser",
+    "type": "riser",
+    "from_s": 414.51,
+    "to_s": 416.91,
+    "level_lufs_momentary": -28.0
+   },
+   {
+    "id": "could-impact",
+    "type": "impact",
+    "from_s": 416.91,
+    "to_s": 418.71,
+    "level_lufs_momentary": -26.0
+   },
+   {
+    "id": "answer-riser",
+    "type": "riser",
+    "from_s": 440.88,
+    "to_s": 442.28,
+    "level_lufs_momentary": -31.0
+   },
+   {
+    "id": "answer-impact",
+    "type": "impact",
+    "from_s": 442.28,
+    "to_s": 444.08,
+    "level_lufs_momentary": -29.0
+   },
+   {
+    "id": "answer-motif",
+    "type": "motif",
+    "from_s": 442.13,
+    "to_s": 445.83,
+    "level_lufs_momentary": -30.0
+   },
+   {
+    "id": "conserved-shimmer",
+    "type": "shimmer",
+    "from_s": 104.43,
+    "to_s": 107.93,
+    "level_lufs_momentary": -34.0
+   },
+   {
+    "id": "sun-riser",
+    "type": "riser",
+    "from_s": 194.69,
+    "to_s": 196.89,
+    "level_lufs_momentary": -31.0
+   },
+   {
+    "id": "west-impact",
+    "type": "impact",
+    "from_s": 205.41,
+    "to_s": 207.21,
+    "level_lufs_momentary": -27.0
+   },
+   {
+    "id": "west-motif",
+    "type": "motif",
+    "from_s": 205.41,
+    "to_s": 209.11,
+    "level_lufs_momentary": -30.0
+   },
+   {
+    "id": "year-shimmer",
+    "type": "shimmer",
+    "from_s": 218.73,
+    "to_s": 221.73,
+    "level_lufs_momentary": -35.0
+   },
+   {
+    "id": "tides-shimmer",
+    "type": "shimmer",
+    "from_s": 357.47,
+    "to_s": 360.47,
+    "level_lufs_momentary": -35.0
+   },
+   {
+    "id": "backwards-riser",
+    "type": "riser",
+    "from_s": 378.99,
+    "to_s": 381.39,
+    "level_lufs_momentary": -30.0
+   },
+   {
+    "id": "backwards-impact",
+    "type": "impact",
+    "from_s": 381.29,
+    "to_s": 383.09,
+    "level_lufs_momentary": -27.0
+   },
+   {
+    "id": "sweeping-shimmer",
+    "type": "shimmer",
+    "from_s": 412.73,
+    "to_s": 415.33,
+    "level_lufs_momentary": -37.0
+   },
+   {
+    "id": "spinback-shimmer",
+    "type": "shimmer",
+    "from_s": 471.0,
+    "to_s": 474.5,
+    "level_lufs_momentary": -34.0
+   },
+   {
+    "id": "gentler-motif",
+    "type": "motif",
+    "from_s": 482.88,
+    "to_s": 487.18,
+    "level_lufs_momentary": -29.0
+   },
+   {
+    "id": "ending-motif",
+    "type": "motif",
+    "from_s": 520.653,
+    "to_s": 526.453,
+    "level_lufs_momentary": -29.0
+   },
+   {
+    "id": "ending-shimmer",
+    "type": "shimmer",
+    "from_s": 525.373,
+    "to_s": 527.873,
+    "level_lufs_momentary": -37.0
+   },
+   {
+    "id": "p-case1",
+    "type": "pulse",
+    "from_s": 33.39,
+    "to_s": 82.03,
+    "level_lufs_momentary": -41.0
+   },
+   {
+    "id": "p-satellites",
+    "type": "pulse",
+    "from_s": 394.11,
+    "to_s": 416.46,
+    "level_lufs_momentary": -47.0
+   },
+   {
+    "id": "p-energy",
+    "type": "pulse",
+    "from_s": 420.18,
+    "to_s": 438.86,
+    "level_lufs_momentary": -34.0
+   },
+   {
+    "id": "p-answer",
+    "type": "pulse",
+    "from_s": 447.08,
+    "to_s": 481.04,
+    "level_lufs_momentary": -36.0
+   }
+  ],
+  "turned_down_db": {
+   "hook-impact": -1.0,
+   "hook-motif": -1.0,
+   "hook-shimmer": -1.0,
+   "hook-pulse": -1.0,
+   "cases-2": -2.0,
+   "cases-3": -4.0,
+   "case1-riser": -5.0,
+   "case1-impact": -5.0,
+   "case1-chime": -5.0,
+   "case2-riser": -5.0,
+   "case2-impact": -5.0,
+   "case2-chime": -5.0,
+   "case3-riser": -6.0,
+   "case3-impact": -6.0,
+   "case3-chime": -6.0,
+   "sky-riser": -8.0,
+   "sky-impact": -8.0,
+   "sky-shimmer": -8.0,
+   "weather-riser": -8.0,
+   "weather-impact": -8.0,
+   "magnetic-riser": -4.0,
+   "magnetic-impact": -4.0,
+   "moon-riser": -1.0,
+   "moon-impact": -1.0,
+   "satellites-riser": -9.0,
+   "satellites-impact": -9.0,
+   "could-riser": -3.0,
+   "could-impact": -3.0,
+   "answer-riser": -6.0,
+   "answer-impact": -6.0,
+   "answer-motif": -6.0,
+   "sweeping-shimmer": -3.0,
+   "p-case1": -5.0,
+   "p-satellites": -9.0
+  }
+ },
+ "rights_ledger": "rights/assets.json was not edited: the music rows' used_in times still describe mix 5, and there is no row yet for the code-made accents or for this mix"
+}

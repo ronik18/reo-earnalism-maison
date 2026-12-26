@@ -1,0 +1,144 @@
+{
+ "name": "ref-r04",
+ "seed": 104,
+ "notes": "REFRAMED in round 7 by the data: the 2048 px cloud map holds only to about 15 km per pixel, so the close views of rounds 1 to 6 (3 and 6.5 km per pixel) are now full discs at 85 mm / 9.4 R (median footprint about 15 km per pixel). Full disc over the Indian Ocean and South Asia, Sun 25 deg right of the view axis, no stars. Attribute: global cloud patterns (R04).",
+ "camera": {
+  "position": [
+   1.527888,
+   9.17219,
+   -1.377132
+  ],
+  "target": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 85,
+  "up": [
+   0.397789,
+   0.0,
+   0.917477
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   -0.134177,
+   0.959567,
+   0.247442
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 78.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "stars": false,
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "water": {
+  "roughness_water": 0.3,
+  "level_water": 0.15
+ },
+ "exposure": -0.3,
+ "clouds": {
+  "density": 0.0,
+  "opacity": 1.0,
+  "gamma": 1.0,
+  "contrast_lo": 0.03,
+  "contrast_hi": 0.85,
+  "detail_strength": 0.0,
+  "interpolation": "catmull_rom",
+  "shell_radius": 1.0015
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.2,
+  "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
+  "night_side_floor": 0.0,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "maps": {
+  "day": "day_21k",
+  "clouds": "clouds"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "files": {
+  "shot-08.mov": {
+   "bytes": 271112197,
+   "key": "media/sha256/c3/c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca.mov",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "adeb469483fcdf8ed99acba164fbc85f3ddf7649d4acfdfdca7ec4862705768a"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "fed7a1671f62ab35c08f55a8c96919855f8daabdc422e76f208c2329773763b2"
+    },
+    {
+     "bytes": 2676741,
+     "sha256": "0002199006c67c2ba9e86447ade11fd42588cccbb31759ad2ac970cbcd010f95"
+    }
+   ],
+   "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

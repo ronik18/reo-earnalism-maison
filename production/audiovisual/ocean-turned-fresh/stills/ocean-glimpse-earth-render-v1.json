@@ -1,0 +1,27 @@
+{
+ "schema": "eav.still/1",
+ "film": "What If the Ocean Turned Fresh Overnight?",
+ "use": "opening shot of act 4 of the ocean film, committed 24 December 2026 (docs/media-studio/preproduction/backlog-20261222/what-if-1.md); previewed as the next film's picture at the end of the Earth film (finding V15F-04)",
+ "file": "ocean-glimpse-earth-render-v1.png",
+ "sha256": "fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc",
+ "size": [
+  1920,
+  1080
+ ],
+ "made": "2026-12-24",
+ "synthetic": "a computer rendering of NASA map data by Earnalism; not a photograph; no image generator",
+ "renderer": {
+  "script": "docs/media-studio/render/earth_scene.py",
+  "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e",
+  "spec": "ocean-glimpse-earth-render-v1.spec.json",
+  "spec_sha256": "df00032cba3f3960e698075fa2d19cdea536d685daa2857a0b4249353ff7bfbc",
+  "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU"
+ },
+ "maps": {
+  "day_8192.png": "1f5b208b99184812bda367d7211f9196bacad60c905cf1b6cd87d9657d89f87d",
+  "cloud_combined_2048.tif": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+  "water_mask.png": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38"
+ },
+ "view": "the camera and sun of plate PL-1 turned to the Pacific (start longitude 160 W): open ocean fills most of the disc",
+ "review": "maker looked at it at full size; not independently reviewed"
+}

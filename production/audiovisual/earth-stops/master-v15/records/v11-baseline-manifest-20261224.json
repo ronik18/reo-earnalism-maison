@@ -1,0 +1,32 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-24T16:17:22Z",
+ "what": "The next master built under contract v11: V16 picture fixes, captions v7.6, end sequence v7. The build script keeps the file name private-master-v15.mp4.",
+ "master": {
+  "file": "master-v15/media/private-master-v15.mp4",
+  "sha256": "4f2313eebf14c6ec5074336f15e5308b31d1d91d8405d8769e3ab49caec6a4aa",
+  "bytes": 334680775,
+  "frames": 13323,
+  "duration_s": 555.125,
+  "decoded_audio_s16le_sha256": "60b38ca0f903cd6f1bcbdaa638f702d8f0cf07db2ab09a2cc82564ea3e157a3f",
+  "private_store_parts": [
+   "de2a76aaca617a131593684d170b159414163d905359ec0cfd69e374bcb57182",
+   "b3bf98c991e425b64c4fb9729e9b970c8c5df6ebcf8a7467d9e1253a87b19107",
+   "008b0a86192bdbddedae7263e19298d170392b191eef259bb0b4ecdbd3a374e5"
+  ]
+ },
+ "sidecar_sha256": "a272af820e6f4e7287b583f149fbf23b25988811134eecff09f0cbff43a1deea",
+ "contract": {
+  "file": "prove/contract-v11.json",
+  "file_sha256": "b3d613cd48cfa391569f2fdb77facb98a18dfc6d55a06bafea8174f72355ac6e",
+  "frozen_sha256": "0acfaee391e0910788cb827eef4c566889cbb8159ad15f459b23aec55354decd"
+ },
+ "inputs": {
+  "master-v15/edl/edl-v15-master.json": "eb62b45c029707dabd5327fa87705cbaf9ec7bc019b1647fbece646c79f29657",
+  "master-v15/inputs/build-inputs.json": "e968e613cc883abb99c82adf839b2a643efe4149d2713171329e7a2c741342e1",
+  "master-v15/inputs/picture-fixes.json": "0fe159cf765de23f9a5577c707f21f524cda285d5c4b78b815cc932fbcdda07e",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea",
+  "master-v15/records/check-master-v15.json": "ec792de56073a797bacca73cf5342cc0c99dc23385a643968dff1b4ac5af62d0",
+  "master-v15/records/timing-check-v15.json": "22ba2072c6a754bd50ba3f5101249639e7b7de574e18b8851a3c9d5f511c3212"
+ }
+}

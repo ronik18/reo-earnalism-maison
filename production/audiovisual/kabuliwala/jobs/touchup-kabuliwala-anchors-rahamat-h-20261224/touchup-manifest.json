@@ -1,0 +1,40 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-rahamat-h-20261224/anchor-rahamat-default--c1.png",
+      "candidate_sha256": "e6d5cde856d6b4cbf98d2a150d5059d53986099659a86874ae0f38f4a5a56bba",
+      "key": "anchor-rahamat-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-rahamat-h-20261224/anchor-rahamat-default--mask.png",
+      "mask_sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+          "note": "Loose hair joined under the turban; floor seen between the legs closed as cloth. After the fifth blind review of 24 Dec.",
+          "op": "patch",
+          "sha256": "e6d5cde856d6b4cbf98d2a150d5059d53986099659a86874ae0f38f4a5a56bba"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+      "source_file": "anchor-rahamat-default--c2.png",
+      "source_job": "sheets-kabuliwala-redo2-20261216-l1of4",
+      "source_kind": "sheets",
+      "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+    }
+  ],
+  "job_id": "touchup-kabuliwala-anchors-rahamat-h-20261224",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "b392c5c0c85137227ed93da285b71a5bbcbcbde40d8fa8075675e0b83996b610",
+  "target": "refs"
+}

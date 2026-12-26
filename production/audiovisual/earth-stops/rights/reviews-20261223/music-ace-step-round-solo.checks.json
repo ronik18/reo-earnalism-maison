@@ -1,0 +1,17 @@
+{
+ "asset": "music-ace-step-round-solo",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "NOT verified: no file with this sha256 was found",
+  "licence evidence file present, hash equals the row",
+  "generation record present, hash equals the row"
+ ],
+ "missing": [
+  "asset bytes: no file with the pinned sha256 found",
+  "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+  "no Content ID or similar-recording check on either platform",
+  "no listening and similarity finding",
+  "territory not established",
+  "the file the mix reads is a notch-filtered copy (69e5c8fe) with no transformation record; it differs from the hash on this row"
+ ]
+}

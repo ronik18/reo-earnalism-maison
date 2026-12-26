@@ -17,25 +17,133 @@
    "positive": "each character matches the anchor's face, age, hair and marks",
    "negative": "different face, changed age, changed features"
   },
+  "face_in_object": {
+   "positive": "no faces or figures on coins, windows or fabric",
+   "negative": "faces on coins, faces in windows, figures in fabric"
+  },
   "lettering": {
    "positive": "every surface is plain and unlettered",
    "negative": "text, letters, writing, signage, watermark"
+  },
+  "blood_violence": {
+   "positive": "skin, cloth and floors are clean and unmarked",
+   "negative": "blood, red stain, wound"
+  },
+  "edge_tear": {
+   "positive": "every outline is continuous and sharp",
+   "negative": "torn edges, smeared outline, warped background"
+  },
+  "off_canon": {
+   "positive": "costume, props, buildings and lights only as the canon and the subject state",
+   "negative": "anachronism, modern object, added ornament"
+  },
+  "prop_object": {
+   "positive": "each object as the subject names it, whole and in its usual form",
+   "negative": "extra object, malformed object"
   }
  },
- "lint": [],
+ "lint": [
+  {
+   "kind": "hands",
+   "words": [
+    "catch"
+   ],
+   "hits": 1,
+   "level": "advice"
+  },
+  {
+   "kind": "hands",
+   "words": [
+    "hand"
+   ],
+   "hits": 4,
+   "level": "hard"
+  },
+  {
+   "kind": "hands",
+   "words": [
+    "hold"
+   ],
+   "hits": 1,
+   "level": "advice"
+  },
+  {
+   "kind": "hands",
+   "words": [
+    "lift"
+   ],
+   "hits": 2,
+   "level": "hard"
+  },
+  {
+   "kind": "hands",
+   "words": [
+    "light"
+   ],
+   "hits": 3,
+   "level": "hard"
+  },
+  {
+   "kind": "hands",
+   "words": [
+    "raise"
+   ],
+   "hits": 1,
+   "level": "advice"
+  },
+  {
+   "kind": "hands",
+   "words": [
+    "tie"
+   ],
+   "hits": 1,
+   "level": "advice"
+  },
+  {
+   "kind": "limbs",
+   "words": [
+    "lift"
+   ],
+   "hits": 2,
+   "level": "hard"
+  },
+  {
+   "kind": "limbs",
+   "words": [
+    "light"
+   ],
+   "hits": 1,
+   "level": "advice"
+  },
+  {
+   "kind": "limbs",
+   "words": [
+    "tie"
+   ],
+   "hits": 1,
+   "level": "advice"
+  }
+ ],
  "review_lines": [
-  "hands (seen 2x): count the fingers of every hand and check each hand joins its arm at the wrist",
-  "limbs (seen 1x): check every arm and leg joins its own body and no limb is extra or missing",
-  "extra_figure (seen 9x): count the people and animals against the shot's cast and stated animals",
-  "identity (seen 10x): compare each face with its anchor: face, age, hair and marks",
-  "lettering (seen 7x): look for any letter, number or sign; every surface must be plain"
+  "hands (seen 15x): count the fingers of every hand and check each hand joins its arm at the wrist",
+  "limbs (seen 8x): check every arm and leg joins its own body and no limb is extra or missing",
+  "extra_figure (seen 13x): count the people and animals against the shot's cast and stated animals",
+  "identity (seen 20x): compare each face with its anchor: face, age, hair and marks",
+  "face_in_object (seen 1x): look for faces or figures hidden in coins, windows, fabric and wood grain",
+  "lettering (seen 9x): look for any letter, number or sign; every surface must be plain",
+  "blood_violence (seen 1x): look for blood, wounds, red stains on a body or floor and pointed weapons",
+  "edge_tear (seen 10x): look at every outline and the background behind moving parts for tears or smears",
+  "off_canon (seen 11x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
+  "prop_object (seen 26x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
+  "composition (seen 11x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
+  "style (seen 8x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
  ],
  "calibrate": [],
  "registry": [
   {
    "id": null,
    "date": null,
-   "title": "hands: learned from 2 recorded defect(s)",
+   "title": "hands: learned from 15 recorded defect(s)",
    "what": "count the fingers of every hand and check each hand joins its arm at the wrist",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -43,13 +151,13 @@
    "status": "open",
    "defect_kind": "hands",
    "named_gate": "stills-gate",
-   "incidents": 2,
+   "incidents": 15,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "limbs: learned from 1 recorded defect(s)",
+   "title": "limbs: learned from 8 recorded defect(s)",
    "what": "check every arm and leg joins its own body and no limb is extra or missing",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -57,13 +165,13 @@
    "status": "open",
    "defect_kind": "limbs",
    "named_gate": null,
-   "incidents": 1,
+   "incidents": 8,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "extra_figure: learned from 9 recorded defect(s)",
+   "title": "extra_figure: learned from 13 recorded defect(s)",
    "what": "count the people and animals against the shot's cast and stated animals",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -71,13 +179,13 @@
    "status": "open",
    "defect_kind": "extra_figure",
    "named_gate": "checkline",
-   "incidents": 9,
+   "incidents": 13,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "identity: learned from 10 recorded defect(s)",
+   "title": "identity: learned from 20 recorded defect(s)",
    "what": "compare each face with its anchor: face, age, hair and marks",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -85,13 +193,27 @@
    "status": "open",
    "defect_kind": "identity",
    "named_gate": "identitygate",
-   "incidents": 10,
+   "incidents": 20,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "lettering: learned from 7 recorded defect(s)",
+   "title": "face_in_object: learned from 1 recorded defect(s)",
+   "what": "look for faces or figures hidden in coins, windows, fabric and wood grain",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "face_in_object",
+   "named_gate": null,
+   "incidents": 1,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "lettering: learned from 9 recorded defect(s)",
    "what": "look for any letter, number or sign; every surface must be plain",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -99,49 +221,227 @@
    "status": "open",
    "defect_kind": "lettering",
    "named_gate": "checkline",
-   "incidents": 7,
+   "incidents": 9,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "blood_violence: learned from 1 recorded defect(s)",
+   "what": "look for blood, wounds, red stains on a body or floor and pointed weapons",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "blood_violence",
+   "named_gate": "checkline",
+   "incidents": 1,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "edge_tear: learned from 10 recorded defect(s)",
+   "what": "look at every outline and the background behind moving parts for tears or smears",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "edge_tear",
+   "named_gate": "edgegate",
+   "incidents": 10,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "off_canon: learned from 11 recorded defect(s)",
+   "what": "compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "off_canon",
+   "named_gate": null,
+   "incidents": 11,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "prop_object: learned from 26 recorded defect(s)",
+   "what": "check each object the subject names: present, the stated count and form, nothing extra or malformed",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "prop_object",
+   "named_gate": null,
+   "incidents": 26,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "composition: learned from 11 recorded defect(s)",
+   "what": "check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "composition",
+   "named_gate": null,
+   "incidents": 11,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "style: learned from 8 recorded defect(s)",
+   "what": "compare line, finish, light, corners and image edges with the title's frozen references and style pack",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "style",
+   "named_gate": null,
+   "incidents": 8,
    "basis": "symptom"
   }
  ],
  "basis": {
   "hands": {
-   "incidents": 2,
+   "incidents": 15,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "anchor": 2,
+    "still": 11
+   },
    "recurring": true
   },
   "limbs": {
+   "incidents": 8,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "still": 7
+   },
+   "recurring": true
+  },
+  "extra_figure": {
+   "incidents": 13,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "plate": 5,
+    "still": 2
+   },
+   "recurring": true
+  },
+  "identity": {
+   "incidents": 20,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "anchor": 5,
+    "still": 8,
+    "clip": 2
+   },
+   "recurring": true
+  },
+  "face_in_object": {
    "incidents": 1,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "plate": 1
+   },
    "recurring": false
   },
-  "extra_figure": {
+  "lettering": {
    "incidents": 9,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "plate": 1
+   },
    "recurring": true
   },
-  "identity": {
+  "blood_violence": {
+   "incidents": 1,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "still": 1
+   },
+   "recurring": false
+  },
+  "edge_tear": {
    "incidents": 10,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "anchor": 5,
+    "plate": 2,
+    "still": 1,
+    "clip": 2
+   },
    "recurring": true
   },
-  "lettering": {
-   "incidents": 7,
+  "off_canon": {
+   "incidents": 11,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "anchor": 8,
+    "plate": 3
+   },
+   "recurring": true
+  },
+  "prop_object": {
+   "incidents": 26,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "anchor": 10,
+    "plate": 7,
+    "still": 9
+   },
+   "recurring": true
+  },
+  "composition": {
+   "incidents": 11,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "anchor": 4,
+    "plate": 4,
+    "still": 3
+   },
+   "recurring": true
+  },
+  "style": {
+   "incidents": 8,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "anchor": 2,
+    "plate": 1,
+    "still": 5
+   },
    "recurring": true
   }
  }

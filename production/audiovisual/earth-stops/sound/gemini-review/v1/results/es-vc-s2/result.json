@@ -1,0 +1,101 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "709473488c5b25b21720dca0593148b6f40850bffd79acb7682d3ef616452303"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-vc-s2#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "clip.mp4",
+  "role": "video",
+  "sha256": "0120d1bd2b69d42c996a313de3c88f0513e1bff8854d63800934e5f56aac12a7"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-vc-s2#1",
+ "identity": "16cb5928725c0a42a435b4ef524b1dd3f8dc34459f2c989024e4d30747ddc9de",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "k1",
+    "note": "Moving views continue to animate without freezing for four seconds or more."
+   },
+   {
+    "answer": "no",
+    "id": "k2",
+    "note": "At around 00:18, the entire screen drops to black mid-scene for about a second before returning."
+   },
+   {
+    "answer": "yes",
+    "id": "k3",
+    "note": "The video is free of digital artifacts such as macroblocking, tearing, or scrambled pixels."
+   },
+   {
+    "answer": "yes",
+    "id": "k4",
+    "note": "All on-screen numbers, captions, and diagrams match the spoken narration."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "k2",
+    "locator": "00:18",
+    "observation": "The entire frame cuts to pitch black for approximately one second in the middle of a continuous scene and then returns to the same scene.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-vc-s2/packet.json",
+  "sha256": "3c05c6a5c3490669ea9867c98fb41941dff10e3ba01ada1867a52fcdde9d26df"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "709473488c5b25b21720dca0593148b6f40850bffd79acb7682d3ef616452303",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "14fbe59abf5132f8ed9a6b6d6825db457e66e6590b54ec0ff3f17ec5ab7f77ec",
+ "result_sha256": "1dfccaebaf57772a5f419172822a082a9121877fa2405f81cd8e32136d20384a",
+ "review_id": "es-vc-s2",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 882,
+   "video": 4095
+  },
+  "output_tokens": 1452
+ },
+ "usage_usd": "0.009178",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T18:32:33Z"
+}

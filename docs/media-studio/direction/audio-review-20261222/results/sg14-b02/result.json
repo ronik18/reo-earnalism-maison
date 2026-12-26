@@ -1,0 +1,96 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "38262b4c354764745c7e60fdcc94242a0ed3c314de2554556f742835e3635a36"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg14-b02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f9738c7c538e13fdd6e95e115a5d1758e4704abd234c6af45a5384dccdf5d369"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.sg14-b02#1",
+ "identity": "9837183b2c443d1b0ab2ca5b734be1c4c36265e62b98eb469f240b315b4a6905",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "two",
+    "note": "The first occurrence (approx. 00:09 to 00:13) is spoken completely. The second occurrence (approx. 00:27 to 00:29) is truncated and incomplete, uttering only 'Who hath'."
+   },
+   {
+    "answer": "yes",
+    "id": "differ",
+    "note": "First reading (00:09-00:13): solemn, shocked indignation; slow, measured pace; moderately loud; stress on 'Who', 'dared', and 'thee'. Second reading (00:27-00:29): explosive, enraged; abrupt pace; louder and more guttural; heavy stress on 'Who' and 'hath'."
+   },
+   {
+    "answer": "yes",
+    "id": "intent",
+    "note": "The voice in the first reading expresses incredulous, protective questioning upon discovering the wounds, whereas the second voice reading conveys urgent, violent rage and intent to enact vengeance."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "two",
+    "locator": "00:27 - 00:29",
+    "observation": "The second occurrence of the phrase is incomplete; the narrator only speaks 'Who hath' before transitioning to 'cried the Giant', omitting 'dared to wound thee'.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/sg14-b02/packet.json",
+  "sha256": "099a9471e06b0d4a5b86cb950b5221dd795e1e825798cba0e8c1dac602559ff1"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "38262b4c354764745c7e60fdcc94242a0ed3c314de2554556f742835e3635a36",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "77db4bb93e042d42a8891e99821df74f16d8d69e16a32b18b732cb3c2effffad",
+ "result_sha256": "9b7ee27e61c964ea8c615db99e199bb6df3b06834ac864cd98ce2f8b5c6c3b4f",
+ "review_id": "sg14-b02",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1205,
+   "text": 701
+  },
+  "output_tokens": 2443
+ },
+ "usage_usd": "0.010591",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:22:08Z"
+}

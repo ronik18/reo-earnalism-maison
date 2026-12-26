@@ -1,0 +1,61 @@
+{
+ "schema": "earth-stops.thumbnails/1",
+ "status": "maker's drafts, not reviewed",
+ "master_sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
+ "images": [
+  {
+   "file": "release/media/thumb-1-if-earth-stopped.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "master_frame": 12504,
+   "sha256": "841bc1132ae1276af860a1dc05aa5bf9806c94126be0a0b1e5002caf2a2c200e"
+  },
+  {
+   "file": "release/media/thumb-2-no-spin-left.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "master_frame": 4730,
+   "sha256": "ee9a53fce7542b9d35382a28dabe123608e184be92474aefae7fa28f21856e59"
+  },
+  {
+   "file": "release/media/thumb-3-three-ways.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "master_frame": 720,
+   "sha256": "be7882424b23ada0360f72c98796499404dd1a94037f0a76d7ca5c165a687be3"
+  },
+  {
+   "file": "release/media/cover-short-1.jpg",
+   "size": [
+    1080,
+    1920
+   ],
+   "master_frame": 4730,
+   "sha256": "b46013fa4a98649bf7330b4f3b29427ecc1af0789223974a7f08d184edbaf11e"
+  },
+  {
+   "file": "release/media/cover-short-2.jpg",
+   "size": [
+    1080,
+    1920
+   ],
+   "master_frame": 12504,
+   "sha256": "248869b817332c9677577a25f10ff1112f92386d91b102949c8a45b20a4f2d95"
+  },
+  {
+   "file": "release/web/poster.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "master_frame": 12504,
+   "sha256": "7c7fd17ddca2590c21eb9e4417e1a829dd8805d07910672adb20423fb5c82e09"
+  }
+ ]
+}

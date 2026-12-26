@@ -1,0 +1,56 @@
+{
+ "name": "measure-flattening",
+ "seed": 1,
+ "notes": "Measures the polar/equatorial ratio from a rendered frame: orthographic camera, spin axis vertical in the image, transparent film, everything but the surface off. Alpha extents give the ratio.",
+ "camera": {
+  "position": [
+   0,
+   -20,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "ortho_scale": 4.0,
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ "sun": {
+  "direction": [
+   0,
+   -1,
+   0.0
+  ],
+  "strength": 3.0
+ },
+ "axis": {
+  "tilt_deg": 0.0,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 0.0,
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 4,
+  "film_transparent": true,
+  "denoise": false
+ },
+ "layers": {
+  "clouds": false,
+  "cloud_shadows": false,
+  "night_lights": false,
+  "atmosphere": false,
+  "specular": false,
+  "stars": false
+ }
+}

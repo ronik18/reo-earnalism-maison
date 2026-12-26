@@ -1,0 +1,263 @@
+{
+ "shot": 54,
+ "kind": "pkgc",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "54: a panel over the globe (the corner tag is its title): car, boulder and person glyphs sliding east at '1,674 km/h' over a stopped ground, then arrows for air, sea and core, and an arrow returning some spin to the rock; slow push toward the equator (direction-manifest-v4.md row 54, contract v4 es13).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "panel"
+  },
+  {
+   "t": 1.2,
+   "anchor": "ground",
+   "action": "ground",
+   "text": "ground: stopped"
+  },
+  {
+   "t": 2.0,
+   "anchor": "everything",
+   "action": "everything"
+  },
+  {
+   "t": 4.0,
+   "anchor": "start",
+   "action": "start"
+  },
+  {
+   "t": 6.8,
+   "anchor": "1,674",
+   "action": "speed",
+   "text": "1,674 km/h"
+  },
+  {
+   "t": 9.2,
+   "anchor": "spin",
+   "action": "spin"
+  },
+  {
+   "t": 11.2,
+   "anchor": "air",
+   "action": "air"
+  },
+  {
+   "t": 13.2,
+   "anchor": "pass",
+   "action": "pass"
+  },
+  {
+   "t": 15.2,
+   "anchor": "rock",
+   "action": "rock",
+   "text": "back to the rock"
+  }
+ ],
+ "duration": 14.9167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-3",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-03.png",
+  "sha256": "aac54e244e4b22d3dd20f2470cdab42e90d2e8c1c32e646cb5c53bf7e8b2fdb2",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-03_0001.png",
+  "sha1080_sha256": "2489d101254c0f7c76064050078c34606af5bebef02caa1f7b5b05d8184f46a0",
+  "max_zoom": 1.1,
+  "geo": "pl-03.json",
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.69792,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.04,
+     "centre": [
+      0.67107,
+      0.53
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   788
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from satellite",
+   "data, not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "card",
+   "type": "card",
+   "box": [
+    1230,
+    292,
+    1810,
+    745
+   ],
+   "cue": "ground",
+   "with": "lbl"
+  },
+  {
+   "id": "lbl",
+   "type": "text",
+   "cue": "ground",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "ground: stopped"
+   ],
+   "xy": [
+    1520,
+    340
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "gbar",
+   "type": "bar",
+   "cue": "ground",
+   "x0": 1262,
+   "x1": 1780,
+   "y": 490,
+   "with": "lbl"
+  },
+  {
+   "id": "gl",
+   "type": "glyphs",
+   "cue": "everything",
+   "slide": "start",
+   "speed": 12.0,
+   "scale": 0.62,
+   "bottom": 480,
+   "items": [
+    {
+     "k": "person",
+     "x": 1262
+    },
+    {
+     "k": "car",
+     "x": 1330
+    },
+    {
+     "k": "boulder",
+     "x": 1510
+    }
+   ]
+  },
+  {
+   "id": "rd",
+   "type": "text",
+   "cue": "speed",
+   "text_cue": true,
+   "role": "key",
+   "lines": [
+    "1,674 km/h"
+   ],
+   "xy": [
+    1520,
+    600
+   ],
+   "lead_k": 1.2,
+   "align": "centre",
+   "retire": "spin"
+  },
+  {
+   "id": "layers",
+   "type": "layers",
+   "cue": "spin",
+   "emph": [
+    {
+     "idx": 0,
+     "word": "air",
+     "off_word": "sea"
+    },
+    {
+     "idx": 1,
+     "word": "sea",
+     "off_word": "core"
+    },
+    {
+     "idx": 2,
+     "word": "core",
+     "off_word": "would",
+     "off_after": "core"
+    }
+   ],
+   "arrows": [
+    {
+     "x0": 1270,
+     "x1": 1570,
+     "y": 644,
+     "colour": "#5BB8F0"
+    },
+    {
+     "x0": 1270,
+     "x1": 1570,
+     "y": 678,
+     "colour": "#8FA6BF"
+    },
+    {
+     "x0": 1270,
+     "x1": 1570,
+     "y": 712,
+     "colour": "#F0A830"
+    }
+   ]
+  },
+  {
+   "id": "ret",
+   "type": "harrow",
+   "cue": "pass",
+   "x0": 1262,
+   "x1": 1462,
+   "y": 554,
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "back",
+   "type": "text",
+   "cue": "rock",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "back to",
+    "the rock"
+   ],
+   "xy": [
+    1492,
+    540
+   ],
+   "lead_k": 1.2,
+   "with": "ret"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "Round 4 (R54-01 to R54-05): '1,674 km/h' retires at 'spin'; 'back to the rock' stands on its arrow's row to the arrow's right; each layer arrow is stressed on its own spoken word (air, sea, core: the word times of timing v5, read by word) and eases back at the next; 'back to the rock' is two lines to the right of the return arrow, which moved to y 470 so it stands clear of the ground bar; the card arrives with 'ground: stopped' (the corner tag is the panel's title, as in accepted shot 55, whose spec carries no other title string); 'ground: stopped' baseline 15 px lower; the return arrow is in the neutral ink; R54-06 unchanged (equal arrows, no magnitude claim).",
+  "Round 5 (R54-07, R54-08): the core arrow eases back to its rest thickness on 'would' (frame 313), before the return arrow arrives; the card's bottom edge is at y 730 (arrows end at y 704), so the credit stands 24 px or more clear of its border; nothing else changes.",
+  "Revision fv1 (finding M-03): each layer arrow is named 'air', 'sea', 'core' in its own colour, each on its spoken word (drawn with the arrow by rev8.py). Nothing else changes.",
+  "V11: the ground-stopped card and everything on it moved below the lockup, its rows closed up to stay above the credit."
+ ]
+}

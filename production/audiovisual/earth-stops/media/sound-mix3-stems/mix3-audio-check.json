@@ -1,0 +1,75 @@
+{
+  "checks": {
+    "master_loudness": {
+      "integrated_lufs": -14.0,
+      "lra_lu": 2.5,
+      "status": "pass",
+      "threshold_integrated_target": -14.0,
+      "threshold_integrated_tolerance": 1.0,
+      "threshold_max_true_peak": -1.0,
+      "true_peak_dbtp": -2.2
+    },
+    "music_under_speech": {
+      "below_margin_at_s": [],
+      "min_margin_lu": 12.8,
+      "min_speech_fraction": 0.5,
+      "speech_source": "silence_threshold_-45.0dBFS",
+      "speech_windows": 5159,
+      "status": "pass",
+      "threshold_min_margin_lu": 12.0
+    },
+    "narration_short_term": {
+      "below_floor_at_s": [],
+      "min_lufs": -18.0,
+      "min_speech_fraction": 0.5,
+      "speech_source": "silence_threshold_-45.0dBFS",
+      "speech_windows": 5159,
+      "status": "pass",
+      "threshold_min_lufs": -18.0,
+      "windows_total": 5326
+    },
+    "word_error_rate": {
+      "reason": "no input given for script, transcript",
+      "status": "not_run"
+    }
+  },
+  "contract_requirements": {
+    "master_loudness": "R-C2",
+    "music_under_speech": "R-C3",
+    "narration_short_term": "R-C2",
+    "word_error_rate": "R-C1"
+  },
+  "failed": 0,
+  "inputs": {
+    "master": {
+      "path": "/tmp/claude-0/s/225564268549/scratchpad/sound/mix3/mix3-master-24bit.wav",
+      "sha256": "5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495"
+    },
+    "music": {
+      "path": "/tmp/claude-0/s/225564268549/scratchpad/sound/mix3/mix3-bed-at-master-level.wav",
+      "sha256": "3e0e9f55f22dd0fb59406191facc903eeecc59baee645ee1c555bc69c1dbfd17"
+    },
+    "narration": {
+      "path": "/tmp/claude-0/s/225564268549/scratchpad/sound/mix3/mix3-narration-at-master-level.wav",
+      "sha256": "8d7930831e40974a6996642676df0c17d35d040c622c9ccf56a885c7aa2867d8"
+    }
+  },
+  "judged_by": "measurement",
+  "not_run": 1,
+  "overall": "incomplete",
+  "ran": 3,
+  "thresholds": {
+    "integrated_target": -14.0,
+    "integrated_tolerance": 1.0,
+    "max_true_peak": -1.0,
+    "max_wer": 0.03,
+    "min_margin": 12.0,
+    "min_short_term": -18.0
+  },
+  "window_parameters": {
+    "bridge_s": 0.3,
+    "min_speech_fraction": 0.5,
+    "silence_db": -45.0,
+    "speech_from": "detected in the narration stem"
+  }
+}

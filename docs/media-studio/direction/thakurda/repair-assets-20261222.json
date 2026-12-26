@@ -1,0 +1,579 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED by the direction lane; not reviewed, not accepted; the maker does not approve these",
+ "cut": "live cut j (sha256 prefix 8df59ffcf393), 1920x1080, 24 fps; frame = round(seconds x 24); frame numbers are restated by the timeline owner on j itself",
+ "format": "1920x1080, 24 fps, H.264 (libx264 medium crf 15), yuv420p, no audio, no burned caption; 12 handle frames before and after every slot",
+ "renderer": "repair-tools/render_repairs.py (one bicubic resampling of a rectangle of the named still; no model, no generation)",
+ "source_root": "production/audiovisual/thakurda",
+ "assets": [
+  {
+   "id": "THK-F2-W2-twoshot",
+   "repair": "F2-E3",
+   "scene": "f01s008",
+   "status": "PROPOSED",
+   "source": "clip-sources/f01s008-7.png",
+   "source_sha256": "de8f09a8a9aed77303dfbe5c0a1c3cdb1a046ec4571e101d5710400553942130",
+   "source_kind": "clip start still (never animated)",
+   "box0": [
+    285.0,
+    70.0,
+    1135.0,
+    548.12
+   ],
+   "box1": [
+    295.58,
+    83.46,
+    1112.88,
+    543.19
+   ],
+   "ease": "both",
+   "j_in": 11696,
+   "j_out": 11852,
+   "slot": "08:07.333-08:13.875",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,"
+   ],
+   "reason": "both men, the packet and the eyeline in one frame; the seated hands are below the frame; replaces the whole animated clip",
+   "picture_rows": [
+    65,
+    699
+   ]
+  },
+  {
+   "id": "THK-F2-A-listener",
+   "repair": "F2-E1",
+   "scene": "f01s008",
+   "status": "PROPOSED",
+   "source": "clip-sources/f01s008-7.png",
+   "source_sha256": "de8f09a8a9aed77303dfbe5c0a1c3cdb1a046ec4571e101d5710400553942130",
+   "source_kind": "clip start still (never animated)",
+   "box0": [
+    530.0,
+    80.0,
+    1344.0,
+    537.88
+   ],
+   "box1": [
+    542.4,
+    93.5,
+    1332.7,
+    538.04
+   ],
+   "ease": "both",
+   "j_in": 11770,
+   "j_out": 11852,
+   "slot": "08:10.417-08:13.875",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,"
+   ],
+   "reason": "the listener sees the packet coming; cut C = frame 11770 sits on the word onset at 08:10.413 measured in the unit recording cut j uses, and is restated on cut j",
+   "picture_rows": [
+    65,
+    699
+   ]
+  },
+  {
+   "id": "THK-F2-B-giver",
+   "repair": "F2-E1 and F2-E3",
+   "scene": "f01s008",
+   "status": "PROPOSED",
+   "source": "clip-sources/f01s008-7.png",
+   "source_sha256": "de8f09a8a9aed77303dfbe5c0a1c3cdb1a046ec4571e101d5710400553942130",
+   "source_kind": "clip start still (never animated)",
+   "box0": [
+    0.0,
+    100.0,
+    790.0,
+    544.38
+   ],
+   "box1": [
+    14.0,
+    126.4,
+    788.5,
+    562.06
+   ],
+   "ease": "both",
+   "j_in": 11853,
+   "j_out": 11980,
+   "slot": "08:13.875-08:19.208",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "ঠাকুর্দ্দামশায় একবার পরীক্ষা করিয়া দেখ দেখি, ভাল গয়ার তামাক পাওয়া গেছে।"
+   ],
+   "reason": "the same giver speaks his white lie; the camera settles toward the packet in his fist; replaces j shot 8",
+   "picture_rows": [
+    65,
+    699
+   ]
+  },
+  {
+   "id": "THK-F2-E2a-neighbours",
+   "repair": "F2-E2",
+   "scene": "f01s008",
+   "status": "PROPOSED",
+   "source": "stills/retouch/f01s008-3--c1-1.png",
+   "source_sha256": "f7bcc8d4b75fc34e57e6b40e1f6201ea21b0e2eb310c3802eb7a0be28c9a7f7d",
+   "source_kind": "j still (shot 3)",
+   "box0": [
+    21.97,
+    62.02,
+    1145.72,
+    694.13
+   ],
+   "box1": [
+    5.65,
+    55.3,
+    1174.35,
+    712.7
+   ],
+   "ease": "both",
+   "j_in": 11770,
+   "j_out": 11852,
+   "slot": "08:10.417-08:13.875",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,"
+   ],
+   "reason": "fallback only: no hand is drawn, but the giver is not seen giving"
+  },
+  {
+   "id": "THK-F2-E2b-tin",
+   "repair": "F2-E2",
+   "scene": "f01s008",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c1of4/f01s008-6--c1.png",
+   "source_sha256": "3784b57354e9d6da924c442857652d488253a0fbd47a3d27062715de6263a8cb",
+   "source_kind": "j still (shot 6)",
+   "box0": [
+    13.69,
+    150.29,
+    1101.07,
+    761.94
+   ],
+   "box1": [
+    0,
+    138.0,
+    1120.0,
+    768.0
+   ],
+   "ease": "both",
+   "j_in": 11853,
+   "j_out": 11980,
+   "slot": "08:13.875-08:19.208",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "ঠাকুর্দ্দামশায় একবার পরীক্ষা করিয়া দেখ দেখি, ভাল গয়ার তামাক পাওয়া গেছে।"
+   ],
+   "reason": "fallback only: the open tin under the line about good tobacco"
+  },
+  {
+   "id": "THK-F3-S2-hold-fallback",
+   "repair": "F3-E2",
+   "scene": "f01s010",
+   "status": "PROPOSED",
+   "source": "stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+   "source_sha256": "f6243e941eb532bb1f65185d59357b4c0536646d5bc920ef1619e4527616aaa4",
+   "source_kind": "j still (shot 1)",
+   "box0": [
+    197.08,
+    9.23,
+    1230.92,
+    590.77
+   ],
+   "box1": [
+    204.72,
+    12.49,
+    1223.28,
+    585.44
+   ],
+   "ease": "both",
+   "j_in": 13422,
+   "j_out": 13480,
+   "slot": "09:19.250-09:21.708",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "সকলে বিদায় লইবার কালে বৃদ্ধ"
+   ],
+   "reason": "fallback for the sandals insert, whose j still is not reachable here: stay on the same old man, closer"
+  },
+  {
+   "id": "THK-F3-S3-invitation",
+   "repair": "F3-E1",
+   "scene": "f01s010",
+   "status": "PROPOSED",
+   "source": "stills/stills-thakurda-identity-redo/f01s010-3--c2.png",
+   "source_sha256": "ffab5e45590724a5db08695ff3d0b5b2db80b45bbb83d275c45f1d10ec94e795",
+   "source_kind": "j still (shot 3)",
+   "box0": [
+    19.57,
+    17.01,
+    1324.43,
+    750.99
+   ],
+   "box1": [
+    50.07,
+    27.39,
+    1292.79,
+    726.42
+   ],
+   "ease": "both",
+   "j_in": 13481,
+   "j_out": 13645,
+   "slot": "09:21.708-09:28.583",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "হঠাৎ বলিয়া উঠিতেন,",
+    "সে যেন হল,",
+    "তোমরা কবে আমার এখানে খাবে বলদেখি ভাই?"
+   ],
+   "reason": "the old man is on screen for the whole of his own invitation; the push never stops, so the long hold does not stall"
+  },
+  {
+   "id": "THK-F3-S6-sky-tumbler",
+   "repair": "F3-E1",
+   "scene": "f01s010",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c1of4/f01s010-5--c1.png",
+   "source_sha256": "d51b917f2441cedb926e3204456d43adb802befbae43c34377e23a006db5d33f",
+   "source_kind": "j still (shot 5)",
+   "box0": [
+    102.0,
+    157.0,
+    1097.56,
+    717.0
+   ],
+   "box1": [
+    102.0,
+    143.0,
+    1097.56,
+    703.0
+   ],
+   "ease": "both",
+   "j_in": 13895,
+   "j_out": 14001,
+   "slot": "09:38.958-09:43.417",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "ঠাণ্ডা হোক্‌,",
+    "নইলে এ গরমে গুরু ভোজনটা কিছু নয়।"
+   ],
+   "reason": "the water that would cool him and the one small cloud, in place of the bearded man with the fan",
+   "picture_rows": [
+    39,
+    717
+   ]
+  },
+  {
+   "id": "THK-F5-K1-kusum",
+   "repair": "F5-E1",
+   "scene": "f01s023",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-8--c1.png",
+   "source_sha256": "6aedb86fc0c77ea40f0ed05caa4018c5f7aa812a70c38770128a13e6d5efe23a",
+   "source_kind": "PROXY: the unedited candidate behind j shot 8; j used an edited version that is not reachable here",
+   "box0": [
+    19.57,
+    17.01,
+    1324.43,
+    750.99
+   ],
+   "box1": [
+    32.36,
+    21.75,
+    1311.64,
+    741.34
+   ],
+   "ease": "hold_then",
+   "j_in": 32918,
+   "j_out": 32994,
+   "slot": "22:51.583-22:54.792",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "“আমার দাদামশায় তোমাদের কি করেছেন—"
+   ],
+   "reason": "her face owns her first question; nothing moves for the first second",
+   "hold_frames": 24
+  },
+  {
+   "id": "THK-F5-K2a-kusum-close",
+   "repair": "F5-E1",
+   "scene": "f01s023",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-8--c1.png",
+   "source_sha256": "6aedb86fc0c77ea40f0ed05caa4018c5f7aa812a70c38770128a13e6d5efe23a",
+   "source_kind": "PROXY: the unedited candidate behind j shot 8",
+   "box0": [
+    208.55,
+    14.0,
+    1135.45,
+    535.38
+   ],
+   "box1": [
+    217.64,
+    18.8,
+    1126.36,
+    529.96
+   ],
+   "ease": "both",
+   "j_in": 32995,
+   "j_out": 33057,
+   "slot": "22:54.792-22:57.417",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "কেন",
+    "তোমরা তাঁকে ঠকাতে এসেচ—"
+   ],
+   "reason": "a clear step in on the second question, in place of the smiling elder; the fists are below the frame"
+  },
+  {
+   "id": "THK-F5-K2b-kusum-eyes",
+   "repair": "F5-E1 alternative",
+   "scene": "f01s023",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s023-stills-bfc148277a/f01s023-9--c1.png",
+   "source_sha256": "64e2de60a2d2f0550adaa048caa1fd4491cf6593b3910eb14b8cea4803e215ec",
+   "source_kind": "post-j adopted still (shot 9)",
+   "box0": [
+    19.57,
+    17.01,
+    1324.43,
+    750.99
+   ],
+   "box1": [
+    41.14,
+    26.13,
+    1307.99,
+    738.73
+   ],
+   "ease": "both",
+   "j_in": 32995,
+   "j_out": 33057,
+   "slot": "22:54.792-22:57.417",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "কেন",
+    "তোমরা তাঁকে ঠকাতে এসেচ—"
+   ],
+   "reason": "alternative for the second question: her angry eyes return, closer than their first use"
+  },
+  {
+   "id": "THK-F6-S4-balance-ext",
+   "repair": "F6-E1",
+   "scene": "f01s028",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s028-4--c1.png",
+   "source_sha256": "32932503301dd264fa5b72c13e3777aad67ae83b483c12cecec0b69bb0ffc13a",
+   "source_kind": "j still (shot 4)",
+   "box0": [
+    19.57,
+    17.01,
+    1324.43,
+    750.99
+   ],
+   "box1": [
+    44.06,
+    30.79,
+    1299.94,
+    737.21
+   ],
+   "ease": "both",
+   "j_in": 39039,
+   "j_out": 39220,
+   "slot": "27:06.625-27:14.208",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "যদিও নয়নজোড়ের বাবুদের সহিত আমাদের বংশমর্যাদার তুলনাই হইতে পারে না",
+    "তথাপি—",
+    "প্রস্তাবটা শেষ"
+   ],
+   "reason": "the proposal hangs in the scales through the pause after the last word; same glide rate as j, 41 frames longer"
+  },
+  {
+   "id": "THK-F6-S5a-face-canon",
+   "repair": "F6-E1",
+   "scene": "f01s028",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s028-stills-209f6874da/f01s028-3--c1.png",
+   "source_sha256": "bdf08b10f3ef5ada5201bab554082f4d34a07ded2427418e75656724d909e37d",
+   "source_kind": "post-j adopted still (shot 3), frozen-canon face",
+   "box0": [
+    0.0,
+    6.0,
+    1344.0,
+    762.0
+   ],
+   "box1": [
+    137.41,
+    49.82,
+    1239.05,
+    669.49
+   ],
+   "ease": "in",
+   "j_in": 39221,
+   "j_out": 39327,
+   "slot": "27:14.208-27:18.667",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন—"
+   ],
+   "reason": "his face comes toward us, faster and faster: the embrace from inside it"
+  },
+  {
+   "id": "THK-F6-S5a-face-jfamily",
+   "repair": "F6-E1 (j-family alternate)",
+   "scene": "f01s028",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s028-3--c1.png",
+   "source_sha256": "2b8d3d26397daa90c7448cb91c9a1a10b4bbb3c90cb518c7069c5d86357d4cf6",
+   "source_kind": "j still (shot 3), goatee family",
+   "box0": [
+    0.0,
+    6.0,
+    1344.0,
+    762.0
+   ],
+   "box1": [
+    134.34,
+    52.89,
+    1235.98,
+    672.56
+   ],
+   "ease": "in",
+   "j_in": 39221,
+   "j_out": 39327,
+   "slot": "27:14.208-27:18.667",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন—"
+   ],
+   "reason": "the same move on the still cut j uses, if the timeline keeps the j stills of shots 3 and 8"
+  },
+  {
+   "id": "THK-F6-S5b-youngman",
+   "repair": "F6-E1",
+   "scene": "f01s028",
+   "status": "PROPOSED",
+   "source": "stills/stills-ed96d9b7-c4of4/f01s028-13--c1.png",
+   "source_sha256": "b7ccb3590e409badb2fe4371fa05ca4fe64191b02ec62917d402a15141d98907",
+   "source_kind": "j still (shot 13)",
+   "box0": [
+    73.65,
+    56.3,
+    1242.35,
+    713.7
+   ],
+   "box1": [
+    73.65,
+    56.3,
+    1242.35,
+    713.7
+   ],
+   "ease": "still",
+   "j_in": 39328,
+   "j_out": 39387,
+   "slot": "27:18.667-27:21.167",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন—"
+   ],
+   "reason": "the young man inside the embrace: eyes down, flushed, still",
+   "picture_rows": [
+    46,
+    724
+   ]
+  },
+  {
+   "id": "THK-F6-S6-speaker-canon",
+   "repair": "F6-E1",
+   "scene": "f01s028",
+   "status": "PROPOSED",
+   "source": "stills/adopt-f01s028-stills-209f6874da/f01s028-8--c1.png",
+   "source_sha256": "1ed96d23ac0d646dcb8116af345501552194c338fb08a8dfb69853b723ec4cb1",
+   "source_kind": "post-j adopted still (shot 8), frozen-canon face",
+   "box0": [
+    20.29,
+    47.01,
+    1205.1,
+    713.47
+   ],
+   "box1": [
+    0,
+    37.11,
+    1226.28,
+    726.89
+   ],
+   "ease": "both",
+   "j_in": 39388,
+   "j_out": 39517,
+   "slot": "27:21.167-27:26.583",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "আমি গরীব—",
+    "আমার যে এমন সৌভাগ্য হবে তা",
+    "আমি জানতুম ভাই—"
+   ],
+   "reason": "the speaker is the man who was sitting; slow pull back, opposite to a later push on the same picture",
+   "picture_rows": [
+    31,
+    733
+   ]
+  },
+  {
+   "id": "THK-F6-S6-speaker-jfamily",
+   "repair": "F6-E1 (j-family alternate)",
+   "scene": "f01s028",
+   "status": "PROPOSED",
+   "source": "stills/retouch/f01s028-8--c1-1.png",
+   "source_sha256": "30daf92b0bbab69d52829d08a318d71a6e4f43b100427102895bee7f639c25bd",
+   "source_kind": "j still (shot 8, retouched)",
+   "box0": [
+    20.83,
+    46.0,
+    1205.64,
+    712.45
+   ],
+   "box1": [
+    0,
+    37.11,
+    1226.28,
+    726.89
+   ],
+   "ease": "both",
+   "j_in": 39388,
+   "j_out": 39517,
+   "slot": "27:21.167-27:26.583",
+   "head": 12,
+   "tail": 12,
+   "words": [
+    "আমি গরীব—",
+    "আমার যে এমন সৌভাগ্য হবে তা",
+    "আমি জানতুম ভাই—"
+   ],
+   "reason": "the same slot on the still cut j uses",
+   "picture_rows": [
+    31,
+    733
+   ]
+  }
+ ]
+}

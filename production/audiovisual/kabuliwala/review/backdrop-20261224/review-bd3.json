@@ -1,0 +1,138 @@
+{
+ "reviewer": "canon-subagent-kbbd3-20261224",
+ "made_the_pictures": false,
+ "picture_version": "bd3 (record-bd3.json)",
+ "results": [
+  {
+   "key": "anchor-mini-default",
+   "sha256": "c0a051eb3a5bdbd036dc6f47daafa9e60406e07a140acc4be67cd74f01c103f9",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "halo / detached lines at hair edge",
+     "detail": "White crescent halo outlined by a stray thin line outside the hair, top right (about x475-610, y283-335) and right side (x660-690, y400-520). Detached hair-like lines floating off the left side (x228-300, y355-512). Visible at full view."
+    },
+    {
+     "severity": "medium",
+     "kind": "smear at neck / sari neckline",
+     "detail": "The collar line stops and neck skin bleeds into the yellow sari as a soft gradient patch (about x480-505, y728-755). Visible at full view."
+    },
+    {
+     "severity": "low",
+     "kind": "leftover speck at wrist",
+     "detail": "Pale pink-white dot between the two bangle ends, viewer-left wrist (about x323, y1029)."
+    },
+    {
+     "severity": "low",
+     "kind": "bangle drawing",
+     "detail": "Two bangles per wrist (four in all). Each is an open arc with knobbed ends standing past the arm outline, reading more like laid wire than closed bangles; faint darker band of skin between and under them (x270-325, y1006-1040; x605-665, y1018-1050)."
+    },
+    {
+     "severity": "low",
+     "kind": "ragged outline at wrist",
+     "detail": "Arm outline is bumpy and uneven just below the bangles (x268-278, y1028-1045; x655-665, y1045-1065)."
+    },
+    {
+     "severity": "low",
+     "kind": "edge fringe / notch",
+     "detail": "Faint pale fringe along the right end of the hem (x598-612, y1340-1385); small notch in the left sari edge (x313, y1199)."
+    },
+    {
+     "severity": "low",
+     "kind": "canon reading, not settled",
+     "detail": "Canon says 'two thin red glass bangles'. The sheet has two on each wrist. If canon means two in total (one per wrist) this is off canon and would be high; the wording does not settle it."
+    }
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "sha256": "16f3f1555311a8fc0d509a6bb6a3a1ce1bbd2b6f00cf4a8e5a18e8310b742a73",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "colour smear on veil",
+     "detail": "Blurred pale pink stripes inside the head veil on both sides (about x345-378, y285-420 and x548-562, y290-415), like a washed-out border; the veil over her head has no clear red border."
+    },
+    {
+     "severity": "medium",
+     "kind": "bangle shape",
+     "detail": "White conch bangles are thick, oversized torus rings, about 70 px wide on a wrist about 40 px wide, reading as loose washers or plastic rings rather than shell bangles (x251-322, y817-862; x593-661, y818-863). Red bangles are also chunky. Count: one white and one red on each wrist, four in all."
+    },
+    {
+     "severity": "low",
+     "kind": "sindoor",
+     "detail": "Sindoor stroke runs past the hairline onto the forehead and ends in a soft blur (x466-476, y200-222)."
+    },
+    {
+     "severity": "low",
+     "kind": "halo and stray marks at feet",
+     "detail": "Bumpy pale fringe under the viewer-left toes (x300-345, y1555-1585); short stray cross-strokes over the small toes of both feet."
+    },
+    {
+     "severity": "low",
+     "kind": "broken outline on skirt",
+     "detail": "Left skirt outline steps and changes weight at about x297-300, y1190-1200, and is very thin and faint below it."
+    },
+    {
+     "severity": "low",
+     "kind": "stair-stepped veil outline",
+     "detail": "Thin outer veil line is slightly dashed/jagged on the left (x300-360, y300-480)."
+    },
+    {
+     "severity": "low",
+     "kind": "speck on ear",
+     "detail": "Small pale dot on the viewer-left earlobe (x388, y318)."
+    }
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "sha256": "1fb913378f9116cea644b8a50c1c0f4de5199732a74ad63a1a40f57851670198",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "hand anatomy, viewer-right hand",
+     "detail": "The partly hidden hand is nested U-shaped loops and an angular mitten outline; fingers cannot be read or counted, and shawl fringe strands fade into it (x600-662, y995-1075)."
+    },
+    {
+     "severity": "medium",
+     "kind": "hand digit count, viewer-left hand",
+     "detail": "Only a thumb and three fingers are drawn (x278-355, y985-1085). A fourth finger can only be assumed hidden; if judged missing this is high under canon."
+    },
+    {
+     "severity": "low",
+     "kind": "toes",
+     "detail": "Viewer-right foot shows four toes (big toe and three); the little toe may be hidden by the angle (x575-640, y1505-1560). Viewer-left foot shows five."
+    },
+    {
+     "severity": "low",
+     "kind": "nose",
+     "detail": "No leftover patch or second nose line. The bridge line has a sharp kink beside the eye (x515-520, y352-362), a faint pink smudge sits on the bridge (x498-512, y358-372), and the moustache swallows the underside of the nose."
+    },
+    {
+     "severity": "low",
+     "kind": "gap at sideburn",
+     "detail": "Thin pale line cuts between the sideburn hair and the beard (x426-437, y377-385)."
+    },
+    {
+     "severity": "low",
+     "kind": "canon nuance",
+     "detail": "Cheeks are smooth and full enough that he reads nearer 40 than a gaunt 48; only the forehead is lined."
+    },
+    {
+     "severity": "low",
+     "kind": "soft or ragged clothing edges",
+     "detail": "Unoutlined blurred edge in the gap between the trouser legs (x461-471, y1372-1400); left trouser outline thin and jagged (x285-302, y1215-1400); soft smeared shadow behind the shawl fringe (x525-620, y1015-1055)."
+    },
+    {
+     "severity": "low",
+     "kind": "speck on forearm",
+     "detail": "Small dark mark on the viewer-left forearm (x298-304, y912-918)."
+    }
+   ]
+  }
+ ]
+}

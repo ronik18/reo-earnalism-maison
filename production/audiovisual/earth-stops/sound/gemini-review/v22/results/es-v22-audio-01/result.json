@@ -1,0 +1,125 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "4da0320610f8bf22b7689034e593e507f8a89f0b756adfc2bae11b012e60ae22"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-v22-audio-01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "3dc0e01f37d6885a61250bca8fc08ec559cda650f208c0fc5eae342edb34238b"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-v22-audio-01#1",
+ "identity": "4decd19c64b313e01be1a9f61614efb0ab0dee29a9cef6278991af3cde70c015",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The spoken narration matches the caption text exactly word for word."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, names, numbers, and technical terms are pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is clear, natural, and free of synthetic artefacts, glitches, or distortion."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are natural and appropriately placed at clause and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete, starting at the first word and concluding cleanly after the final sentence."
+   },
+   {
+    "answer": "no",
+    "id": "j1",
+    "note": "No audible joins, splices, or shifts in tone or acoustic environment are heard."
+   },
+   {
+    "answer": "yes",
+    "id": "m2",
+    "note": "Every word is clearly intelligible over the background music and effects."
+   },
+   {
+    "answer": "yes",
+    "id": "s1",
+    "note": "mark: 10. The narration is clear, natural, and engaging; the musical backing is well-balanced and never masks speech; and the captions match the spoken performance perfectly throughout."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-v22-audio-01/packet.json",
+  "sha256": "67ffbc1b691f10cc35defe6832c8311d73c8ea18fc56848af69d040ecfe04c8b"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "4da0320610f8bf22b7689034e593e507f8a89f0b756adfc2bae11b012e60ae22",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "5433a04ee1c58f0aa24c50ac87dcb7b1b83a74de65b9a570cf4085623a0f0748",
+ "result_sha256": "b13ea893ee5e6bdda8783b891b5f51150cbfa0e2518aad3affab36cf44028fe4",
+ "review_id": "es-v22-audio-01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "captions",
+   "sha256": "621bc7255ccc5cfa1a43e6e91243dc0f0214d7d5a64fa2453caef0c45b3359c6",
+   "tier": "primary"
+  },
+  {
+   "id": "pronunciation",
+   "sha256": "b5b60244b8cf49c12239830798ef2e2d345b91eea51b1461c34c6a6da237a1f0",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13879,
+   "text": 9871
+  },
+  "output_tokens": 4178
+ },
+ "usage_usd": "0.033480",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-25T19:35:25Z"
+}

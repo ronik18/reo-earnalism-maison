@@ -1,0 +1,25 @@
+{
+ "THK-F4-S12b-doorway-v5": {
+  "sha256": "6de7a0ed18024eb94c32a7ead869740f687f9e1d1310fbc864f939c9d70b6eda",
+  "bytes": 2439970,
+  "frames": 90,
+  "ffprobe_frames": 90,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "max_luma_step": 1.46
+ },
+ "joins_mean_luma_of_255": {
+  "S12a-v3 last slot frame": 158.7,
+  "S12b-v5 first slot frame": 170.5,
+  "step_S12a_to_S12b": 11.8,
+  "S12b-v5 last slot frame": 121.6,
+  "S13-bow-v2 first slot frame": 119.9,
+  "step_S12b_to_S13": -1.7,
+  "S12b-v4 to S13 by the same measure": -75.7
+ }
+}

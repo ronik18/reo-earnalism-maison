@@ -1,0 +1,36 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "derived_by": "paint.py (deterministic); stills/ is git-ignored and rebuilt by it",
+ "assets": [
+  {
+   "status": "PROPOSED",
+   "ease": "both",
+   "head": 12,
+   "tail": 12,
+   "id": "THK-F5-S10-kusum-eyes-v3",
+   "repair": "F5 (C-06)",
+   "source": "../../../docs/media-studio/direction/thakurda/repair-assets-20261222d/stills/f01s023-s10-graded-v3.png",
+   "source_sha256": "953d5898c084a9d98275ee79cf5cd1dd6a7d1cb159e9406d3ea03a466df1c6fe",
+   "derived_from": "64e2de60",
+   "box0": [
+    0,
+    0,
+    1344,
+    756
+   ],
+   "box1": [
+    19.57,
+    11.01,
+    1324.43,
+    744.99
+   ],
+   "j_in": 32828,
+   "j_out": 32917,
+   "words": "sharp lightning glance, she said",
+   "note": "as v2 with the bindi 35 px higher, clear of the brow tip"
+  }
+ ]
+}

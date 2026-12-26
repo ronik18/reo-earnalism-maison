@@ -1,0 +1,83 @@
+[
+ {
+  "id": "THK-F5-S4-kusum-wide-v2",
+  "file": "THK-F5-S4-kusum-wide-v2.mp4",
+  "frames": 88,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1074397,
+  "sha256": "ae509bc10928aa42a4eae592233d5da2d4615139a5c1cba9f5a3898b73f20866",
+  "raw_frames_sha256": "f1fd3b1d3bd39770dd1f90531404526a82fd9992039ec8107d2c10f01307da32",
+  "j_in": 32325,
+  "j_out": 32388,
+  "enlargement": 1.739,
+  "box_first": [
+   96.0,
+   54.0,
+   1248.0,
+   702.0
+  ],
+  "box_last": [
+   138.16,
+   89.39,
+   1242.15,
+   710.38
+  ],
+  "slot_frames": 64,
+  "words": "হঠাৎ দেখি, একটি বালিকা"
+ },
+ {
+  "id": "THK-F5-S5a-kusum-wide-v2",
+  "file": "THK-F5-S5a-kusum-wide-v2.mp4",
+  "frames": 84,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1227714,
+  "sha256": "7b5c0dfd05097f29ef8c90470367e2e24b6d94c537d96d8901025e71421a5e15",
+  "raw_frames_sha256": "2f62ebfbc1fbab6216fcf90d09daac7b897f00e174f3b6bed4f5adfc0d93a9f9",
+  "j_in": 32389,
+  "j_out": 32448,
+  "enlargement": 1.922,
+  "box_first": [
+   115.32,
+   70.22,
+   1245.32,
+   705.84
+  ],
+  "box_last": [
+   230.41,
+   166.82,
+   1229.36,
+   728.73
+  ],
+  "slot_frames": 60,
+  "words": "তক্তপোষের উপর উপুড় হইয়া পড়িয়া"
+ },
+ {
+  "id": "THK-F5-S6-kusum-wide-v2",
+  "file": "THK-F5-S6-kusum-wide-v2.mp4",
+  "frames": 112,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1400119,
+  "sha256": "a9b419f07ae687a96cc754018906236ed5b841390f77f8389ccb5ee4f17136c7",
+  "raw_frames_sha256": "aae967f2e1796ee85fe06970a04bef6b61b127a975d793a70ce67cd593598501",
+  "j_in": 32511,
+  "j_out": 32598,
+  "enlargement": 2.286,
+  "box_first": [
+   295.16,
+   221.18,
+   1220.38,
+   741.61
+  ],
+  "box_last": [
+   370.0,
+   284.0,
+   1210.0,
+   756.5
+  ],
+  "slot_frames": 88,
+  "words": "আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে"
+ }
+]

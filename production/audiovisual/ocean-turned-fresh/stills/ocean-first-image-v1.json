@@ -1,0 +1,51 @@
+{
+ "schema": "eav.still/1",
+ "film": "What If the Ocean Turned Fresh Overnight?",
+ "use": "opening still (what-if-1.md, First image); also the glimpse at the end of the Earth film",
+ "file": "ocean-first-image-v1.png",
+ "sha256": "3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09",
+ "size": [
+  1920,
+  1080
+ ],
+ "made": "2026-12-23",
+ "synthetic": "AI-generated image; not a photograph",
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "provider": "Cloudflare Workers AI, owner's account, free daily allowance; no money spent",
+ "licence": {
+  "model_card": "apache-2.0",
+  "card": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+  "revision": "169573f54945f633efbe126a40a5676b4228363c",
+  "read": "2026-12-23",
+  "card_says": "Released under the apache-2.0 licence, the model can be used for personal, scientific, and commercial purposes.",
+  "card_out_of_scope_uses": "read; none applies",
+  "apache_2_0_text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "not_read": "the provider's and bfl.ai terms pages (not reachable from this session)",
+  "rights_status": "HOLD until the title's model-licence row is filled"
+ },
+ "prompt": "Cinematic film still, moonless-blue night on the open ocean. Very wide distant shot of one long heavily loaded container ship in exact side profile, small in the centre of the frame with huge empty sky above and empty water below. The hull is a plain, smooth, unmarked matte black steel wall, completely bare at bow and stern, with a clean red band and one thin white load line just above the water. Containers are plain solid dull colours. A white bridge tower at the stern glows with a few warm lamps. The sea is mirror-flat black glass with a soft vertical reflection of the lamps. Soft cold moonlight, thin haze, anamorphic lens, photorealistic.",
+ "parameters": {
+  "steps": 8
+ },
+ "seed": "not accepted by this endpoint",
+ "source_output": {
+  "sha256": "67f2d261ceb9bf713f0edbb61da9f49450eb262591587d617b82a0a39753d678",
+  "size": [
+   1024,
+   1024
+  ],
+  "neurons": 326.4000244140625
+ },
+ "processing": [
+  "crop 1024x576 at y=360",
+  "a small invented marking at the stern painted out by vertical interpolation, box x 858-916, y 284-297 of the crop",
+  "Lanczos resize to 1920x1080, unsharp mask 1.6/60/2"
+ ],
+ "job": {
+  "pictures_made": 16,
+  "refused_requests": 3,
+  "neurons": 5222.4,
+  "rejected": "lettering, funnel emblem, not side on, or weaker picture"
+ },
+ "review": "maker looked at full size: no lettering, flag or company name seen, hull geometry plausible; not independently reviewed"
+}

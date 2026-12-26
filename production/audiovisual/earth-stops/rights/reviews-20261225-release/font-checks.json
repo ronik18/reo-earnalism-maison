@@ -1,0 +1,15 @@
+{
+ "schema": "earthstops.font-checks/2",
+ "at": "2026-12-25T19:28:42Z",
+ "by": "model-reviewer-release-records-claude",
+ "rows": [
+  {
+   "asset": "font-noto-serif-bengali-500",
+   "file": "rights/fonts/noto-serif-bengali-500.woff2",
+   "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830",
+   "licence_file": "rights/licences/noto-serif-bengali-5.3.0-OFL-LICENSE.txt",
+   "licence_sha256": "c0d17a4a6f928d78749dbebfa9d2953b6086c2a1f64cdd1e450cc77fb8199b32",
+   "result": "The publisher's npm package 5.3.0 was fetched: its font file and its LICENSE are byte-equal to the row's font and licence, and the copy in rights/fonts/ has the row's sha256. The licence was read: SIL Open Font License 1.1, copyright The Noto Project Authors, no Reserved Font Name stated."
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "shot": 4,
+ "kind": "openend-three",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "The question",
+ "revision": "oe2",
+ "revises": "shots/shot-04-oe1.json (build f65e11f28e46c0f6458690660fd7d7ead67c21e9a1bee1e1836c1b3d5f2d236f, review variant); the accepted build stays shots/shot-04.json",
+ "findings": [
+  "E4 (shot 04 part): three small Earths, each acting out its case on its spoken word; the three case names hold through the pause",
+  "dwell: 'Three cases' stands at full strength for 48 frames or more",
+  "RV-20 (independent review of oe1): sharp and soft frames alternated in the small Earths; each Earth is now sampled in time the same way on every frame",
+  "RV-21 (same review): the cut landed on a frame with the tag alone; the three rings and 'Three cases' are now whole on frame 0"
+ ],
+ "plan_row": "04 (direction-manifest-v4.md): text 'Three cases'; tiles at [solid] 'Case 1: the ground stops', [slow] 'Case 2: a slow fade', [planet] 'Case 3: no spin left'; pause. This revision replaces the single held globe by three small Earths (review E4).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "Three",
+   "action": "three"
+  },
+  {
+   "t": 1.2,
+   "anchor": "solid",
+   "action": "solid"
+  },
+  {
+   "t": 3.2,
+   "anchor": "slow",
+   "action": "slow"
+  },
+  {
+   "t": 4.8,
+   "anchor": "planet",
+   "action": "planet"
+  }
+ ],
+ "duration": 9.0833,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plain_hyphen": true,
+ "source": {
+  "clip": "MV-1",
+  "file_first": 1,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "MV-1 frames as rendered (sha256 computed), each reduced by a square crop about the disc's centre and one Lanczos pass; a small Earth's frame is a weighted mix of neighbouring rendered frames by the kernel named for that Earth (openend2.py): 'pair' the same 75/25 pair on every frame, 'bspline2' three frames by the quadratic B-spline (one second moment at every phase), 'single' one rendered frame"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit_cue": "solid",
+ "unit": {
+  "role": "credit",
+  "xy": [
+   960,
+   874
+  ],
+  "align": "centre",
+  "lead_k": 1.0,
+  "lines": [
+   "rendered from satellite data, not a live view or a photograph",
+   "cloud drift and slow fade: time-lapse illustration, not a model"
+  ]
+ },
+ "earths": {
+  "radius_px": 271.5,
+  "crop_half_px": 520,
+  "rings_cue": null,
+  "arrow_span": [
+   -0.58,
+   0.86
+  ],
+  "chip_descent_px": 10,
+  "arrow_width": 9,
+  "arrow_head": 30,
+  "flow_width": 6,
+  "flow_head": 19,
+  "items": [
+   {
+    "id": "e1",
+    "mode": "stop",
+    "centre": [
+     361,
+     462
+    ],
+    "cue": "solid",
+    "stop_word": "w:dead",
+    "stop_after_frames": 4,
+    "flow_arrows": [
+     {
+      "lat": -12.0,
+      "lon0": -30.0,
+      "lon1": -8.0
+     },
+     {
+      "lat": -19.0,
+      "lon0": -30.0,
+      "lon1": -8.0
+     },
+     {
+      "lat": -26.0,
+      "lon0": -26.0,
+      "lon1": -6.0
+     }
+    ],
+    "kernel": "pair",
+    "phase": 0.25,
+    "drift_files_per_frame": 0.5
+   },
+   {
+    "id": "e2",
+    "mode": "fade",
+    "centre": [
+     925,
+     462
+    ],
+    "cue": "slow",
+    "fade_word": "w:fade",
+    "tau_frames": 55,
+    "end_file": 282,
+    "kernel": "bspline2"
+   },
+   {
+    "id": "e3",
+    "mode": "still",
+    "centre": [
+     1489,
+     462
+    ],
+    "cue": "planet",
+    "file": 283,
+    "kernel": "single"
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "three",
+   "type": "text",
+   "cue": null,
+   "out": "@solid+0.75:0.25",
+   "text_cue": false,
+   "role": "label",
+   "lines": [
+    "Three cases"
+   ],
+   "xy": [
+    960,
+    120
+   ],
+   "align": "centre",
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "cue": "solid",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Case 1: the ground stops"
+   ],
+   "xy": [
+    396,
+    806
+   ],
+   "align": "centre",
+   "colour": "#F3EFE6",
+   "chip": true,
+   "pad": 12
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "cue": "slow",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Case 2: a slow fade"
+   ],
+   "xy": [
+    960,
+    806
+   ],
+   "align": "centre",
+   "colour": "#F3EFE6",
+   "chip": true,
+   "pad": 12
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "cue": "planet",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Case 3: no spin left"
+   ],
+   "xy": [
+    1524,
+    806
+   ],
+   "align": "centre",
+   "colour": "#F3EFE6",
+   "chip": true,
+   "pad": 12
+  }
+ ],
+ "tags": {
+  "review": [
+   {
+    "text": "The question"
+   }
+  ],
+  "contract": [
+   {
+    "text": "Today"
+   }
+  ]
+ },
+ "contract_departures": [
+  {
+   "variant": "review",
+   "contract": "contract-v4.json es02 must_show: \"The case tag on both shots reads 'Today'\"",
+   "build": "the tag reads 'The question' (review E4, as shot 03)"
+  },
+  {
+   "variant": "both",
+   "contract": "contract-v4.json es02 and plan row 04: the three tiles over the stopped globe with the caption 'Earth held still for the question'",
+   "build": "three small Earths, no held globe and no caption (it would be false beside two Earths that turn); the three tile strings are word for word and in spoken order"
+  },
+  {
+   "variant": "both",
+   "contract": "contract-v4.json R-D4 (a plate shot counts when the rendered planet fills a third of the frame)",
+   "build": "the three discs together fill 33.5 per cent only once all three are on screen (from 'planet'); before that the share is lower"
+  }
+ ],
+ "declared_rule_departures": [],
+ "notes": [
+  "Maker's state, not accepted. Revision oe1 of shot 04 for review docs/media-studio/direction/earth/first-viewer-review-20261222.md finding E4.",
+  "Earth 1 (the ground stops): MV-1 files run 1:1 into the render's own brake, timed so that the ground is at rest one frame after 'dead' begins; from there the 70 remaining files (the cloud shell drifting over the stopped ground) are spread over the rest of the shot (about half speed).",
+  "Earth 2 (a slow fade): MV-1 files before the brake, sampled at a falling rate (1 file a frame until 'fade', then exp(-frames/55)); it ends on file 283 and is still turning slowly on the last frame.",
+  "Earth 3 (no spin left): MV-1 file 283 held; nothing moves and no arrow is drawn.",
+  "The spin arrow follows the equator's visible arc and its length is the Earth's present share of the render's turning; the three short arrows on Earth 1 are the ocean arrows of shot 02 (same latitudes and longitudes).",
+  "Text blocks at the end: three case names and one credit unit (four); the lane requires the credit, so the count of three holds only with the credit counted apart.",
+  "oe2: Earth 1 stands at a quarter-file phase throughout (one file a frame until its ground is at rest, half a file a frame after), so every frame is a 75/25 pair; its ground is at rest from the fourth frame after 'dead' begins (was the first) because half a file a frame from file 288.25 must end inside MV-1. Earth 2 ends on file 282 so that no frame of the brake enters its three-frame mix. Earth 3 is one rendered frame and is sharper than the two that move."
+ ]
+}

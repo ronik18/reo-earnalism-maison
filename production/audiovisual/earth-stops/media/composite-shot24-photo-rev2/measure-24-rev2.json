@@ -1,0 +1,71 @@
+{
+ "frames": 88,
+ "integrity_after_encoding": {
+  "max_diff_code_values": 28,
+  "mean_diff_code_values": 0.276
+ },
+ "frame_to_frame": {
+  "dark_ground_below": {
+   "mean_change_before_encode": 0.104,
+   "mean_change_after_encode": 0.104,
+   "codec_churn_mean": 0.003,
+   "codec_churn_p99.9": 1.0,
+   "codec_churn_max": 2.0,
+   "per_frame_churn_mean_max": 0.004,
+   "static_second_difference_before": 0.208,
+   "static_second_difference_after": 0.208
+  },
+  "dark_sky_left": {
+   "mean_change_before_encode": 0.205,
+   "mean_change_after_encode": 0.2,
+   "codec_churn_mean": 0.047,
+   "codec_churn_p99.9": 1.33,
+   "codec_churn_max": 3.3,
+   "per_frame_churn_mean_max": 0.051,
+   "static_second_difference_before": 0.386,
+   "static_second_difference_after": 0.373
+  },
+  "band": {
+   "mean_change_before_encode": 1.978,
+   "mean_change_after_encode": 1.603,
+   "codec_churn_mean": 0.839,
+   "codec_churn_p99.9": 5.67,
+   "codec_churn_max": 14.0,
+   "per_frame_churn_mean_max": 0.845,
+   "static_second_difference_before": 3.355,
+   "static_second_difference_after": 2.646
+  }
+ },
+ "block_boundary_ratio": {
+  "dark_ground_below": {
+   "before_encode": {
+    "8": 0.999,
+    "16": 1.006
+   },
+   "after_encode": {
+    "8": 1.138,
+    "16": 1.136
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": 1.001,
+    "16": 1.0
+   },
+   "after_encode": {
+    "8": 1.087,
+    "16": 1.084
+   }
+  },
+  "band": {
+   "before_encode": {
+    "8": 1.0,
+    "16": 1.0
+   },
+   "after_encode": {
+    "8": 1.204,
+    "16": 1.192
+   }
+  }
+ }
+}

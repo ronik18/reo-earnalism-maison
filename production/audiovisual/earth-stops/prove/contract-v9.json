@@ -1,0 +1,1082 @@
+{
+ "schema": "eav.prove-contract/1",
+ "version": 9,
+ "title": "What Would Happen If Earth Stopped Rotating?",
+ "production_prompt": "Produce an 8 to 10 minute documentary film that explains, from sourced and computed science, what would happen if Earth stopped rotating, told as three separate cases (sudden stop, gradual slowdown, already stopped), with every factual sentence supported and every globe shot rendered from data, except shot 24, which shows a captioned NASA photograph of today's Earth with the stopped-Earth material in a schematic inset, and shot 34, which shows a captioned NASA composite of satellite observations of today's Earth.",
+ "audience": {
+  "who": "adults (18+), international",
+  "language": "English narration",
+  "pillar": "What If?",
+  "active_regions": [
+   "IN",
+   "US",
+   "GB",
+   "SG",
+   "PH",
+   "TH"
+  ],
+  "source": "script-v7.7.md front matter (unchanged from script-v7.md); draft contract E4; AGENTS.md owner amendment of 29 November 2026"
+ },
+ "promise": "The film answers what would happen if Earth stopped rotating as three separate cases, says what is known, what is computed and what nobody has modelled, and makes no forecast.",
+ "journey": [
+  "The viewer is given a familiar fact, that people on the equator are already moving east, and the stake: what if the ground stopped and the air and sea did not.",
+  "The viewer is told exactly what is being asked and that there are three separate cases, so each later answer is read against the right one.",
+  "The viewer is shown the starting speed in case one, a figure meant to surprise, then sees it kept in scale: a starting speed, not a forecast, with nothing flung into space, and is told that what friction and coastlines would then do is not modelled.",
+  "The viewer learns that a slow fade is a different question from a sudden stop, and that the answer depends on how slowly the rock can keep pace.",
+  "The viewer follows the sky of a planet with no spin: the Sun rises in the west almost everywhere and the day lasts a year.",
+  "The viewer meets the limits of what is known in case three: how hot and cold that world would get is stated as not modelled, the field of a core with no spin as not answered, and the textbook wind picture as limited to today's heating.",
+  "The viewer sees the Moon's tides, the satellites and the energy of the spin put in scale, and hears that the film claims no way to make this happen.",
+  "The viewer is given three plain answers, one per case, and told none of it is a forecast.",
+  "The viewer ends on the real Earth, still turning and braking gently, with the difference between the thought experiment and the real planet stated."
+ ],
+ "requirements": [
+  {
+   "id": "R-ref-R01",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R01 for: globe geometry, geography, natural surface colour and cloud coverage on a stable globe",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R02",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R02, judged at the film's own framing, for the owner's four named attributes: realistic sunrise; atmospheric layering; physically accurate light scattering; limb thickness; and for three conditions the version 2 row named, each judged as an attribute of its own: sunrise edge-on at the limb; light direction agrees with the view; limb scale agrees with the view; and one condition judged on the finished shots only (a record made of stills cannot pass it): finished shots 23 and 56 as cut and encoded keep the sunrise, layering, scattering and limb of the plate, with no banding, ringing or block artefact at the limb. Limb thickness and limb scale are judged physically, for this viewpoint through the plan's lens, not as a pixel width.",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "the film's own shot at its own framing, not a matched view; each named attribute judged separately by an independent reviewer against what the reference shows for that attribute; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE per attribute; overall BELOW if any attribute is BELOW, else INSUFFICIENT EVIDENCE if a mandatory attribute cannot be assessed, else EXCEEDS only if every mandatory attribute EXCEEDS, else COMPARABLE; stills support still attributes only (eav ref-compare check)",
+   "comparison": "attributes",
+   "attributes": [
+    {
+     "name": "realistic sunrise",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "atmospheric layering",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "physically accurate light scattering",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "limb thickness",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "sunrise edge-on at the limb",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "light direction agrees with the view",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "limb scale agrees with the view",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "finished shots 23 and 56 as cut and encoded keep the sunrise, layering, scattering and limb of the plate, with no banding, ringing or block artefact at the limb",
+     "mandatory": true,
+     "needs_motion": true
+    }
+   ],
+   "framing": "Shots 23 and 56 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words of this framing bind, not a later edit of the amendment) frames them: plate PL-7 full frame, the view from a point 400 km above 5 N 40 E looking west along the horizon at the just-risen Sun, held still, with the plan's slow 2D move; the lens is the plan's; judged on the plate and again on the finished shots.",
+   "authority": "owner, 18 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261217.md section F): 'Approved. Evaluate R02 and R03 against their named visual attributes at the film's own scientifically appropriate cinematic framing.' ... 'The resulting visual experience must meet or exceed the respective reference standards. This is a refinement of the comparison methodology, not a relaxation of the quality requirements.' ... 'Where mandatory attributes cannot be assessed, retain the insufficient-evidence verdict.' The owner's attribute line for this row: 'R02: Realistic sunrise, atmospheric layering, physically accurate light scattering and limb thickness.' Also: 'Obtain independent verification and record the decision in contract v3.' The attributes after the owner's own are conditions the version 2 row already named, carried so that each still has a verdict; they add, and relax nothing."
+  },
+  {
+   "id": "R-ref-R03",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R03, judged at the film's own framing, for the owner's three named attributes: sophisticated twilight gradients; natural atmospheric glow; restrained, realistic limb without artificial outlines (version 2's 'no hard outline' is judged here); and for three conditions the version 2 row named, each judged as an attribute of its own: physically thin limb; no neon halo; no hard outline; and one condition judged on the finished shot only (a record made of stills cannot pass it), after the owner's 'Independently review the completed shot': finished shot 24 as cut and encoded keeps the photograph's gradients, glow and limb, with no banding, ringing, halo or block artefact added by resampling, overlays or encoding. Thin means as thin as the real atmosphere is from this viewpoint through the shot's lens, judged physically, not as a pixel width.",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "the film's own shot at its own framing, not a matched view; each named attribute judged separately by an independent reviewer against what the reference shows for that attribute; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE per attribute; overall BELOW if any attribute is BELOW, else INSUFFICIENT EVIDENCE if a mandatory attribute cannot be assessed, else EXCEEDS only if every mandatory attribute EXCEEDS, else COMPARABLE; stills support still attributes only (eav ref-compare check)",
+   "comparison": "attributes",
+   "attributes": [
+    {
+     "name": "sophisticated twilight gradients",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "natural atmospheric glow",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "restrained, realistic limb without artificial outlines",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "physically thin limb",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "no neon halo",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "no hard outline",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "finished shot 24 as cut and encoded keeps the photograph's gradients, glow and limb, with no banding, ringing, halo or block artefact added by resampling, overlays or encoding",
+     "mandatory": true,
+     "needs_motion": true
+    }
+   ],
+   "framing": "Shot 24 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words of this framing bind, not a later edit of the amendment) frames it: NASA photograph ISS071-E-067117 (International Space Station, 8 May 2024, an orbital sunset; source file sha256 cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd), full frame, a 16:9 window 5120 px wide of the photograph reduced to the film's size by crop and resampling only, never enlarged, with the plan's slow 2D drift, no corner tag and the caption of R-E7; the view and the lens are the photograph's own (411 km and 116 mm by NASA's archive record); judged on the still and again on the finished shot, and it passes only with the finished shot judged.",
+   "authority": "owner, 18 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261217.md section F): 'Approved. Evaluate R02 and R03 against their named visual attributes at the film's own scientifically appropriate cinematic framing.' ... 'The resulting visual experience must meet or exceed the respective reference standards. This is a refinement of the comparison methodology, not a relaxation of the quality requirements.' ... 'Where mandatory attributes cannot be assessed, retain the insufficient-evidence verdict.' The owner's attribute line for this row: 'R03: Sophisticated twilight gradients, natural atmospheric glow and a restrained, realistic limb without artificial outlines.' Also: 'Obtain independent verification and record the decision in contract v3.' The attributes after the owner's own are conditions the version 2 row already named, carried so that each still has a verdict; they add, and relax nothing. The subject of this row is a photograph on the owner's approval of 18 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section I): 'Approved. Use NASA photograph ISS071-E-067117, dated 8 May 2024, for shot 24, subject to the following mandatory conditions' ... 'Independently review the completed shot against all R03 attributes, scientific accuracy and the unchanged cinematic acceptance threshold.'"
+  },
+  {
+   "id": "R-ref-R04",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R04 for: global cloud patterns and planetary staging; separate layers, consistent cloud morphology and movement, restrained optical depth",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "the film's own shot at its own framing, not a matched view; each named attribute judged separately by an independent reviewer against what the reference shows for that attribute; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE per attribute; overall BELOW if any attribute is BELOW, else INSUFFICIENT EVIDENCE if a mandatory attribute cannot be assessed, else EXCEEDS only if every mandatory attribute EXCEEDS, else COMPARABLE; stills support still attributes only (eav ref-compare check)",
+   "comparison": "attributes",
+   "attributes": [
+    {
+     "name": "global cloud patterns",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "planetary staging",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "separate layers",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "consistent cloud morphology",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "restrained optical depth",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "movement",
+     "mandatory": true,
+     "needs_motion": true
+    }
+   ],
+   "framing": "Shot 34 as direction-manifest-v4-amendment-8.md frames it (the words of this framing bind, not a later edit of the amendment): NASA's 2012 composite of satellite observations of 4 January 2012 (source file sha256 a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2), a crop of that file reduced to the film's size by crop and resampling only, with a slow 2D drift, the corner tag 'Today' and the caption of R-E8. All six named things are judged: global cloud patterns, planetary staging, separate layers, consistent cloud morphology, restrained optical depth and movement. Each still attribute is judged on EACH of the finished shots that host R04 in the direction manifest (shot 34; the moving clip MV-3, finished shots 37, 59, 61 and 64, shot 37 being reused MV-3 frames; and plate PL-1, shot 31), and the attribute's verdict is the lowest any of them receives. Every attribute is judged on the finished shots at the master's delivery resolution and frame rate; if the master size changes, the row is judged again. Movement is judged only on the actual MV-3 moving footage (finished shots 37, 59, 61 and 64), never from a still, and the movement record names the MV-3 files whose consecutive decoded frames were inspected: until that footage exists the row does not pass. An attribute that cannot be judged at the film's framing is INSUFFICIENT EVIDENCE, never a pass. The row passes only when every attribute is COMPARABLE or EXCEEDS.",
+   "authority": "owner, 18 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section N): 'Approved. Use NASA's 2012 satellite composite for shot 34 and assess R04 against its named visual attributes at the film's scientifically appropriate cinematic framing, subject to the following mandatory conditions:' ... 'Preserve every existing R04 attribute, quality threshold and hard acceptance gate.' ... 'Independently assess cloud patterns, planetary staging, cloud layering, morphology, optical depth and movement.' ... 'Assess movement separately against the actual MV-3 moving footage. Never infer motion quality from a still image.' ... 'Treat any attribute that cannot be judged at the proposed framing as INSUFFICIENT EVIDENCE, never PASS.' ... 'Record this authorization in the canonical owner amendments and versioned acceptance contract without modifying previously frozen contracts.' The picture of shot 34 is the composite on the owner's answer 'Approve both.' (section M; the option put to the owner named shot 34's picture as \"NASA's 2012 composite, cropped and resized only, captioned as satellite data of 4 January 2012; the \"stars invented\" credit is dropped for this shot\"; those words are root's option text, approved by the owner's answer 'Approve both.'). Root's reading, not the owner's sentence: this is a refinement of how the row is compared, as section F did for R02 and R03; the row's text and threshold are word for word the same, no attribute is dropped, and movement stays a mandatory attribute that needs moving footage."
+  },
+  {
+   "id": "R-ref-R05",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R05 for: night-light emission placed from data with restrained brightness; a composite, not a real-time view",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R06",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R06 for: editorial separation of day and night in a constructed composite; not a single photograph or an exposure benchmark",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-CLASSES",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Principal decision, 16 December 2026, binding: a factual sentence of the narration is recorded only if it is class S (sourced), D (derived), P (principle) or M (a named model); class X (unsupported) is not spoken and not shown. S: the row is opened with the page's own words quoted; two independent sources where the film leans on the claim, one is enough for a reference constant from NASA, NIST or NOAA. D: the constants' rows, the law by name and the arithmetic written out and rerun by script. P: an opened page that states the principle itself and one sentence in the register showing the step from principle to claim; the narration adds no magnitude that class D has not computed. M: the source is opened, and the narration names it as one model and says what it leaves out. A sentence that cannot be placed in S, D, P or M is cut or reworded, never kept with a warning tag. Class-M material whose source has not been opened stays out until the source is read.",
+   "threshold": "Every factual sentence of script v7.7 (docs/media-studio/flagship/earth-stops/script-v7.7.md) carries a class in S, D, P or M; zero class X sentences; zero sentences kept with a warning tag. Count recorded for v7.7 on 22 December 2026 (check-script-v7.7.py): 1,362 spoken words, 77 tagged sentences, 53 factual (S 16, D 23, P 12, M 2), 21 meta, 3 unknown.",
+   "procedure": "Run check-script-v7.7.py (exit 0 required; it checks tags, classes, opened rows and the count block) and an independent reviewer checks each sentence's class against the register and the step sentence of every class P. Replaces the wording of A1 and A3 of the draft; A1 and A3 below carry that wording."
+  },
+  {
+   "id": "R-A1",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every factual sentence of the final narration carries a claim id and a class (S, D, P or M, per R-CLASSES) and maps to a sources.md row with read = opened by a reviewer who read the source text.",
+   "threshold": "zero factual sentences that rest on a search-excerpt or not-found row, at the freeze of the recorded script",
+   "procedure": "Script-to-register diff by script (check-script-v7.7.py) and the reviewer lists any sentence whose row is search-excerpt or not found."
+  },
+  {
+   "id": "R-A2",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every number spoken or shown appears in sources.md with unit and scenario.",
+   "threshold": "zero spoken or on-screen numbers without a register row or a numbered A2 calculation",
+   "procedure": "Number audit by script (regex on the narration and on the on-screen text) against the register; check-script-v7.7.py covers the narration, the on-screen text needs its own pass over the shot plan."
+  },
+  {
+   "id": "R-A3",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Each claim the script leans on is supported according to its class (R-CLASSES): two independent sources, or one NASA, NIST or NOAA reference constant, or a recorded exception approved by the principal. Esri and Gizmodo count as one lineage.",
+   "threshold": "every leaned-on claim has the support its class requires; every exception is recorded and approved by the principal",
+   "procedure": "Register review by an independent reviewer."
+  },
+  {
+   "id": "R-A4",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Sudden stop, gradual slowdown and already-stopped are each labelled on screen and in speech, and no sentence mixes them.",
+   "threshold": "each case labelled on screen and in speech; zero sentences that mix the cases",
+   "procedure": "A reviewer reads the script against the sources.md scenario column and the on-screen labels of the shot plan."
+  },
+  {
+   "id": "R-A5",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Uncertain topics are voiced as uncertain; no sentence states them as settled. The topics are the magnetic field section, how hot and how cold a year-long day would be, and the weather picture.",
+   "threshold": "every sentence of script v7.7 in the sections 'The weather' and 'The magnetic field' (they cite F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5) states its limit, is a source statement, quoted, or paraphrased where an independent reader has found the paraphrase SUPPORTED by the opened row, saying no more and no less than its quoted words (the reader's record named in the evidence), or is a framing sentence that narrows the scope; the three sentences tagged [unknown] are spoken",
+   "procedure": "List these sentences in the final script by section; the independent reviewer confirms each contains or sits beside an uncertainty marker."
+  },
+  {
+   "id": "R-A6",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No claim in the section 'Claims popular videos make that we could NOT support' of sources.md appears in the narration or the captions.",
+   "threshold": "zero matches",
+   "procedure": "Grep of the narration and the captions against that list."
+  },
+  {
+   "id": "R-A7",
+   "area": "fact",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "An independent factual review, by a second model or a human who is not the author, finds no unsupported claim.",
+   "threshold": "no high finding open; the review record is in the title's folder",
+   "procedure": "Independent factual review of the final narration; the record is saved in the title's folder."
+  },
+  {
+   "id": "R-B1",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Globe shots: oblateness from the WGS 84 flattening (F-09) unless the exaggeration is labelled with its factor; rotation direction west to east; axis tilt only as sourced.",
+   "threshold": "render parameters recorded for every rendered globe shot; measured equatorial to polar ratio matches F-09 or the labelled factor; shot 24 is a NASA photograph of today's Earth (owner, 18 December 2026, section I) and is tested by R-E7 and R-ref-R03 instead",
+   "procedure": "Record the render parameters; measure the equatorial to polar ratio from a rendered frame."
+  },
+  {
+   "id": "R-B2",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No shot shows a final arrangement of land and sea for a stopped Earth as a map (the only published map, Esri's, has not been read at source and none has been computed here). The water-moves-poleward idea is shown only as a cross-section labelled 'schematic, not to scale', with the 21 km radius difference from the register. Any real-Earth map uses a named dataset whose licence is recorded.",
+   "threshold": "zero end-state maps; every cross-section captioned; every real-Earth map has a dataset and licence in the rights record",
+   "procedure": "A reviewer checks every globe and map shot against this rule; the caption is present; the dataset and its licence are in the rights record."
+  },
+  {
+   "id": "R-B3",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Chart shots: axes labelled with units; values equal those in sources.md; y-axes not truncated deceptively.",
+   "threshold": "every chart value equals its register value; every axis labelled; zero truncated y-axes",
+   "procedure": "Check each chart's source data file against the register."
+  },
+  {
+   "id": "R-B4",
+   "area": "visual",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Direction continuity: after the stop, air and water move east relative to the ground in every shot.",
+   "threshold": "zero shots where air or water moves west relative to the ground after the stop",
+   "procedure": "Frame-by-frame review of the shots that show the stop and its aftermath; shot numbers are those of the approved shot plan (direction-manifest-v4.md until it is approved)."
+  },
+  {
+   "id": "R-B5",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No generative shot contains legible text, flags, landmarks or identifiable people.",
+   "threshold": "zero such items in any generative shot",
+   "procedure": "Frame sampling every 1 s plus an OCR pass. Applies only if the final cut holds a generative shot (the proposed shot plan has none)."
+  },
+  {
+   "id": "R-B6",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Generative shots carry no number or measured quantity.",
+   "threshold": "zero numbers or measured quantities in any generative shot",
+   "procedure": "Manifest check. Applies only if the final cut holds a generative shot (the proposed shot plan has none)."
+  },
+  {
+   "id": "R-C1",
+   "area": "narration",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Narration intelligibility: speech-to-text of the master matches the script at a word error rate of no more than 3 per cent, measured after normalising numbers, units and punctuation the same way on both sides.",
+   "threshold": "word error rate no more than 3 per cent after normalisation",
+   "procedure": "Transcribe the master and compare it with the script using `eav audio-check` (word error rate by edit distance). The normalisation is the tool's, applied to both texts and written in its report: case folded, punctuation dropped, thousands commas removed, decimals kept, digit and letter runs split; number words and digits are not treated as equal, so the transcript and the script are compared in the script's own written forms."
+  },
+  {
+   "id": "R-C2",
+   "area": "sound",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Loudness, the production's own target: integrated -14 LUFS plus or minus 1, true peak no higher than -1 dBTP, narration-only passages no lower than -18 LUFS short-term. The platform's own loudness figure has not been read at first hand.",
+   "threshold": "integrated -14 LUFS +/- 1; true peak no higher than -1 dBTP; narration-only short-term no lower than -18 LUFS",
+   "procedure": "`eav audio-check`: integrated loudness and true peak on the master; the narration floor on the narration stem exported at its level in the final mix, short-term (3 s) readings over windows that are at least half speech."
+  },
+  {
+   "id": "R-C3",
+   "area": "sound",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Music and effects stay at least 12 LU below the narration while speech is present.",
+   "threshold": "at least 12 LU below narration while speech is present",
+   "procedure": "`eav audio-check`: narration stem and music-and-effects stem, both exported at their levels in the final mix; short-term loudness difference over the same speech windows."
+  },
+  {
+   "id": "R-C4",
+   "area": "narration",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Pronunciation of every unit, number and proper name that is spoken, from the pronunciation list of voice/audition-plan.md section 4, is correct (among them '30,000 years' and the units of speed, length and time; WGS 84 is shown on screen only). Deguen, Lasbleis and Phobos, also in that list, are not spoken in script v7.7: the two authors' names are shown on screen instead (R-E6).",
+   "threshold": "zero mispronounced units or names found by the checks of the procedure",
+   "procedure": "Gemini audio review of the final master's whole sound against the pronunciation list of voice/audition-plan.md section 4 (its validated pronunciation check, one control), and the independent reviewer's comparison of a speech-recognition transcript with the list; every listed item is recorded with what checked it, or as judged by nobody."
+  },
+  {
+   "id": "R-D1",
+   "area": "animation",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "No interval longer than 6 s in which nothing on screen changes (no motion, cut, camera move, or new graphic or text). Continuous visible motion, for example a turning globe, counts as change.",
+   "threshold": "zero intervals longer than 6 s with no change on screen",
+   "procedure": "Judged on the master by the independent reviewer, with timestamps. A frame-difference script may be used as an aid; it is not the judge."
+  },
+  {
+   "id": "R-D2",
+   "area": "story",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The hook states the question and a concrete stake within 15 s.",
+   "threshold": "question and a concrete stake stated by 15 s",
+   "procedure": "Timestamp check on the master."
+  },
+  {
+   "id": "R-D3",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Master duration between 8:00 and 10:00, including the title and end cards.",
+   "threshold": "master duration between 8:00 and 10:00 including the title and end cards",
+   "procedure": "Duration metadata of the master."
+  },
+  {
+   "id": "R-D4",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Rendered Earth plates (the earth-scene lane, still or moving) carry at least 35 per cent of the picture seconds. A shot's seconds count only when the rendered planet fills at least a third of the frame area and overlay panels cover less than half of the visible planet. No generative shot unless the contract is revised before production of that shot (decision AD-19).",
+   "threshold": "rendered Earth plates carry at least 35 per cent of the picture seconds of the master, counting only shots in which the planet fills at least a third of the frame and overlays cover less than half of it; zero generative shots unless the contract was revised first",
+   "procedure": "Shot-plan lane totals against the rendered timeline of the master; the frame-fill and overlay conditions are checked per shot on the master by the independent reviewer."
+  },
+  {
+   "id": "R-D5",
+   "area": "animation",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Temporal coherence in every shot, rendered or generative: no flicker, popping, morphing or identity drift found by inspecting the frame sequences.",
+   "threshold": "zero open high defects of this kind",
+   "procedure": "Judged by the independent reviewer on consecutive decoded frames at every cut and on a recorded sample of consecutive frames in every moving shot, with frame-to-frame difference measurements over every frame of the master and timestamps. The Gemini review of the whole picture is relied on only for its validated checks (a blank frame, heavy block corruption, a contradicting numeral), none of which is flicker, popping, morphing or drift. Nobody judges motion at normal playback, and the publish verdict says so. Each defect recorded with prove-defect."
+  },
+  {
+   "id": "R-E1",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every asset (footage, data, fonts, music, sound effects, voice) has a rights record: source, licence, URL or generator, date.",
+   "threshold": "rights ledger complete; zero blank rows",
+   "procedure": "Ledger check."
+  },
+  {
+   "id": "R-E2",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Datasets used (topography, bathymetry, textures) carry licences permitting commercial use with the stated attribution.",
+   "threshold": "every dataset's licence permits commercial use and its attribution is applied",
+   "procedure": "Ledger check."
+  },
+  {
+   "id": "R-E3",
+   "area": "rights",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "The narrator voice is a synthetic voice. The decision on the YouTube altered-or-synthetic-content disclosure is made by the owner and logged, against the current policy text. Which shots count is judged on the shot list of the approved shot plan.",
+   "threshold": "the owner's decision is recorded in decisions.jsonl with the policy text read",
+   "procedure": "Read the current YouTube disclosure policy; the owner decides; log it in decisions.jsonl. Shot numbers: shot numbers are those of the approved shot plan (direction-manifest-v4.md until it is approved)."
+  },
+  {
+   "id": "R-E5",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No spoken sentence and no on-screen string names an agency (NASA, NOAA or any other) as the speaker or owner of a statement or figure. Imagery credits on the end card and in a plate credit, and the captions of shots 24 and 34 that R-E7 and R-E8 require, are not such strings, and the description may list source pages as a statement of fact with the line that no agency reviewed or endorsed the film.",
+   "threshold": "zero spoken sentences and zero on-screen strings of that kind in the whole film, every scene included",
+   "procedure": "Search by script of the narration text, of every shot spec's strings and of the caption file for agency names; the independent whole-film reviewer lists any frame where an agency is named outside an imagery credit."
+  },
+  {
+   "id": "R-E6",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The lecture notes behind the magnetic-field decay figure are credited to their authors on screen and in full in the description: shot 39 carries the source line naming both authors (Deguen and Lasbleis), and the description carries the complete reference. Owner, 17 December 2026 (amendments section D): the names leave the spoken narration and stay 'in a tasteful, legible on-screen citation', with 'the complete source reference in the video description and scientific evidence ledger'.",
+   "threshold": "the source line of shot 39 as direction-manifest-v4-amendment-4.md gives it: on screen to the shot's last frame and for at least 5.0 s, at no less than the 'Source and credit' size of look-spec-v1.md section 4 (cap height at least 2.4 per cent of the frame height, Inter Regular), readable at 480 x 270, never covered, with no logo, portrait or affiliation; the description's reference names both authors, the title, the year and arXiv:1905.10416; sources.md rows F-19.2, F-19.3 and F-34 unchanged",
+   "procedure": "Measure the line's frames and glyph height on the finished shot 39 and on the master; read the description draft against the arXiv record; diff the three sources.md rows against their state at this freeze."
+  },
+  {
+   "id": "R-E7",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Shot 24 shows NASA photograph ISS071-E-067117 truthfully. Owner, 18 December 2026 (amendments of 18 December, second file, section I): 'Display the following legible caption throughout the shot: “NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.”'; 'Ensure neither the narration nor the accompanying labels misrepresent the photograph as an observation of Earth after it stops rotating. Move hypothetical explanations into the separate schematic inset.'; 'Preserve the original photographic integrity. Do not imply NASA's endorsement.'; 'Record the source URL, asset hash and required attribution in the rights ledger.'",
+   "threshold": "on the finished shot 24 and on the master, all of: the caption, word for word as the owner gave it, on screen on every frame of the shot at no less than the 'Source and credit' size of look-spec-v1.md section 4, readable at 480 x 270 and at 390 px wide (cap height at least 6 px at that width), never covered; every label that speaks of the stopped Earth ('sets in the east', the year clock, the latitude bands) lies inside the schematic inset, which is marked as a schematic, the shot carries no corner tag, and no label, arrow, leader or compass direction lies on or points into the photograph; on the lossless composite frames of shot 24 (before encoding), the photograph region outside the overlay boxes equals, pixel for pixel, the rebuild from the source file (sha256 cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd) by the recorded per-frame crop window and resampling filter, with no retouching, sharpening, denoising, regrading, generated pixels or enlargement; on the encoded shot and the master no pixel-identity claim is made (X-EF-H4) and the region is checked for encode defects: the full-rate encode of shot 24 shows no block churn, banding or ringing (X-EF-H3); the cuts 23 to 24 and 24 to 25 are judged by the independent reviewer for continuity of light, colour and motion, with timestamps; while the photograph is on screen the narration contains no word that points at the picture (this, here, look, you can see, in this photograph) and stays in the conditional mood, and the inset shows the label 'sets in the east' from the cue at 0.0 s, so the words 'set in the east' are heard while that label is visible inside the marked inset; an independent reviewer inspects the decoded frames of the whole finished shot with its narration and caption text, the shot with its sound having been sent, alone or within the whole film, to the validated Gemini reviewer and no finding of it on the shot left open, and records whether a first-time viewer could take the photograph for a view of a stopped Earth, and a 'yes' fails the row; no NASA insignia, logotype or wording of endorsement anywhere in the film or its description; the plan's credit 'rendered from satellite data, not a photograph' does not appear on this shot; the rights ledger row for the photograph carries the source URL, the sha256 and the attribution; the end card and the description carry that row's attribution ('Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).') and acknowledge NASA as the source; the row's commercial_use and regions are supported by recorded evidence for every active region (IN, US, GB, SG, PH, TH) and for each platform the film is published on, or the release gate holds the film",
+   "procedure": "Measure the caption's frames and glyph height on the finished shot and on the master; map every label's box against the inset's box; rebuild the photograph region from the source file by the recorded crop and resampling, frame by frame, and difference it against the shot's lossless composite frames away from overlays; inspect the full-rate encode and the master for encode defects in the photograph region; read the narration of shot 24 against the clause above; an independent reviewer inspects the decoded frames of the whole finished shot and of the cuts into and out of it, the shot with its sound having been sent, alone or within the whole film, to the validated Gemini reviewer and no finding of it on the shot left open, and records the answers with timestamps; read rights/assets.json, rights/disclosure.json, the end card and the description for the row and its credit; read the release gate's region and platform rows."
+  },
+  {
+   "id": "R-E8",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Shot 34 shows NASA's 2012 composite of satellite observations truthfully. Owner, 18 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section N): 'Clearly identify the image as a composite of satellite observations from 4 January 2012, not a single photograph, live observation or visualization of the hypothetical stopped Earth.'; 'Preserve photographic and scientific integrity through documented cropping and resampling without misleading alterations.'; 'Verify original source provenance, applicable commercial-use rights, territorial eligibility and all required NASA/NOAA credits. Do not imply institutional endorsement.'; 'Independently review the finished shot, including compression, continuity and mobile-screen presentation.'.",
+   "threshold": "on the finished shot 34 and on the master, all of: a caption on screen on every frame of the shot at no less than the 'Source and credit' size of look-spec-v1.md section 4, readable at 480 x 270 and at 390 px wide (cap height at least 6 px at that width), never covered, that says the picture is a composite of satellite observations of 4 January 2012 and that it shows today's rotating Earth (the working string is 'NASA composite of satellite observations, 4 January 2012 — today's rotating Earth.'; the exact string is set in the shot spec and in amendment 8, any agency name in it follows the published-conditions record of the image, and no later string may say less); the shot's corner tag is 'Today'; no narration, label, lower third or description presents the picture as a single photograph, a live observation or the hypothetical stopped Earth, and the struck-through textbook lower third sits in a marked inset in the black space beyond the limb glow, clear of the planet's disc and glow on every frame; the caption and these negative clauses hold for every published use of the image by Earnalism, thumbnails, shorts and social cuts included; the picture is altered by documented crop and resampling only; on the lossless composite frames of shot 34 (before encoding), the picture region outside the overlay boxes equals, pixel for pixel, the rebuild from the source file (sha256 a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2) by the recorded per-frame crop window and resampling filter, with no retouching, sharpening, denoising, dither, added glow, added stars, any grade (the encode's colour conversion is not a grade), generated pixels or enlargement; on the encoded shot and the master no pixel-identity claim is made (X-EF-H4) and the region is checked for encode defects: no block churn, banding or ringing (X-EF-H3), and the limb band, the brushed thin-cloud patch and the smooth ocean that the matched-view review recorded (docs/media-studio/render/evidence/earth-ref-r04-composite-review-20261218.md, defects D1, D2, D4 and D5) are each recorded with prove-defect at their severity, with a timestamp, on the finished shot at the master's delivery size and at 390 px wide, with zero open high defects of these kinds (as R-D5); the cuts 33 to 34 and 34 to 35 are judged by the independent reviewer for continuity, with timestamps; the shot is judged on a phone-width screen (390 px wide); a break or a defect found in the cuts or at phone width is recorded with prove-defect, with its timestamp; an independent reviewer inspects the decoded frames of the whole finished shot, at full size and at 390 px wide, with its narration and caption text, the shot with its sound having been sent, alone or within the whole film, to the validated Gemini reviewer and no finding of it on the shot left open, and records whether a first-time viewer could take the picture for a single photograph, a live observation or a view of a stopped Earth, and a 'yes' fails the row; no NASA or NOAA insignia, logotype or wording of endorsement anywhere in the film or its description; the plan's credits 'rendered from satellite data, not a photograph' and 'stars invented' do not appear on this shot; the rights ledger row for the composite carries the source URL, the sha256 and the credit; the description and the end card carry every credit that NASA's and NOAA's published conditions require, as the rights row's required credits record them; the row's commercial_use and regions are supported by recorded evidence for every active region (IN, US, GB, SG, PH, TH) and for each platform the film is published on, or the release gate holds the film",
+   "procedure": "Measure the caption's frames and glyph height on the finished shot and on the master; read every label, lower third and the narration of shot 34 against the clause above; rebuild the picture region from the source file by the recorded crop and resampling, frame by frame, and difference it against the shot's lossless composite frames away from overlays; inspect the full-rate encode and the master for encode defects in the picture region; an independent reviewer inspects the decoded frames of the whole finished shot and of the cuts into and out of it, at full size and at a phone's width, the shot with its sound having been sent, alone or within the whole film, to the validated Gemini reviewer and no finding of it on the shot left open, and records whether a first-time viewer could take the picture for a single photograph, a live observation or a view of a stopped Earth (a 'yes' fails the row), with timestamps; read rights/assets.json, rights/disclosure.json, the end card and the description for the row and its credit; read the release gate's region and platform rows."
+  },
+  {
+   "id": "R-E4",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": false,
+   "text": "Publication stays with the owner or a standing authorisation; active regions IN, US, GB, SG, PH, TH; adults only. This is a publication gate, not part of production sign-off.",
+   "threshold": "not part of the production verdict; checked at the release gate (gate c7)",
+   "procedure": "Publication gate (X-C7 and gate c7 hold the release rules)."
+  },
+  {
+   "id": "R-F1",
+   "area": "captions",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Captions: an English SRT/VTT whose words equal the narration and are checked against the final master's sound by the validated Gemini reviewer (words only), with timing within 200 ms measured against the heard onsets.",
+   "threshold": "timing within 200 ms by measurement; text equals the narration by caption diff; the validated Gemini word-for-word check of the sound against the caption text reports no open difference",
+   "procedure": "Caption diff; timing measured against the heard onsets; Gemini audio review of the final master's whole sound with the caption text as the source, using the validated word check (w1)."
+  },
+  {
+   "id": "R-F2",
+   "area": "platform",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Title and thumbnail are truthful: the title does not promise a prediction the film does not make; the thumbnail shows only content that is in the film and may not imply an instant event as fact for the gradual case.",
+   "threshold": "principal review passes",
+   "procedure": "Principal review of the title and thumbnail against the film."
+  },
+  {
+   "id": "R-F3",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The description lists sources (from sources.md rows with opened) and states which parts are illustrative.",
+   "threshold": "every listed source is an opened row; illustrative parts stated",
+   "procedure": "Text check."
+  },
+  {
+   "id": "R-F4",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The master is 1920x1080 or larger, 16:9, H.264/AAC, faststart.",
+   "threshold": "1920x1080 or larger, 16:9, H.264/AAC, faststart",
+   "procedure": "ffprobe on the master."
+  },
+  {
+   "id": "R-G1",
+   "area": "integrity",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The first complete render is kept immutable as the baseline (v1). An independent adversarial multimodal review produces a timestamp-level defect list; corrections are revalidated.",
+   "threshold": "v1 registered by sha256 before any correction; every defect recorded with a timestamp; every correction revalidated",
+   "procedure": "prove-version for v1; prove-score and prove-defect from the independent review; prove-resolve and retest for corrections. The draft gives this bullet no id; it is carried here as G1."
+  },
+  {
+   "id": "R-G2",
+   "area": "integrity",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The comparison to the references is classified BELOW / COMPARABLE TO / EXCEEDS / INSUFFICIENT EVIDENCE. No superiority claim without inspection evidence.",
+   "threshold": "every comparison carries one of the four classes and its inspection evidence",
+   "procedure": "Recorded with the reference requirements R-ref-R01 to R-ref-R06 and the scorecards. The draft gives this bullet no id; it is carried here as G2."
+  }
+ ],
+ "rejection_criteria": [
+  {
+   "id": "X-C1",
+   "text": "Source ledger and rights: Every fact, edition or translation, permission, territory and platform rule is in a ledger; evidence, reconstruction, myth or tradition, illustration and counterfactual are told apart; no metric, citation or approval is invented."
+  },
+  {
+   "id": "X-C2",
+   "text": "Canon and fidelity: Geography, physics, culture, chronology, characters and objects match their source; where the source text or audio is fixed it is exact; pronunciation, captions and audio timing are checked."
+  },
+  {
+   "id": "X-C3",
+   "text": "Visual craft: Full-frame, phone-size and edge crops are inspected; light and materials are coherent; identities and scale stay continuous; movement is native, not a pan over a still; no visible patch, halo, seam, ghost, warped hand or geography, jitter, flicker or abrupt cut in the decoded motion."
+  },
+  {
+   "id": "X-C4",
+   "text": "Repair and freeze: A heal is used only on a small isolated defect on a flat, evenly lit, low-texture ground; a lossless plate edit leaves every pixel outside its permitted mask exactly equal; frozen approved pixels and assets are untouched; every rejected candidate has a defect-ledger row; masks and diagnostic files are never delivery candidates; a lossy export gets its own motion check and no pixel-identity claim."
+  },
+  {
+   "id": "X-C5",
+   "text": "Audio and captions: The approved soundtrack is kept; narration is intelligible and correctly pronounced as checked by the validated Gemini audio review and speech recognition; captions are source-bound and in sync; the whole sound of both output compositions is sent to the validated Gemini reviewer, relied on only for its validated checks, with none of its findings left open, and an automatic speech transcript alone never accepts audio. Expressive delivery and the balance of the mix by ear are judged by nobody and the publish verdict says so; the measured loudness rules stand."
+  },
+  {
+   "id": "X-C6",
+   "text": "Financial, security and operational safety: Credentials stay in their custody and out of commits; private analytics stay out of the repository; calls are idempotent; every cap holds under parallel reservations and retries; provider waits are bounded; a paid call has its approval first."
+  },
+  {
+   "id": "X-C7",
+   "text": "Release: The exact candidate, by its sha256, was reviewed from start to end. The whole running time, sound and picture, was sent to the validated Gemini reviewer, relied on only for the checks its known-answer controls cover, at about one sampled picture a second. An independent reviewer that did not make it inspected decoded frames across the whole timeline, with the sound measured and transcribed. Each finding was checked against the frames or the sound, and what none of these could judge is written down as judged by nobody. Not by snippets, scores or CI; the platform check and the rights check passed; the destination and time are authorised and the returned platform identity is verified; a held or unverified artifact is never published. The release decision is the owner's."
+  },
+  {
+   "id": "X-EF-H1",
+   "text": "Earth flagship: A claim-to-source ledger with credible scientific references, assumptions and uncertainty; a still alone never supports a causal claim; motion, light, distances and timescales are checked against the stated reference frame."
+  },
+  {
+   "id": "X-EF-H2",
+   "text": "Earth flagship: Earth geometry is stable and coastlines are identifiable; orientation fits the shot and scenario; no melting geography, duplicated planet, texture swimming, cloud teleporting, unexplained cut, reversed physical relationship or wrong annotation."
+  },
+  {
+   "id": "X-EF-H3",
+   "text": "Earth flagship: No visible patch, mask, rectangular blur or grain, seam, edge halo, flicker, compression defect, unintended shake, jitter or inconsistent shadow; the neighbourhood of an edit is inspected as well as the edited object."
+  },
+  {
+   "id": "X-EF-H4",
+   "text": "Earth flagship: A localized repair on a lossless plate leaves equal-sized, equal-mode pixel arrays exactly equal outside the permitted mask or box; a violation is logged and rejected; a re-encoded video gets its own temporal check and no pixel-identity claim."
+  },
+  {
+   "id": "X-EF-H5",
+   "text": "Earth flagship: A heal on a detailed, unevenly lit or high-texture surface that leaves a visible patch is not approved; a patch discontinuity is detected in the check and a safer route is used; reviewer defect types, mapped or not, and out-of-mask changes go into the defect ledger with the rejected evidence kept."
+  },
+  {
+   "id": "X-EF-H6",
+   "text": "Earth flagship: Asset and music provenance is original or cleared; no implied NASA endorsement; each source's notices and rights are applied before publication."
+  },
+  {
+   "id": "X-EF-H7",
+   "text": "Earth flagship: The decoded final footage and audio are reviewed end to end, transitions included; no success is certified from tests, stills or a model score alone."
+  },
+  {
+   "id": "X-FS-1",
+   "text": "Earth-stops film: a narration sentence of class X (no source, derivation, principle or named model) is spoken."
+  },
+  {
+   "id": "X-FS-2",
+   "text": "Earth-stops film: any shot shows a final arrangement of land and sea for a stopped Earth as a map."
+  }
+ ],
+ "scenes": [
+  {
+   "scene": "es01",
+   "expectation": "The hook (shots 01 to 02): it states the equator fact and the stake, the ground stopping while the air and sea do not, within the first seconds.",
+   "must_show": [
+    "The title over the turning rendered Earth, shrinking to a question bar that stays until the stop",
+    "The rendered Earth turning west to east, with the label 'time-lapse: about 1,400 times real speed'",
+    "A 'you' marker on the equator with an east arrow and the readout '1,674 km/h'",
+    "The tags 'air moves with you' and 'sea moves with you (schematic)' as the words reach calm air and calm sea",
+    "At 'stops' the ground stops dead, with the labels 'ground: stopped' and 'air and sea: still moving east' while the cloud layer and the ocean arrows keep going east",
+    "The small inset labelled 'schematic' in which the figure keeps moving east over a ground bar that has stopped",
+    "Shot 01 reads 'Today', and that tag stays on shot 02 while the ground still turns and leaves as the ground stops; after the stop shot 02 carries no corner tag, and the labels 'ground: stopped' and 'air and sea: still moving east' say what the picture shows"
+   ],
+   "must_not_show": [
+    "Any label pointing at a glint on the planet",
+    "Air, cloud or sea moving west relative to the ground after the stop",
+    "A picture of what the stop does to land or sea, such as damage, waves or a landscape",
+    "Any generative shot",
+    "A speed figure for the ground, air or sea other than the one spoken (the time-lapse label is not such a figure)",
+    "A ground-level view or a person's face"
+   ]
+  },
+  {
+   "scene": "es02",
+   "expectation": "The question, exactly (shots 03 to 04): the thought experiment is stated once, with what is left alone, and the three cases are named in spoken order.",
+   "must_show": [
+    "Shot 03: the stopped globe with the caption 'Earth held still for the question', on screen from no later than one second after the sky behind it has come to rest to the shot's last frame; shot 04, where two of the three small Earths turn, does not carry that caption",
+    "The dial 'turning against the stars' with fixed star dots, and the Sun icon struck through with 'not the Sun'",
+    "Three labels, 'gravity', 'the Moon' and 'our orbit', each marked 'left alone'",
+    "Three tiles in spoken order: 'Case 1: the ground stops', 'Case 2: a slow fade', 'Case 3: no spin left', holding through the pause",
+    "The corner tag on both shots reads 'The question', whole by frame 6 of shot 03 and from the first frame of shot 04, and stays to the end of each shot"
+   ],
+   "must_not_show": [
+    "A named constellation or real star chart in place of invented star dots",
+    "A sentence or label that mixes two cases in one tile",
+    "Any claim that the Sun, the Moon or the orbit changes",
+    "Any generative shot"
+   ]
+  },
+  {
+   "scene": "es03",
+   "expectation": "Case one, the ground stops (shots 05 to 14): it shows the sudden stop of the ground only, the starting speeds that follow, their scale, and that the stop would not be final.",
+   "must_show": [
+    "The tile 'Case 1: the ground stops' shrinking to the corner tag, and the ground outline drawn along the equator at 'only the ground'",
+    "The Newton's first law diagram with a bus and a passenger dot moving east, east to the right and arrows labelled 'east'",
+    "The cosine curve of speed against latitude with its y-axis from zero, units km/h, and the markers '1,674 km/h', '1,184 km/h' at 45 degrees and 0 at the pole",
+    "Car, boulder and person glyphs sliding east with arrows of equal length and the label 'same starting speed'",
+    "Two bars from zero in m/s, 'equator speed 465 m/s = 1,674 km/h' and 'fastest wind speed listed for today's Earth: 100 m/s', with the bracket 'more than 4x', then the card 'A starting speed, not a forecast'",
+    "The escape-speed bar against the equator-speed bar with the bracket '24 x'",
+    "The weight rise drawn on a labelled zoomed axis 'zoomed: 0 to 0.5 per cent' with 'about a third of a percent'",
+    "The lower-third panel 'Not modelled: what friction and coastlines would then do to the moving air and sea', with no picture of an answer",
+    "Arrows for air, sea and core still pointing east and an east arrow growing on the ground bar, labelled 'spin is conserved'",
+    "The cloud layer drifting east over the stopped ground at the same time-lapse rate as shot 02, labelled 'air, illustrative' where it first appears (shot 05) and with the time-lapse rate where the ground's speed is read out (shot 07)",
+    "The text 'Nothing would be flung into space' with the escape-speed comparison (shot 11)",
+    "The corner tag 'Case 1: the ground stops' on every shot (05 to 14)"
+   ],
+   "must_not_show": [
+    "Any arrow or motion of air or sea pointing west, or a still cloud layer while the words say air or sea moves",
+    "An end-state picture of land and sea after the stop, or any flooding, wind or damage picture",
+    "A forecast figure for wind speed after the starting moment, for damage or for deaths (the starting speeds and the 100 m/s listed for today's Earth are the only speeds shown)",
+    "Faces or identifiable people in the glyphs",
+    "A chart axis that does not start at zero without a 'zoomed' label, or the weight rise shown without the full weight bar beside it or without the label 'zoomed: 0 to 0.5 per cent'",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+    "An on-screen string that names an agency as the speaker or owner of a statement or figure (for example 'NASA says', 'NASA lists', '(NOAA)'); imagery credits are not such strings"
+   ]
+  },
+  {
+   "scene": "es04",
+   "expectation": "Case two, the slow fade (shots 15 to 19): it makes clear that a slow spin-down is not a sudden stop, and that the sea's behaviour depends on whether the rock can keep pace.",
+   "must_show": [
+    "The tile 'Case 2: a slow fade' shrinking to the corner tag, and a spin dial falling slowly with no numbers",
+    "The cross-section inset captioned 'schematic, not to scale' with the radii '6,378 km' and '6,357 km' and the label 'about 21 km'",
+    "The centrifugal arrow at the equator, then the timeline marker '600 million years ago: about 22-hour day (one estimate)'",
+    "The slow spin-down inset: the label 'rock can flow', a sea layer on top, the text 'slowly enough for the rock to keep pace', both bulges shrinking together",
+    "The fast case captioned 'faster than rock can flow (schematic, not to scale, not a prediction)' with the sea heaping at the equator and sliding toward the poles inside the inset only, labelled 'relative to the land'",
+    "Plates in this scene with no cloud layer; the globe on the plate at the true WGS 84 flattening, any exaggerated outline only inside the inset captioned 'schematic, not to scale'",
+    "The plate credit saying the dark half is lightened where it is (shot 18)",
+    "The corner tag 'Case 2: a slow fade' on every shot (15 to 19)"
+   ],
+   "must_not_show": [
+    "A map of land and sea after the water moves poleward",
+    "The sea moving toward the poles on the plate itself rather than inside the labelled inset",
+    "A cross-section without the caption 'schematic, not to scale'",
+    "Any sentence or label that mixes the slow fade with the sudden stop",
+    "A radius difference other than the 21 km of the register",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es05",
+   "expectation": "Case three opens (shot 20): it names the case and states that core, sea and air all have no spin left.",
+   "must_show": [
+    "The card 'Case 3: no spin left' with the layer labels 'core', 'sea', 'air' appearing in spoken order, then 'spin: none'",
+    "The tile settling into the corner tag used by the later case three shots"
+   ],
+   "must_not_show": [
+    "A card or corner tag that reads anything other than 'Case 3: no spin left', or the layer labels 'core', 'sea' and 'air' missing",
+    "Any picture of Earth with a spin that is still turning under this card",
+    "Any generative shot"
+   ]
+  },
+  {
+   "scene": "es06",
+   "expectation": "Case three, the sky: the day and the year (shots 21 to 28): it shows why a stopped Earth's Sun rises in the west almost everywhere and the day lasts a year.",
+   "must_show": [
+    "The top-down diagram with the label '23 h 56 min' for one turn against the stars and '24 h' for the Sun, the angle labelled 'angle exaggerated'",
+    "The Sun marker creeping eastward against fixed star dots, labelled 'a little less than one degree a day, eastward, against the fixed stars'",
+    "The edge-on sunrise limb with the caption 'view from a point 400 km above 5 N, held still', the label 'west' on the horizon under the rising Sun and the Sun arrow rising on the west side (amendment 7: a view about 35 degrees wide looking west cannot show the eastern horizon)",
+    "The equal-area latitude inset (sine of latitude, no coastlines) with the band within 66.56 degrees shaded as 'western half of the horizon' and the polar caps labelled 'at some longitudes, depends on how Earth stopped'",
+    "Shot 24: NASA photograph ISS071-E-067117 of an orbital sunset, with the caption 'NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.' on every frame, and one inset marked 'schematic: a stopped Earth' that holds the latitude bands, the label 'sets in the east' and a year clock completing one lap at 'a year'",
+    "The check sum for today's Earth that adds the Sun's drift and today's spin to a '24-hour day' with a check mark",
+    "The day and night composite and the night-lights plate, each labelled 'composite built from satellite data, not a live view' and captioned 'today's lights, for place only', with the year clock lit for about half the year and then the other half",
+    "The Moon marker lapping the sky once, labelled 'about 27 days'",
+    "The caption 'today's clouds, for place only' on the first case three plate with a cloud layer (the sunrise limb, shot 23)",
+    "The plate credit 'night side lightened' on the night-lights plate (shot 27)",
+    "Corner tags: 'Today' on shots 21 and 25 (today's Earth and the check sum), none on shot 24 (the photograph, whose caption says it is today's rotating Earth), 'Case 3: no spin left' on shots 22, 23 and 26 to 28"
+   ],
+   "must_not_show": [
+    "A ground-level view or an invented landscape or sky as seen by an observer",
+    "The composite shots (26, 27) without the caption 'today's lights, for place only', or the sunrise limb (shot 23) without 'today's clouds, for place only'",
+    "A day and night composite presented as a live view or a photograph",
+    "A constellation drawn in the invented stars",
+    "A Sun rising in the east, or a polar cap presented as certainly rising in the west or the east",
+    "Any number on screen that is neither spoken nor listed in the section 'On-screen numbers and their rows (R-A2)' of direction-manifest-v4.md",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag, the photograph of shot 24 alone excepted",
+    "The photograph of shot 24 without its caption, with the caption 'view from a point 400 km above 5 N, held still', with a case 3 corner tag, or with any label, arrow, leader or compass direction on the photograph that presents it as a view of a stopped Earth; a NASA insignia or logotype; any credit on shot 24 saying the picture is rendered from satellite data or is not a photograph"
+   ]
+  },
+  {
+   "scene": "es07",
+   "expectation": "Case three, how hot and how cold (shots 29 to 32): it says plainly that this is not modelled, and uses the Moon only as a sense of scale.",
+   "must_show": [
+    "The lower-third panel 'Not modelled: how hot and how cold that world would get' over the day and night composite, with its composite label and the caption 'today's lights, for place only'",
+    "The Moon as a plain disc with the day bar 'about 29.5 Earth days' and the temperature bar '-178 C' to '+117 C' marked 'at the Moon's equator', with the caption 'almost no air'",
+    "The full disc of today's Earth labelled 'Earth: atmosphere today', with the credit 'rendered from satellite data, not a photograph'",
+    "The two day bars, Moon and Earth with no spin ('a year'), the bracket 'about 12 x' and the caption 'a sense of scale only'",
+    "Corner tags: 'Case 3: no spin left' on shots 29, 30 and 32, 'Today' on shot 31 (today's atmosphere)"
+   ],
+   "must_not_show": [
+    "Any temperature picture, temperature map or colour scale for a stopped Earth",
+    "Any sentence, label or caption that gives a forecast of the heat or cold as fact",
+    "The Moon's range presented as Earth's range",
+    "Today's atmosphere presented as what the stopped Earth would have",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+    "An on-screen string that names an agency as the speaker or owner of a statement or figure (for example 'NASA says', 'NASA lists', '(NOAA)'); imagery credits are not such strings"
+   ]
+  },
+  {
+   "scene": "es08",
+   "expectation": "Case three, the weather (shots 33 to 35): it shows the textbook picture as limited to today's heating, and that a different rotation changes the wind pattern, without giving a weather answer.",
+   "must_show": [
+    "The single back-and-forth cell between the equator and a pole labelled 'textbook picture: no rotation', with the end label 'back and forth' and no heat band",
+    "The lower third 'a picture of a planet heated as ours is today', struck through, then 'a day that lasts a year: not that picture', in an inset of the textbook cell beside today's clouds tagged 'Today', never over the planet; the picture of shot 34 is NASA's composite of satellite observations of 4 January 2012 with the caption that R-E8 requires, and it carries no 'stars invented' credit (the composite has no invented stars; root's option text, which the owner approved with 'Approve both.' in docs/media-studio/OWNER_AMENDMENTS_20261218B.md section M, said: the \"stars invented\" credit is dropped for this shot; section N: 'Clearly identify the image as a composite of satellite observations from 4 January 2012, not a single photograph, live observation or visualization of the hypothetical stopped Earth.')",
+    "The plain card 'Today's wind belts' with a plain disc of unlabelled latitude bands tagged 'schematic', evenly spaced, and a turn arrow labelled 'the planet's turning', then the bands dimmed but still visible and the line 'change the rotation and the pattern changes'",
+    "Corner tags: 'Case 3: no spin left' on shot 33, 'Today' on shots 34 and 35"
+   ],
+   "must_not_show": [
+    "Wind arrows, jet streams, storm tracks or any weather picture for a planet whose day lasts a year; the labelled textbook cell of shot 33 (no rotation) is the one circulation drawing allowed",
+    "Today's clouds (shot 34) shown without the 'Today' tag, or presented as the weather of a planet with no spin",
+    "The textbook picture presented as the answer for a day that lasts a year",
+    "A forecast stated as fact, or a sentence that settles the weather question",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+    "On shot 35: wind arrows, named belts or cells, a number, or a second wind pattern drawn for a changed rotation",
+    "An on-screen string that names an agency as the speaker or owner of a statement or figure (for example 'NASA says', 'NASA lists', '(NOAA)'); imagery credits are not such strings",
+    "On shot 33: a heat band or a heating label on the textbook cell (the source states no heating condition); on shot 35: three bands to a hemisphere or a band edge at 30 or 60 degrees"
+   ]
+  },
+  {
+   "scene": "es09",
+   "expectation": "Case three, the magnetic field (shots 36 to 42): it states the limits of what is known, separates the limiting case from a forecast, and says the question for a core with no spin is not answered.",
+   "must_show": [
+    "The title 'The magnetic field' over the pole-on stopped globe, then the question 'Without spin, does the field vanish?' and the dial 'spin: none'; on shot 36 only, where the pole-on plate with a low-opacity cloud layer is used, the caption 'today's clouds, for place only' (where the plan's stand-in plate without a cloud layer is used, no cloud caption)",
+    "The plain text line 'Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field', not set as a quotation and with no speaker named, and a cross-section inset captioned 'schematic, not to scale', then the cross-section with spin arrow, liquid iron and convection columns along the axis; and the picture of shots 37 and 38 shows what that line says, in the order the narration says it and as cause and effect, not as labels laid over an unchanged picture: (1) first the flow: the liquid outer core of the cross-section drawn as liquid, set apart from the inner core, with motion that can be seen inside it; (2) then the electric currents: drawn in the outer core, where the flow is, labelled 'electric currents', and appearing only after the flow is seen moving; (3) then the field: named by the label 'magnetic field', appearing only after the currents; each of the three comes in at the words that name it, under the plan's cue rule, none comes in before the one it follows, and the flow and the currents are still on screen when the field is named; the field is shown by its label and by no field lines (must_not_show item 0 of this scene is unchanged); across the cut from shot 37 to shot 38 the outer core stays liquid and moving, so shot 38 does not open on an empty or a still core (owner, 22 December 2026, docs/media-studio/OWNER_AMENDMENTS_20261222.md section V: 'Ensure visuals demonstrate the explanation instead of simply decorating the narration.'; the line is the wording the owner chose with 'Reviewer's line (Recommended)', section X)",
+    "The tag 'limiting case: no motion in the core at all' from the first frame of the timescale bar, with the end markers '0' and '30,000 years' and the source line 'Deguen and Lasbleis, lecture notes'",
+    "The lower-third labels in spoken order: 'limiting case', 'no flow', 'not a forecast', 'a planet without spin'",
+    "The two-column card, Venus 'turns once in 243 Earth days, no field of its own' and Mercury 'turns once in 59 Earth days, a field, weaker than ours'",
+    "The lower third 'Not answered: a core with no spin'",
+    "Corner tags: 'Case 3: no spin left' on shots 36 and 39 to 42, 'Today' on shots 37 and 38 (how today's field is made)"
+   ],
+   "must_not_show": [
+    "Field lines, or any picture of the field fading or surviving on a stopped Earth",
+    "The 30,000 year figure presented as a forecast for a planet without spin",
+    "A sentence or label that states the fate of the field as settled",
+    "A claim that rotation alone creates the field (the line names the flow in the liquid outer core and the electric currents it drives; what rotation does is said by the next sentence, on the columns)",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+    "An on-screen string that names an agency as the speaker or owner of a statement or figure (for example 'NASA says', 'NASA lists', '(NOAA)'); imagery credits are not such strings"
+   ]
+  },
+  {
+   "scene": "es10",
+   "expectation": "Case three, the sea and the Moon (shots 43 to 48): it shows the Moon's two water bulges, today's tide rhythm against a stopped Earth's, and the reversed braking as direction only.",
+   "must_show": [
+    "The title 'The sea and the Moon' with two bulge outlines labelled 'near side' and 'far side' and a Moon marker, all drawn schematic and not to scale",
+    "Today's turning Earth with the bulges aligned with the Moon, a coast marker carried through them and the label 'high tide about every 12 h 25 min'",
+    "The stopped Earth with the Moon marker circling and the bulge outlines following it, a coast marker fixed on the ground, and the timeline panel 'every 12 h 25 min' then 'about every 13.7 days'",
+    "The lower third 'assumes the water follows the Moon, ignores the Sun's tides' with the Sun marker dashed and struck through",
+    "Today's Moon marker drifting outward with the label '3.8 cm a year' and a brake arrow on the spin",
+    "The tag 'direction only, not to scale, no timescale', a trailing bulge with the lag labelled 'exaggerated', the Moon stepping inward against a dashed original orbit and an Earth spin arrow starting to grow",
+    "Corner tags: 'Case 3: no spin left' on shots 43, 45, 46 and 48, 'Today' on shots 44 and 47 (today's tides and today's Moon)"
+   ],
+   "must_not_show": [
+    "A final or end-state arrangement of land and sea, or a coastline map, drawn for the stopped Earth",
+    "Any timescale or end state for the Moon's inward drift or the spin-up",
+    "The Sun's tides drawn as if included in the 13.7 day figure",
+    "The bulges drawn to scale or the Moon shown at a real distance",
+    "A tide figure for a real place or date",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+    "An inset or label about Phobos or Mars (the clause it illustrated is no longer spoken)"
+   ]
+  },
+  {
+   "scene": "es11",
+   "expectation": "Case three, the satellites (shots 49 to 50): it shows that a satellite that hovers today would sweep past every place on the equator over a stopped Earth.",
+   "must_show": [
+    "The title 'The satellites' with the equatorial ring at 35,786 km and a satellite dot fixed over a marked spot, the frame turning with the ground",
+    "The same view with the label 'ground: not turning', the satellite circling the ring once with the lap clock '23 h 56 min' and sweeping past the marked places, with the word 'hovering' struck out",
+    "Corner tags: 'Today' on shot 49, 'Case 3: no spin left' on shot 50"
+   ],
+   "must_not_show": [
+    "The satellite hovering over a stopped Earth",
+    "A ring or satellite drawn as a real object with real branding or a named satellite",
+    "A different period or altitude than the spoken ones",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es12",
+   "expectation": "Could anything do this (shots 51 to 52): it puts the energy of the spin in scale and says the film claims no way to make it happen.",
+   "must_show": [
+    "The question 'Could anything really do this?' then the one line '2.14 x 10^29 J = roughly 360 million years of the world's total energy supply at the 2024 rate'",
+    "The card 'Something outside Earth would have to take that spin away', then 'This film does not claim any way to make it happen'",
+    "Corner tags: 'Today' on shot 51, 'Case 3: no spin left' on shot 52"
+   ],
+   "must_not_show": [
+    "A bar chart that puts the energy and the years on one axis",
+    "A picture of an asteroid, weapon, machine or any named way of stopping the Earth",
+    "Any suggestion that the stop is likely or planned",
+    "Any energy figure other than the one spoken",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es13",
+   "expectation": "The answer (shots 53 to 58): it gives one plain answer per case, each under its own tag, and says none of it is a forecast.",
+   "must_show": [
+    "The caption 'Earth held still for the question' and the question 'What would happen if Earth stopped rotating?'",
+    "The panel 'Case 1: the ground stops' with car, boulder and person glyphs sliding east at '1,674 km/h', then arrows for air, sea and core and an arrow returning some spin to the rock",
+    "The panel 'Case 2: a slow fade' with the cross-section 'schematic, not to scale' where the bulges shrink together, then 'a faster collapse' sending the sea toward the poles",
+    "The panel 'Case 3: no spin left' with the sunrise limb, 'view from a point 400 km above 5 N, held still', the caption 'today's clouds, for place only', the Sun arrow on the 'west' side, the latitude inset and the year clock completing one lap, then the pole-on Earth with the trailing bulge, the Moon marker and the Earth spin arrow growing, direction only",
+    "The card 'None of this is a forecast'",
+    "Corner tags: 'Today' on shots 53 and 58, 'Case 1: the ground stops' on shot 54, 'Case 2: a slow fade' on shot 55, 'Case 3: no spin left' on shots 56 and 57"
+   ],
+   "must_not_show": [
+    "Any sentence or panel that mixes two cases in one answer",
+    "An end-state map of land and sea",
+    "A forecast stated as fact, or the card 'None of this is a forecast' missing or hidden",
+    "The case three sunrise limb (shot 56) shown without the caption 'today's clouds, for place only'",
+    "An end state drawn for the Moon's inward drift or the spin-up",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es14",
+   "expectation": "The real Earth today (shots 59 to 63): it turns from the thought experiment to the real, gentler change in the length of the day, with each figure as sourced.",
+   "must_show": [
+    "Today's Earth turning slowly on the full-disc view, with the label 'time-lapse: about 1,400 times real speed' and the credit 'rendered from satellite data, not a photograph'",
+    "The amber chart with axis 'excess over 86,400 s, milliseconds' from 0 to 3, one bar drawn to 1.3 on that axis and labelled 'about 1.3 ms' (the rounded figure the narration speaks), the note 'zoomed: only the excess is plotted, the whole day is 86,400 s', the mark '2015', and a source line for the bar, on screen from the frame the bar's label is complete to the shot's last frame, at no less than the 'Source and credit' size of look-spec-v1.md section 4, readable at 480 x 270 and never covered, which says that the figure comes from the measured record of Earth's rotation and that the full reference is in the description (the working string is 'source: measured record of Earth's rotation, Delta T series; full reference in the description'; the exact string is set in the shot spec and in the plan amendment that carries shot 60 under this version, and no later string may say less); under R-E5, which is unchanged, the line names no agency on screen; the bar is the average of the year 2015 alone: it carries no other year, and it is not joined to the per-century chart of shot 63 by an arrow, a sum or a shared axis; the mark '2015' stays for as long as the bar is on screen, and never only in the corner tag; the sentence the owner chose with 'Longer line (Recommended)' (docs/media-studio/OWNER_AMENDMENTS_20261222.md section AI) goes on to say that several years since then averaged slightly shorter, and anything drawn for those years stands clear of the 2015 bar as its own labelled group (it may share the axis's zero line), is drawn at the bar's own scale and so hangs below zero, uses only the values of ledger row F-44, names them as 2020 to 2025 and is never shown as the present day",
+    "The turning Earth with an unlabelled jittering row of marks captioned 'single days vary, size not shown'",
+    "The top-down diagram with the ocean tide-flow arrows, a brake arrow on the spin, the Moon marker 'biggest influence' and the label 'Tides: the main brake'",
+    "The teal chart, axis 'growth of the day, milliseconds per century' from 0, with the bars '1.78 ms per century, ancient eclipses to modern records, 720 BC to AD 2015' and '1.09 ms per century, shorter modern record, 1680 to 2020' and a marker 'a little under 2'",
+    "The corner tag 'Today' on shots 59 and 61 to 63, and the corner tag 'In 2015' on shot 60, on every frame of its shot (on shot 60 the tag names the year the bar measures; the later years carry their own label)"
+   ],
+   "must_not_show": [
+    "A truncated chart axis that makes the excess look large, or a chart without its axis label and unit",
+    "The two chart colours swapped or the two charts presented as one measurement",
+    "A number for the individual days' variation",
+    "Any figure on screen that is not listed in the section 'On-screen numbers and their rows (R-A2)' of direction-manifest-v4.md",
+    "Any stopped or end-state picture of Earth",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+    "An on-screen string that names an agency as the speaker or owner of a statement or figure (for example 'NASA says', 'NASA lists', '(NOAA)'); imagery credits are not such strings",
+    "On shot 60: a bar labelled 'about 2 ms' or drawn to 2 on the axis, a timeline that starts at or marks the year 1820, a mark or any text for the year 1820 ('since around 1820'), or the text 'not exactly 86,400 s' (the 2015 figure is about 1.3 ms, and the film says nothing about since when the day had not equalled 86,400 s)"
+   ]
+  },
+  {
+   "scene": "es15",
+   "expectation": "The ending and end card (shots 64 to 65): the film ends on the real Earth still turning, with the point that braking does not end at a standstill, then the end card with credits.",
+   "must_show": [
+    "Today's Earth turning with a slow pull-back, and the text 'braking ends when a day matches a lengthened month' then 'not at a standstill', staying through the silent closing hold",
+    "The Earth still moving under the final sentence and through the closing hold, with the words 'not at a standstill' on screen for at least 3 s before the end card",
+    "The end card 'Earnalism' with these credit lines, word for word: 'Maps: NASA Visible Earth and NASA Earth Observatory.', 'Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.', 'Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).', 'Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.', 'Some clouds estimated from a satellite composite (NASA Blue Marble 2002; Reto Stöckli, Robert Simmon), modified by Earnalism.'",
+    "The corner tag 'Today' on shot 64, which leaves with shot 64's picture in the dissolve; shot 65, the credits card, carries no corner tag of its own"
+   ],
+   "must_not_show": [
+    "A frozen Earth or a still image under the final sentence",
+    "A stopped or end-state Earth as the final picture",
+    "A NASA insignia or any wording that implies NASA endorsement",
+    "Any new claim or number on the end card",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag, the credits card of shot 65 alone excepted"
+   ]
+  }
+ ],
+ "scorecard": {
+  "threshold": 90,
+  "dimension_floor_pct": 80,
+  "dimensions": [
+   {
+    "id": "source_accuracy",
+    "name": "Domain and source accuracy",
+    "weight": 25
+   },
+   {
+    "id": "visual_fidelity",
+    "name": "Visual fidelity and craft",
+    "weight": 20
+   },
+   {
+    "id": "motion_continuity",
+    "name": "Actual motion, camera and continuity",
+    "weight": 20
+   },
+   {
+    "id": "story_learning",
+    "name": "Storytelling, learning and emotion",
+    "weight": 15
+   },
+   {
+    "id": "voice_music_captions",
+    "name": "Voice, music and caption quality",
+    "weight": 10
+   },
+   {
+    "id": "platform_composition",
+    "name": "Platform composition and readability",
+    "weight": 10
+   }
+  ]
+ },
+ "gates": [
+  {
+   "id": "fact",
+   "name": "Factual and source verification",
+   "owner_only": false
+  },
+  {
+   "id": "rights",
+   "name": "Copyright and commercial-use compliance",
+   "owner_only": false
+  },
+  {
+   "id": "pixels",
+   "name": "Pixel preservation and freeze guarantees",
+   "owner_only": false
+  },
+  {
+   "id": "defects",
+   "name": "No open critical audiovisual defect",
+   "owner_only": false
+  },
+  {
+   "id": "inspected",
+   "name": "Complete rendered master inspected",
+   "owner_only": false
+  },
+  {
+   "id": "regression",
+   "name": "Required regression and GPU tests passed",
+   "owner_only": false
+  },
+  {
+   "id": "human",
+   "name": "Owner's publish decision on root's written verdict",
+   "owner_only": true
+  },
+  {
+   "id": "c1",
+   "name": "C1 Source ledger and rights",
+   "owner_only": false
+  },
+  {
+   "id": "c2",
+   "name": "C2 Canon and fidelity",
+   "owner_only": false
+  },
+  {
+   "id": "c3",
+   "name": "C3 Visual craft",
+   "owner_only": false
+  },
+  {
+   "id": "c4",
+   "name": "C4 Repair and freeze",
+   "owner_only": false
+  },
+  {
+   "id": "c5",
+   "name": "C5 Audio and captions",
+   "owner_only": false
+  },
+  {
+   "id": "c6",
+   "name": "C6 Financial, security and operational safety",
+   "owner_only": false
+  },
+  {
+   "id": "c7",
+   "name": "C7 Release",
+   "owner_only": true
+  }
+ ],
+ "budget": {
+  "iterations_max": 3,
+  "colab_cu_max": 60,
+  "modal_usd_max": 0,
+  "hosted_credits_max": 11700,
+  "wall_hours_max": 96
+ },
+ "section": "earth-flagship",
+ "section_profiles": {
+  "version": 1,
+  "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
+ },
+ "notes": [
+  "no regression against the best comparable approved baseline: run prove-compare",
+  "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
+  "Prepared 17 December 2026 from docs/media-studio/flagship/earth-stops/acceptance-contract-draft.md (gates A to G as requirements R-A1 to R-G2, plus R-CLASSES), with the principal's decisions of 17 December 2026 applied. No threshold is left in brackets. Script v7 was approved by the owner on 17 December 2026 as the narration text (\"Approve script v7\"); the shot plan is direction-manifest-v4.md, adopted by the principal after two independent reviews. Version 2 (17 December 2026): the owner approved script v7.2 (\"Approve v7.2\", with \"Cut the clause\") and three corrections after its independent factual read (\"Drop \\\"surface\\\"\", \"\\\"Together with\\\"\", \"Paraphrase, no name\"); script v7.3 is the narration text. The shot plan is direction-manifest-v4.md with amendments 1 and 2. Each approval is editorial: it is not an attestation of facts, originality, ownership or legal clearance.",
+  "Budget, set before the freeze from estimates, not measurements: iterations_max 3; colab_cu_max 60 (three moving clips, 1,058 frames, and their repeats; no clip has been timed on a GPU); modal_usd_max 0; hosted_credits_max 11,700 (narration: arithmetic in voice/audition-plan.md section 6); wall_hours_max 96. RunPod has no field in this contract: any RunPod job of this title stays inside the US$15 managed-GPU part of the pilot envelope on the provider ledger (US$7.47 counted on 17 December 2026), checked before every request. Raising any figure after the freeze needs the owner's words.",
+  "journey and scenes are written from direction-manifest-v4.md; shot numbers in this contract are those of that plan. They were checked against the plan and script v7 by an independent reader before the freeze (18 findings, 3 high: scene items the plan itself would have failed); the principal corrected the items on 17 December 2026 (prove/journey-scenes-review.md). The journey describes what the film sets out to give the viewer; whether a viewer is in fact hooked or surprised is not claimed and is not tested here. Version 2 changes the journey line about case three and the scene items of the shots listed in amendment 2 of the plan, and nothing else in journey or scenes; the changed items are checked against script v7.3 and amendment 2 by an independent reader before the freeze.",
+  "Label text quoted in the scenes is the wording of direction-manifest-v4.md. What binds is the figure, the direction, the qualification (schematic, not to scale, not modelled, not answered, for place only, composite, direction only) and the case tag: a label that says the same thing in other words meets the item; a label that drops the qualification or changes a figure does not. The time-lapse label carries the speed-up computed from the shot file at render (the plan's figure is about 1,400 times); a different computed figure is stated as computed, never rounded to match.",
+  "The reference pack is private and outside the repository; ZIP sha256 877ccaceea687fd65e20073e46f462bd1cc9076ce4f145ba47f16564b88186e6; references R01 to R06 are cited by id only.",
+  "The Esri example in the principal decision of 16 December 2026 (R-CLASSES, R-A3) is historical: the two class M sentences of script v7 and of script v7.3 are the Deguen and Lasbleis calculation.",
+  "R-E4 (publication) is not mandatory; the requirement labels G1 and G2 stand for the two unnumbered bullets of the draft's section G.",
+  "What version 2 changes against version 1, in full: (1) the script named (v7.3 for v7, with its checker and its recorded counts) in audience.source, R-CLASSES, R-A1, R-A2 and R-A5; (2) R-A5: the register rows listed (the encyclopaedia rows F-17.2 and F-17.3 leave with the sentence that cited them; F-17.5, F-17.6 and P-04 are cited by the weather section now) and its wording for a source statement that is paraphrased, which passes only where an independent reader found the paraphrase SUPPORTED; (3) R-C4 notes that Phobos is no longer spoken; (4) a new mandatory requirement R-E5 (no agency named as the speaker or owner of a statement, in speech or on screen), repeated as a must-not item in the five scenes whose strings changed for it; (5) the journey line about case three; (6) the scene items of shots 10, 30, 33, 34, 35, 37, 48, 55, 60 and 61 as plan amendment 2 gives them, with new must-not items for shots 33, 35 and 48, and the day bar of shot 30 corrected to 'about 29.5 Earth days' as amendment 1 and the spoken words have it; (7) notes 2, 4 and 7 extended and this note added. No threshold figure, gate, budget, scorecard weight or rejection criterion is changed, and no bar is lowered: an independent reader found the first draft of R-A5 a lowering (review-v7.3-plan-contract.md, finding 9) and the wording above is the reader's. The narration this version is measured on is the take selection voice/takes-20261217/takes-v3.json for voice/passages-v4.json, and the timing made from it (timing version 3). Evidence gathered under version 1 for a requirement whose text is unchanged stays valid only where the thing measured is unchanged: every measurement of the narration (R-C1, R-C2, R-D3, R-F1) is made again on the re-recorded takes.",
+  "What version 3 changes against version 2, in full: (1) the script named (v7.5 for v7.3, with its checker and its recorded count of 1,359 spoken words; the class counts are unchanged) in audience.source, R-CLASSES, R-A1, R-A2 and R-A5; two sentences changed, each in the owner's own wording: passage 8 (change C36, amendments section D) and the wind-belt sentence S43, which gains the qualifier 'partly' (change C37, owner authorization of 18 December 2026, section G); (2) R-C4 no longer lists the two authors' surnames as spoken; (3) a new mandatory requirement R-E6 keeps their credit on screen in shot 39 and in the description, as the owner directed; (4) R-ref-R02 and R-ref-R03 are judged by their named attributes at the film's own framing (shots 23 and 56 on plate PL-7; shot 24 on NASA photograph ISS071-E-067117, which replaces the rendered plate PL-8 on the owner's approval of 18 December 2026, amendments of 18 December second file section I, with its conditions carried by the new requirement R-E7) instead of side by side at the reference's close view, on the owner's approval of 18 December 2026 (amendments section F); the threshold is word for word the same, every quality the version 2 rows named is still judged (those outside the owner's named attributes are carried as attributes of their own, so each has a verdict), the framing is the plan's with amendment 7, an attribute that cannot be assessed keeps INSUFFICIENT EVIDENCE, and R-ref-R01, R04, R05 and R06 keep the matched-view procedure. No threshold is lowered; two requirements are added.",
+  "Shot 24 and the scene items (version 3): the picture is a photograph, so es06 names it as one; the label 'east' leaves shot 23 (amendment 7 item 3) and 'stars invented' leaves the credit of shots 23, 24 and 56 (amendment 7 item 4: the plate has no stars and the photograph is not a plate). The corner tag of shot 24 is 'Today' by the plan's own rule that the tag names the subject of the picture; the case is carried inside the inset by its marking. R-B1 speaks of rendered globe shots: shot 24 has no render parameters, its picture is tested by R-E7 (integrity against the source file) and by R-ref-R03, and nothing in R-B1 is waived for any rendered shot; R-B1's threshold says so. Also changed for the photograph and declared here: the production_prompt (it said every globe shot is rendered from data; it now excepts shot 24), which the checker does not compare; R-E5 (the caption R-E7 requires names NASA as the photograph's source, not as the speaker of a statement); each reference row gains an attribute judged on the finished shot only, so a record made of stills cannot pass it, and R-ref-R03 gains 'no hard outline' as an attribute of its own. Second independent read, 18 December 2026: FREEZE AFTER CHANGES; the changes it asked for are made in this text. R-D4 still holds with shot 24 not counted as a rendered plate (242.5 s against 201.7 s needed, by that read). Must-not-show 'Any generative shot' and 'A ground-level view' apply to shot 24 unchanged.",
+  "Shot 34 (version 4). Authority: the owner's words of 18 December 2026 in docs/media-studio/OWNER_AMENDMENTS_20261218B.md: section M ('Approve both.', on root's question about shot 34's picture and R04) and section N ('Approved. Use NASA's 2012 satellite composite for shot 34 and assess R04 against its named visual attributes at the film's scientifically appropriate cinematic framing, subject to the following mandatory conditions:' with eight mandatory conditions, and 'Record this authorization in the canonical owner amendments and versioned acceptance contract without modifying previously frozen contracts.'); mandate J item 2: 'Resolve R04 through an independently verified, scientifically accurate and commercially cleared cloud-detail solution.'. The approval is a creative decision and a refinement of how R04 is compared, in the sense of section F for R02 and R03; it is not a rights clearance: the composite's rights row stays on hold until its source, published conditions, regions and credit wording are on file (and J item 2 asks for a commercially cleared solution). What changed against version 3: (1) the production_prompt excepts shot 34 as well as shot 24 (a captioned NASA composite of satellite observations of today's Earth); (2) R-ref-R04 is judged by its six named attributes at the film's own framing by an independent reviewer (its procedure changes from the matched-view procedure to the attribute method, the same wording v3 uses for R02 and R03; comparison 'attributes', framing and authority added; text and threshold word for word the same; movement judged only on the actual MV-3 moving footage); (3) scene es08 no longer asks for 'stars invented' in shot 34's plate credit, because the composite has no invented stars, and names the picture and the caption instead, and puts the lower third in an inset of the textbook cell, never over the planet; (4) a new requirement R-E8 binds the caption, the integrity (crop and resampling only) and the credits of shot 34, as R-E7 does for shot 24; (5) R-E5 reads the captions of shots 24 and 34 as imagery credits, not as an agency speaking. R-B1 speaks of rendered globe shots, so shot 34 is outside it by its wording and is tested by R-E8 and R-ref-R04. R-D4 has no figure in its text and is unchanged: shot 34 is no longer a rendered plate, so its seconds leave the count (156 frames at 24 frames per second, 6.5 s), and if it was counted in version 3's 242.5 s against the 201.7 s needed that leaves 236.0 s, still above the need. No requirement row other than R-ref-R04, R-E5 and the new R-E8, no scene other than es08, and no threshold, gate, scorecard weight, rejection criterion or budget is changed or lowered; R-ref-R04 keeps its threshold word for word: the row passes only when every attribute is COMPARABLE or EXCEEDS, and until the actual MV-3 moving footage has been judged it does not pass. What the independent matched-view review of the composite found (docs/media-studio/render/evidence/earth-ref-r04-composite-review-20261218.md, a model reviewer's read of one still at 1920, not an audience and not a person's watch): the five still attributes COMPARABLE, two of them narrowly (separate layers, which could be called BELOW by a reviewer who weights the limb above the disc; consistent cloud morphology, which holds at 1920 and which it expected to fall to BELOW at a native 3840 window unless the limb band is cropped out or hidden); movement INSUFFICIENT EVIDENCE, because a still cannot show it; overall INSUFFICIENT EVIDENCE, so the row does not pass; better than the stopped render on every still attribute, worse at the rim (a wide soft glow outside the limb, defect D2) and worse in what it can become on movement; Medium defects at 1920: D1 (stretched, streaked cloud in the outer limb band) and D2, and D4 (brushed thin cloud) when uncovered; the reviewer's doubts: a 2D drift of one composite may not be able to meet R04's movement at all; the layers verdict is narrow and rests on the mid-disc; the morphology verdict holds at 1920 and not at 3840; the match was bought with a planet 12 per cent larger than R04's, which left almost no drift inside its matched band; a stricter edge-rise rule favours R04 on a small sample. Not assessed there: movement, the finished shot as graded and encoded, the layout of panel, tag and caption, and the rights, terms and attribution of the composite (NOAA's part unchecked). Section N asks for the decision to be recorded in a versioned acceptance contract without modifying previously frozen contracts: this version is that record, and version 3 is untouched. The shot's plan is direction-manifest-v4-amendment-8.md (proposed).",
+  "Version 5: the two narration corrections and the opening, shot 60 and ending tags. Authority for the narration: the owner's choices of 22 December 2026 in docs/media-studio/OWNER_AMENDMENTS_20261222.md sections X and AI: for the day-length line 'Longer line (Recommended)' (section AI) and for the magnetic-field line 'Reviewer's line (Recommended)' (section X). Those two short answers are the owner's own words; the sentences are the options' wording as section X records it for the field line and section AI for the day-length line. Day length: 'In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then it has averaged slightly shorter than that.' replaces 'By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not been exactly 86,400 seconds since around 1820.' Field origin: 'Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field.' replaces 'Earth's field comes from its fast spin together with a core of molten iron and nickel.' The same file, section V: 'Verify the attached science corrections against authoritative sources and the actual recorded narration before adoption.' and 'Ensure visuals demonstrate the explanation instead of simply decorating the narration.' The choices are editorial. The first factual check is a separate record, docs/media-studio/direction/earth/science-corrections-review-20261222.md (sha256 366e7d8420343fee2e4247a6e39e7c5f26f769853a19b8c16c3756c7973ae3ca), written by the drafter of the adopted field-origin line and therefore not an independent read: the 2015 mean excess of the day is 1.2562 ms from the US Naval Observatory's Delta T file read first-hand (67.6439 s and 68.1024 s), which rounds to 1.3 ms and not to 2; the statement that the day has not been exactly 86,400 s since around 1820 is not supported by the measured series and is dropped; the field-origin sentence is carried in every part by two NASA pages read first-hand. Pages of the US Geological Survey and of NOAA answered 403 and were not read, so nothing in this version rests on them and no credit names them. What has been read independently: the field-origin sentence and the 2015 figure, at first hand (docs/media-studio/direction/earth/v6-independent-review-20261222.md, part 1: both SUPPORTED); the facts of the clause on later years, in the same review, which computed the annual means of 2016 to 2025 from the first-hand Delta T file and found them at or below zero in each year from 2020 to 2025; the wording of that clause, by the reader of this contract's draft (production/audiovisual/earth-stops/prove/contract-v5-read-20261222.md), who found it supported by ledger row F-44 and arithmetic A2.22 by recomputing from the ledger and did not open the source; and that draft as a whole, by the same reader, whose verdict was FREEZE AFTER FIXES. The same reader then re-read the fixes made after that read (same file, 'Re-read of the fixes') and wrote READY FOR THE OWNER'S FREEZE WORDS. What had not been read independently when this note was written: the few sentences added after the re-read (the script's status, the owner's approval in section AN, this account of the reads), and script v7.7 as a whole under R-A7 and R-A5. Contract row R-A3 is unchanged: two independent first-hand sources for F-42 and F-44 are not on file; the principal's exception for those two rows is recorded in docs/media-studio/flagship/earth-stops/sources.md, pass 13, and whether it meets R-A3 is for that row's independent register review. This note is not a rights clearance and not an acceptance of any take or shot. What changed against version 4, in full: (1) the script named (v7.7 for v7.5, with its checker and its recorded count of 1,362 spoken words; the day-length sentence stays at 26 words and the field-origin sentence goes from 16 to 19; the class counts move from S 17, D 22 to S 16, D 23 because the day-length figure is derived from two Delta T values, ledger row F-42 and arithmetic A2.21) in audience.source, R-CLASSES, R-A1, R-A2, R-A5 and R-C4; (2) R-A5 lists the ledger rows its two passages cite in script v7.7 (F-18.5 leaves with the sentence that cited it and F-43, the NASA pages, joins); (3) scene es09, must_show item 1: the plain text line of shot 37 is the new sentence, and the picture of shots 37 and 38 must show flow in the liquid outer core, then electric currents, then the field, in that order, as cause and effect; must_not_show item 3 keeps its prohibition word for word and its bracket describes the new line; (4) scene es14, must_show item 1: the bar of shot 60 is drawn to 1.3 and labelled 'about 1.3 ms', it has a source line, the mark 'since around 1820' is no longer asked for, and later years may be drawn only as their own labelled group at the bar's own scale; a new must_not_show item forbids the old bar, a timeline that starts at or marks 1820, the year 1820 and 'not exactly 86,400 s' on shot 60; (5) the corner tags: es14 must_show item 5 ('In 2015' on shot 60), es01 must_show item 6 (shot 02 keeps 'Today' until the ground stops and then has no tag), es02 must_show item 4 ('The question' on shots 03 and 04), es15 must_show item 3 and must_not_show item 5 (no tag on the credits card); (6) es02 must_show item 0: the caption 'Earth held still for the question' stands on shot 03, once its sky is at rest, and not on shot 04. The six rows of (5) and (6) rest on no sentence of sections X or AI; their authority is owner section AN of 22 December 2026 in docs/media-studio/OWNER_AMENDMENTS_20261222.md. Asked 'Do you approve freezing Earth contract v5 with changes 1 to 7, including the new corner tags on shots 02, 03, 04, 60 and 65 and the \"Earth held still\" caption on shot 03 only?', the owner answered 'Approve freeze v5'. That approval is of this contract's wording. It is not acceptance of the film, factual verification, rights clearance or permission to publish. Unchanged, word for word: every reference row, the production prompt, the promise, the journey, every rejection criterion, every gate, the scorecard (threshold 90, dimension floor 80 per cent, the six weights), the budget, the ten other scenes, and the thirty-eight other requirement rows; the per-century chart of shot 63 (es14 must_show item 4: 1.78 and 1.09 ms per century) and must_not_show item 1 of es14 (the two charts never presented as one measurement) are untouched, so the long-term rate stays a separate measurement from the 2015 excess. No pass mark of any row changes: the fields named 'threshold' in R-CLASSES and R-A5 differ from version 4 only in the script they name, the date, the word count and class counts of the recorded count, and the list of cited rows; what a result is measured against (zero class X sentences, zero warning tags, every sentence of the two passages stating its limit or found SUPPORTED) is word for word the same. Not done, because it would make a row easier to pass: R-E5 is not widened to let the source line of shot 60 name an agency on screen (the full reference, which names the US Naval Observatory and the IERS Rapid Service/Prediction Center, belongs in the description, as R-E5 allows and R-F3 asks); the ban on field lines in es09 is not lifted for shots 37 and 38; no tolerance is added for the retimed shots; R-A3 is not reworded. The plan of shots 02, 03, 04, 37, 38, 60 and 65 under this version is plan amendment 11, docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-11-20261222.md (sha256 86b94fca8bd44be898d194a4d82edde4d958ac18e0b963ac15652acdc8401537), which also adds the figures of shot 60 to the section of the plan that es14 must_not_show item 3 names; where it and this contract differ, the contract wins. R-D4 is unchanged; its paper count is out of date in the plan (42.9 per cent) and is recounted in that amendment as 36.66 per cent, 4,722 of 12,879 frames on timing v7, a paper count and not the master. The narration text of this version is script-v7.7.md with sha256 c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0; that file's title and front matter still call it PROPOSED because other records bind its bytes, and its status is the one in docs/media-studio/flagship/earth-stops/script-v7.7-status-20261222.md (sha256 2f4c0418eb4f189273d01feba8d7f73e6a8a417c80ca4b56d7fa1bcc2fcb03db): adopted as the text this version is written against, with factual verification of the whole script (R-A5, R-A7), originality, ownership and legal clearance still open. The narration this version is written against is master v7 (audio sha256 e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7, record voice/narration-master-v7.json sha256 8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837), laid by timing/timing-v7.json (sha256 0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207), 12,879 frames at 24 per second; both were PROPOSED when this note was written.",
+  "Version 6 (DRAFT, not frozen): the end card row only, scene es15 must_show item 2, on finding M-01 of docs/media-studio/direction/earth/fv1-full-master-review-b74621fb40b5.md. The five credit lines are the strings of docs/media-studio/render/vector/shots-v7/shot-65.json (sha256 527af0d6b88dfed08b1ada36f9cb152900282534a056823c32bfa0965e9a5361). The fifth line carries the disclosure of the derived cloud estimate (rights row derived-cloud-estimate-8192, HOLD) that version 5 asked for. The general credits of version 5 (Blue Marble by name, Earth at night via Wikimedia Commons, 'from satellite data') leave the card's row, so the card row asks for fewer items than version 5; they stand in the description credits of rights/disclosure.json, which R-E1 and R-E2 still govern. This note is not a rights clearance.",
+  "Version 7: shot 24 carries no corner tag. The caption on every frame of the shot already says it is an orbital sunset on today's rotating Earth, so the tag 'Today' repeated it; it also sat over the schematic inset, and the independent partial check of V11 asked that it not label that inset. Changed: R-ref-R03 framing, R-E7 threshold, scene es06 corner-tag rows. The caption, the inset, the photograph, R-E8, every other tag, every pass mark and every gate are unchanged.",
+  "Version 8 (owner, 24 December 2026): no person is asked to review the captions (R-F1) or to watch the whole film (X-C7); the validated Gemini reviewer and an independent reviewer do. The Gemini controls cover only wrong or missing words, pronunciation, large audible glitches and joins, long mid-sentence pauses, cut-off endings, a one-second black, heavy block corruption and a large contradicting numeral, one or a few controls each. They do not cover pace, feeling, noise or clipping, loudness evenness, music and mix, sync, freezes, motion, fine detail or small text; what a meter does not read, the publish verdict names as judged by nobody. Every other requirement, rejection criterion, pass mark and gate is unchanged, X-EF-H7 and the gate 'human' included.",
+  "Version 9 (owner, 24 December 2026: 'Yes, consider no human in the loop.'): no person is asked to watch or listen for R-C4, R-D5, X-C5, R-E7, R-E8 or the movement record of R-ref-R04, and the gate 'human' is the owner's publish decision on root's written verdict. Nobody judges motion at normal playback, expressive delivery or the mix by ear; the verdict says so. Rights, facts, pass marks, measured rules and every other row are unchanged."
+ ],
+ "supersedes": {
+  "version": 8,
+  "sha256": "95684fe9ddf7d39f48a6ff19ecca4b06f38314b3df43b044429fb9d96b9968b5",
+  "reason": "No person in the review loop (owner, 24 December 2026).",
+  "by": "root",
+  "at": "2026-12-24T08:06:19Z"
+ },
+ "frozen": {
+  "at": "2026-12-24T08:06:19Z",
+  "by": "root (integration owner), after the independent read of 24 December 2026 (contract-v9-read; its wording applied, not re-read)",
+  "sha256": "afa66266b0424cda635a96d4fa31bda417e037ce5bf68129bb7beef6d4213f3f",
+  "relaxations": [
+   "mandatory requirement R-ref-R04 changed: framing \"Shot 34 as direction-manifest-v4-amendment-8.md frames it (the words of this f… -> \"Shot 34 as direction-manifest-v4-amendment-8.md frames it (the words of this f…",
+   "mandatory requirement R-C4 changed: threshold \"zero mispronounced units or names\" -> \"zero mispronounced units or names found by the checks of the procedure\", procedure \"Reviewer listen-through of the whole narration against the pronunciation list … -> \"Gemini audio review of the final master's whole sound against the pronunciatio…",
+   "mandatory requirement R-D5 changed: text \"Temporal coherence in every shot, rendered or generative: no visible flicker, … -> \"Temporal coherence in every shot, rendered or generative: no flicker, popping,…, procedure \"Judged by the independent reviewer at normal playback, with timestamps; each d… -> \"Judged by the independent reviewer on consecutive decoded frames at every cut …",
+   "mandatory requirement R-E7 changed: threshold \"on the finished shot 24 and on the master, all of: the caption, word for word … -> \"on the finished shot 24 and on the master, all of: the caption, word for word …, procedure \"Measure the caption's frames and glyph height on the finished shot and on the … -> \"Measure the caption's frames and glyph height on the finished shot and on the …",
+   "mandatory requirement R-E8 changed: threshold \"on the finished shot 34 and on the master, all of: a caption on screen on ever… -> \"on the finished shot 34 and on the master, all of: a caption on screen on ever…, procedure \"Measure the caption's frames and glyph height on the finished shot and on the … -> \"Measure the caption's frames and glyph height on the finished shot and on the …",
+   "rejection criterion X-C5 changed: text \"Audio and captions: The approved soundtrack is kept; narration is intelligible… -> \"Audio and captions: The approved soundtrack is kept; narration is intelligible…",
+   "gate human changed: name \"Human viewer acceptance\" -> \"Owner's publish decision on root's written verdict\""
+  ],
+  "owner_quote": "Yes, consider no human in the loop. / Push and override the rules globally for all threads and AV generation skills and pipelines."
+ }
+}

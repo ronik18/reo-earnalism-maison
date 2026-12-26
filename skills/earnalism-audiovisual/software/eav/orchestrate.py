@@ -75,11 +75,11 @@ OWNER, OPERATOR, REVIEWER, COMPUTE = "owner", "operator", "reviewer", "compute"
 ROOT = "root"   # the integration line's session: it writes the adherence review records (design 7.2.4)
 BUILD = {"stills_build": "stills", "clips_build": "film_clips", "music_build": "music"}
 RUN = {"stills_run": "stills", "clips_run": "film_clips", "music_run": "music"}
-WAITS = {"voice": OPERATOR, "hosted_import": OPERATOR, "sketch_import": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
-         "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": OWNER,
+WAITS = {"voice": OPERATOR, "hosted_import": OPERATOR, "sketch_import": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": REVIEWER,
+         "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": REVIEWER,
          "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR, "adherence_review": ROOT,
          "scene_ready": "", "title_film": "", "title_qc": "", "title_qc_fix": OPERATOR, "title_film_score": "",
-         "title_film_score_low": OWNER, "title_episodes_score": "", "episodes_approve": OWNER}
+         "title_film_score_low": OWNER, "title_episodes_score": "", "episodes_approve": REVIEWER}
 
 
 FIX_ROUNDS = budget.FIX_ROUNDS   # automatic fix rounds a film's kind may have (owner answer 3, 30 Nov 2026): stills 2, film_clips 1
@@ -578,7 +578,7 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held, st=No
         return _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month)
     if state == "stills_pick":
         sheets = [f"stills/{j['job_id']}/" for j, _ in cli.stills_pick_jobs(rec, root, i, sid)]
-        return [Step(sid, state, OWNER, f"pick the stills of scene {sid} (contact sheets {', '.join(sheets)}). {text}",
+        return [Step(sid, state, REVIEWER, f"pick the stills of scene {sid} (contact sheets {', '.join(sheets)}). {text}",
                      None, None, paths=sheets)]
     if state == "cue":
         return [_cue_step(rec, root, config, i, t, sid, text)]
@@ -1012,11 +1012,11 @@ def _title_steps(rec, root, config, i, t, states) -> list:
     paths = [whole["path"], cues[-1]["path"], f"quality/episodes-{i:02d}.json", f"quality/{t}.json", "quality/shots/"]
     low = "" if ev["passed"] else (f" It is BELOW the {episodes.GATE} gate: the owner accepts exactly {ev['score']:g} with "
                                    f"--accept-episode-score {ev['score']:g}, or the film is fixed first.")
-    return [Step(None, "episodes_approve", OWNER,
-                 f"{t}: the owner watches the whole film ({whole['path']}), its episode names and markers "
+    return [Step(None, "episodes_approve", REVIEWER,
+                 f"{t}: an independent reviewer checks the whole film ({whole['path']}), its episode names and markers "
                  f"({cues[-1]['path']}), the shot and episode score reports (episode score {ev['score']:g}/100) and the "
-                 f"spend, then approves the title once: {cli.PROG} episodes {' '.join(r)} --film {i} --approve --by "
-                 f"<owner> --quote \"<the owner's words>\"." + low, None, None, paths=paths)]
+                 f"spend; the title is then approved once: {cli.PROG} episodes {' '.join(r)} --film {i} --approve "
+                 f"--independent-review." + low, None, None, paths=paths)]
 
 
 # ------------------------------------------------------------------------------------------------ the shot score
@@ -1129,7 +1129,7 @@ def scan(root, config, now=None) -> list:
         film_steps += scoring
         if stills_round_open or scoring_stills:   # every stills fix round (and its score) finishes before the owner's pick
             film_steps = [replace(s, waiting_on="", paths=[], text="waiting for the film's automatic still fix round "
-                                  f"before the pick ({s.text[:80]}...)") if s.state == "stills_pick" and s.waiting_on == OWNER
+                                  f"before the pick ({s.text[:80]}...)") if s.state == "stills_pick" and s.waiting_on in (OWNER, REVIEWER)
                           else s for s in film_steps]
         steps += _film_estimate_hold(rec, root, config, i, film_steps + fix, ledger, rates)
     if steps and all(s.state == "accepted" for s in steps):
@@ -1285,7 +1285,7 @@ def write_summary(root, steps, caps, day, colab_prompt=None, requests=()) -> Pat
 
     def item(s):
         where = f" ({', '.join(s.paths)})" if s.paths else ""
-        what = {"stills_pick": "pick the stills", "owner_review": "watch the scene film and give a verdict",
+        what = {"stills_pick": "pick the stills", "owner_review": "review the scene film",
                 "held": "a fix id needs the owner", "keeps_decision": "decide on KEEPs of the old narration",
                 "rights_clearance": "complete and approve the rights evidence"}.get(s.state, s.text)
         return f"- {s.scene or 'title'} {s.state}{' ' + s.job_id if s.job_id else ''}: {what}{where}"

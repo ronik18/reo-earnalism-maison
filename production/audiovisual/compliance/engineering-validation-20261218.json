@@ -1,0 +1,86 @@
+{
+ "schema": "eav.compliance-engineering-validation/1",
+ "source_base": "2f53f78dda2c9b8c2a9bf0195fdef20f39e0219d",
+ "branch": "codex/release-compliance-20261218",
+ "status": "TARGETED_VERIFIED_WITH_LIMITATIONS_PENDING_PRINCIPAL_REVIEW_AND_INTEGRATION",
+ "implementation_file_sha256": {
+  "skills/earnalism-audiovisual/software/eav/releasegate.py": "a5ed231ec77e6e8f89843ae0231c4975637e39902dfc63e1f25154eb0cce308b",
+  "skills/earnalism-audiovisual/software/eav/publication_contract.py": "a042de4f9e967ac9abab8138b4c8d8ae54ef3e30e5edf923c51fd8e40e08114b",
+  "skills/earnalism-audiovisual/software/eav/release_record.py": "3825269c1e0203fa2839db9f4a3d3dd41308c99f2bd0f8cb86e6ce53273f9b99",
+  "skills/earnalism-audiovisual/software/eav/youtube_release.py": "207a14e12da224d00b38a024039ac0d08e89cd2c6e922ef2dccae76d801d083b",
+  "skills/earnalism-audiovisual/software/eav/social.py": "c415b1d08c10e6cb6820277e1f4a9354f3fc64fbb8b7882d090a6df06f91a9eb",
+  "skills/earnalism-audiovisual/software/eav/packaging.py": "0ebc10bbbdacf7a616bb08a492c5438774c54c5695780d29d2520d28cefbe3c5",
+  "skills/earnalism-audiovisual/software/eav/promo.py": "caf9af2976a128108f71da5708911caaade090c4ea6cf96dace2adeaf50592a4"
+ },
+ "independent_review": {
+  "reviewer": "separate Codex peer agent",
+  "scope": "read-only gate/publication guard, event/source/evidence/manual-export paths using synthetic probes",
+  "demonstrated_remaining_P0_P1": "Earlier scope had0; later two confirmed gaps corrected and root regression-tested. Principal adversarial acceptance remains pending; no blanket completeness claim.",
+  "confirmed_corrections": [
+   "scoped no-follow output writers",
+   "encoded source-query credential denial",
+   "content-addressed per-target export manifests",
+   "sealed CAS Reader containment",
+   "verified-byte decision binding"
+  ]
+ },
+ "personally_rerun": {
+  "coupled_suites": {
+   "passed": 180,
+   "subtests_passed": 88,
+   "seconds": 12.78,
+   "scope": "Root independently reran six focused suites afterallthree CR3P1 fixes, mirrortrust correction, actualEarthrecordsmoke; actual11gate/verifier/manualexport positive+negativecontrols. Synthetic fixtures do notclearrealmedia."
+  },
+  "manual_draft_export_suites": {
+   "passed": 58,
+   "subtests_passed": 20,
+   "failed": 2,
+   "cause": "Host FFmpeg lacks drawtext and removed filter_complex_script; no passing media claim for those two existing end-to-end tests"
+  },
+  "qualified_filesystem": "Earlier nonexclusive O_CREAT race reproduced in low-level concurrent os.open and libc.openat, both default and escalated runs, before flock. No sandbox-only attribution justified. Exclusive-create/EEXIST->open-existing preserves no-follow/private-regular/nlink/flock;512low-level opens and384events across32freshlogs pass; complete root six-suite rerun164PASS59subtests."
+ },
+ "limitations": [
+  "Full CI and canonical mirror sync remain with principal integration owner",
+  "No title complete-media clearance or public upload",
+  "Private snapshot restoration required on other hosts; actual per-title recurring monitor prerequisites remain HOLD until evidenced",
+  "No provider authentication, generation, funded-balance or financial-policy mutation in these tests"
+ ],
+ "finance": "No paid inference/generation/GPU call or additional financial commitment; existing shared caps unchanged",
+ "new_inputs_for_principal": {
+  "NASA_published_conditions_origin": "third_party_published_conditions; ownership none_asserted",
+  "credits": "required_credits list separates description/on_screen; actual-master credit_observations required for all_required_frames",
+  "existing_cli": "release-gate --verify --metadata actualpayload.json --account-id reviewed-account --platform youtube|instagram --export-package; no cli.py edits"
+ },
+ "updated_at": "2026-12-18T08:57:39.837489+00:00",
+ "post_d176_corrections": [
+  {
+   "id": "original-script-ai-chain",
+   "severity": "P1",
+   "observed": "Known AI commissioned/generated script could retain a human script BOM row and bypass full generation licence provenance",
+   "correction": "Exact known-AI script SHA reaches existing inventory generation checks; typed commission ai_assisted required; missing chain HOLD, false human/non-AI/PD FAIL",
+   "validation": "Real11gates+verify_decision+verify_publication valid humancommission and fullAIchain controls,9missing-chain mutations and false-label probes"
+  },
+  {
+   "id": "concurrent-event-creation",
+   "severity": "P1",
+   "observed": "Simultaneous nonexclusive O_CREAT on missing basename can return ENOENT before flock on current host; reproduced without EAV imports",
+   "correction": "O_CREAT|O_EXCL once; only EEXIST opens existing once without O_CREAT. No sleeps/retries/recreation on disappearing handoff; original locking and containment unchanged",
+   "validation": "512low-level opens;384serializedevents; deterministic flag/disappearance tests; fullroot164PASS59subtests"
+  }
+ ],
+ "CI": {
+  "base_code_head": "d176d0a38f53dfcaec789c1da150dc81236da820",
+  "run": 50250856953,
+  "postgres": "FAIL:2666tests,1failure,71skips; pre-existing random UUID badge fixture can collide in165emblem combinations; website paths untouched",
+  "eav": "IN_PROGRESS at08:21Z; final result not yet claimed",
+  "new_head": "TO_BE_ASSIGNED_BY_THIS_COMMIT; exact-head rerun required after push",
+  "mirror": "Principal alone owns canonical mirror sync and integration"
+ },
+ "review3": {
+  "source_commit": "242fa1977dedb297a987a07b348eb267611aab54",
+  "P1": "CR3-01/02/03 corrected; principalQ04/P15/P02reattackpending",
+  "additional": "CR3-09/14/16 corrected; remainingP2/P3 explicitlydispositioned inreview-dispositions, notsilentlyclosed",
+  "file_ownership": "Helper/tests, gate/tests andregisteredWS-Dpaths only; no CLI/mirror/lint/sharedstate edit",
+  "CI": "4a697a45 PostgreSQLSUCCESS,EAVpending; acceptedf39lintpatch+mirror appliedbyprincipalatcanonicalmerge, noPR143mirrorcommit requested"
+ }
+}

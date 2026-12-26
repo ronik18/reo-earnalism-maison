@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from eav import cli, colab_jobs, importer, refpolicy, refsheets, shotplan
+from eav import cli, colab_jobs, importer, indreview, refpolicy, refsheets, checkline, shotplan
 from eav.budget import Ledger
 from eav.record import Record
 
@@ -23,10 +23,21 @@ SHEETS = "sheets-giant-1"
 SCENE = "f01s001"
 # the legacy edit build of tests/test_edit.py's fixture, hashed on HEAD before reference-v1 touched _edit_items;
 # notebook re-hashed 15 Dec 2026 for the masked-edit branch of edit_cell (reference fixes), and again the same day for
-# the cell's per-item peak VRAM and its own outside-the-mask count (review of the fixes); job.json and inputs unchanged
+# the cell's per-item peak VRAM and its own outside-the-mask count (review of the fixes), and once more that day for
+# the intro's "Disconnected?" sentence (an edit job has no per-item resume: the only cell that differs); then for the
+# per-item resume itself (the intro sentence back to "finished items are kept", record_item's facts and journal_facts
+# in the clock cell, the edit cell's journal and model_load_s: cells 0, 8 and 10 differ); and on 16 Dec 2026 for the
+# edit cell's optional placement (job.json "placement": "gpu"; the default offload path is the same calls, only the
+# edit cell differs); and the same day for the GPU cell's release of a stopped run's model (saved tracebacks emptied
+# before anything loads: only the GPU cell differs); job.json and inputs unchanged
 LEGACY_GOLDEN = {"job_json": "165b0f1d4c72e9bd7ec025d152d01543b0191312686a81c7f3f8c8a040edc629",
                  "inputs_zip": "c70ffb4ea8a67555626484a62c1f4e62bb733cd400e47de3cd044c05b84a01a1",
-                 "notebook": "33189796d7d312a00b599506349429193bd06da4035b82611100fa8065f962c5"}
+                 # re-recorded 16 Dec (second time): the release in the GPU cell is now best-effort; and a third
+                 # time that day: the release also empties the tensors still on the card (the GPU check showed
+                 # that emptying saved frames is not enough); only the GPU cell differs. Re-recorded a fourth
+                 # time that day: the edit cell passes STEP_HOOK (empty in an ordinary job) to the two pipeline
+                 # calls for the in-job release check; with the cell of the commit before, the old hash returns
+                 "notebook": "e5dce31d3cb9d85b9371bad15598424464ce2e7494b00b1d808a32a0a7a0b9e6"}
 
 
 # Lane L2's learned guards, copied verbatim from its eav/learnrules.py GUARDS (14 Dec 2026; this lane does not import
@@ -177,6 +188,28 @@ class FreezeTests(RefBase):
                          sha(self.files["anchor-giant-winter--c1.png"]))
         self.assertIn("plate-garden-winter", refsheets.load(self.root)["plates"])   # other names kept
 
+    def test_freeze_on_an_independent_review_names_the_reviewer_and_no_quote(self):
+        """Owner, 24 December 2026: a sheet is frozen with no person, on a review of that exact picture."""
+        name, pick = "anchor-giant-winter", self.pick("anchor-giant-winter", 2)
+        with self.assertRaises(ValueError) as caught:
+            refsheets.freeze(self.root, {name: pick}, review=True)
+        self.assertIn("accepting reference_sheet", str(caught.exception))
+        p = self.root / indreview.DIR / "sheet.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({
+            "schema": indreview.SCHEMA, "reviewer": "reviewer-agent", "reviewer_kind": "agent", "maker": "root",
+            "at": "2026-12-24T00:00:00+00:00", "verdict": "accept",
+            "subjects": [{"kind": "reference_sheet", "sha256": sha(self.files["anchor-giant-winter--c2.png"])}],
+            "checked": ["the picture at full size"], "findings": [], "listening": "nobody"}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            refsheets.freeze(self.root, {name: pick}, BY, QUOTE, review=True)      # never the owner's words
+        with self.assertRaises(ValueError):
+            refsheets.freeze(self.root, {name: self.pick(name, 1)}, review=True)   # another picture
+        refsheets.freeze(self.root, {name: pick}, review=True)
+        entry = refsheets.load(self.root)["anchors"][name]
+        self.assertEqual((entry["by"], "quote" in entry, entry["independent_review"]["reviewer"]),
+                         ("reviewer-agent", False, "reviewer-agent"))
+
     def test_freeze_refuses_bad_names_and_files(self):
         for name, pick, word in (("f01s001-1", self.pick("plate-garden-spring", 2), "anchor-"),
                                  ("anchor-giant", self.pick("anchor-giant-winter", 2), "anchor-"),
@@ -212,14 +245,57 @@ class FreezeTests(RefBase):
             refsheets.bind_bible(self.root, self.tmp)
         self.assertIn("boy, child", str(caught.exception))
 
+    def test_a_character_owns_the_anchor_names_it_lists(self):
+        # 24 Dec 2026 (Kabuliwala): anchor-mini-default is the character mini_child, which the id rule cannot name
+        bp = self.root / refsheets.BIBLE
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        chars = {"giant_old": {"appearance": "an old giant", "anchor_refs": ["anchor-giant-winter"]},
+                 "child": {}, "boy": {}}
+        bp.write_text(json.dumps({"characters": chars}))
+        self.freeze_all()
+        bound = refsheets.bind_bible(self.root, self.tmp)
+        self.assertIn(("giant_old", "winter"), bound)
+        self.assertEqual(refsheets.character_of("anchor-giant-winter", chars), "giant_old")
+        self.assertEqual(checkline._sheet_shot("anchor-giant-winter", "anchor", chars)["canon"], "an old giant")
+        chars["child"]["anchor_refs"] = ["anchor-giant-winter"]
+        with self.assertRaises(refsheets.RefStop):
+            refsheets.character_of("anchor-giant-winter", chars)
+
+    def test_a_character_named_by_the_whole_anchor_name_wins_over_its_first_word(self):
+        # 24 Dec 2026: anchor-rahamat-after was bound to rahamat, so the young man would be drawn from the old one
+        chars = {"rahamat": {}, "rahamat_after": {}, "narrator": {}}
+        self.assertEqual(refsheets.character_of("anchor-rahamat-after", chars), "rahamat_after")
+        self.assertEqual(refsheets.character_of("anchor-rahamat-default", chars), "rahamat")
+        self.assertEqual(refsheets.character_of("anchor-narrator-later", chars), "narrator")
+
+    def test_freeze_refuses_an_anchor_no_character_owns_before_writing(self):
+        bp = self.root / refsheets.BIBLE
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        bp.write_text(json.dumps({"characters": {"giant": {}}}))
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze_all()
+        self.assertIn("name no character", str(caught.exception))
+        self.assertFalse((self.root / "refs" / "refs.json").exists())
+
     def test_load_without_refs_is_empty(self):
         self.assertEqual(refsheets.load(self.root), {"schema": "eav.refs/1", "anchors": {}, "plates": {}})
+
+
+BIBLE_CHARS = {"giant": {"shot_traits": "a long grey beard and a plain brown coat", "shot_noun": "tall old man"},
+               "child": {"shot_traits": "short black hair and a red frock"},
+               "boy": {"shot_traits": "a shaved head and a blue shirt"}}
 
 
 class ComposeTests(RefBase):
     def setUp(self):
         super().setUp()
         self.freeze_all()
+        self.write_bible({"characters": BIBLE_CHARS,
+                          "places": {"garden": "the Giant's walled garden: grass, a high stone wall, one bare tree"}})
+
+    def write_bible(self, doc):
+        (self.root / "specs").mkdir(exist_ok=True)
+        (self.root / "specs" / "world-bible.json").write_text(json.dumps(doc), encoding="utf-8")
 
     def test_compose_one_and_two_cast_use_anchors_as_refs(self):
         got = refsheets.compose(self.root, [shot(1, ["giant-winter"]), shot(2, ["anchor-giant-winter",
@@ -232,7 +308,7 @@ class ComposeTests(RefBase):
         self.assertEqual((one["key"], one["source"], one["refs"], one["candidates"]),
                          (f"{SCENE}-1", {"ref": "plate-garden-spring"}, [{"ref": "anchor-giant-winter"}], 3))
         self.assertEqual(two["refs"], [{"ref": "anchor-giant-winter"}, {"ref": "anchor-child-spring"}])
-        self.assertIn("the Giant stands by the wall", one["instruction"])
+        self.assertIn("The Giant stands by the wall", one["instruction"])
         self.assertIn("wide shot", one["instruction"])
         # the composed spec builds: plate first, the anchors as refs, each bound by its frozen sha256
         r = self.build_edit(spec)
@@ -266,6 +342,72 @@ class ComposeTests(RefBase):
         ok = refsheets.compose(self.root, [{**crowned, "lexical_ok": "snow lying on his head, owner's wording"}])
         self.assertEqual(ok["pass1"]["items"][0]["lexical_ok"], "snow lying on his head, owner's wording")
         self.build_edit(ok["pass1"])   # the builder accepts the reason too
+
+    def test_pass_one_opens_by_naming_the_place_and_the_shot_inside_it(self):
+        doc = refsheets.load(self.root)   # a daytime plate: the winter plate's frozen entry under another name
+        doc["plates"]["plate-garden-day"] = doc["plates"]["plate-garden-winter"]
+        refsheets.path(self.root).write_text(json.dumps(doc), encoding="utf-8")
+        day = refsheets.compose(self.root, [shot(1, ["giant-winter"], tod="day")])["pass1"]["items"][0]["instruction"]
+        self.assertTrue(day.startswith("Picture 1 is the Giant's walled garden; this shot is inside it, by plain "
+                                       "bright daylight. The Giant stands by the wall"), day)
+        self.assertNotIn("Compose the shot in this location plate", day)
+        spring = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertTrue(spring.startswith("Picture 1 is the Giant's walled garden; this shot is inside it. "), spring)
+        self.write_bible({"characters": BIBLE_CHARS})   # no places entry: the plate's own location
+        bare = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertTrue(bare.startswith("Picture 1 is the garden; this shot is inside it. "), bare)
+
+    def test_two_sheets_name_each_character_by_visible_traits(self):
+        text = refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])["pass1"]["items"][0][
+            "instruction"]
+        self.assertIn("Pictures 2 and 3 are the reference sheets of giant and child, in that order: Giant, the tall "
+                      "old man of picture 2 with a long grey beard and a plain brown coat; Child, the "
+                      "person of picture 3 with short black hair and a red frock.", text)
+        self.assertLessEqual(len(text), colab_jobs.MAX_INSTRUCTION)
+
+    def test_two_sheets_without_traits_refuse_naming_the_character_and_field(self):
+        self.write_bible({"characters": {"giant": BIBLE_CHARS["giant"], "child": {}}})
+        with self.assertRaisesRegex(refsheets.RefStop, r"child has no shot_traits .*characters\.child\.shot_traits"):
+            refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+        (self.root / "specs" / "world-bible.json").unlink()   # no bible at all refuses the same way
+        with self.assertRaisesRegex(refsheets.RefStop, "giant has no shot_traits"):
+            refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+
+    def test_one_sheet_uses_traits_when_present_and_builds_without(self):
+        with_t = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertIn("Picture 2 is giant's reference sheet: Giant, the tall old man of picture 2 with a long grey beard",
+                      with_t)
+        self.write_bible({"characters": {}})
+        without = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertIn("Picture 2 is giant's reference sheet. Keep each face", without)
+
+    def test_blank_shot_traits_are_missing_traits(self):
+        for blank in (".", "...", " . ", "  ...  ", ". .", ",", ""):   # no letter or digit: no trait
+            with self.subTest(blank=blank):
+                self.write_bible({"characters": {"giant": {"shot_traits": blank}, "child": BIBLE_CHARS["child"]}})
+                with self.assertRaisesRegex(refsheets.RefStop, "giant has no shot_traits"):
+                    refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+                with self.assertRaisesRegex(refsheets.RefStop, "giant has no shot_traits"):
+                    refsheets._sheets_sentence(["anchor-giant-winter", "anchor-child-spring"],
+                                               {"characters": {"giant": {"shot_traits": blank},
+                                                               "child": BIBLE_CHARS["child"]}})
+                one = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+                self.assertIn("Picture 2 is giant's reference sheet. Keep each face", one)   # optional with one sheet
+        self.write_bible({"characters": {"giant": {"shot_traits": " a long grey beard. "},
+                                         "child": BIBLE_CHARS["child"]}})
+        text = refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+        text = text["pass1"]["items"][0]["instruction"]
+        self.assertIn("Giant, the person of picture 2 with a long grey beard; Child", text)
+
+    def test_overlong_shot_traits_refuse(self):
+        self.write_bible({"characters": {"giant": {"shot_traits": "x" * 121}}})
+        with self.assertRaisesRegex(refsheets.RefStop, "shot_traits is 121 characters"):
+            refsheets.compose(self.root, [shot(1, ["giant-winter"])])
+
+    def test_third_character_pass_two_keeps_working_with_traits_on_the_placed_two(self):
+        got = refsheets.compose(self.root, [shot(3, ["giant-winter", "child-spring", "boy-spring"])])
+        self.assertIn("Leave room for boy, who is added next.", got["pass1"]["items"][0]["instruction"])
+        self.assertEqual(len(got["pass2"]), 1)
 
     def test_compose_three_cast_makes_a_second_pass(self):
         got = refsheets.compose(self.root, [shot(3, ["giant-winter", "child-spring", "boy-spring"])])
@@ -501,6 +643,155 @@ class FreezeAttestationTests(RefBase):
             refsheets.freeze(self.root, pick, BY, QUOTE)
         self.assertIn("no check line report", str(caught.exception))
         self.assertFalse(refsheets.path(self.root).exists())
+
+
+class StaleCheckReportTests(RefBase):
+    def test_a_defect_recorded_after_the_check_report_stops_a_clean_freeze(self):
+        # final review, 16 Dec 2026: the stored report still says clean; the review record, read now, does not
+        from eav import stillreview
+        pick = {"anchor-giant-winter": self.pick("anchor-giant-winter", 2)}
+        review = stillreview.load(self.root)
+        stillreview.put(review, sha(self.files["anchor-giant-winter--c2.png"]), "anchor-giant-winter--c2", "still",
+                        "defect", [{"severity": "high", "kind": "hands", "detail": "six fingers", "source": "review"}],
+                        "reviewer two")
+        stillreview.save(self.root, review)
+        with self.assertRaises(refsheets.RefStop) as caught:
+            refsheets.freeze(self.root, pick, BY, QUOTE)
+        self.assertIn("after the check line report was written", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+        review["records"][sha(self.files["anchor-giant-winter--c2.png"])]["defects"] = [
+            {"severity": "low", "kind": "hair_edge", "detail": "soft outline", "source": "review"}]
+        stillreview.save(self.root, review)                  # a low defect is clean on the check line too
+        refsheets.freeze(self.root, pick, BY, QUOTE)
+        self.assertIn("anchor-giant-winter", refsheets.load(self.root)["anchors"])
+
+
+class OwnerSignOffTests(RefBase):
+    """Owner, 16 Dec 2026 ("No high defect, you sign off"): a sheet the check line does not call clean is frozen only
+    when a reviewer looked at this very picture, recorded no defect above medium, and the owner signs it off by name.
+    What the sign-off carries is listed and kept. Nothing else about a freeze changes."""
+    NAME, FILE = "anchor-giant-winter", "anchor-giant-winter--c1.png"
+
+    def reviewed(self, defects, verdict="defect", file=None):
+        from eav import stillreview
+        review = stillreview.load(self.root)
+        stillreview.put(review, sha(self.files[file or self.FILE]), "anchor-giant-winter--c1", "still", verdict,
+                        defects, "reviewer one")
+        stillreview.save(self.root, review)
+
+    def not_clean(self, *reasons):
+        check_report(self.root, SHEETS, self.files, clean=lambda n: n != self.FILE, reasons=list(reasons))
+
+    def freeze(self, signoff=(NAME,), **picks):
+        return refsheets.freeze(self.root, picks or {self.NAME: self.pick(self.NAME, 1)}, BY, QUOTE, signoff=signoff)
+
+    def medium(self, kind="costume"):
+        return {"severity": "medium", "kind": kind, "detail": "the shawl is grey, canon says brown", "source": "review"}
+
+    def test_a_reviewed_sheet_with_medium_defects_is_frozen_on_the_sign_off_and_they_are_kept(self):
+        self.reviewed([self.medium(), {"severity": "low", "kind": "hair_edge", "detail": "soft hair outline",
+                                       "source": "review"}])
+        self.not_clean("review:medium:costume", "fail:extra_figure", "unreviewed:hands")
+        with self.assertRaises(refsheets.RefStop) as caught:      # not named for sign-off: the old rule
+            self.freeze(signoff=())
+        self.assertIn("not clean", str(caught.exception))
+        self.assertIn("--signoff", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+        self.freeze()
+        entry = refsheets.load(self.root)["anchors"][self.NAME]
+        self.assertEqual([(d["severity"], d["kind"]) for d in entry["signed_off"]["defects"]],
+                         [("medium", "costume"), ("low", "hair_edge")])
+        self.assertEqual(entry["signed_off"]["machine"], ["fail:extra_figure", "unreviewed:hands"])
+        self.assertEqual(entry["signed_off"]["reviewer"], "reviewer one")
+        self.assertEqual((entry["by"], entry["quote"]), (BY, QUOTE))
+        ev = [e for e in Record.load(self.root).data["events"] if e["stage"] == "refs" and e["result"] == "frozen"]
+        self.assertEqual(list(ev[-1]["detail"]["signed_off"]), [self.NAME])
+
+    def test_a_high_critical_or_unknown_severity_is_never_signed_off(self):
+        for severity in ("high", "critical", "severe", None):
+            with self.subTest(severity=severity):
+                from eav import stillreview
+                review = stillreview.load(self.root)   # written by hand: put() refuses an unknown severity itself
+                review["records"][sha(self.files[self.FILE])] = {
+                    "key": "k", "kind": "still", "verdict": "defect", "reviewer": "reviewer one",
+                    "defects": [self.medium(), {"severity": severity, "kind": "hands", "detail": "six fingers"}]}
+                stillreview.save(self.root, review)
+                self.not_clean("review:medium:costume", f"review:{severity}:hands")
+                with self.assertRaises(refsheets.RefStop) as caught:
+                    self.freeze()
+                self.assertIn("medium and low defects only", str(caught.exception))
+                self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_a_picture_nobody_reviewed_is_never_signed_off(self):
+        self.not_clean("unreviewed:review", "review:extra_figure")
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze()
+        self.assertIn("was not reviewed", str(caught.exception))
+        # a review of another picture of the same name is no review of this one
+        self.reviewed([self.medium()], file="anchor-giant-winter--c2.png")
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze()
+        self.assertIn("was not reviewed", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_a_check_report_older_than_the_review_is_run_again_first(self):
+        self.reviewed([self.medium()])
+        for stale in ("unreviewed:review", "review:extra_figure", "review:high:hands", "something else"):
+            with self.subTest(stale=stale):
+                self.not_clean("review:medium:costume", stale)
+                with self.assertRaises(refsheets.RefStop) as caught:
+                    self.freeze()
+                self.assertIn("check-candidates", str(caught.exception))
+        self.not_clean()                                    # not clean, and nothing says why: fail closed
+        self.reviewed([], verdict="clean")
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze()
+        self.assertIn("says why", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_the_mask_and_heal_rows_take_no_sign_off(self):
+        self.reviewed([self.medium()])
+        for row in ("fail:fix_outside", "unreviewed:fix_outside", "fail:heal_ground"):
+            with self.subTest(row=row):
+                self.not_clean("review:medium:costume", row)
+                with self.assertRaises(refsheets.RefStop) as caught:
+                    self.freeze()
+                self.assertIn("take no sign-off", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_a_sign_off_is_of_a_pick_by_name_and_a_clean_pick_carries_nothing(self):
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze(signoff=("anchor-child-spring",))
+        self.assertIn("which the picks do not hold", str(caught.exception))
+        self.freeze()                                       # c1 is clean in RefBase's report
+        self.assertNotIn("signed_off", refsheets.load(self.root)["anchors"][self.NAME])
+        # one name signed off, the other pick of the same call still needs a clean candidate
+        self.reviewed([self.medium()], file="anchor-child-spring--c1.png")
+        check_report(self.root, SHEETS, self.files, clean=lambda n: n == self.FILE, reasons=["review:medium:costume"])
+        with self.assertRaises(refsheets.RefStop):
+            refsheets.freeze(self.root, {"anchor-child-spring": self.pick("anchor-child-spring", 1),
+                                         "plate-garden-spring": self.pick("plate-garden-spring", 2)},
+                             BY, QUOTE, signoff=("anchor-child-spring",))
+        self.assertNotIn("anchor-child-spring", refsheets.load(self.root)["anchors"])
+
+    def test_the_command_lists_what_the_sign_off_carries(self):
+        self.reviewed([self.medium()])
+        self.not_clean("review:medium:costume", "fail:lettering")
+        picks = self.tmp / "picks.json"
+        picks.write_text(json.dumps({self.NAME: self.pick(self.NAME, 1)}))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cli.main(["refpipe-freeze", "--root", str(self.root), "--picks", str(picks), "--by", BY,
+                             "--quote", QUOTE])
+        self.assertEqual(code, 2, out.getvalue())
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cli.main(["refpipe-freeze", "--root", str(self.root), "--picks", str(picks), "--by", BY,
+                             "--quote", QUOTE, "--signoff", self.NAME])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertIn("frozen on the owner's sign-off, reviewed by reviewer one", out.getvalue())
+        self.assertIn("medium costume: the shawl is grey", out.getvalue())
+        self.assertIn("check line fail:lettering", out.getvalue())
 
 
 class BatchTests(unittest.TestCase):

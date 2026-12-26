@@ -1,0 +1,53 @@
+{
+  "aspect_ratio": null,
+  "audio": {
+    "kind": "narration",
+    "language": "bn",
+    "text": "রাতের আকাশ আজ স্তব্ধ ও পরিষ্কার। সূর্য উঠলে তারাগুলো একে একে মিলিয়ে যায়।"
+  },
+  "category": "A",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "audio",
+      "source": null,
+      "statement": "Every word of the Bengali text is spoken, with none added, dropped or changed."
+    },
+    {
+      "id": "c2",
+      "kind": "audio",
+      "source": null,
+      "statement": "The language is Bengali throughout, in a natural accent."
+    },
+    {
+      "id": "c3",
+      "kind": "audio",
+      "source": null,
+      "statement": "The conjunct words স্তব্ধ and সূর্য are pronounced correctly."
+    },
+    {
+      "id": "c4",
+      "kind": "audio",
+      "source": null,
+      "statement": "The audio is clean, with no music, clipping or artefacts."
+    }
+  ],
+  "duration_s": 10,
+  "id": "D-A-2",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "all",
+  "prompt": "Read aloud in Bengali as calm narration: steady pace, clear natural voice, no music. Text: রাতের আকাশ আজ স্তব্ধ ও পরিষ্কার। সূর্য উঠলে তারাগুলো একে একে মিলিয়ে যায়।",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The text is original, written for this fixture, names no real person or brand, and quotes no published text.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "audio",
+  "status": "draft",
+  "tasks": [
+    "audio"
+  ],
+  "version": 1,
+  "why": "Only a Bengali speaker can judge pronunciation and rhythm here; no other fixture tests Bengali speech."
+}

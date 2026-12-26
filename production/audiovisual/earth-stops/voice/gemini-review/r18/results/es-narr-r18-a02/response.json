@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5452,
+ "body_sha256": "eb5602a0d840d2f849424264e1cecadc027b3e2c3c3601a5e6493ce6bf193638",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r18-a02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the script text word-for-word with no words omitted, added, or substituted.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"All numbers (1,674, 2015, 1.3, 86,400, and two thousandths) are articulated clearly and correctly.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording sounds continuous with consistent voice quality, pacing, room acoustics, and volume throughout.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 192,
+  "promptTokenCount": 3201,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2084
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1117
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 755,
+  "totalTokenCount": 4148
+ }
+}

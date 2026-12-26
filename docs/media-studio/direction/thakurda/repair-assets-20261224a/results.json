@@ -1,0 +1,72 @@
+{
+ "THK-S23-12-head-bowed-v1": {
+  "film_frames_slot": [
+   33058,
+   33102
+  ],
+  "handles_each_end": 12,
+  "trim": "use decoded frames 12 to 56 inclusive (0-based) = film frames 33058 to 33102",
+  "frames": 69,
+  "expected": 69,
+  "size": [
+   1920,
+   1080
+  ],
+  "mean_luma_first_slot": 45.9,
+  "mean_step": 0.492,
+  "max_step": 1.43,
+  "max_step_at_decoded_frame": 33,
+  "identical_neighbours": 0,
+  "sha256": "4d2e9527887a78e83d5b64fd399ed8855489adc479fb67852dc4092eebbe6559"
+ },
+ "THK-S23-14-kusum-veiled-v1": {
+  "film_frames_slot": [
+   33161,
+   33298
+  ],
+  "handles_each_end": 12,
+  "trim": "use decoded frames 12 to 149 inclusive (0-based) = film frames 33161 to 33298",
+  "frames": 162,
+  "expected": 162,
+  "size": [
+   1920,
+   1080
+  ],
+  "mean_luma_first_slot": 40.8,
+  "mean_step": 0.66,
+  "max_step": 1.345,
+  "max_step_at_decoded_frame": 99,
+  "identical_neighbours": 0,
+  "sha256": "9c1a97726dc7341dff97725bdb73e2bd594a758cf9e4d49f7577279ce4750e3b"
+ },
+ "THK-F4-S14-guest-v5": {
+  "film_frames_slot": [
+   29216,
+   29339
+  ],
+  "handles_each_end": 12,
+  "trim": "use decoded frames 12 to 135 inclusive (0-based) = film frames 29216 to 29339",
+  "frames": 148,
+  "expected": 148,
+  "size": [
+   1920,
+   1080
+  ],
+  "mean_luma_first_slot": 91.46,
+  "mean_step": 0.9,
+  "max_step": 1.594,
+  "max_step_at_decoded_frame": 69,
+  "identical_neighbours": 0,
+  "sha256": "d327b942d529a25a6001e4827a35a7cf4480224e85a16b448f71e67e009ef1ba"
+ },
+ "sources": {
+  "stills/stills-ed96d9b7-c4of4/f01s023-12--c1.png": "085da71f75b1aa6f484fcd2f6c9dc3c6f3abfea521a0918fd1a28f698bfb1632",
+  "clip-sources/f01s023-10.png": "d3ba000de71e643b954e3f67722abe7587f8f31c3d7f0566cb504d81205f0375",
+  "stills/stills-ed96d9b7-c3of4/f01s020-14--c1.png": "2f8ef8c0f99c0e0181b8517e875f3d483537da9777b274f0f29d3789b37a1efe"
+ },
+ "stills": {
+  "f01s023-12-head-bowed.png": "17438805ea1f5881f82f15f3b2d3250ce4b5c5f871824ac85ac0d365b20e2680",
+  "f01s023-12-head-up.png": "ef29dcf94714e17b80bc542f52c402e25de9af2866e6cd37c51c9d217c8ede01",
+  "f01s023-14-kusum-veiled.png": "0da84b750575ad236e5cd6cf2441452ddf4d387b1d4d07441bb8d2ff917ee8f3"
+ }
+}

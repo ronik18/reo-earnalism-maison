@@ -1,0 +1,184 @@
+{
+ "schema": "earth-stops.narration-listening-manifest/1",
+ "round": "r7",
+ "model": "gemini-3.8-flash",
+ "thinking_level": "medium",
+ "subset": "controls",
+ "rubric_version": "narration-listen/1",
+ "script": "script-v7.3-reading.md",
+ "checks": {
+  "w1": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard.",
+  "w2": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not.",
+  "w3": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?",
+  "w4": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?",
+  "w5": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?",
+  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
+  "w7": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?",
+  "w8": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?"
+ },
+ "capability_rule": "A check's verdicts are relied on only if the model answered 'no' on that check for EVERY control made for it; w1 further needs 'yes' on at least five in six of the takes the two recognisers found identical to the text. A check with no control (w2, w6) is recorded as not validated: its answers are advisory notes only.",
+ "items": [
+  {
+   "review_id": "es-narr-r7-a01",
+   "role": "take",
+   "passage": "p07",
+   "take": "p07-t02",
+   "candidate_sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24",
+   "cache_key": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r7-a02",
+   "role": "control_synthetic",
+   "passage": "p07",
+   "take": "p07-t02",
+   "candidate_sha256": "c65f0ee3c21415f98c3ce7e9de31ea969e0f6862b4acfc1d8c07f1d3ca529ff7",
+   "cache_key": "c65f0ee3c21415f98c3ce7e9de31ea969e0f6862b4acfc1d8c07f1d3ca529ff7|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w6": "no"
+   },
+   "defect": "pitch flattened to one note for the whole take (monotone)",
+   "kind": "mono",
+   "made_by": "pitch tier replaced by one point at the take's median pitch (110.8 Hz), overlap-add resynthesis"
+  },
+  {
+   "review_id": "es-narr-r7-a03",
+   "role": "control_synthetic",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4",
+   "cache_key": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w5": "no"
+   },
+   "defect": "3 s of silence inside a sentence",
+   "kind": "gap",
+   "made_by": "3 s of silence inserted at 13.4 s, between 'size,' and 'so'"
+  },
+  {
+   "review_id": "es-narr-r7-a04",
+   "role": "control_synthetic",
+   "passage": "p07",
+   "take": "p07-t02",
+   "candidate_sha256": "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4",
+   "cache_key": "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w3": "no"
+   },
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "kind": "robot",
+   "made_by": "afftfilt robot effect"
+  },
+  {
+   "review_id": "es-narr-r7-a05",
+   "role": "take",
+   "passage": "p11",
+   "take": "p11-t01",
+   "candidate_sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "cache_key": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r7-a06",
+   "role": "take",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "cache_key": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null
+  },
+  {
+   "review_id": "es-narr-r7-a07",
+   "role": "control_synthetic",
+   "passage": "p11",
+   "take": "p11-t01",
+   "candidate_sha256": "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6",
+   "cache_key": "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w7": "no"
+   },
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "kind": "distort",
+   "made_by": "volume=30dB,aformat=s16,volume=-22dB"
+  },
+  {
+   "review_id": "es-narr-r7-a08",
+   "role": "control_synthetic",
+   "passage": "p11",
+   "take": "p11-t01",
+   "candidate_sha256": "c35f05bd97e1689efc3c109677cab8cb736f950fae23e5c65d841d0cdcb8d0f1",
+   "cache_key": "c35f05bd97e1689efc3c109677cab8cb736f950fae23e5c65d841d0cdcb8d0f1|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w4": "no"
+   },
+   "defect": "played 2.0 times faster (about 290 words a minute)",
+   "kind": "fast2",
+   "made_by": "atempo=2.0"
+  },
+  {
+   "review_id": "es-narr-r7-a09",
+   "role": "control_synthetic",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80",
+   "cache_key": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w8": "no"
+   },
+   "defect": "ends in the middle of the last word",
+   "kind": "trunc",
+   "made_by": "cut at 23.43 s, inside the last word 'hovering.'"
+  },
+  {
+   "review_id": "es-narr-r7-a10",
+   "role": "control_synthetic",
+   "passage": "p11",
+   "take": "p11-t01",
+   "candidate_sha256": "58afc0bab19acfca93bba5d70c8ec95ef3324b471ae313fe96ce36de12903fce",
+   "cache_key": "58afc0bab19acfca93bba5d70c8ec95ef3324b471ae313fe96ce36de12903fce|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w7": "no"
+   },
+   "defect": "white noise 18 dB below the speech level over the whole take",
+   "kind": "hiss",
+   "made_by": "white noise at about -42.4 dBFS RMS mixed under the take"
+  },
+  {
+   "review_id": "es-narr-r7-a11",
+   "role": "control_synthetic",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6",
+   "cache_key": "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w2": "no"
+   },
+   "defect": "satellite, equator and Kepler's spoken wrongly on purpose (a separate recording)",
+   "kind": "mispron",
+   "made_by": "a separate recording, gemini-review/controls/p10-mispron.json"
+  },
+  {
+   "review_id": "es-narr-r7-a12",
+   "role": "control_synthetic",
+   "passage": "p10",
+   "take": "p10-t01",
+   "candidate_sha256": "8947eb5b0ffe9fd416fc06293a0e2ec3844e49711ed05d43585865fbc84d468e",
+   "cache_key": "8947eb5b0ffe9fd416fc06293a0e2ec3844e49711ed05d43585865fbc84d468e|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1",
+   "reuse": null,
+   "expect": {
+    "w3": "no"
+   },
+   "defect": "one word in the middle repeated three times in quick succession (stutter)",
+   "kind": "glitch",
+   "made_by": "the word 'size,' (12.88 to 13.36 s) played three times in a row"
+  }
+ ]
+}

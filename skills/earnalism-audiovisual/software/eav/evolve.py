@@ -399,7 +399,7 @@ def run(root, film, max_rounds=MAX_ROUNDS, runner=None, **kw) -> int:
     for note in st["notes"][-5:]:
         print(f"  note: {note}")
     again = f"{cli.PROG} evolve --root {root} --film {film}"
-    nxt = {"met": "the owner watches the film (G5) with make/critique/report.json attached; evolve approves nothing",
+    nxt = {"met": "an independent reviewer checks the film (G5) with make/critique/report.json attached; evolve approves nothing",
            "needs_owner": f"the owner runs the Colab batch prompt {st.get('prompt') or '(see orchestrate)'}, imports it, then {again}",
            "needs_root": (f"root pushes the Modal request(s) {', '.join(st['requests'])} on the integration line, then {again}"
                           if st["requests"] else

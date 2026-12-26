@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.master-v14.build-inputs/1",
+ "note": "Sound (mix 5) is pinned in master-v7/run_master.py; captions v7.5 in inputs/captions.sha256.",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v7.json",
+   "sha256": "1c7dd6ffcfef9c2068e9448dab0552158d9c21e5d1c66c1183389bd90e717746"
+  },
+  "description": {
+   "path": "release/description-youtube-v5.md",
+   "sha256": "3722eee14e2e36fa8e2f3a48f61f7d1a8add80f8dca1a3f6237b59720c159d01"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  },
+  "end_sequence": {
+   "path": "media/end-sequence-v3/earth-end-sequence-v3.mp4",
+   "sha256": "5a22dec061ca073f8cbe6738f89f1bb7730ffad29787a313c59beb4b3dc10501"
+  },
+  "end_sequence_record": {
+   "path": "media/end-sequence-v3/earth-end-sequence-v3.json",
+   "sha256": "0f175f7fe61874bdb2209247ba82ab683907651322d71476db3586eac4fac8ac"
+  },
+  "watermark_lockup": {
+   "path": "../thakurda/thumbnail/lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+  }
+ }
+}

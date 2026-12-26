@@ -7,14 +7,18 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 | Hook | before the story, ≤ 3.5 s | one spoken-style hook line | `hook_line` |
 | Title | after the hook | story title, author | `title`, `author` |
 | Credits | before the subscribe card | author | `author` |
-| Subscribe end card | last 20 s | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
+| End sequence (see below) | last 20 s or less | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
 
-**Logo.** The approved production lockup (2400×720 PNG, `thumbnail/lockup.png`) sits top-right on every card, in the
-film, and in the thumbnail: 19% of the frame width, 2.5% margin, no backing box, the soft ivory glow behind it
-(`thumbnail/glow.png`). Never a redrawn logo: a generator that redraws it is rejected and the asset inserted.
-In the film the glow is **lighten-only and luma-only** (`film._logo_glow_graph`): luma rises towards the ivory's
-luma by the oval's strength, never falls, and colour is untouched. An alpha overlay of ivory mixed into bright
-frames reads as a grey smoky scrim behind the lockup (Thakurda critique round 4, 12 Dec 2026); never go back to it.
+**Logo watermark (owner rule, 23 December 2026; every film, every format).** The official **emblem alone**, cut from
+the approved lockup (`thumbnail/lockup.png`) without its lettering: 112 px high on a 1080 px short side, 48 px from the
+top and right, 85% opacity, no glow, no backing box, no words (owner: "Use small emblem"; the logo-and-text mark was
+not liked). Its pixels are only resampled. One size and position for the whole video; `scripts/watermark.py` draws it.
+The one exception is the full-screen logo video in the end sequence, where the logo is the picture. A generator that
+redraws the logo is rejected and the asset inserted. No face sits under the mark. **Mandatory, every frame of every
+film: the watermark never covers on-screen text** (caption, label, credit, title, chart, tag or lettering in the
+picture). The text or framing moves; where it cannot be moved, the mark is left off for those frames. A master with any
+text under the mark fails. The text detector was tuned on a larger mark and can miss a single letter or faint text
+under this one, so the corner of every shot is also looked at.
 
 **Palette.** Maison maroon `#7a0a0a`, cream `#fff7ea`, gold `#e6c27a`; Subscribe pill `#c8102e`. Bengali text
 always checked in the render (shaping), in the Maison font, not a generic fallback.
@@ -31,6 +35,37 @@ language of the narration.
 `appeal_heading`, `appeal_line`. Autofill it per title, read the design back (official lockup top-right, Bengali shaped),
 export PNGs at 1280x720.
 
+
+## End sequence: next glimpse, logo video, Like and Subscribe (owner rule, 23 December 2026; every film)
+
+Every film in every language ends with this, in this order, as the closing high point. It never interrupts the
+story: the last story or credits frame holds first.
+
+| Step | 16:9 | Content |
+|---|---|---|
+| 1. Hold | 2 s | the story's last beat (or the credits card), untouched |
+| 2. Next glimpse | 6 s | the next video **of the same line**: its title and real footage of it, or a title card (below) |
+| 3. Logo video | 3 s | the owner's approved `skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4`, unchanged |
+| 4. Like and Subscribe | 8 s | that video's last frame held; Like button and Subscribe pill with the pointer animation; one appeal line in the film's language |
+
+- Steps 2 to 4 are 17 s, inside the last 20 s where YouTube lets end-screen buttons sit. Keep the areas those buttons
+  cover empty in step 4.
+- Reels and Shorts (9:16): logo video `portrait.mp4`, then 3 s with Like and Follow; a glimpse of 2 s at most.
+- The glimpse uses only shots with no open defect, never an invented or generated teaser, never the next film's ending,
+  and no release date unless one is fixed. With no footage of the next video yet, make a still it **will really use**
+  (owner, 23 December), file it as that video's asset, and show it under "Coming next" and the title.
+- **Each line previews its own next video (owner, 23 December 2026).** Earth science line: after the rotation film,
+  "What If the Ocean Turned Fresh Overnight?" (owner's choice, 23 December) until the owner says otherwise. Story line:
+  Thakurda, then The Selfish Giant, then the next approved story. An Earth film never previews a story, or the reverse.
+- **References and credits card (owner, 23 December 2026):** a stylish serif (Cormorant Garamond, the Maison font) at a
+  smaller size; every required credit complete and legible.
+- Sound: the logo video's own sound, then a passage of the film's own score. A spoken appeal only where an approved
+  take exists.
+- No reward, pressure or false urgency for a like or a subscription. The logo pixels are never redrawn.
+- No video is declared "made for kids" (owner, 23 December 2026). Every film is made and packaged for a general adult
+  audience so that this is true. A film that is in fact directed at children is held before publication and brought
+  to the owner; it is never published with a false audience declaration.
+- The master's sidecar records the end sequence's source files and hashes; a master without it is not complete.
 
 ## No plain black or dark opening or closing (owner rule, 10 Dec 2026)
 

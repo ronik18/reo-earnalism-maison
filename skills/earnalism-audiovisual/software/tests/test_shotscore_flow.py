@@ -360,4 +360,4 @@ def test_stills_with_several_candidates_do_not_hold_the_pick_forever(title):
     assert "2 candidates" in doc["unscored"][f"{title.sids[0]}-1"] and doc["shots"] == {}
     steps = _scan(title)
     assert not [s for s in steps if s.state in ("shot_score", "adherence_request", "adherence_review")]
-    assert [s.waiting_on for s in steps if s.state == "stills_pick"] == ["owner"] * 2
+    assert [s.waiting_on for s in steps if s.state == "stills_pick"] == ["reviewer"] * 2

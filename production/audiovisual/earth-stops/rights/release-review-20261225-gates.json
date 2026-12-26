@@ -1,0 +1,66 @@
+{
+ "schema": "earth-stops.release-check/1",
+ "at": "2026-12-25",
+ "by": "AI reviewer (made none of the film's assets; not the owner, not a lawyer)",
+ "note": "Evidence record only. Not legal advice, not a clearance, not a release decision. Gate previewed on the refused build da41819f991e; its decision file was removed after each run.",
+ "gates": {
+  "assets.rights": {
+   "before": "HOLD",
+   "after": "HOLD"
+  },
+  "voice.licence": {
+   "before": "HOLD",
+   "after": "HOLD"
+  },
+  "music.licence": {
+   "before": "HOLD",
+   "after": "HOLD"
+  },
+  "sound.licence": {
+   "before": "HOLD",
+   "after": "HOLD"
+  },
+  "regions.eligibility": {
+   "before": "HOLD",
+   "after": "HOLD"
+  }
+ },
+ "changed": [
+  "rights/assets.json: seven rows of superseded inputs removed",
+  "three joined-narration rows corrected to ai_generated true, origin ai_generated",
+  "Noto Serif Bengali font row: publisher's package fetched, bytes equal, licence read, review record filed"
+ ],
+ "remaining": {
+  "assets.rights": [
+   "most rows have no registered review record",
+   "NASA-based rows: non-endorsement review bound to the final package, and a review of use outside the United States, are not recorded",
+   "several rows name bytes that are not held under the title",
+   "Blender renders: the Blender licence pages were not read (host not allowed)"
+  ],
+  "voice.licence": [
+   "no record of the plan in force when each take was made; a dated invoice or billing history covering 17 to 22 December 2026 would settle it",
+   "the library voice owner's conditions shown inside the service are not on file beyond the reported voice card",
+   "take and join reviews are not filed"
+  ],
+  "music.licence": [
+   "YouTube's copyright check on a Private upload has not been run; it is required per platform",
+   "commercial-use, third-party-risk and exclusive-claims reviews of the 18 stems and the bed are not filed"
+  ],
+  "sound.licence": [
+   "the same platform check for the effects and end buttons",
+   "creation verification and review records are not filed"
+  ],
+  "regions.eligibility": [
+   "script legal_release in rights/script-clearance.json is held",
+   "the publication contract does not bind the film and names no destinations"
+  ]
+ },
+ "replace_or_remove": {
+  "music": "removing the score changes the sound of the whole film",
+  "sound": "removing the effects changes the mix and the end sequence",
+  "voice": "another voice means a new narration of all twelve passages and every narrated shot"
+ },
+ "not_for_upload": [
+  "release/media/earth-short-1.mp4 and earth-short-2.mp4 (version 13 cuts; Short 2 shows the unverified AI still). The current Shorts are under release/media/v20/."
+ ]
+}

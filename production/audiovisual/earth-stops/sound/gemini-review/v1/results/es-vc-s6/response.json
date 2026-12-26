@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7414,
+ "body_sha256": "21ad96177059b4c53f8ddce963444decd1d4bc8b4d9b2ef517124b4cebc3b440",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-vc-s6#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"k1\",\n      \"answer\": \"yes\",\n      \"note\": \"All animated diagrams and rotating views of Earth continue moving smoothly without any freezes.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"There are no sudden mid-scene black frames or dropped intervals.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"The video is clear and free from visual digital corruption or artifacts.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen labels, dates, values, and measurements correspond accurately with the voiceover.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 203,
+  "promptTokenCount": 4953,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4095
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 858
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1231,
+  "totalTokenCount": 6387
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "schema": "earth-stops.mix-stems-stage-provenance/1",
+ "written_at": "2026-12-22T16:16:23Z",
+ "applies_to": [
+  "mix 2",
+  "mix 3",
+  "mix 4",
+  "mix 5 (both stages)"
+ ],
+ "not_to": "mix 1, which ran before the files were changed",
+ "originals": {
+  "archive": "production/audiovisual/earth-stops/media/music-job-outputs/music-4285f52d-outputs.tar",
+  "sha256": "59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02",
+  "job": "music-4285f52d"
+ },
+ "how_the_copies_were_made": {
+  "run": "18 December 2026, about 09:03:24 to 09:04:12 UTC, sound/arrange_mix2.py (maker session)",
+  "function": "notch() called through ff(): ffmpeg f32le pipe, 48 kHz stereo; input read with arrange_mix.load(p,2), output written with arrange_mix.write_f32",
+  "tool": "ffmpeg 6.1.1-3ubuntu5 (libavfilter bandreject); files carry encoder tag Lavf60.16.100",
+  "bit_depth": "16-bit integer to 32-bit float",
+  "centre_frequency": "the measured peak of the line, rounded to 0.01 Hz",
+  "why": "arrange_mix2.py: a narrow notch at the 43.2 Hz vocoder line (and 86.4 Hz) in every stem where it stands 10 dB or more over its neighbours",
+  "why_the_originals_in_the_music_folder_changed": "an earlier run had linked these unnotched stems into its stems-stage folder; this run wrote the filtered audio through the links and so over the files in the music folder. Accidental: the program meant to write staged copies only.",
+  "evidence": "the maker session's own command and output log (not in the repository) and the bit-exact re-derivation below"
+ },
+ "rederive": {
+  "script": "production/audiovisual/earth-stops/master-v7/derive_staged_stems.py",
+  "result": "7 of 7 sha256 equal",
+  "single_pass": true
+ },
+ "filtered": [
+  {
+   "stem": "still-drone-2026121700.wav",
+   "original": {
+    "name": "still-drone-2026121700.wav",
+    "tar_member": "still-drone-2026121700.wav",
+    "sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+    "format": "WAV pcm_s16le 48 kHz stereo"
+   },
+   "staged": {
+    "path": "production/audiovisual/earth-stops/music/music-4285f52d/still-drone-2026121700.wav",
+    "sha256": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+    "format": "WAV pcm_f32le 48 kHz stereo",
+    "bytes": 13802802
+   },
+   "filter": "bandreject=f=43.21:width_type=q:w=40.0",
+   "centre_hz": 43.21,
+   "q": 40.0,
+   "gain_setting": "none (band-reject biquad; no gain parameter)",
+   "defect_removed": {
+    "what": "narrow steady tone of the generator near 43.21 Hz",
+    "over_neighbours_db_recorded_by_that_run": {
+     "before": 12.2,
+     "after": 8.8
+    },
+    "threshold_db": 10.0
+   },
+   "rederived_sha256": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+   "sha256_equal": true,
+   "null_residual": "none (bit-exact)",
+   "change_against_original_dbfs": {
+    "peak_dbfs": -12.053337562043984,
+    "rms_dbfs": -27.81927583353172,
+    "original_rms_dbfs": -13.936391186079982
+   },
+   "read_by_mix5": true
+  },
+  {
+   "stem": "dry-solo-2026121711.wav",
+   "original": {
+    "name": "dry-solo-2026121711.wav",
+    "tar_member": "dry-solo-2026121711.wav",
+    "sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
+    "format": "WAV pcm_s16le 48 kHz stereo"
+   },
+   "staged": {
+    "path": "production/audiovisual/earth-stops/music/music-4285f52d/dry-solo-2026121711.wav",
+    "sha256": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+    "format": "WAV pcm_f32le 48 kHz stereo",
+    "bytes": 30708418
+   },
+   "filter": "bandreject=f=85.69:width_type=q:w=40.0",
+   "centre_hz": 85.69,
+   "q": 40.0,
+   "gain_setting": "none (band-reject biquad; no gain parameter)",
+   "defect_removed": {
+    "what": "narrow steady tone of the generator near 86.43 Hz",
+    "over_neighbours_db_recorded_by_that_run": {
+     "before": 17.0,
+     "after": 9.6
+    },
+    "threshold_db": 10.0
+   },
+   "rederived_sha256": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+   "sha256_equal": true,
+   "null_residual": "none (bit-exact)",
+   "change_against_original_dbfs": {
+    "peak_dbfs": -13.824929718062084,
+    "rms_dbfs": -28.482350091380685,
+    "original_rms_dbfs": -17.413551794061547
+   },
+   "read_by_mix5": true
+  },
+  {
+   "stem": "round-solo-2026121721.wav",
+   "original": {
+    "name": "round-solo-2026121721.wav",
+    "tar_member": "round-solo-2026121721.wav",
+    "sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
+    "format": "WAV pcm_s16le 48 kHz stereo"
+   },
+   "staged": {
+    "path": "production/audiovisual/earth-stops/music/music-4285f52d/round-solo-2026121721.wav",
+    "sha256": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+    "format": "WAV pcm_f32le 48 kHz stereo",
+    "bytes": 22255610
+   },
+   "filter": "bandreject=f=43.21:width_type=q:w=40.0",
+   "centre_hz": 43.21,
+   "q": 40.0,
+   "gain_setting": "none (band-reject biquad; no gain parameter)",
+   "defect_removed": {
+    "what": "narrow steady tone of the generator near 43.21 Hz",
+    "over_neighbours_db_recorded_by_that_run": {
+     "before": 14.0,
+     "after": 8.3
+    },
+    "threshold_db": 10.0
+   },
+   "rederived_sha256": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+   "sha256_equal": true,
+   "null_residual": "none (bit-exact)",
+   "change_against_original_dbfs": {
+    "peak_dbfs": -8.458652084347873,
+    "rms_dbfs": -25.84942381062712,
+    "original_rms_dbfs": -14.291049967938958
+   },
+   "read_by_mix5": true
+  },
+  {
+   "stem": "round-phrase-2026121722.wav",
+   "original": {
+    "name": "round-phrase-2026121722.wav",
+    "tar_member": "round-phrase-2026121722.wav",
+    "sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
+    "format": "WAV pcm_s16le 48 kHz stereo"
+   },
+   "staged": {
+    "path": "production/audiovisual/earth-stops/music/music-4285f52d/round-phrase-2026121722.wav",
+    "sha256": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+    "format": "WAV pcm_f32le 48 kHz stereo",
+    "bytes": 22255610
+   },
+   "filter": "bandreject=f=43.21:width_type=q:w=40.0",
+   "centre_hz": 43.21,
+   "q": 40.0,
+   "gain_setting": "none (band-reject biquad; no gain parameter)",
+   "defect_removed": {
+    "what": "narrow steady tone of the generator near 43.21 Hz",
+    "over_neighbours_db_recorded_by_that_run": {
+     "before": 19.0,
+     "after": 11.1
+    },
+    "threshold_db": 10.0
+   },
+   "rederived_sha256": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+   "sha256_equal": true,
+   "null_residual": "none (bit-exact)",
+   "change_against_original_dbfs": {
+    "peak_dbfs": -5.162739245065114,
+    "rms_dbfs": -20.029418767783937,
+    "original_rms_dbfs": -10.744196727492444
+   },
+   "read_by_mix5": true
+  },
+  {
+   "stem": "cold-phrase-2026121732.wav",
+   "original": {
+    "name": "cold-phrase-2026121732.wav",
+    "tar_member": "cold-phrase-2026121732.wav",
+    "sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+    "format": "WAV pcm_s16le 48 kHz stereo"
+   },
+   "staged": {
+    "path": "production/audiovisual/earth-stops/music/music-4285f52d/cold-phrase-2026121732.wav",
+    "sha256": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+    "format": "WAV pcm_f32le 48 kHz stereo",
+    "bytes": 46044730
+   },
+   "filter": "bandreject=f=86.43:width_type=q:w=40.0",
+   "centre_hz": 86.43,
+   "q": 40.0,
+   "gain_setting": "none (band-reject biquad; no gain parameter)",
+   "defect_removed": {
+    "what": "narrow steady tone of the generator near 86.43 Hz",
+    "over_neighbours_db_recorded_by_that_run": {
+     "before": 12.8,
+     "after": 5.9
+    },
+    "threshold_db": 10.0
+   },
+   "rederived_sha256": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+   "sha256_equal": true,
+   "null_residual": "none (bit-exact)",
+   "change_against_original_dbfs": {
+    "peak_dbfs": -7.08283986247694,
+    "rms_dbfs": -24.291605597393776,
+    "original_rms_dbfs": -13.36445654122155
+   },
+   "read_by_mix5": true
+  },
+  {
+   "stem": "deep-solo-2026121741.wav",
+   "original": {
+    "name": "deep-solo-2026121741.wav",
+    "tar_member": "deep-solo-2026121741.wav",
+    "sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
+    "format": "WAV pcm_s16le 48 kHz stereo"
+   },
+   "staged": {
+    "path": "production/audiovisual/earth-stops/music/music-4285f52d/deep-solo-2026121741.wav",
+    "sha256": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+    "format": "WAV pcm_f32le 48 kHz stereo",
+    "bytes": 19188346
+   },
+   "filter": "bandreject=f=43.21:width_type=q:w=40.0",
+   "centre_hz": 43.21,
+   "q": 40.0,
+   "gain_setting": "none (band-reject biquad; no gain parameter)",
+   "defect_removed": {
+    "what": "narrow steady tone of the generator near 43.21 Hz",
+    "over_neighbours_db_recorded_by_that_run": {
+     "before": 11.5,
+     "after": 9.6
+    },
+    "threshold_db": 10.0
+   },
+   "rederived_sha256": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+   "sha256_equal": true,
+   "null_residual": "none (bit-exact)",
+   "change_against_original_dbfs": {
+    "peak_dbfs": -5.03790275560612,
+    "rms_dbfs": -23.289186258985318,
+    "original_rms_dbfs": -11.516338433104508
+   },
+   "read_by_mix5": true
+  },
+  {
+   "stem": "warm-solo-2026121761.wav",
+   "original": {
+    "name": "warm-solo-2026121761.wav",
+    "tar_member": "warm-solo-2026121761.wav",
+    "sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+    "format": "WAV pcm_s16le 48 kHz stereo"
+   },
+   "staged": {
+    "path": "production/audiovisual/earth-stops/music/music-4285f52d/warm-solo-2026121761.wav",
+    "sha256": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+    "format": "WAV pcm_f32le 48 kHz stereo",
+    "bytes": 20721978
+   },
+   "filter": "bandreject=f=43.21:width_type=q:w=40.0",
+   "centre_hz": 43.21,
+   "q": 40.0,
+   "gain_setting": "none (band-reject biquad; no gain parameter)",
+   "defect_removed": {
+    "what": "narrow steady tone of the generator near 43.21 Hz",
+    "over_neighbours_db_recorded_by_that_run": {
+     "before": 10.4,
+     "after": 4.9
+    },
+    "threshold_db": 10.0
+   },
+   "rederived_sha256": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+   "sha256_equal": true,
+   "null_residual": "none (bit-exact)",
+   "change_against_original_dbfs": {
+    "peak_dbfs": -11.897767291307435,
+    "rms_dbfs": -24.81790634324504,
+    "original_rms_dbfs": -12.632381504057225
+   },
+   "read_by_mix5": true
+  }
+ ],
+ "unchanged_stems": [
+  {
+   "stem": "cold-drone-2026121730.wav",
+   "sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "cold-solo-2026121731.wav",
+   "sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "deep-drone-2026121740.wav",
+   "sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "deep-phrase-2026121742.wav",
+   "sha256": "5f3ac36d34a28868156c0711d4e2e8bf3575d6925c52fe36f51afa64985fa5ca",
+   "equals_pinned_output": true,
+   "read_by_mix5": false
+  },
+  {
+   "stem": "dry-drone-2026121710.wav",
+   "sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "dry-phrase-2026121712.wav",
+   "sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "round-drone-2026121720.wav",
+   "sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "still-phrase-2026121702.wav",
+   "sha256": "43ed5f1d2e151edfc8a93ea9045b443aec555062b52f208650ae844f7755db45",
+   "equals_pinned_output": true,
+   "read_by_mix5": false
+  },
+  {
+   "stem": "still-solo-2026121701.wav",
+   "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "tide-drone-2026121750.wav",
+   "sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "tide-phrase-2026121752.wav",
+   "sha256": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "tide-solo-2026121751.wav",
+   "sha256": "d5a76149030167211e88c30fa140d6437dc6767018288e7f232b813206e418c4",
+   "equals_pinned_output": true,
+   "read_by_mix5": false
+  },
+  {
+   "stem": "warm-drone-2026121760.wav",
+   "sha256": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  },
+  {
+   "stem": "warm-phrase-2026121762.wav",
+   "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
+   "equals_pinned_output": true,
+   "read_by_mix5": true
+  }
+ ],
+ "also": "at mix time arrange_mix3.py additionally writes its own staged copies (86.06 Hz notch on deep-drone and warm-drone, the tide-phrase extension) as recorded in the mix record; their sources equal the pinned outputs",
+ "open": [
+  "the .media.json beside the stems still states the original hashes for the seven files, so a fresh pull gives the originals and a rebuild would differ unless this script is run first",
+  "arrange_mix2.py and arrange_mix3.py still write through a link left from an earlier run into the same output folder; a fix belongs to the sound lane"
+ ]
+}

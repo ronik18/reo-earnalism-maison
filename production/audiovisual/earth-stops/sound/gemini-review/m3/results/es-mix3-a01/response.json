@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4181,
+ "body_sha256": "8e360f57a0f8b5fe6541e5a8704d826683cb730fd6018916a821f15c673ca2e7",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-mix3-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"t1\",\n      \"answer\": \"yes\",\n      \"note\": \"And then it would tend to move toward the poles relative to the land. Case three. Suppose the whole planet, core, sea, and air included, has no spin left. First, the sky. Today, one turn against the stars takes 23 hours\"\n    },\n    {\n      \"id\": \"t2\",\n      \"answer\": \"yes\",\n      \"note\": \"Words heard: core, sea, and air included. None were unclear.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 154,
+  "promptTokenCount": 1172,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 684
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 488
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 593,
+  "totalTokenCount": 1919
+ }
+}

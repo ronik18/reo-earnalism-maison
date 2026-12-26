@@ -1,0 +1,153 @@
+{
+ "schema": "eav.narration-verification/1",
+ "script": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "reading_copy": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.7-reading.md",
+  "sha256": "69f5ad3dd22797f31a7d5d886be5cce7fa1046214bdd63d6244968676b2d2a62",
+  "note": "The cleared script without its source tags; its words equal passages-v8.json and the narration part of script v7.7."
+ },
+ "master_assembly": {
+  "path": "voice/narration-master-v7.json",
+  "sha256": "8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837",
+  "audio_sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+  "in_film": "Its levelled stem is the narration of sound mix 6; mix 7, the sound of master-v22, changes nothing before 526.68 s (after the last word)."
+ },
+ "recognisers": [
+  "whisper small.en (local)",
+  "parakeet tdt 0.6b v2 (local)"
+ ],
+ "recognition": {
+  "record": {
+   "path": "voice/takes-20261217/narration-verification-v7.json",
+   "sha256": "8198d48e9fe5982ce2ea1328ed5e1d1e6299a273571147799911f1e02148e22c"
+  },
+  "heard": "Narration master v7, built from the takes below. On 25 December 2026 each take file was hashed, decoded and compared with its place in that master: all 12 match sample for sample within 1.2e-7 (edge fades left out).",
+  "recomputed": "Differences recounted from the recorded transcripts against the passage texts of the cleared script: no content difference by either recogniser.",
+  "third_transcripts": "The per-take scribe files (ElevenLabs, the voice's own provider, so outside the two-recogniser count) also show no content difference."
+ },
+ "differences_heard_by_both": 0,
+ "summary": {
+  "passages": 12,
+  "verdicts": {
+   "CLEAN": 12,
+   "NAME-CHECK": 0,
+   "ONE-RECOGNISER": 0,
+   "DEFECT": 0,
+   "NOT-RECORDED": 0
+  },
+  "overall_wpm": 158.5,
+  "lufs_i_min": -25.7,
+  "lufs_i_max": -23.6
+ },
+ "takes": [
+  {
+   "id": "p01-t01",
+   "file": "voice/takes-20261217/p01-t01.mp3",
+   "sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+   "path": "voice/takes-20261217/p01-t01.mp3"
+  },
+  {
+   "id": "p02-t01",
+   "file": "voice/takes-20261217/p02-t01.mp3",
+   "sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+   "path": "voice/takes-20261217/p02-t01.mp3"
+  },
+  {
+   "id": "p03-t02",
+   "file": "voice/takes-20261217/p03-t02.mp3",
+   "sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+   "path": "voice/takes-20261217/p03-t02.mp3"
+  },
+  {
+   "id": "p04-t02",
+   "file": "voice/takes-20261217/p04-t02.mp3",
+   "sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+   "path": "voice/takes-20261217/p04-t02.mp3"
+  },
+  {
+   "id": "p05-t01",
+   "file": "voice/takes-20261217/p05-t01.mp3",
+   "sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+   "path": "voice/takes-20261217/p05-t01.mp3"
+  },
+  {
+   "id": "p06-t03",
+   "file": "voice/takes-20261217/p06-t03.mp3",
+   "sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+   "path": "voice/takes-20261217/p06-t03.mp3"
+  },
+  {
+   "id": "p07-t03",
+   "file": "voice/takes-20261217/p07-t03.mp3",
+   "sha256": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56",
+   "path": "voice/takes-20261217/p07-t03.mp3"
+  },
+  {
+   "id": "p08-t07",
+   "file": "voice/takes-20261217/p08-t07.wav",
+   "sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+   "path": "voice/takes-20261217/p08-t07.wav"
+  },
+  {
+   "id": "p09-t02",
+   "file": "voice/takes-20261217/p09-t02.mp3",
+   "sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+   "path": "voice/takes-20261217/p09-t02.mp3"
+  },
+  {
+   "id": "p10-t01",
+   "file": "voice/takes-20261217/p10-t01.mp3",
+   "sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "path": "voice/takes-20261217/p10-t01.mp3"
+  },
+  {
+   "id": "p11-t01",
+   "file": "voice/takes-20261217/p11-t01.mp3",
+   "sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "path": "voice/takes-20261217/p11-t01.mp3"
+  },
+  {
+   "id": "p12-t04",
+   "file": "voice/takes-20261217/p12-t04.wav",
+   "sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
+   "path": "voice/takes-20261217/p12-t04.wav"
+  }
+ ],
+ "narration_sha256": "b81530dee737a0a4dea62380fd99b2bd64a0d8b73ca89d9687645dc21348efc2",
+ "hearing": {
+  "status": "HOLD",
+  "kind": "audio_model",
+  "missing": "No registered hearing covers these takes with this script.",
+  "needed": "One audio-model hearing of the whole narration in the finished version 7 master against script v7.7: every word and number, pronunciation, synthetic artefacts, pauses, clean and complete start and end; then an eav.release-review/1 record, item narration_hearing, subject sha256 = narration_sha256 above, cited here as evidence with by and at.",
+  "on_file_unregistered": [
+   {
+    "what": "round r18, gemini-3.8-flash, 22 December 2026, narration master v7: passages 8 and 12 and the whole: words, numbers and joins yes, no finding. One of its three controls (background loop) was answered wrongly.",
+    "record": {
+     "path": "voice/gemini-review/r18/reading.json",
+     "sha256": "92ce37550afa189aa293318e702e7d7468f193c611084b40b292a472a28800e3"
+    }
+   },
+   {
+    "what": "es-v20-audio-01, gemini-3.8-flash, 25 December 2026, the film's soundtrack of mix 7 and two Shorts: words, pronunciation, artefacts, pauses and completeness yes, no finding.",
+    "record": {
+     "path": "sound/gemini-review/v20/results/es-v20-audio-01/result.json",
+     "sha256": "1098826f35a1aa023055195e82e035bdcb0988011d8babad441129a03317721e"
+    }
+   }
+  ]
+ },
+ "open": [
+  "The registered hearing described in hearing.needed.",
+  "Delivery, emotional expression and storytelling are judged by nobody: no recogniser, meter or tested model can."
+ ],
+ "written_at": "2026-12-25T19:24:48Z",
+ "written_by": "independent release-records reviewer (AI model); it has no hearing and claims none",
+ "generator": {
+  "kind": "model",
+  "provider": "ElevenLabs",
+  "model": "eleven_v4"
+ }
+}

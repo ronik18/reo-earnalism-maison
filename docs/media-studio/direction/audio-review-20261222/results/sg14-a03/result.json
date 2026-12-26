@@ -1,0 +1,120 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "11dfd2f6db1de61867b1016e9b63da4b9fbdde67677e8b50ac3ac3ff57afdc46"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg14-a03#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "79cca501ff61a8e23718fe37eb18af9d2f9c7c4f122c7ebf7875de182943aadb"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.sg14-a03#1",
+ "identity": "a7f42ff8653791247723429a0a2e4ffe199e7860a5e5663c72d6bf9b0cdbd3b4",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narrator reads the text accurately word for word with nothing added, omitted, or changed."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words are pronounced clearly and correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is natural and free of synthetic artefacts, clicks, or glitches."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pausing is natural and appropriate for storytelling at clause and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete from the opening word to the final word."
+   },
+   {
+    "answer": "yes",
+    "id": "sentence",
+    "note": "The sentence is spoken completely and clearly in the same voice, running from approximately 47.7 seconds to 59.6 seconds."
+   },
+   {
+    "answer": "yes",
+    "id": "join",
+    "note": "The final word 'thee' resolves naturally, followed by an audible pause of approximately 1.0 second before 'For on the palms' begins."
+   },
+   {
+    "answer": "yes",
+    "id": "delivery",
+    "note": "The question is delivered with audible anger and indignation in a deeper, slower, resonant voice, with strong emphasis placed on 'Who', 'dared', and 'wound'."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/sg14-a03/packet.json",
+  "sha256": "067c8eafad4eaee043c3d9890e02e553b80f7d34caa7d101de59bd533b7d27b7"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "11dfd2f6db1de61867b1016e9b63da4b9fbdde67677e8b50ac3ac3ff57afdc46",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "683ffba45f05a13117d01d85a84a70dec1573719a8d40bff1a0e68748907c56b",
+ "result_sha256": "cd9e0dd29fdb5c4cb3698b377c466281ecd95b469ecb2d05140196864d23de26",
+ "review_id": "sg14-a03",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "20661702cc0a778cf02f3e921f8e1263c07d97315db457a3152b82041853fb76",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1786,
+   "text": 1450
+  },
+  "output_tokens": 1378
+ },
+ "usage_usd": "0.007595",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:49:00Z"
+}

@@ -1,0 +1,42 @@
+{
+ "shot": 63,
+ "clip": "shot-63-finished.mp4",
+ "clip_sha256": "f8e74b9eb91da5730ba326712d36edcabf5007f79472082899641288002957c8",
+ "bytes": 78758221,
+ "frames": 238,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "written": "2026-12-23, after the build, not by it",
+ "how_established": "rev_v9_63.py --out <scratch> was run again with the files below and gave a byte-identical clip (same sha256)",
+ "reproduced_sha256": "f8e74b9eb91da5730ba326712d36edcabf5007f79472082899641288002957c8",
+ "timing_read": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "basis": "named in shots/shot-63.json, which the render reads"
+ },
+ "against_current_timing": "timing-v7 gives shot 63 the same 238 frames; its start is later and the lead before the first word is 0.1913 s against 0.2 s",
+ "grain_luma_sigma": 0.015,
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "inputs": {
+  "docs/media-studio/render/vector/rev_v9_63.py": "c17efe7ef284691378c377bad89c6dbdc05a5f669c687dc128a204f0a6e7655a",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+  "docs/media-studio/render/vector/finish-params.json": "7a97359fa0e0aa524104b96d6952c4b7a4bc25e52d934f31eba2fc294f956b1e",
+  "docs/media-studio/render/vector/shots/shot-63.json": "301bb99beda8ea2906a99a3b8a4b7c0074be9b4c8a4056fabdc4cd89a86996c7"
+ },
+ "inputs_note": "hashes of the files as they stood at the reproduction, not recorded at the first build"
+}

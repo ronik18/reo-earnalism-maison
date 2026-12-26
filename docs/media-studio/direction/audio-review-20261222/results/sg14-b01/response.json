@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4228,
+ "body_sha256": "ca29717ebbe6a856f7fc794dd459c91e0359989ce301778fc369ff4a45b79407",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg14-b01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"two\",\n      \"answer\": \"yes\",\n      \"note\": \"Both occurrences are spoken completely. The first reading occurs from approximately 9.3s to 12.5s, and the second reading occurs from approximately 26.2s to 28.6s.\"\n    },\n    {\n      \"id\": \"differ\",\n      \"answer\": \"yes\",\n      \"note\": \"The two readings differ noticeably. The first reading (09.3s–12.5s) is delivered in a low, deep, rumbling voice at a deliberate, slow pace with suppressed, smoldering anger and moderate loudness, stressing 'Who', 'dared', and 'wound'. The second reading (26.2s–28.6s) is faster, significantly louder, and delivered with sharp, explosive outrage and urgency, with heavier stress across 'Who', 'dared', and 'wound'.\"\n    },\n    {\n      \"id\": \"intent\",\n      \"answer\": \"yes\",\n      \"note\": \"A listener can distinguish different intents: the first reading conveys stunned disbelief and deep, brooding shock upon discovering the wounds, whereas the second reading conveys an active, fierce demand for vengeance and immediate intent to retaliate.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 308,
+  "promptTokenCount": 1882,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 681
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1201
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 421,
+  "totalTokenCount": 2611
+ }
+}

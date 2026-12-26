@@ -62,7 +62,7 @@ def test_ready_report_still_waits_g5(tmp_path):
     h = Harness(tmp_path, GIANT, p5=True)
     rows = h.drive(until_gate="G5")
     row = rows[-1]
-    assert (row["stage"], row["gate"], row["waiting_on"]) == ("watch", "G5", "owner")
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("watch", "G5", "reviewer")
     report, sha = report_of(h.root)
     assert report["verdict"] == "ready_for_owner" and report["blocking_fails"] == []
     assert f"The rubric report {rubric.report_path(h.root, 'film-01')} (sha {sha}) is attached: a proposal, not an approval" \
@@ -72,11 +72,11 @@ def test_ready_report_still_waits_g5(tmp_path):
     assert st["review"]["en"]["rubric"]["verdict"] == "ready_for_owner" and "review" not in st["waiting"]
     rec = Record.load(h.root)
     assert not [e for e in rec.data["events"] if (e["stage"], e["result"]) == ("episodes", "owner_approved")]
-    # only the owner's approval passes it (Task 11: the promo drafts' owner review then stands before G6)
+    # only an approval passes it, here the scripted owner's (Task 11: the promo drafts' review then stands before G6)
     h.models_imported()
     h.actors.owner("G5")
     row = h.step()
-    assert (row["gate"], row["waiting_on"]) == (None, "owner") and "--slot promo" in row["next"]
+    assert (row["gate"], row["waiting_on"]) == (None, "reviewer") and "--slot promo" in row["next"]
     assert state_of(h)["gates"]["G5"]["status"] == "passed" and state_of(h)["gates"]["G6"]["status"] != "passed"
 
 
@@ -219,7 +219,7 @@ def test_derived_language_has_its_own_rubric(tmp_path):
     report, sha = report_of(child)
     assert report["lang"] == "en" and report["label"] == "AI translation" and report["role"] == "translation"
     assert report["verdict"] == "ready_for_owner"
-    assert rows[-1]["lang"] == "en" and rows[-1]["gate"] == "G5" and rows[-1]["waiting_on"] == "owner"
+    assert rows[-1]["lang"] == "en" and rows[-1]["gate"] == "G5" and rows[-1]["waiting_on"] == "reviewer"
     assert str(rubric.report_path(child, "film-01")) in rows[-1]["next"]
     assert state_of(h)["review"]["en"]["rubric"]["path"] == "langs/en/make/review/rubric-film-01.json"
     assert report_of(h.root)[0]["verdict"] == "ready_for_owner" and report_of(h.root)[0]["lang"] == "bn"   # the source's own, from its G5
@@ -248,7 +248,7 @@ NEW_REFUSED = ("--waive", "social", "bundle-film", "r2-upload", "r2-probe")
 
 def promo_wait(lang=None):
     """The drive stops at the owner's review of `lang`'s drafts (None: the source's)."""
-    return lambda r: r["waiting_on"] == "owner" and r["gate"] is None and "--slot promo" in r["next"] \
+    return lambda r: r["waiting_on"] == "reviewer" and r["gate"] is None and "--slot promo" in r["next"] \
         and r.get("lang") == lang
 
 
@@ -257,9 +257,8 @@ def promo_events(root, kind=make.PROMO_DRAFTED_EVENT):
 
 
 def owner_text(h, root, lang, n, sha):
-    cmd = (f"{cli.PROG} make-review --root {root} --slot promo --lang {lang} --record --sha {sha} --by <owner> "
-           "--quote \"<the owner's words>\"")
-    return (f"The owner reviews the drafts in {root / 'make' / 'promo' / lang / f'draft-{n:03d}'} (nothing is uploaded, "
+    cmd = f"{cli.PROG} make-review --root {root} --slot promo --lang {lang} --record --sha {sha} --independent-review"
+    return (f"An independent reviewer checks the drafts in {root / 'make' / 'promo' / lang / f'draft-{n:03d}'} (nothing is uploaded, "
             f"staged or published): `{cmd}`")
 
 
@@ -267,7 +266,7 @@ def test_drafts_follow_g5_and_wait_owner(tmp_path):
     h = Harness(tmp_path, GIANT, p5=True)
     g5 = h.drive(until_gate="G5")[-1]
     row = h.step()   # the owner has not watched: nothing is cut, and G5 still waits on the owner
-    assert (row["stage"], row["gate"], row["waiting_on"], row["next"]) == (g5["stage"], "G5", "owner", g5["next"])
+    assert (row["stage"], row["gate"], row["waiting_on"], row["next"]) == (g5["stage"], "G5", "reviewer", g5["next"])
     assert not (h.root / "make" / "promo").exists() and not promo_events(h.root)
     h.models_imported()
     h.actors.owner("G5")
@@ -282,7 +281,7 @@ def test_drafts_follow_g5_and_wait_owner(tmp_path):
     assert doc["film"]["mp4_sha256"] == promo.film_source(Record.load(h.root), h.root, "film-01")["mp4_sha256"]
     for a in doc["assets"].values():
         assert promo.sha256_file(d / "draft-001" / a["file"]) == a["sha256"] and "label" not in a
-    assert (row["stage"], row["gate"], row["waiting_on"]) == ("publish", None, "owner")
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("publish", None, "reviewer")
     assert row["next"] == owner_text(h, h.root, "en", 1, sha)
     st = state_of(h)
     assert st["waiting"]["review"] == "promo" and st["gates"]["G5"]["status"] == "passed"
@@ -367,7 +366,7 @@ def test_changed_film_reopens_review(tmp_path):
     mp4 = h.root / "film" / "film-01" / "film-01.mp4"
     assert promo.stale(h.root, "en", Record.load(h.root))             # the drafts are of the old cut
     rows = h.drive(until_gate="G6", stop=promo_wait())
-    assert [r for r in rows if r["gate"] == "G5" and r["waiting_on"] == "owner"]   # the owner watched the new cut
+    assert [r for r in rows if r["gate"] == "G5" and r["waiting_on"] == "reviewer"]   # the new cut is checked again
     doc, sha = promo.current(h.root, "en")
     assert doc["n"] == 2 and sha != old and rows[-1]["next"] == owner_text(h, h.root, "en", 2, sha)
     assert doc["film"]["mp4_sha256"] == promo.sha256_file(mp4)
@@ -406,7 +405,7 @@ def test_make_never_runs_publish_commands(tmp_path):
 def test_derived_language_drafts_labelled(tmp_path):
     h = Harness(tmp_path, BNEN, langs=("bn", "en"), p5=True)
     rows = h.drive(until_gate="G6", max_runs=60, stop=promo_wait("en"))
-    assert rows[-1]["lang"] == "en" and rows[-1]["next"].startswith(f"en ({LABEL}): The owner reviews the drafts")
+    assert rows[-1]["lang"] == "en" and rows[-1]["next"].startswith(f"en ({LABEL}): An independent reviewer checks the drafts")
     child = h.root_of("en")
     en, en_sha = promo.current(child, "en")
     bn, _ = promo.current(h.root, "bn")

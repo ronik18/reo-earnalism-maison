@@ -1,0 +1,31 @@
+{
+ "shot": 35,
+ "maps": {},
+ "clip": "shot-35-finished.mp4",
+ "clip_sha256": "9f0dbaa0794cf394e879e634f3795c48ab8d9feb76a598a76f2661718f042a21",
+ "bytes": 804845,
+ "frames": 208,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "layout_check": [],
+ "code": {
+  "production/audiovisual/earth-stops/master-v22b/lib.py": "e1d0a34bdccdad34cb765b9cb235c2de68192b067e00fc7f21adbce414251976",
+  "production/audiovisual/earth-stops/master-v22b/shot35.py": "911b5b00d2385ec1c0dba6e430c38eabe5bf7c7e29a4843690c1c24fc7fa077b",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+ },
+ "state": "maker's build; not accepted",
+ "after_build": {
+  "file": "production/audiovisual/earth-stops/master-v22b/lib.py",
+  "sha256": "f39b525bf6c6dadf7812e9c145b0da5d7e1d357f6fa45c530b2e8b7b48d7732f",
+  "note": "layout refusal added after this clip was built; drawing code unchanged, clip not re-rendered; `code` is as built"
+ }
+}

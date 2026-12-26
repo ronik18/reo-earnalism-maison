@@ -1,0 +1,54 @@
+{
+ "schema": "earth-stops.sea-ice-mend/1",
+ "out": "day_8192_june_ice.png",
+ "out_sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+ "out_bytes": 20822547,
+ "inputs": {
+  "land_ocean_ice_2048.tif": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+  "day_8192_june.png": "c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd",
+  "water_mask.png": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38"
+ },
+ "params": {
+  "POLAR_N": 4096,
+  "POLAR_COLAT": 42.0,
+  "SIGMA_KM": 22.0,
+  "EDGE_KM": 9.0,
+  "SEAM_AT": [
+   69.9,
+   180.0
+  ],
+  "SEAM_RADIUS_KM": 330.0,
+  "SEAM_SIGMA_KM": 75.0,
+  "RAMP_N": [
+   50.0,
+   52.0
+  ],
+  "COLOUR_SIGMA_KM": 40.0,
+  "km_per_polar_px": 2.28
+ },
+ "cover_above_half": {
+  "first_file": 2310604,
+  "mended": 2316440
+ },
+ "pole_rows_mean": {
+  "first_file": 0.98,
+  "mended": 0.98
+ },
+ "measured_on": "the ice cover before the water rule (the coast's own edge is not the ice's)",
+ "edge_axis_share_within_5deg": {
+  "first_file": [
+   0.46985541765132766,
+   107482
+  ],
+  "mended": [
+   0.09966986794717887,
+   33320
+  ]
+ },
+ "seam_180_longest_jump_km": {
+  "first_file": 156.4,
+  "mended": 4.9
+ },
+ "texels_changed_by_half_or_more": 30681,
+ "max_abs_change_outside_seam_zone_note": "an edge moves by up to about SIGMA_KM; inside the seam zone the edge is interpolated, not data"
+}

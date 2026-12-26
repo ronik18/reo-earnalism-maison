@@ -1,0 +1,53 @@
+{
+  "aspect_ratio": null,
+  "audio": {
+    "kind": "sfx",
+    "language": null,
+    "text": null
+  },
+  "category": "A",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "audio",
+      "source": null,
+      "statement": "The sound is a low rumble resembling distant thunder."
+    },
+    {
+      "id": "c2",
+      "kind": "audio",
+      "source": null,
+      "statement": "It swells gradually and then fades, over about eight seconds."
+    },
+    {
+      "id": "c3",
+      "kind": "audio",
+      "source": null,
+      "statement": "No music, voices or other sounds are added."
+    },
+    {
+      "id": "c4",
+      "kind": "audio",
+      "source": null,
+      "statement": "The sound has no clipping, dropouts or artefacts."
+    }
+  ],
+  "duration_s": 8,
+  "id": "D-A-3",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "all",
+  "prompt": "A single low, deep rumble that swells slowly over eight seconds, like distant thunder rolling across an open plain, then fades to quiet. No music and no voices.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand, and makes no factual claim.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "audio",
+  "status": "draft",
+  "tasks": [
+    "audio"
+  ],
+  "version": 1,
+  "why": "Tests whether an audio model delivers exactly the sound and shape asked for."
+}

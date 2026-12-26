@@ -1,0 +1,57 @@
+{
+ "schema": "eav.handoff-receipt/1",
+ "written_at": "2026-12-22T06:47:26Z",
+ "what": "Seven narration files (Earth corrected takes and proposed master v6; the two Thakurda source-correction pickups) placed in the other owner's private receipt folder on the owner's computer, subfolder narration-20261222/files, with MANIFEST.json.",
+ "route": "one stored package (sha256 e5f9c5822903e4fd400d97adfce9a949c0fa9ddf6a83ac13a97ba4852d4b842d, 79563550 bytes) in the private store; one signed download entry sealed to a one-time certificate made on the owner's computer (SHA-256 fingerprint 89:69:DC:45:7C:0E:CD:ED:EF:0F:CA:16:D0:BE:AC:0E:8D:40:D4:8D:32:71:C3:4B:BB:E2:47:EC:B6:95:D1:3B); decrypted and fetched there without the link being printed; no link, key or store name is in git, chat, a comment or a log",
+ "files": [
+  {
+   "name": "narration-master-v6.wav",
+   "sha256": "78e6b314383a3361822418d019f37b45c971b1509bb53b74cb290c387278e056",
+   "bytes": 76674102,
+   "delivered_and_read_back": "yes"
+  },
+  {
+   "name": "p08-s44-t01.mp3",
+   "sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+   "bytes": 140884,
+   "delivered_and_read_back": "yes"
+  },
+  {
+   "name": "p08-t06.mp3",
+   "sha256": "9236e2bd80ed3eebf646e560cde86a023381fda5371ab52314c62729f2ef9772",
+   "bytes": 877315,
+   "delivered_and_read_back": "yes"
+  },
+  {
+   "name": "p12-s71-t01.mp3",
+   "sha256": "75b6d4e0276f15c55303ad9727595226cb2a8c6336d696d3c6a513733c4f4af4",
+   "bytes": 151333,
+   "delivered_and_read_back": "yes"
+  },
+  {
+   "name": "p12-t03.mp3",
+   "sha256": "330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b",
+   "bytes": 1268107,
+   "delivered_and_read_back": "yes"
+  },
+  {
+   "name": "p1-f01s005-sentence-t01.mp3",
+   "sha256": "43d912b518fa22765c9e932881076ccef186b7bd8e18c61f0907267ff873376b",
+   "bytes": 253733,
+   "delivered_and_read_back": "yes"
+  },
+  {
+   "name": "p2-f01s028-003-seg1-t02.mp3",
+   "sha256": "9d3e006ae2e635d881b91579379da0eb75af2dba60bc91faf3b79e1e2f9effc8",
+   "bytes": 196055,
+   "delivered_and_read_back": "yes"
+  }
+ ],
+ "package_read_back": "yes (sha256 and bytes equal)",
+ "free_space_on_destination": "read before and after; about 4.2 GiB free after, which is below the renderer's guard level, so no render may start there until space is reclaimed by its owner; nothing was deleted, moved or overwritten",
+ "left_on_that_computer": "the package, the unpacked files, and a hidden transfer folder with the one-time key, certificate and ciphertext (root deletes nothing there; the other owner may remove them)",
+ "cost": "one one-off signing job on the existing service, as in earlier transfers; one package object in the existing store",
+ "received_by_the_other_owner": "CONFIRMED by sha256 for all seven files in pull request 136 comment 7940682442 (recorded 2026-12-22T07:06:03Z). Receipt of bytes only: it is not a review, a listening verdict or an acceptance of any take.",
+ "authority": "owner section AG, 22 December 2026",
+ "earlier_attempt": "2026-12-22: not delivered (the worker's access to the owner's computer was refused); then the sealed route stopped on an expired receiver certificate"
+}

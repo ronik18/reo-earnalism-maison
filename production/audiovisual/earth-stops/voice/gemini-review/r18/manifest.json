@@ -1,0 +1,109 @@
+{
+ "schema": "earth-stops.narration-listening-manifest/1",
+ "round": "r18",
+ "status": "COMPLETE, 22 December 2026: controls c01 and c02 right, c03 wrong; a01, a02 and m01 then sent once each for w1, n1 and j1 only, on root's ruling. See reading.json",
+ "models": [
+  "gemini-3.8-flash"
+ ],
+ "thinking_level": "medium",
+ "rubric_version": "narration-master/2",
+ "master": "media/narration-master-v7/narration-master-v7.wav",
+ "master_sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+ "passages": "voice/passages-v8.json",
+ "checks": {
+  "w1": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard.",
+  "w2": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not.",
+  "w3": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?",
+  "w4": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?",
+  "w5": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?",
+  "w7": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?",
+  "w8": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?",
+  "n1": "Is every number spoken correctly and clearly? Check each year, decimal and figure in thousands digit by digit, and give a finding, with its time and what you heard, for each number that is wrong, unclear, swallowed or could be taken for another figure.",
+  "j1": "Listen for joins. Does the whole recording sound like one continuous recording by one narrator, with no sentence that differs audibly from the sentences around it in voice, pitch, pace, loudness, tone or room sound? Answer no if any sentence stands out, and give a finding with its start and end time and what differs.",
+  "r1": "Listen to the background in the pauses. Is it free of any pulse, repeating pattern, loop, hiss step or abrupt change? Answer no if you hear one, and give a finding with its time."
+ },
+ "whole_master_checks": {
+  "m1": "Taking each paragraph of the text as a whole, does every paragraph match the paragraphs beside it in loudness, brightness and tone? Answer no if one is duller, quieter or different, and give its start and end time.",
+  "m2": "Is every unit and proper name (among them NOAA, NASA, Coriolis, joules, Celsius, Venus and Mercury, where the text has them) pronounced as an educated English speaker would say it? Give a finding with the time for each that is not."
+ },
+ "derivation": "each take.mp3 is one 128 kbit/s mono mp3 encode of samples of master v7 (c01: of master v5), made for the reviewer only; nothing is spliced or gained except what a control states",
+ "order": "send the controls c01 to c03 first with --capability-control; a check whose control is not answered no stays a note. The packets of a01, a02 and m01 do not say which sentence is new.",
+ "limits": "advice, not acceptance and not a listen by a person; pace and pauses (w4, w5) and tone across the film (m1) have no control in this round",
+ "items": [
+  {
+   "review_id": "es-narr-r18-a01",
+   "role": "take",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "f0f76dfc1e04b8e01cfdd92b93e4e845906b53805ca21824b14afb44c038e947",
+   "bytes": 876897,
+   "seconds": 54.73,
+   "passage": "p08",
+   "take": "p08-t07"
+  },
+  {
+   "review_id": "es-narr-r18-a02",
+   "role": "take",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "c6b5f74915935e509a745e227f80f326c9a51d1025702b1d5aa0adeae955310d",
+   "bytes": 1334562,
+   "seconds": 83.35,
+   "passage": "p12",
+   "take": "p12-t04"
+  },
+  {
+   "review_id": "es-narr-r18-m01",
+   "role": "master",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "af02a7be9ce38cf3f715fce3c3660635c46f744cb1c2a52ba20bb66c7de4e2ac",
+   "bytes": 8586990,
+   "seconds": 536.625,
+   "master_sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7"
+  },
+  {
+   "review_id": "es-narr-r18-c01",
+   "role": "control",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "e9b715ca7859447d187682b3045b3e5fc26df77b3d2503501fbfc1e51ead8034",
+   "bytes": 494882,
+   "seconds": 30.86,
+   "must_answer_no": [
+    "w1",
+    "n1"
+   ],
+   "defect": "the old take: \"about two milliseconds ... since around 1820\" where the text has the new sentence"
+  },
+  {
+   "review_id": "es-narr-r18-c02",
+   "role": "control",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "4f84f8e64300738a72e2429cb121c806e2b3ae98238bec38d076682c2462bb17",
+   "bytes": 499062,
+   "seconds": 31.12,
+   "must_answer_no": [
+    "j1"
+   ],
+   "defect": "the sentence \"Liquid iron ... magnetic field.\" raised by 4 dB and two semitones"
+  },
+  {
+   "review_id": "es-narr-r18-c03",
+   "role": "control",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "1d01f7a295f5d895814b7623ce75a1f54cefc384c128fd8dbde3896114982503",
+   "bytes": 457684,
+   "seconds": 28.54,
+   "must_answer_no": [
+    "r1"
+   ],
+   "defect": "the skill's 0.22 s loop in the gap between the two paragraphs, at -60 dBFS"
+  }
+ ],
+ "removed_before_sending": {
+  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
+  "why": "22 December 2026: root ordered that affect and emotional delivery stay HOLD and are not asked of the model, which failed that control earlier. Removed from all six packets before any request."
+ },
+ "asked_of_a01_a02_m01": [
+  "w1",
+  "n1",
+  "j1"
+ ]
+}

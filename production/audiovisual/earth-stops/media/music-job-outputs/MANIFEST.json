@@ -1,0 +1,20 @@
+{
+ "note": "This is the unmodified output archive of the music job music-4285f52d as received; its rights rows are in rights/assets.json and stay HOLD.",
+ "written_utc": "2026-12-19T01:18Z",
+ "files": [
+  {
+   "file": "music-4285f52d-outputs.tar",
+   "bytes": 260874240,
+   "sha256": "59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02",
+   "origin": "arrive-music-manifest/outputs.tar",
+   "action": "moved"
+  },
+  {
+   "file": "music-4285f52d-outputs-members-manifest.json",
+   "bytes": 5904,
+   "sha256": "8531e5efa785d509c77e1a56d5e2752989186ea848f775fd9c8abe8a7f1d05ee",
+   "origin": "arrive-music-manifest/members/manifest.json",
+   "action": "copied"
+  }
+ ]
+}

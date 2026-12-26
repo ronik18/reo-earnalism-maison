@@ -1,0 +1,79 @@
+{
+ "schema": "earthstops.font-checks/2",
+ "at": "2026-12-24T05:14:55Z",
+ "by": "model-reviewer-releasegate-claude",
+ "rows": [
+  {
+   "asset": "font-inter-regular",
+   "file": "rights/fonts/Inter-Regular.otf",
+   "sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+   "licence_file": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+   "licence_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+   "result": "The font file in rights/fonts/ has the sha256 of the row. The upstream Inter v4.0 licence file was fetched again on 24 December 2026 and is byte-equal to the copy on file."
+  },
+  {
+   "asset": "font-inter-medium",
+   "file": "rights/fonts/Inter-Medium.otf",
+   "sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+   "licence_file": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+   "licence_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+   "result": "The font file in rights/fonts/ has the sha256 of the row. The upstream Inter v4.0 licence file was fetched again on 24 December 2026 and is byte-equal to the copy on file."
+  },
+  {
+   "asset": "font-inter-semibold",
+   "file": "rights/fonts/Inter-SemiBold.otf",
+   "sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+   "licence_file": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+   "licence_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+   "result": "The font file in rights/fonts/ has the sha256 of the row. The upstream Inter v4.0 licence file was fetched again on 24 December 2026 and is byte-equal to the copy on file."
+  },
+  {
+   "asset": "font-inter-bold",
+   "file": "rights/fonts/Inter-Bold.otf",
+   "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+   "licence_file": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+   "licence_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+   "result": "The font file in rights/fonts/ has the sha256 of the row. The upstream Inter v4.0 licence file was fetched again on 24 December 2026 and is byte-equal to the copy on file."
+  },
+  {
+   "asset": "font-interdisplay-semibold",
+   "file": "rights/fonts/InterDisplay-SemiBold.otf",
+   "sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+   "licence_file": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+   "licence_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+   "result": "The font file in rights/fonts/ has the sha256 of the row. The upstream Inter v4.0 licence file was fetched again on 24 December 2026 and is byte-equal to the copy on file."
+  },
+  {
+   "asset": "font-interdisplay-bold",
+   "file": "rights/fonts/InterDisplay-Bold.otf",
+   "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+   "licence_file": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+   "licence_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+   "result": "The font file in rights/fonts/ has the sha256 of the row. The upstream Inter v4.0 licence file was fetched again on 24 December 2026 and is byte-equal to the copy on file."
+  },
+  {
+   "asset": "font-marcellus-regular",
+   "file": "rights/fonts/Marcellus-Regular-latin.woff",
+   "sha256": "7083fa63e075a796f4beef9293fbc29a80be738d84bbfd89a20ddcdfc5c82198",
+   "licence_file": "rights/licences/marcellus-5.3.0-OFL-LICENSE.txt",
+   "licence_sha256": "a015677ab0010a8c14729226613516401d56e7c0f929ae54f1549eada2bab12c",
+   "result": "The font file in rights/fonts/ has the sha256 of the row and is byte-equal to the file inside the published npm package @fontsource/marcellus 5.3.0, downloaded and unpacked on 24 December 2026."
+  },
+  {
+   "asset": "font-cormorant-garamond",
+   "file": "rights/fonts/cormorant-garamond-latin-wght-normal.woff2",
+   "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+   "licence_file": "rights/licences/cormorant-garamond-variable-5.3.0-OFL-LICENSE.txt",
+   "licence_sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+   "result": "The font file in rights/fonts/ has the sha256 of the row and is byte-equal to the file inside the published npm package @fontsource-variable/cormorant-garamond 5.3.0, downloaded and unpacked on 24 December 2026."
+  },
+  {
+   "asset": "font-dm-sans",
+   "file": "rights/fonts/dm-sans-latin-standard-normal.woff2",
+   "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
+   "licence_file": "rights/licences/dm-sans-variable-5.3.0-OFL-LICENSE.txt",
+   "licence_sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+   "result": "The font file in rights/fonts/ has the sha256 of the row and is byte-equal to the file inside the published npm package @fontsource-variable/dm-sans 5.3.0, downloaded and unpacked on 24 December 2026."
+  }
+ ]
+}

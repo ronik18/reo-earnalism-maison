@@ -1,0 +1,101 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "c06555c7fc3206a5d326c6e40630a5f57c84200a849fc8695ab8d39b82b64f2d"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-vc-s7#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "clip.mp4",
+  "role": "video",
+  "sha256": "b6ae6dd614e5c093b606c3268e03d452965ae5c5de256de58b64ea2df209debc"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 1,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-vc-s7#1",
+ "identity": "1253f74511f2c02e537910cec30e1c1da7a4f2a4646fe9acf5220de65cdbf186",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "k1",
+    "note": "All animated diagrams and views remain in continuous motion without any freeze."
+   },
+   {
+    "answer": "yes",
+    "id": "k2",
+    "note": "There are no sudden blank or black frame dropouts mid-scene."
+   },
+   {
+    "answer": "no",
+    "id": "k3",
+    "note": "Scrambled digital corruption blocks appear across the frame around 00:27."
+   },
+   {
+    "answer": "yes",
+    "id": "k4",
+    "note": "All on-screen numbers, captions, and text align with the narration."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "k3",
+    "locator": "00:27",
+    "observation": "Digital corruption appears across the upper and middle portions of the screen, showing large scrambled, multicolored macroblocks and pixelated mosaic artifacts.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-vc-s7/packet.json",
+  "sha256": "3ce04b52ba926e9175ac9a913c053149549caa8a2ec5a93cb956f6f00203dd45"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "c06555c7fc3206a5d326c6e40630a5f57c84200a849fc8695ab8d39b82b64f2d",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "4f2121d6351ff8ebe8fbe81063dfaeb8fd63e677c4479fae9087d1ec4d5c0edb",
+ "result_sha256": "c59f7afbde28b72d734e3e3419e6e6bd10db7607a3ecafb7097380ff1c26695a",
+ "review_id": "es-vc-s7",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 858,
+   "video": 4095
+  },
+  "output_tokens": 1073
+ },
+ "usage_usd": "0.007739",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T18:33:38Z"
+}

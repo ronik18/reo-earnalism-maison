@@ -1,0 +1,15 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-frost-default",
+      "prompt": "the Frost, a thin small child-sized sprite with pale silver skin, a small plain nose and small rounded human ears half hidden under spiky frosty white hair, wearing a simple soft loose tunic of plain silver-grey woven cloth that falls in folds to the knee, tied at the waist with a thin cord, thin bare arms and legs, standing alone and facing forward, full figure; one hand holds a long thin calligraphy brush whose bristles are tied straight onto the plain wooden handle and taper to a single fine dark point; the other arm hangs straight down beside the tunic with that hand relaxed and the five fingers resting together; both bare feet stand flat on the ground, each with five small toes; a plain smooth pale ground and a plain soft sky",
+      "seed": 95305,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "pointed ears, elf ears, pink nose, round brush head, mop brush, metal ferrule, metal band, spread fingers, six fingers, four fingers, four toes, arm held out, clenched hand, second brush, marks on the ground, armour, cape, wings, icicles, frame, border, text, letters, extra people, photorealistic, 3d render"
+    }
+  ]
+}

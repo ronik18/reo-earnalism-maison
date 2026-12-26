@@ -1,0 +1,816 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "g7",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "answers": [
+  "repair-clip-review-g6-20261223.md (P-01)"
+ ],
+ "not_seen": "The clip was not seen laid in a cut, with sound, with captions or in real time. The maker looked at decoded frames only.",
+ "cost": "none: no generator, GPU or paid call",
+ "assets": [
+  {
+   "id": "THK-F5-S6-kusum-wide-v3",
+   "repair": "F5 Kusum, batch g7",
+   "status": "PROPOSED",
+   "answers": [
+    "P-01"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
+   "derived_from": "batch g6's drawing with the far upper arm added; stills f01s023-6-face-down-covered-arm-joined-rising-half and -rising",
+   "box0": [
+    295.16,
+    221.18,
+    1220.38,
+    741.61
+   ],
+   "box1": [
+    370.0,
+    284.0,
+    1210.0,
+    756.5
+   ],
+   "j_in": 32511,
+   "j_out": 32598,
+   "head": 12,
+   "tail": 12,
+   "words": "আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে",
+   "clip": {
+    "file": "media/repair-assets-20261223g7/THK-F5-S6-kusum-wide-v3.mp4",
+    "sha256": "e32a1ef694eb7123f44a576e233dc6e14dca26490a24eff271194adbf9bf68e4",
+    "bytes": 1401922,
+    "frames": 112,
+    "slot_frames": 88,
+    "raw_frames_sha256": "02f74593395839ffe31c5ba71580d9ccecdcde51f229e39d741806a04e8c3f4d",
+    "decoded_frames": 112,
+    "repeated_frames": 0,
+    "max_luma_step": 0.068,
+    "enlargement_max": 2.286,
+    "edge_width_px": [
+     1.84,
+     1.91
+    ]
+   },
+   "replaces": "THK-F5-S6-kusum-wide-v2 a9b419f0 (rejected, withdrawn); in the cut, scene 23 shot 6, film frames 32511 to 32598",
+   "film_time": [
+    "22:34.625",
+    "22:38.292"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in from S5b-detail-v2 at 32511; hard cut out to S7-v5 at 32599. Do not retime or slip: it is the same shot as the other two wides.",
+   "conditions": [
+    "Lay as one set: S4-wide-v2 (ae509bc1) and S5a-wide-v2 (7b5c0dfd) of batch g6, S5b-detail-v2 (fd1684da) of batch g5, S6-wide-v3, then S7-v5 and the rest as batch g5's record says. S6-wide-v2 (a9b419f0) is withdrawn.",
+    "P-02, P-03 and P-04 of the retest stand as conditions on all three wides.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "One thing is added to batch g6's drawing: her far arm's upper arm, from the elbow on the mat to her far shoulder. While her face lies on that arm it is wholly under her head and neck: the pictures given to the encoder before the rise (film frames up to 32573) are batch g6's own, checked at four states of the sob with no pixel different. In the decoded clip 61 of those 75 frames are identical to S6-wide-v2 and the rest, from clip frame 61, differ only through the encoder (largest mean difference 0.1493 of 255).",
+    "During the rise (film frames 32574 to 32598, and the tail handle to 32610) the forearm, the elbow and the upper arm are one arm running up under her head into her shoulder. Along the upper arm's path, 12 samples a frame: S6-wide-v2 showed bed cloth there in frames 32589 to 32610 (up to 12 of 12 samples); S6-wide-v3 shows none in any of the 37 frames, and skin in all 12 samples at 32598. The maker also looked at every one of those 37 frames, enlarged.",
+    "At the last slot frame 1203 pixels differ from S6-wide-v2 by more than 12 of 255, 1187 of them in the far arm's part of the picture.",
+    "The elbow keeps the forearm's rounded corner below the upper arm, as a small knob. The upper arm is short (the shoulder is under her neck) and bare: the sleeve would lie where the hair covers it. The arm reads as lying flat and bending up into the head's shadow; it has no modelling beyond one shade.",
+    "Not changed, because the three wides are one drawing and only shot 6 was to be made again: the near arm's length and its hand's fingers (P-03), the plain body (P-02), the feet (P-04). Changing them here alone would break the match with S4-wide-v2 and S5a-wide-v2. They stay conditions on all three wides; curing them means building the three again from one drawing.",
+    "Cover, level back, face down and the sob are batch g6's, unchanged; the rise itself is unchanged (7 degrees by frame 32602). Step of mean luma: -0.9 from the detail, -8.8 into S7-v5. Edge width 1.84 to 1.91 px."
+   ]
+  }
+ ],
+ "withdrawn": [
+  "THK-F5-S6-kusum-wide-v2 a9b419f0"
+ ],
+ "lay_as_one_set": "Lay as one set: S4-wide-v2 (ae509bc1) and S5a-wide-v2 (7b5c0dfd) of batch g6, S5b-detail-v2 (fd1684da) of batch g5, S6-wide-v3, then S7-v5 and the rest as batch g5's record says. S6-wide-v2 (a9b419f0) is withdrawn.",
+ "review_findings": [
+  {
+   "id": "P-01",
+   "disposition": "FIXED by maker, UNTESTED by review",
+   "what": "Elbow and upper arm drawn; the forearm stays joined through the whole rise and the tail handle."
+  },
+  {
+   "id": "P-02, P-03, P-04",
+   "disposition": "OPEN, left as they were (not safe in one clip of three)",
+   "what": "Plain body, short near arm and mitten hand, feet."
+  },
+  {
+   "id": "N-04, N-06",
+   "disposition": "OPEN, not in this batch",
+   "what": "The detail's wall and bangle; the day window."
+  }
+ ],
+ "derived_stills": [
+  {
+   "file": "media/repair-assets-20261223g7/f01s023-6-face-down-covered-arm-joined-rising-half.png",
+   "sha256": "58a399ae09c98329606d4cde41594e9a8eafa83ef62da180549005b50296a963"
+  },
+  {
+   "file": "media/repair-assets-20261223g7/f01s023-6-face-down-covered-arm-joined-rising.png",
+   "sha256": "7dc063c159c0dd5544ba9f41b8defa6387e98e2e85c71ee2aca08918b37826a7"
+  }
+ ],
+ "measurements": {
+  "how": "decoded from the clips, against S6-wide-v2 frame by frame; samples along the upper arm's path are taken from the builder's own geometry and classed by colour as skin, bed cloth or covered",
+  "before_the_rise": {
+   "frames_decoding_identical_to_v2": 61,
+   "frames": 75,
+   "first_clip_frame_that_differs": 61,
+   "largest_mean_difference_of_255": 0.1493,
+   "largest_single_pixel_difference": 24.0,
+   "note": "the pictures given to the encoder are the same before the rise; the last frames differ only through the encoder's look-ahead"
+  },
+  "along_the_upper_arm": {
+   "frames_with_bed_cloth_showing_v2": [
+    32589,
+    32590,
+    32591,
+    32592,
+    32593,
+    32594,
+    32595,
+    32596,
+    32597,
+    32598,
+    32599,
+    32600,
+    32601,
+    32602,
+    32603,
+    32604,
+    32605,
+    32606,
+    32607,
+    32608,
+    32609,
+    32610
+   ],
+   "frames_with_bed_cloth_showing_v3": [],
+   "most_bed_cloth_samples_v2": 12,
+   "most_bed_cloth_samples_v3": 0,
+   "per_frame": [
+    {
+     "film_frame": 32574,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32575,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32576,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32577,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32578,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32579,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32580,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32581,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32582,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32583,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32584,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32585,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32586,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32587,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32588,
+     "v2_bed_cloth": 0,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 0
+    },
+    {
+     "film_frame": 32589,
+     "v2_bed_cloth": 1,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 1
+    },
+    {
+     "film_frame": 32590,
+     "v2_bed_cloth": 1,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 1
+    },
+    {
+     "film_frame": 32591,
+     "v2_bed_cloth": 1,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 1
+    },
+    {
+     "film_frame": 32592,
+     "v2_bed_cloth": 2,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 2
+    },
+    {
+     "film_frame": 32593,
+     "v2_bed_cloth": 2,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 3
+    },
+    {
+     "film_frame": 32594,
+     "v2_bed_cloth": 4,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 5
+    },
+    {
+     "film_frame": 32595,
+     "v2_bed_cloth": 7,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 7
+    },
+    {
+     "film_frame": 32596,
+     "v2_bed_cloth": 10,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32597,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32598,
+     "v2_bed_cloth": 12,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32599,
+     "v2_bed_cloth": 12,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32600,
+     "v2_bed_cloth": 12,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32601,
+     "v2_bed_cloth": 12,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32602,
+     "v2_bed_cloth": 12,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32603,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32604,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32605,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32606,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32607,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32608,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32609,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    },
+    {
+     "film_frame": 32610,
+     "v2_bed_cloth": 11,
+     "v2_skin": 0,
+     "v3_bed_cloth": 0,
+     "v3_skin": 12
+    }
+   ]
+  },
+  "during_the_rise_changed_pixels": [
+   {
+    "film_frame": 32574,
+    "changed_pixels_over_12": 9,
+    "changed_box_still_xyxy": [
+     638,
+     515,
+     1021,
+     562
+    ]
+   },
+   {
+    "film_frame": 32575,
+    "changed_pixels_over_12": 22,
+    "changed_box_still_xyxy": [
+     460,
+     538,
+     753,
+     635
+    ]
+   },
+   {
+    "film_frame": 32576,
+    "changed_pixels_over_12": 33,
+    "changed_box_still_xyxy": [
+     601,
+     538,
+     820,
+     604
+    ]
+   },
+   {
+    "film_frame": 32577,
+    "changed_pixels_over_12": 14,
+    "changed_box_still_xyxy": [
+     590,
+     527,
+     712,
+     560
+    ]
+   },
+   {
+    "film_frame": 32578,
+    "changed_pixels_over_12": 35,
+    "changed_box_still_xyxy": [
+     550,
+     535,
+     897,
+     646
+    ]
+   },
+   {
+    "film_frame": 32579,
+    "changed_pixels_over_12": 12,
+    "changed_box_still_xyxy": [
+     572,
+     523,
+     849,
+     552
+    ]
+   },
+   {
+    "film_frame": 32580,
+    "changed_pixels_over_12": 26,
+    "changed_box_still_xyxy": [
+     573,
+     520,
+     798,
+     605
+    ]
+   },
+   {
+    "film_frame": 32581,
+    "changed_pixels_over_12": 25,
+    "changed_box_still_xyxy": [
+     574,
+     500,
+     820,
+     600
+    ]
+   },
+   {
+    "film_frame": 32582,
+    "changed_pixels_over_12": 30,
+    "changed_box_still_xyxy": [
+     579,
+     521,
+     812,
+     603
+    ]
+   },
+   {
+    "film_frame": 32583,
+    "changed_pixels_over_12": 18,
+    "changed_box_still_xyxy": [
+     582,
+     520,
+     781,
+     549
+    ]
+   },
+   {
+    "film_frame": 32584,
+    "changed_pixels_over_12": 52,
+    "changed_box_still_xyxy": [
+     567,
+     501,
+     824,
+     559
+    ]
+   },
+   {
+    "film_frame": 32585,
+    "changed_pixels_over_12": 102,
+    "changed_box_still_xyxy": [
+     551,
+     518,
+     1003,
+     598
+    ]
+   },
+   {
+    "film_frame": 32586,
+    "changed_pixels_over_12": 103,
+    "changed_box_still_xyxy": [
+     566,
+     506,
+     802,
+     556
+    ]
+   },
+   {
+    "film_frame": 32587,
+    "changed_pixels_over_12": 131,
+    "changed_box_still_xyxy": [
+     579,
+     514,
+     996,
+     556
+    ]
+   },
+   {
+    "film_frame": 32588,
+    "changed_pixels_over_12": 153,
+    "changed_box_still_xyxy": [
+     568,
+     511,
+     964,
+     555
+    ]
+   },
+   {
+    "film_frame": 32589,
+    "changed_pixels_over_12": 205,
+    "changed_box_still_xyxy": [
+     533,
+     504,
+     964,
+     615
+    ]
+   },
+   {
+    "film_frame": 32590,
+    "changed_pixels_over_12": 254,
+    "changed_box_still_xyxy": [
+     569,
+     496,
+     849,
+     603
+    ]
+   },
+   {
+    "film_frame": 32591,
+    "changed_pixels_over_12": 369,
+    "changed_box_still_xyxy": [
+     569,
+     495,
+     964,
+     571
+    ]
+   },
+   {
+    "film_frame": 32592,
+    "changed_pixels_over_12": 533,
+    "changed_box_still_xyxy": [
+     587,
+     494,
+     785,
+     601
+    ]
+   },
+   {
+    "film_frame": 32593,
+    "changed_pixels_over_12": 674,
+    "changed_box_still_xyxy": [
+     570,
+     486,
+     811,
+     583
+    ]
+   },
+   {
+    "film_frame": 32594,
+    "changed_pixels_over_12": 814,
+    "changed_box_still_xyxy": [
+     569,
+     492,
+     963,
+     554
+    ]
+   },
+   {
+    "film_frame": 32595,
+    "changed_pixels_over_12": 949,
+    "changed_box_still_xyxy": [
+     525,
+     508,
+     964,
+     581
+    ]
+   },
+   {
+    "film_frame": 32596,
+    "changed_pixels_over_12": 1043,
+    "changed_box_still_xyxy": [
+     569,
+     473,
+     791,
+     553
+    ]
+   },
+   {
+    "film_frame": 32597,
+    "changed_pixels_over_12": 1113,
+    "changed_box_still_xyxy": [
+     576,
+     507,
+     796,
+     550
+    ]
+   },
+   {
+    "film_frame": 32598,
+    "changed_pixels_over_12": 1203,
+    "changed_box_still_xyxy": [
+     569,
+     501,
+     1006,
+     554
+    ]
+   },
+   {
+    "film_frame": 32599,
+    "changed_pixels_over_12": 1292,
+    "changed_box_still_xyxy": [
+     572,
+     504,
+     1007,
+     596
+    ]
+   },
+   {
+    "film_frame": 32600,
+    "changed_pixels_over_12": 1335,
+    "changed_box_still_xyxy": [
+     576,
+     505,
+     878,
+     602
+    ]
+   },
+   {
+    "film_frame": 32601,
+    "changed_pixels_over_12": 1380,
+    "changed_box_still_xyxy": [
+     580,
+     505,
+     775,
+     552
+    ]
+   },
+   {
+    "film_frame": 32602,
+    "changed_pixels_over_12": 1382,
+    "changed_box_still_xyxy": [
+     520,
+     504,
+     737,
+     603
+    ]
+   },
+   {
+    "film_frame": 32603,
+    "changed_pixels_over_12": 1381,
+    "changed_box_still_xyxy": [
+     597,
+     504,
+     988,
+     602
+    ]
+   },
+   {
+    "film_frame": 32604,
+    "changed_pixels_over_12": 1383,
+    "changed_box_still_xyxy": [
+     597,
+     487,
+     988,
+     620
+    ]
+   },
+   {
+    "film_frame": 32605,
+    "changed_pixels_over_12": 1382,
+    "changed_box_still_xyxy": [
+     550,
+     487,
+     988,
+     620
+    ]
+   },
+   {
+    "film_frame": 32606,
+    "changed_pixels_over_12": 1402,
+    "changed_box_still_xyxy": [
+     550,
+     487,
+     988,
+     620
+    ]
+   },
+   {
+    "film_frame": 32607,
+    "changed_pixels_over_12": 1403,
+    "changed_box_still_xyxy": [
+     516,
+     487,
+     988,
+     620
+    ]
+   },
+   {
+    "film_frame": 32608,
+    "changed_pixels_over_12": 1402,
+    "changed_box_still_xyxy": [
+     516,
+     487,
+     988,
+     620
+    ]
+   },
+   {
+    "film_frame": 32609,
+    "changed_pixels_over_12": 1402,
+    "changed_box_still_xyxy": [
+     516,
+     487,
+     988,
+     620
+    ]
+   },
+   {
+    "film_frame": 32610,
+    "changed_pixels_over_12": 1404,
+    "changed_box_still_xyxy": [
+     516,
+     472,
+     988,
+     620
+    ]
+   }
+  ],
+  "last_slot_frame_changed_pixels": {
+   "total_over_12": 1203,
+   "in_the_far_arms_part": 1187
+  },
+  "cuts": [
+   {
+    "cut": "S5b-detail-v2 to S6-wide-v3",
+    "frames": "32510/32511",
+    "step": -0.9
+   },
+   {
+    "cut": "S6-wide-v3 to S7-v5",
+    "frames": "32598/32599",
+    "step": -8.8
+   }
+  ],
+  "edge_width_px": [
+   1.84,
+   1.91
+  ],
+  "checks": {
+   "id": "THK-F5-S6-kusum-wide-v3",
+   "decoded_frames": 112,
+   "expected_frames": 112,
+   "repeated_frames": 0,
+   "mean_luma_first_slot_frame": 53.76,
+   "mean_luma_last_slot_frame": 54.52,
+   "max_luma_step": 0.068
+  }
+ },
+ "method": "Builder repair-assets-20261223g7/make.py on top of batch g6's, which is not changed: batch g6's figure is drawn with a pen that puts the upper arm in under the forearm and takes the forearm's ink out where the two overlap. Room, camera, sob clock, rise and grade are batch g5's and g6's. 1920x1080, 24 fps, libx264 crf 15, silent.",
+ "open": [
+  "Independent retest of S6-wide-v3, every frame from 32574 to 32610, and of the set in real time.",
+  "P-02 to P-04, N-04, N-06.",
+  "Shot 4's frames in the cut are still unseen."
+ ]
+}

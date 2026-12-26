@@ -1,0 +1,83 @@
+{
+ "target": "film-01",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s008-1",
+   "source": {
+    "ref": "plate-kailas-room-day"
+   },
+   "refs": [
+    {
+     "ref": "anchor-kailas-everyday"
+    }
+   ],
+   "instruction": "Compose the shot in this location plate (picture 1): Kailas babu seated on the white-sheeted chouki, a gentle proud smile, chin raised, eyebrows high as he speaks grandly, in plain bright daylight. Framing: close-up. Picture 2 is kailas's reference sheet; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state.",
+   "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion",
+   "seed": 1332191082,
+   "candidates": 2
+  },
+  {
+   "key": "f01s008-2",
+   "source": {
+    "ref": "plate-kailas-room-day"
+   },
+   "refs": [],
+   "instruction": "Reframe this empty location plate as the shot: medium shot. a large faded painted portrait of a plump moustached zamindar in a plain wooden frame, hung high on the plain wall beside the window, in plain bright daylight. Keep the place exactly as in the plate, lit by plain bright daylight; add no living people, animals or lettering. Skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every surface is plain and unlettered; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state; each object as the subject names it, whole and in its usual form.",
+   "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, blood, red stain, wound, extra person, extra animal, duplicate figure, letters, writing, signage, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion",
+   "seed": 159957193,
+   "candidates": 2
+  },
+  {
+   "key": "f01s008-3",
+   "source": {
+    "ref": "plate-kailas-room-day"
+   },
+   "refs": [
+    {
+     "ref": "anchor-neighbours-default"
+    }
+   ],
+   "instruction": "Compose the shot in this location plate (picture 1): the young neighbour with short black hair, a thick black moustache and a brown cloth tied round his waist and the elder neighbour with the grey-white moustache and cream chadar, seated on a woven mat in white cotton shirts, chuckling warmly with twinkling eyes, faces turned toward the chouki, in plain bright daylight. Framing: medium shot. Picture 2 is neighbours's reference sheet; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered.",
+   "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion",
+   "seed": 2051176055,
+   "candidates": 2
+  },
+  {
+   "key": "f01s008-4",
+   "source": {
+    "ref": "plate-kailas-room-day"
+   },
+   "refs": [
+    {
+     "ref": "anchor-kailas-everyday"
+    },
+    {
+     "ref": "anchor-neighbours-default"
+    }
+   ],
+   "instruction": "Compose the shot in this location plate (picture 1): the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight. Framing: medium shot. Pictures 2 and 3 are the reference sheets of kailas and neighbours, in that order; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; no faces or figures on coins, windows or fabric.",
+   "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion",
+   "seed": 1788442679,
+   "candidates": 2
+  },
+  {
+   "key": "f01s008-5",
+   "source": {
+    "ref": "plate-kailas-room-day"
+   },
+   "refs": [
+    {
+     "ref": "anchor-kailas-everyday"
+    },
+    {
+     "ref": "anchor-neighbours-default"
+    }
+   ],
+   "instruction": "Compose the shot in this location plate (picture 1): seen from the doorway, five white-clad men seen only from behind, three seated on the woven mat and two standing along the side wall, all facing the white-sheeted chouki where a small bald figure with a white moustache sits, in plain bright daylight. Framing: wide. Pictures 2 and 3 are the reference sheets of kailas and neighbours, in that order; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; every outline is continuous and sharp.",
+   "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, crown, king's crown, tiara, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion",
+   "seed": 1498950260,
+   "candidates": 2
+  }
+ ]
+}

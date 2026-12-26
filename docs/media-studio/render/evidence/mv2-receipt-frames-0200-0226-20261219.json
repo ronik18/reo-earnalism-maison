@@ -1,0 +1,363 @@
+{
+ "schema": "earth-stops.host-batch-receipt/1",
+ "at": "2026-12-19T03:01:02Z",
+ "clip": "MV-2",
+ "batch": "earth-mv2-frames-200-226",
+ "frames": "200-226",
+ "from": "second host (arm64), sole producer pid 22432, return code 0, seed 412, 48 samples, Cycles CPU, Blender 5.3.1 (as stated in its manifest)",
+ "archive": {
+  "stated_bytes": 74639360,
+  "measured_bytes": 74639360,
+  "stated_sha256": "d706e36858c3262eabc7869f91b3a9a912a465e501581d7376f54743367cc363",
+  "measured_sha256": "d706e36858c3262eabc7869f91b3a9a912a465e501581d7376f54743367cc363",
+  "members": 28,
+  "note": "27 PNG and MANIFEST.json; regular plain-name files only; read with python -I"
+ },
+ "stored_as": {
+  "folder": "production/audiovisual/earth-stops/media/moving-mv2-second-host",
+  "entry": "mv-2-frames-0200-0226.tar",
+  "media_push": "9 files, 1 uploaded, 8 already present",
+  "media_check": "9 manifest entries present, ok",
+  "read_back": "content-addressed object read once from the store: 74639360 bytes, sha256 equal",
+  "link_count": 1
+ },
+ "verified_here": {
+  "png_sha256_equal_to_manifest": 27,
+  "decoded_rgb_sha256_equal_to_manifest": 27,
+  "byte_counts_equal_to_manifest": 27,
+  "size_mode_equal_to_admitted_frame_1": "2560x1440 RGB 8-bit, 27 of 27",
+  "colour_tags_equal_to_admitted_frame_1": true,
+  "distinct_decoded_hashes": 27,
+  "frame_numbers_exactly_200_to_226": true,
+  "pins_verified": {
+   "spec_sha256": "equal to admission",
+   "code_pins": "equal to admission",
+   "host_input_pins": "equal to admission",
+   "runtime_metadata_sha256": "equal to admission",
+   "admission_receipt_sha256": "equal to admission",
+   "seed_samples_device_blender": "412, 48, CYCLES-CPU, 5.3.1 equal to admission",
+   "closed_receipt_sha256": "the manifest's raw receipt text hashes to 22c37eb49016f64c..., equal to the sender's stated source terminal sha256",
+   "prior_closed_receipt_sha256": "807d5e36e59fbd21..., equals the previous batch's closed receipt sha256",
+   "held_frame_199_file_sha256": "226042aa2895756aa03d925201e6e4e814fc4132506833fd7a2a72b5f9fae6ef equals the sender's prior_frame199 and the stored 160-199 frame"
+  },
+  "pins_unverified": [
+   "principal_admission_ack_sha256 (no record of it held here)",
+   "the sender's CPU-only and no-paid-call statements and its raw receipts are the sender's, read from the manifest only",
+   "principal-side input pins differ from the host's raw map hashes, as in the admission receipt (decoded equal); not re-derived here"
+  ]
+ },
+ "continuity_mean_abs_step": {
+  "frame_198_to_199": 4.83614,
+  "frame_199_to_200": 4.83514,
+  "max_abs_199_to_200": 145,
+  "frame_200_to_201": 4.83238,
+  "frame_225_to_226": 4.87612,
+  "max_abs_225_to_226": 146,
+  "steps_200_to_201_through_225_to_226": {
+   "min": 4.83238,
+   "max": 4.87612,
+   "mean": 4.85145
+  },
+  "note": "steps continue the gentle rise from about 4.84 at the join to about 4.88 by frame 226 (slope +0.0012 per step); smooth, largest step-to-step change 0.00804. Statistical check, not a played viewing."
+ },
+ "frames_detail": [
+  {
+   "frame": 200,
+   "png_sha256": "7b911b6b78d2d917bc05b656a76b6520e0a2a357db23faafff7b9d1c4ad0f9b8",
+   "decoded_rgb_sha256": "f38e9fee973fdf042ba35477b75f90092767559b375176bbefa07e8ee873c187",
+   "bytes": 2706512,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 201,
+   "png_sha256": "45a54b867ada09bff5c60bd85b3d7d69c99430bb418a5fa4902902e7581f0fb7",
+   "decoded_rgb_sha256": "dba660ca75165e3ea2a4d017d46889ecbe1f667731887d97ec8a59c23cde021f",
+   "bytes": 2707887,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 202,
+   "png_sha256": "ff3e873ca0ac218e6316b81bfc175b7246b668f8b2abaee45e79b7d64c328f62",
+   "decoded_rgb_sha256": "a7b8d91bcffb89057f0b400ab19ac6f2948136489764c5b59b160849b016eb84",
+   "bytes": 2709851,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 203,
+   "png_sha256": "c68883b7646a38487abecb177c796d42b321ca57384272e87b316cbdb969e9e4",
+   "decoded_rgb_sha256": "3cbbaaf8d206b1065cb86b6f9d721b1564b88382d4a6c32a9d146cfce3ab0fcf",
+   "bytes": 2710997,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 204,
+   "png_sha256": "17f627eb9ef4b5741fee320b37364775bc128b8a0665ab2d01b82a89bb6686a0",
+   "decoded_rgb_sha256": "3e4441b3132c7213895cbc732aa4f3e3c4c77a7b33cfde53883a780e8c8a152c",
+   "bytes": 2711263,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 205,
+   "png_sha256": "c6952b80efaae1157412efc65a30d3301bbbc70de79c10e79343a3578c943788",
+   "decoded_rgb_sha256": "526ffb2b7c0f34eae59471747829d154d95ba1516ff837538a5eb79c576a0899",
+   "bytes": 2710721,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 206,
+   "png_sha256": "80a3b6b49e72622691a94d2ffd34d92789d1f9e130a98e086d9f3d8942eff0c2",
+   "decoded_rgb_sha256": "f088014280eb9d6e7a94b3390a023420a87f1b82386b6d110045ae056cf7bab8",
+   "bytes": 2711872,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 207,
+   "png_sha256": "eb6f9bc51ee1854f6303b42aa03ed1c27853aa62c06a7d3bfaa30e1cb6c9612e",
+   "decoded_rgb_sha256": "9fee3a680f5262141cdfdcb0fec6e07f7a2514e1b0a5a3a1fb5f83c1df9bce62",
+   "bytes": 2712371,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 208,
+   "png_sha256": "2b42edd525a958bca0274ce73719c3a624e45752ecb9f832e5f0aa09d01cb5e1",
+   "decoded_rgb_sha256": "2feeab1cd715200b178e8fe1bec779eb1e7f3914895c26dfd2ebc291729e3388",
+   "bytes": 2710989,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 209,
+   "png_sha256": "96562aca5643856cd355c7327d4482874e256d83d0e296bbfe288a6ce0b71aeb",
+   "decoded_rgb_sha256": "a2f283ac7a667e1c654f3a7eba7ced8de72dcdef1e8db09258328feab53c2422",
+   "bytes": 2714962,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 210,
+   "png_sha256": "e625966b020257c8450207ad7830a1100d61d85db405cae224d40b857d044f41",
+   "decoded_rgb_sha256": "fc2af313e8d0b4f9513856e6440c65bfe00ab77520a5f80af15b1c5ecaa5f0e0",
+   "bytes": 2714911,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 211,
+   "png_sha256": "0f68c3060be07394b023b35023978d9e79719e0fce7110edf056b66f460c39f6",
+   "decoded_rgb_sha256": "870169ee56fecbcdccce6ae14723120a3171da1feeb063ac4b86981cda2091e2",
+   "bytes": 2714420,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 212,
+   "png_sha256": "f848f6057e4e5f6ac7fc8231084432caa3dc16e3e0b0f02ce2c94d29cb746d0d",
+   "decoded_rgb_sha256": "80cfaf9d8d9e60e380268691ea7c9fa1d5a7ade7879c8f20f63dc6edf7aec9bd",
+   "bytes": 2713823,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 213,
+   "png_sha256": "28e8d82bd515a3744873eb10643e8f5fcfdf94c5ee9b6e9a4de3281308163c35",
+   "decoded_rgb_sha256": "83f80d9d1f0687507c5e0ae2d9bacaa66095c5e7b0158566d9108f97f4c4db1c",
+   "bytes": 2716011,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 214,
+   "png_sha256": "09ff40f6c64f147aa1540ddb57f6e6722f2d066ef7058a8b6784bf63c6a5dd6b",
+   "decoded_rgb_sha256": "577447220cc01480ce4e9b325b0ecc1afa5cd359a752419852b1f6e15a459bca",
+   "bytes": 2715061,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 215,
+   "png_sha256": "3c24a62659b2745b02d8c1720f3f06ba5683cbf4ad3ab8c9eb3ce0f034d78010",
+   "decoded_rgb_sha256": "29933cdc2fd1dda4ce22d1ef70ff6431d45633d4feb025885c31b2e787a3bdce",
+   "bytes": 2717505,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 216,
+   "png_sha256": "7f43a37f6960990920556c53c92e710539b13d013cee9107fb74115f633b2079",
+   "decoded_rgb_sha256": "39481287d07f396052870b13309d4519c8e37ee4995b6a9c05548dea1d4b4423",
+   "bytes": 2717618,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 217,
+   "png_sha256": "ede4c202a92bf628b4d8d7c87929d3c9b193ec9194858cb9b0fc29f1eef8c24d",
+   "decoded_rgb_sha256": "1a565bfa8553237524ecc6c6cebceb394ef307542f87450351066d8d0313cae0",
+   "bytes": 2716550,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 218,
+   "png_sha256": "0310b7e64c633c7041f9178c22265b904ca66152624f760290a42ef3f4d9130a",
+   "decoded_rgb_sha256": "0d14a907ef6a362ee9a5d6367c0e63e2bdd6af4aed9dc7d4e1f4c2bcc3863295",
+   "bytes": 2718832,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 219,
+   "png_sha256": "d7462ad2c1b0fb07f3977fb5ea3b15e63922ae732d4f1ff26b9d72de64d095eb",
+   "decoded_rgb_sha256": "57332b5f8801228a7ac18f77273d5135c569d1efaa8bb380f087f5e6a6623d7d",
+   "bytes": 2719121,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 220,
+   "png_sha256": "bac2ebe32e901e405962c883f5c605b859e4bb3f41216337b6644be7802ccd87",
+   "decoded_rgb_sha256": "b8bf09ca8e794c8f295a7c206ca28df678dd3452b104b1764033de931f076d67",
+   "bytes": 2721248,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 221,
+   "png_sha256": "e14616681494f45b1f667ba4cd0c6c9fd2bf30a24249fdc1d38fca0fda9a84ec",
+   "decoded_rgb_sha256": "a97dd988507785b155e81df5b780e23616f18df444db9fd11bc12fb48b52c974",
+   "bytes": 2720738,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 222,
+   "png_sha256": "3e7c5cdcf91fd452b1f348d9efd9e65806b05cc332ea5e1e54382c8e2aac5bac",
+   "decoded_rgb_sha256": "6d328d0a01b0be6f6b65dafee12b1fcfe627f676e4d9b0769780aae42d37ad20",
+   "bytes": 2722319,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 223,
+   "png_sha256": "38da7eaef8c3a94ab1ae8261eb493141e3944b9766df35d7fb242f3af331a9f8",
+   "decoded_rgb_sha256": "7920d101734d2d5f93b3fbec0d0cd177fdef9538b091483ad683531935872418",
+   "bytes": 2723811,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 224,
+   "png_sha256": "755cc33bacf7d030c88f4288901afdf9dd1187a146f419cff02ccfc9f19a05b4",
+   "decoded_rgb_sha256": "1be299911cd255d8a99f440caec33790441ab6b1d0662a3a98698339be727d19",
+   "bytes": 2724817,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 225,
+   "png_sha256": "e6e0028b702a6fa7830ed31f0ad8a44b145f393439800a3bf61755104376a4c8",
+   "decoded_rgb_sha256": "af195cd1a3354c5d8bc759aa39885f1309a77869d5810e1a2feb6e40fee2a732",
+   "bytes": 2725155,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  },
+  {
+   "frame": 226,
+   "png_sha256": "a79a27f4322bf4a67199610f4be12d8fc54dd0948dac6cbf05b027e63a45ced3",
+   "decoded_rgb_sha256": "266e4f093c8d3266283aaee463e502c189029db5333844469824c3fff44de9e7",
+   "bytes": 2724737,
+   "size": [
+    2560,
+    1440
+   ],
+   "mode": "RGB"
+  }
+ ],
+ "status": "RECEIVED_AND_VERIFIED; independent review pending"
+}

@@ -1,0 +1,31 @@
+{
+ "schema": "earth-stops.master-v20.build-inputs/1",
+ "note": "Sound is mix 7, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v14 (this pin is the file's sha256; its frozen content hash is 88448381a8a3), description v8 and end sequence v8 (a maker's build; its acceptance is the one recorded below).",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v14.json",
+   "sha256": "b95982c018e1f904b84f45056653240614f0ff24a5fadc546fad9cea67f40b51"
+  },
+  "description": {
+   "path": "release/description-youtube-v8.md",
+   "sha256": "4f296f8f799462ef079d62d06e02b425577413d2723e6609977bfa0efc2c43e1"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  },
+  "end_sequence": {
+   "path": "media/end-sequence-v8/earth-end-sequence-v8.mp4",
+   "sha256": "242ef6ca0740bfd5671cff64c4dc52b60739e74ef95aeb30d03997b912b99dee",
+   "accepted": "ACCEPT AS CLIP as a hand-off by an automated independent model reviewer, 24 December 2026 (docs/media-studio/direction/earth/release-clips-review-v17b-20261224.md); decoded frames only, not watched in real time, not heard"
+  },
+  "end_sequence_record": {
+   "path": "media/end-sequence-v8/earth-end-sequence-v8.json",
+   "sha256": "64cf32f1ccbd3c7518eac25f567fc84225544981a81857396ba0cbfe9b89733a"
+  },
+  "watermark_lockup": {
+   "path": "../thakurda/thumbnail/lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+  }
+ }
+}

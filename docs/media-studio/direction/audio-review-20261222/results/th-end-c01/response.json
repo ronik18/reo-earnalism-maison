@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7267,
+ "body_sha256": "feb6af64d15f5300c0652065d7a6e321492d61f89b48ee58e9b9d8f819151a54",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.th-end-c01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"cut\",\n      \"answer\": \"yes\",\n      \"note\": \"Every musical note begins with a natural attack and decays naturally without truncation, abrupt cuts, or interruptions.\"\n    },\n    {\n      \"id\": \"events\",\n      \"answer\": \"yes\",\n      \"note\": \"Musical attacks heard: 1) 1.7s (piano note/chord, decays naturally under the following notes); 2) 2.7s (mid-register piano note, rings out and decays naturally); 3) 3.7s (higher piano note, rings out and decays naturally); 4) 5.1s (low piano note/bass tone, decays naturally to silence by ~6.7s).\"\n    },\n    {\n      \"id\": \"word\",\n      \"answer\": \"yes\",\n      \"note\": \"The last Bengali word heard is করিতেছিলেন, starting at approximately 1.3s and ending at approximately 2.1s. It is pronounced completely through its final consonant with no repetition.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 262,
+  "promptTokenCount": 998,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 175
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 823
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1254,
+  "totalTokenCount": 2514
+ }
+}

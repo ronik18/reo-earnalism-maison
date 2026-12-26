@@ -1,0 +1,19 @@
+{
+ "record": "handoff-thakurda-repair-20261222",
+ "at": "2026-12-22T09:02:09Z",
+ "what": "17 PROPOSED Thakurda repair clips, 3 proof sheets, the hand-off markdown and JSON, and a MANIFEST.json, as one stored zip",
+ "zip_sha256": "2a9f381cb3d052c936e6d5513ca7084f03dc8777c0c745c711d907329893535a",
+ "zip_bytes": 61155957,
+ "members": 23,
+ "route": "sealed list encrypted to a one-time key made on the receiving computer; fetched there; no link, key, store name or path recorded",
+ "placed_in": "the other owner's private receipt folder on the owner's computer, subfolder thakurda-repair-20261222 (owner section AG)",
+ "read_back": {
+  "sha256_equal": true,
+  "bytes_equal": true,
+  "member_count": 23
+ },
+ "not_extracted": "the zip was left unextracted to save space; the receiver extracts and checks members against MANIFEST.json",
+ "free_space_note": "free space on that computer was read before and after the write; it is below the renderer guard's stop level and is the other owner's to manage; root deleted nothing there",
+ "status": "DELIVERED_AWAITING_RECEIVER_CONFIRMATION",
+ "acceptance": "none: the clips are proposed, unreviewed, and every slot must be restated on the current cut"
+}

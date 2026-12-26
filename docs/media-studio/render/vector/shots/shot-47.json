@@ -1,0 +1,77 @@
+{
+  "shot": 47,
+  "template": "T6",
+  "duration": 6.5,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 47",
+  "plan_text": [
+    "Today",
+    "3.8 cm a year",
+    "not to scale"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "rate": "3.8 cm a year",
+    "notscale": "not to scale"
+  },
+  "params": {
+    "variant": "moondrift"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "earth",
+      "t_plan": 0.0
+    },
+    {
+      "t": 1.7283,
+      "anchor": "brakes",
+      "action": "brakes",
+      "t_plan": 1.6
+    },
+    {
+      "t": 2.9683,
+      "anchor": "drifts",
+      "action": "drifts",
+      "t_plan": 3.2
+    },
+    {
+      "t": 4.2083,
+      "anchor": "3.8",
+      "action": "rate",
+      "t_plan": 4.8,
+      "text": [
+        "rate",
+        "notscale"
+      ]
+    }
+  ],
+  "notes": "Today's turning Earth from above with its blue spin arrow; the amber brake arrow opposes it from [brakes]; the Moon marker drifts out 100 px from a dashed ring left at its start. The drift on screen is a hugely exaggerated drawing; the label gives the true rate. The plan gives no scale caption for this shot. Fix pass 4 (review A M47-1): note 'not to scale' for the Moon's motion, entering with the '3.8 cm a year' label (root ruling, not a plan string). The scale note (M47-1) is a scale label per amendment 1 rule 2: it says what the drawing is not to scale.",
+  "duration_plan": 6.4,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 156,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 156 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take"
+}

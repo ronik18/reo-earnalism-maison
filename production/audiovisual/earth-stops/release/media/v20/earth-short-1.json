@@ -1,0 +1,47 @@
+{
+ "schema": "earth-stops.short/2",
+ "status": "maker's cut, not reviewed, not published",
+ "file": "earth-short-1.mp4",
+ "sha256": "4813e1a9266bd5ce9cb068e9cc98f2a3a33f4f8e0225c74f553503550a0fe3ce",
+ "bytes": 2200649,
+ "srt": "earth-short-1.srt",
+ "srt_sha256": "784f892941606c797558d456ca6bd7c28efd4543434319a45f1871536519df3f",
+ "width": 1080,
+ "height": 1920,
+ "fps": 24,
+ "frames": 446,
+ "seconds": 18.583,
+ "master": {
+  "sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
+  "frames": [
+   4632,
+   4933
+  ],
+  "cues": [
+   50,
+   52
+  ]
+ },
+ "parts": {
+  "film": 302,
+  "held_at_cut_edge": 4,
+  "glimpse": 0,
+  "logo": 72,
+  "like_and_follow": 72
+ },
+ "lettering_check": {
+  "bright_outside_layout_worst": 1,
+  "limit": 120
+ },
+ "head": [
+  "IF EARTH HAD NO SPIN,",
+  "WHERE WOULD THE SUN GO?"
+ ],
+ "inputs": {
+  "skills/earnalism-video/software/assets/standard-intro/v1/portrait.mp4": "8ffd07e69bd4715dc06e26eccaf7b884f01793ea411f736b04486ebc1ab7470e",
+  "production/audiovisual/earth-stops/media/sound-mix3-stems/mix3-music-at-master-level.wav": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+  "production/audiovisual/thakurda/thumbnail/lockup.png": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+ },
+ "made_by": "release/cut_shorts_v20.py",
+ "made_by_sha256": "6858e52c9c954228c1bebc23b7eddccdd8d2eb7eff38e1615c95fe25cf6b37bc"
+}
