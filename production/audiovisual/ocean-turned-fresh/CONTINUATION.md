@@ -46,3 +46,6 @@ Next in private look workspace run `shasum -a 256 look-verified.json history7.js
 
 ## B — prebuild plan
 Private full.json e54d6777d6f9393c88bf186efc7f9dc3ecb410b24a1e750b9cd4eb639e03de59. 77 edits, 35 distinct live footage selections, 12762 frames. direction_check.py, label size and hold, 143 unchanged caption timing checks passed. Next `python3 lint-full.py` on changed plan only. Check existing box, bays, membrane and end render outputs before continuing rough assembly. No playback acceptance.
+
+## C — private rough 01, HOLD
+SHA256 195456dcefe321c838100439068559c4ed8117a0a8cfc750e44a28c55dd27936, 824711555 bytes, 12762 ticks at 24 fps, 531.75 seconds, 143 unchanged cues, encoded −14.4 LUFS and −1.6 dBTP. r1.json 028e15f74a0524ae2d34ddf9bd4ca94e795dd6daa8c44a5a61726232462ef17a. Next `shasum -a 256 rough-report.json` expected 2a8e9efb263ee1e2cca53f28c580187563d64530c8fec0453eac4d40910a0244. Reconcile cold review and Gemini plan 407d9a015fecab2edb1cd0df6b187884000b608be3ecaab7e235023b14dc631c before any review request. No duplicate renders. No publication.
