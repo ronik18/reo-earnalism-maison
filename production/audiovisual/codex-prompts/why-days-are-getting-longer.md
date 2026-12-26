@@ -6,7 +6,7 @@ First merge `claude/wonderful-bardeen-s9k90x` into your branch. Read `AGENTS.md`
 Carry it to a Private upload without asking me to steer or review.
 
 **My credit approval:** you may use up to 4,000 of my **included** vidIQ plan credits on this film. No purchase, top-up,
-upgrade or overage. If the balance is short, finish everything that costs nothing and wait for renewal.
+upgrade or overage (recorded as section DN). If the balance is short, finish everything that costs nothing and wait for renewal.
 
 ## 1. Inventory first
 List the plugins and models you actually have, their 1080p prices and licence terms, and the balance. Free quotes and

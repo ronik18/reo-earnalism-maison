@@ -1337,3 +1337,8 @@ It sets taste and method. It widens no spending, publication, rights or release 
 
 Reading: the Ocean film goes through the FV-1 cycle and Gemini review inside the standing month limits and the one ledger.
 No ceiling, purchase, publication or rights rule changes.
+
+## DN. 26 December 2026: vidIQ credit cap for "Why the Days Are Getting Longer"
+
+Asked "Keep the line allowing Codex up to 4,000 included vidIQ credits?", the owner answered "Keep 4,000 credit cap".
+Included plan credits only, this film only; no purchase, top-up, upgrade or overage.
