@@ -43,3 +43,6 @@ Next in private look workspace run `shasum -a 256 look-verified.json history7.js
 
 ## Full film A — private library complete
 56 HD source records including 3 NASA selections, research footage, NOAA, rain and river mouths. Private source registry SHA256 e48ab38e3b00fbc8c7a44f3431ea0af241aee296ebc805df6a49fd4483b6de7c. Score SHA256 cd2141eb39a7ee84fe6742ccc6de50d7e6939954c1939d97fade78bceaaa20c3. Verify with `shasum -a 256 canonical.json score-full/score.wav` in private development. Next full direction and text checks before shots. No master or release approval.
+
+## B — prebuild plan
+Private full.json e54d6777d6f9393c88bf186efc7f9dc3ecb410b24a1e750b9cd4eb639e03de59. 77 edits, 35 distinct live footage selections, 12762 frames. direction_check.py, label size and hold, 143 unchanged caption timing checks passed. Next `python3 lint-full.py` on changed plan only. Check existing box, bays, membrane and end render outputs before continuing rough assembly. No playback acceptance.
