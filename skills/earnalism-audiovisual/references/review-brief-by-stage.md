@@ -23,6 +23,9 @@ Source ids are the production-intelligence ledger's; an item marked proposed is 
   shot without need; chart values below zero scaled; panels do not jump (PI-0219).
 - In every reveal frame: no box or bar before its words; every arrow colour keyed; a dimmed state visibly dim (PI-0232).
 - Ask for every fault seen in a redone shot, not only whether the named one is fixed (PI-0233).
+- Is every label shared with the neighbouring shot the same on both sides of the cut (PI-0236)?
+- Could a schematic over a globe be read as a claim about real places (PI-0237)? Does a drawn rotation turn about the
+  axis, the right way (PI-0238)?
 - Do diagrams match the film's best shots; no empty placeholders; arrows read as the direction meant (PI-0218)?
 - A text card: words against seconds at full brightness, and cap height on a phone (PI-0217).
 - Does every frame decode, not only count as a packet (PI-0221)?
