@@ -1,0 +1,116 @@
+{
+ "shot": 23,
+ "kind": "limb",
+ "template": "T1 Plate + T8 Inset",
+ "case_tag": "Case 3: no spin left",
+ "ref": "R02",
+ "plan_row": "see direction-manifest-v4.md row 23 and amendment 7 revision 4 item 3",
+ "cues": [
+  {
+   "t": 0.4,
+   "anchor": "almost",
+   "action": "inset"
+  },
+  {
+   "t": 2.0,
+   "anchor": "rise",
+   "action": "rise"
+  },
+  {
+   "t": 3.2,
+   "anchor": "west",
+   "action": "west"
+  }
+ ],
+ "duration": 3.6,
+ "plates": [],
+ "elements": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "path": "production/audiovisual/earth-stops/media/limb-round13-4k/pl07-4k-r13.png",
+  "sha256": "7396ab873b93d08c5723525673883e803e45cf0fa42a296dc26cf21d89b2fd22",
+  "size": [
+   3840,
+   2160
+  ],
+  "id": "PL-7",
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.03,
+     "centre": [
+      0.512,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.03,
+     "centre": [
+      0.488,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   150
+  ],
+  "lines": [
+   "rendered from satellite data,",
+   "not a live view or a photograph",
+   "today's clouds, for place only"
+  ],
+  "lead_k": 1.15,
+  "gap3": 0
+ },
+ "viewcap": {
+  "text": "view from 400 km above 5° N, held still",
+  "role": "credit",
+  "xy": [
+   110,
+   222
+  ]
+ },
+ "inset": {
+  "box": [
+   96,
+   189,
+   372,
+   434
+  ],
+  "heading": "schematic",
+  "heading_baseline": 232,
+  "globe": {
+   "diameter": 150,
+   "tilt_deg": 24,
+   "xy": [
+    116,
+    258
+   ]
+  },
+  "cue": "inset"
+ },
+ "west": {
+  "text": "west",
+  "cue": "rise",
+  "highlight": "rise",
+  "baseline": 780
+ },
+ "sun_arrow": {
+  "cue": "rise",
+  "done": "rise",
+  "tail_above": 120,
+  "length": 100,
+  "angle": 90
+ },
+ "notes": [
+  "Maker's state, not accepted. Revision 2 (review of shots 23 and 56): arrow at the Sun, 'west' under it (baseline 780, the credit unit at the credit size; R23c-02), globe glyph, 'schematic' marking, text-free glyph only on shot 23."
+ ]
+}

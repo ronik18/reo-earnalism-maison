@@ -1,0 +1,39 @@
+{
+ "shot": 23,
+ "clip": "shot-23.mov",
+ "clip_sha256": "7805420391cf3c51efe2aaaca9b9b585ebc643c99a49d09c296e582650faf88c",
+ "bytes": 584419,
+ "frames": 75,
+ "source": {
+  "file": "media/composite-master-v24b/work23/shot-23.mov",
+  "sha256": "e230dc1bf36429e84bfd34e790bd864c2ebb8d87dba2d1fcaa8ab0e345f2f826"
+ },
+ "change": {
+  "W8-12": "the two notes at cap 40 px, moved under the case tag",
+  "V22-05": "the inset is left out",
+  "P26": "first 8 frames fade up from 0.28",
+  "source_note": "the source file is the rebuild made by s23.py; it is not kept",
+  "driver": {
+   "path": "production/audiovisual/earth-stops/master-v24b/s23.py",
+   "sha256": "8e51ab624474a35a933411983d4491307c08057910c37affc6a6d9a8107c9bac"
+  }
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "13d601c3585a1bb0fc7a4c81bd30b4bc1c42e477ff1c5d9695b318dace423a47"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted",
+ "replaces": {
+  "folder": "composite-master-v23b",
+  "file": "shot-23.mov",
+  "sha256": "2686dc43a68eb1e2223eef6d8f5cf5b541e55282c806e63402447aaf868bcac8",
+  "path": "production/audiovisual/earth-stops/media/composite-master-v23b/shot-23.mov"
+ },
+ "v24b_driver": {
+  "path": "production/audiovisual/earth-stops/master-v24b/s23.py",
+  "sha256": "8e51ab624474a35a933411983d4491307c08057910c37affc6a6d9a8107c9bac",
+  "change": "W8-12: the two notes at cap 40 px, moved under the case tag",
+  "state": "maker's build, not accepted"
+ }
+}

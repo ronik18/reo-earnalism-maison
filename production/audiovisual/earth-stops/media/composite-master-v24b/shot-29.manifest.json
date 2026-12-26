@@ -1,0 +1,40 @@
+{
+ "shot": 29,
+ "clip": "shot-29-finished.mp4",
+ "clip_sha256": "da227274d356b0b01b95c1e6293fadb9ae184e98ee3d1a6f1b856d3dd50b75ff",
+ "bytes": 1156134,
+ "frames": 101,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "replaces": {
+  "folder": "composite-master-v22c",
+  "file": "shot-29-finished.mp4",
+  "sha256": "741803cc7c2f0737f3c288a953485c464b2eadf825927a1872e1653c9bc29f45",
+  "path": "production/audiovisual/earth-stops/media/composite-master-v22c/shot-29-finished.mp4"
+ },
+ "inputs": {
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-cloud-cover-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-day-3840.png": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-water-mask.png": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+  "production/audiovisual/earth-stops/media/nasa-night-lights-2012/night_3840-v15.png": "542e00fb74f527fb74a8a1da33cd059b81f35536fa10b638495535793e1b754c",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-Medium.otf": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-SemiBold.otf": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e"
+ },
+ "footage": null,
+ "code": {
+  "production/audiovisual/earth-stops/master-v22c/scripts/cues_v22c.py": "786df20000a85a8dedd43ca94e75afaab0bbfaef8297f4c4c359506177722235",
+  "production/audiovisual/earth-stops/master-v22c/scripts/look_v22c.py": "04b3749b656c0e435293b7c48732fbb982e1b7a4b4a8666c5d1ee3af751ae09b",
+  "production/audiovisual/earth-stops/master-v22c/scripts/rev2_v22c.py": "f0dc6a0ae355ae89ae470806d552e2142cf916ba195348b4ead5c7663658a06d",
+  "production/audiovisual/earth-stops/master-v22c/scripts/s_night.py": "ee63ce09ef4cbb62bc6018fd34aab5d1c32c020c9af2b24b6f7c51ca06dc09ce"
+ },
+ "state": "maker's build; not accepted",
+ "v24b_driver": {
+  "path": "production/audiovisual/earth-stops/master-v24b/s29.py",
+  "sha256": "21092b7f7ae03b7ff9f4290eb11083548795124636e022bee93495e83948af8a",
+  "change": "W8-07: the box arrives with all its words; source note 50 px",
+  "state": "maker's build, not accepted"
+ }
+}

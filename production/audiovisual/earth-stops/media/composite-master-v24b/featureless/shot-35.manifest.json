@@ -1,0 +1,35 @@
+{
+ "shot": 35,
+ "clip": "shot-35-finished.mp4",
+ "clip_sha256": "3ef72f1a7b806917572742d3b4a5aaba45e3f4e8507323795323488396487e86",
+ "bytes": 479616,
+ "frames": 208,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "maps": {},
+ "layout_check": [],
+ "code": {
+  "production/audiovisual/earth-stops/master-v22b/run2.py": "aea0134971be3512c55308be2d044f6cfc0f92689ff09d37d6c1e29762645943",
+  "production/audiovisual/earth-stops/master-v22b/lib.py": "f39b525bf6c6dadf7812e9c145b0da5d7e1d357f6fa45c530b2e8b7b48d7732f",
+  "production/audiovisual/earth-stops/master-v24b/s35.py": "21a1175a9da44075beb6ed556e9e8f0d5b5e3c66f6e7d5f0e713e49f17495794",
+  "production/audiovisual/earth-stops/master-v23b/s35.py": "ee40752fc290b31d2170ae1b830cac8252b0f2ab96da61a5234da98f5f3314c2",
+  "production/audiovisual/earth-stops/master-v22b/shot35.py": "911b5b00d2385ec1c0dba6e430c38eabe5bf7c7e29a4843690c1c24fc7fa077b",
+  "production/audiovisual/earth-stops/master-v22b/look.py": "79b234c895b583336c66e166f2b6b0251b2042d7a694c55d8fe80f867fed37c2"
+ },
+ "state": "maker's build; not accepted",
+ "replaces": {
+  "folder": "composite-master-v23b",
+  "file": "shot-35-finished.mp4",
+  "sha256": "9af0e62b6ce64c035dbb82618f2bd2b31f60110bf81e0d5d149e649dc6405562",
+  "path": "production/audiovisual/earth-stops/media/composite-master-v23b/shot-35-finished.mp4"
+ },
+ "v24b_driver": {
+  "path": "production/audiovisual/earth-stops/master-v24b/s35.py",
+  "sha256": "21a1175a9da44075beb6ed556e9e8f0d5b5e3c66f6e7d5f0e713e49f17495794",
+  "change": "fallback, featureless globe: W8-08 bands dim to 55 per cent of their stronger first state; W8-09 no streaks; M9 second line at frame 132",
+  "state": "maker's build, not accepted"
+ }
+}
