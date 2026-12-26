@@ -1352,3 +1352,11 @@ yet published, the Ocean film included. It supersedes earlier length targets and
 contracts (new version; frozen files are not edited). Open: the two recorded story films (Thakurda, The Selfish Giant)
 cannot reach five minutes without cutting the author's text, so nothing in them is cut until the owner says whether to
 shorten, split into parts or exempt them.
+
+## DP. 26 December 2026: the two story films are split into parts
+
+Asked "For Thakurda and The Selfish Giant, split into 5-minute parts or shorten?", the owner answered "Split into parts".
+Reading: the author's text is kept whole. Each part runs 5:00 at most, end sequence included, ends at a natural break
+in the text, has its own arc and title promise (audience-evidence rule P1) and previews the next part. Planning figures,
+not measured: Thakurda about seven parts, The Selfish Giant three or four depending on the reading used. No
+publication, rights, spending or frozen-contract change follows; a new cut needs its own contract version and review.
