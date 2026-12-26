@@ -29,7 +29,38 @@ All references are chapter-001, paragraph number (1-86).
 - Spellings that may be misprints or period usage, sense unaffected: 2 দুস্কৃতি (দুষ্কৃতি); 5 মধ্যাহ্ণ (মধ্যাহ্ন, as in 7 and 68); 7 নিস্ফল (নিষ্ফল); 65 কোন পুস্তক (কোন্ পুস্তক).
 
 ## Uncertain lines (4)
-- 14, last sentence: by its honorifics "তাহার প্রতি তাঁহার আধিপত্য" would be her dominion over him. Rendered as his over her, which the sentence before it (her surrender to the little tyrant) calls for; the pointing of তাঁহার is unreliable in this text (see 24).
+- 14, last sentence: by its honorifics "তাহার প্রতি তাঁহার আধিপত্য" is her dominion over him. An earlier draft had it the other way round; corrected on 24 December 2026.
 - 22: দুশ্চেষ্টা may be "arduous striving" or "ill-judged striving"; "reckless ambition".
 - 30: দ্বন্দ্বের is an inference; হয়ে as printed does not parse.
 - 45: মাথার দিব্য does not say whose head; taken as the usual oath by the speaker's own, "by her own life".
+
+## 2026-12-24: brought up to the corrected original
+
+The Bengali was corrected to the 1895 print (`docs/evidence/original-reviews/didi/corrections.md`): source sha256 `a8cd23c7…` to `d88e33c7…`. All 40 paragraphs that differ were read again, old and new Bengali against the English. 86 paragraphs against 86, kinds equal, one unit. Where this section differs from the text above, this section is the later reading. The review rounds in this folder scored the earlier texts.
+
+### Changed (3)
+- **24** `শিশুটি` to `শিশুটিও` (the child too).
+  - Old: "and the child showed no special enthusiasm."
+  - New: "and the child showed no special enthusiasm either."
+- **34** `দিয়েছেন` to `দিতেছেন` (she is in the act of giving the mark when Tara arrives).
+  - Old: "and had given him the brother's mark on the forehead, when"
+  - New: "and was giving him the brother's mark on the forehead, when"
+- **52** `ঘর তোমার কি?` to `ঘর তোমার কি!`.
+  - Old: "How is it yours? It's my brother's house!"
+  - New: "How is it yours! It's my brother's house!"
+
+### No change needed (37)
+- Already read as the print now stands (5, 6, 7, 10, 12, 14, 16, 17, 20, 21, 22, 25, 26, 30, 36, 39, 48, 50, 56).
+- `পা দিল` to `পা ছিল`, as the print has it: an apparent misprint for পা দিল, translated as দিল ("entered his sixth year", unchanged) (33).
+- Punctuation or hyphen with no change of sense (3, 46, 75, 81).
+- Spelling, spacing, honorific or joined compound only (2, 8, 11, 23, 28, 32, 42, 45, 47, 58, 62, 66, 70).
+
+### Misprint list now
+The readings listed above are settled by the correction except: 24 তাঁহার (of the child), 48 একবারে, 56 the stray comma after নীলমণি, 67 ম্যাজিষ্টর, 84 ওলাউঠো, 65 কোন পুস্তক, and now 33 পা ছিল (read as পা দিল). 34 is no longer a misprint reading. 30 নীরব দ্বন্দ্বের is now what the source reads, so that uncertain line is settled.
+
+### Back cover
+The quotation "What house of yours? It's my brother's house!" does not match the wording of paragraph 52 ("Your house? How is it yours! It's my brother's house!"). The wording differed before this correction. Cover not changed.
+
+## 24 December 2026, after the critic's recheck
+
+- “his dominion over her became all the greater” now reads “her dominion over him became all the greater”.

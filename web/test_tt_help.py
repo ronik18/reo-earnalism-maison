@@ -196,7 +196,7 @@ class OfflinePageTests(HelpCase):
     def test_it_is_the_present_page_and_says_nothing_about_who_is_signed_in(self):
         for user in (None, self.user):
             html = self.same("/en/offline/", "offline.html", user)
-            self.assertEqual(bootstraps(html)["downloads-bootstrap"], {"offline": True})
+            self.assertEqual(bootstraps(html)["downloads-bootstrap"], {"offline": True, "enabled": False})
             self.assertIn('data-member="false"', html)
         held = []
         for design in ("bf", "tt"):

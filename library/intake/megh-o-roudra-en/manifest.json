@@ -16,14 +16,14 @@
   "description": "In a Bengal village a short-sighted young scholar who shuns the world finds his one friend in a neighbour’s small, proud daughter; and over their quiet bond light and shadow pass by turns, like cloud and sun."
  },
  "source": {
-  "sha256": "a8adfa7369829288935cfee0fe4dc8de54d72c56e0b3ffd2d021c507d723069d",
-  "bytes": 68336,
+  "sha256": "f70d147d29c7bd49e30ed744c507147702b91317927a485c11a2ab0387f8acbe",
+  "bytes": 68339,
   "content_type": "application/json",
   "format": "earnalism.book_source.v1"
  },
  "provenance": {
   "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%AE%E0%A7%87%E0%A6%98%20%E0%A6%93%20%E0%A6%B0%E0%A7%8C%E0%A6%A6%E0%A7%8D%E0%A6%B0&oldid=1624595",
-  "source_edition": "Translation of packet megh-o-roudra (source sha256 555131fb22a5e80900fd60e6c9a292a96c5fbefa90d24757b7b61eaccd0acd44); method ai; model claude; 2026-12-23. Source edition: Katha-Chatushtay (কথা-চতুষ্টয়), Calcutta: Sahitya-Jantra, printed by Jagneshwar Ghosh, published by Kalidas Chakravarti, 1301 BS (1894); sole author Rabindranath Tagore. Validated (level 4) Wikisource scan pages with recorded page revisions; conversion rules as recorded for the Galpa-Dashak packets, plus the কথা-চতুষ্টয় opening page (collection name, story title and decorative scan ornaments dropped; the first section heading kept); no page-end hyphens. Scan pages 86-134 (page 135 holds only the printer's imprint and page 136 is blank, so neither is story text); the closing marker সমাপ্ত। is dropped like সম্পূর্ণ।. The author's one footnote (scan page 101) is kept as a note block directly after its paragraph; the song continued over scan pages 130-131 is one verse block; centred sung lines are verse.",
+  "source_edition": "Translation of packet megh-o-roudra (source sha256 6053ed7ac78d4f52d614ee46ccad91d84b4292177c458bc8f1a3705b7a2a8575); method ai; model claude; 2026-12-23. Source edition: Katha-Chatushtay (কথা-চতুষ্টয়), Calcutta: Sahitya-Jantra, printed by Jagneshwar Ghosh, published by Kalidas Chakravarti, 1301 BS (1894); sole author Rabindranath Tagore. Validated (level 4) Wikisource scan pages with recorded page revisions; conversion rules as recorded for the Galpa-Dashak packets, plus the কথা-চতুষ্টয় opening page (collection name, story title and decorative scan ornaments dropped; the first section heading kept); no page-end hyphens. Scan pages 86-134 (page 135 holds only the printer's imprint and page 136 is blank, so neither is story text); the closing marker সমাপ্ত। is dropped like সম্পূর্ণ।. The author's one footnote (scan page 101) is kept as a note block directly after its paragraph; the song continued over scan pages 130-131 is one verse block; centred sung lines are verse.",
   "rights_note": "The translation is a new work by Earnalism (method ai, unedited; model claude) of a public-domain source. Source edition: রবীন্দ্রনাথ ঠাকুর died 1941; first published 1894. Term screen verdict for 2026: screen_pass. Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; ShareAlike applies to the delivered transcription only. Draft: owner approval of the clearance record and a cover with owner-held provenance are still required. Draft: the cover and owner approval of this edition's clearance record are pending owner review.",
   "rights_evidence_refs": [
    "reo-earnalism-maison:docs/evidence/publication-clearance-megh-o-roudra-en-draft.json"

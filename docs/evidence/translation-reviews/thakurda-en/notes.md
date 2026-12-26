@@ -20,3 +20,25 @@ babu, Bara Babu (head or eldest of a house), bhai (the old man's endearment to y
 
 ## Description
 The old description said the young men's scheme was "to keep up his pride". The story's scheme is the narrator's joke at that pride, so meta.json has a corrected description. The title is unchanged.
+
+## 2026-12-24: brought up to the corrected original
+
+The Bengali was corrected to the 1895 print (`docs/evidence/original-reviews/thakurda/corrections.md`, scored 100 in `review-round-3.md`): source sha256 `4ac1dc21…` to `2ec126c4…`. All 24 paragraphs that differ were read again, old and new Bengali against the English. 57 paragraphs against 57, one unit, kinds equal. Where this section differs from the text above, this section is the later reading. This is an AI reading, not an approval or a critic score.
+
+### Changed (2)
+- **31** `নানা ছলে` to `নানা ছন্দে`: the print has "metres", not "pretexts". It carries on the conceit of the suitor worshipped like a god with hymns.
+  - Old: "constantly sang my praises under various pretexts and worshipped me with all sorts of offerings"
+  - New: "constantly chanted my praises in many a metre and worshipped me with all sorts of offerings"
+- **42** `গণেশটিকেও তাহার নিজের ধুতি চাদর জামা` to `তাঁহার নিজের`: the honorific makes the clothes Kailas Babu's, not Ganesh's. The English "his own" could be read either way.
+  - Old: "had also dressed up his old servant Ganesh in his own dhoti, chadar and shirt"
+  - New: "had also dressed up his old servant Ganesh in his master's own dhoti, chadar and shirt"
+
+### No change needed (22)
+- Already rendered as the print now reads (2, 10, 39, 41, 44, 46, 48, 56): "The zamindars of Nayanjor were"; "only when he had asked" and "I heard"; "the impossibility of the thing"; "At midday"; "Nayanjor"; "suppressed laughter"; "burst out crying"; "I never knew such good fortune would be mine".
+- Genitive with no change of sense (4): অল্পকালে to অল্পকালের ধুমধামেই; "in a short time, in sheer pomp and splendour" stands.
+- Print's own odd reading (45): চেষ্টায় to চেষ্টার টুপি. Read for the sense as চেষ্টায়; the English is unchanged.
+- Spelling, spacing, joined compound or hasanta only (2 রায়বাহাদূর, 8, 20, 22, 26, 34, 49, 53, 55).
+- Punctuation with no change of sense (7 semicolon; 20, 27, 38, 51 dashes).
+
+### Misprint list now
+The readings listed above for paras 2, 10, 39, 41, 44 (নয়নজাড়ের), 48 and 56 are settled by the correction, and the request there to check para 56 against the page is answered: the print has না. The para 42 question under "Uncertain" is settled (তাঁহার). Still read for sense: 44 হজুর, 45 চেষ্টার, 47 প্রকাশ করিলাম, and the missing full stop in 42.

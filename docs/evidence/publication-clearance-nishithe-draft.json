@@ -168,8 +168,8 @@
      "quality": 4
     }
    ],
-   "source_sha256": "3588ecb5baf6e3b608e34750d86d0e9dfa113cf0a6b0ba53079a0a27d2b023a0",
-   "source_bytes": 64926,
+   "source_sha256": "dec3d3841c8733a303c73846a4cc0829bc11704c9cac2382cdb6655fc2d76b2a",
+   "source_bytes": 65098,
    "territory_terms": {
     "IN": {
      "status": "public_domain",
@@ -238,7 +238,381 @@
    "term_screen_verdict": "screen_pass",
    "review_notes": [
     "Generated draft; read the text against the scan before approval."
-   ]
+   ],
+   "source_correction": {
+    "date": "2026-12-24",
+    "kind": "scan_verified_text_correction",
+    "verified_from": "printed page images of the Galpa-Dashak (1895) scan on bn.wikisource, compared by a critic and a second reader, both AI",
+    "revises": {
+     "clearance_record": "docs/evidence/publication-clearance-nishithe-draft.json",
+     "clearance_record_sha256": "dbb65fae728af21f90ce6dec579ffae7276cfbab1c082e1c1bf6cd3ef806dcfd",
+     "source_sha256": "3588ecb5baf6e3b608e34750d86d0e9dfa113cf0a6b0ba53079a0a27d2b023a0",
+     "source_bytes": 64926
+    },
+    "changes": [
+     {
+      "scan_page": "৪৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৮",
+      "scan_page_revision": 1473424,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 10,
+      "printed": "উপদেশ খাটিত না এবং সখীভাবে প্রণয়সম্ভাষণ করিতে গেলে তিনি হাসিয়া উড়াইয়া দিতেন। গঙ্গার স্রোতে যেমন ইন্দ্রের ঐরাবত নাকাল হইয়াছিল, তেমনি তাঁহার হাসির মুখে বড় বড় কাব্যের টুক্‌রা এবং ভাল ভাল আদরের সম্ভাষণ মুহূর্ত্তের",
+      "transcription_had": "উপদেশ খাটত না এবং সখীভাবে প্রণয়সম্ভাষণ করিতে গেলে তিনি হাসিয়া উড়াইয়া দিতেন। গঙ্গার স্রোতে যেমন মুখে বড় বড় কাব্যের টুক্‌রা এবং ভাল ভাল আদরের সম্ভাস্বর্ণ মুহূর্ত্তের",
+      "note": "ইন্দ্রের ঐরাবত … হাসির মুখে (a dropped line restored), সম্ভাষণ, খাটিত."
+     },
+     {
+      "scan_page": "৪৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৮",
+      "scan_page_revision": 1473424,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 11,
+      "printed": "কোথা হইতে এক",
+      "transcription_had": "কোথা হইত্তে এক",
+      "note": "হইতে."
+     },
+     {
+      "scan_page": "৪৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৯",
+      "scan_page_revision": 1505687,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 14,
+      "printed": "স্ত্রী তখন গর্ভবতী",
+      "transcription_had": "স্ত্রী তথন গর্ভবতী",
+      "note": "তখন."
+     },
+     {
+      "scan_page": "৫০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫০",
+      "scan_page_revision": 1473425,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 15,
+      "printed": "একটা কাড়াকাড়ি ব্যাপার",
+      "transcription_had": "একটা কাড়াকড়ি ব্যাপার",
+      "note": "কাড়াকাড়ি."
+     },
+     {
+      "scan_page": "৫০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫০",
+      "scan_page_revision": 1473425,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 16,
+      "printed": "বাহার, ফুলের অপেক্ষা",
+      "transcription_had": "বাহার, স্কুলের অপেক্ষা",
+      "note": "ফুলের অপেক্ষা."
+     },
+     {
+      "scan_page": "৫১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫১",
+      "scan_page_revision": 1662590,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 18,
+      "printed": "তুলিয়া রাখিতে পারিতাম কিন্তু",
+      "transcription_had": "তুলিয়া রাখতে পরিতাম কিন্তু",
+      "note": "রাখিতে, পারিতাম."
+     },
+     {
+      "scan_page": "৫১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫১",
+      "scan_page_revision": 1662590,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 19,
+      "printed": "ফুল ঝরিতে লাগিল",
+      "transcription_had": "ফুল বরিতে লাগিল",
+      "note": "ঝরিতে."
+     },
+     {
+      "scan_page": "৫২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫২",
+      "scan_page_revision": 1473426,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 21,
+      "printed": "কোন কালে তুলিবে না,",
+      "transcription_had": "কোন কালে ভুলিবে না,",
+      "note": "Print reads তুলিবে, evidently the printer's misprint for ভুলিবে (forget); kept as printed."
+     },
+     {
+      "scan_page": "৫২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫২",
+      "scan_page_revision": 1473426,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 23,
+      "printed": "কি পিকবধু বধির হইয়া",
+      "transcription_had": "কি পিকবধূ বধির হইয়া",
+      "note": "পিকবধু with short u."
+     },
+     {
+      "scan_page": "৫৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৩",
+      "scan_page_revision": 1662591,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 25,
+      "printed": "ঘরে মশার ভন্‌ভন্‌",
+      "transcription_had": "ঘরে মশায় ভন্‌ভন্‌",
+      "note": "মশার ভন্‌ভন্‌."
+     },
+     {
+      "scan_page": "৫৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৩",
+      "scan_page_revision": 1662591,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 28,
+      "printed": "আমাকে বলিলেন,—যখন ব্যামোও সারিবে না এবং শীঘ্র আমার মরিবার আশাও নাই, তখন আর কতদিন এই জীবন্মৃতকে লইয়া",
+      "transcription_had": "আমাকে বলিলেন, যখন ব্যামোও সারিবে না এবং শীঘ্র আমার মরিবার আশাও নাই, তখন আর কতদিন এই জীবন্মৃত লইয়া",
+      "note": "Comma and long dash before যখন; জীবন্মৃতকে."
+     },
+     {
+      "scan_page": "৫৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৩",
+      "scan_page_revision": 1662591,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 29,
+      "printed": "সুযুক্তি এবং সদ্বিবেচনার কথা—ইহার মধ্যে যে, ভারি একটা মহত্ব বীরত্ব",
+      "transcription_had": "সুযুক্তি এবং সদ্বিবেচনার কথা ইহার মধ্যে যে, ভারি একটা মহত্ত্ব বীরত্ব",
+      "note": "Long dash after কথা. Print has ত্ব, as in বীরত্ব."
+     },
+     {
+      "scan_page": "৫৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৪",
+      "scan_page_revision": 1505692,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 30,
+      "printed": "বলিতে লাগিলাম— যতদিন",
+      "transcription_had": "বলিতে লাগিলাম- যতদিন",
+      "note": "Long dash after লাগিলাম."
+     },
+     {
+      "scan_page": "৫৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৪",
+      "scan_page_revision": 1505692,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 31,
+      "printed": "হইবে না! তোমার",
+      "transcription_had": "হইবে না। তোমার",
+      "note": "Exclamation mark after হইবে না."
+     },
+     {
+      "scan_page": "৫৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৬",
+      "scan_page_revision": 1505695,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 41,
+      "printed": "বাবুকে বলিতেছেন,—ডাক্তার, কতকগুলা",
+      "transcription_had": "বাবুকে বলিতেছেন,“ডাক্তার, কতকগুলা",
+      "note": "Comma and long dash before ডাক্তার; no opening quotation mark in the print."
+     },
+     {
+      "scan_page": "৫৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৭",
+      "scan_page_revision": 1773611,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 45,
+      "printed": "বলিতে লাগিলেন;—",
+      "transcription_had": "বলিতে লাগিলেন;–",
+      "note": "Long dash after the semicolon."
+     },
+     {
+      "scan_page": "৫৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৮",
+      "scan_page_revision": 1505699,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 47,
+      "printed": "করিয়া বসিয়াছিলাম;—সে দিন",
+      "transcription_had": "করিয়া বসিয়াছিলাম-সে দিন",
+      "note": "Semicolon and long dash after বসিয়াছিলাম."
+     },
+     {
+      "scan_page": "৫৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৮",
+      "scan_page_revision": 1505699,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 50,
+      "printed": "বলিয়া ফেলিলাম, আমি চিনি না! বলিবামাত্রই কে যেন আমাকে কশাঘাত করিল। পরের মুহূর্ত্তেই বলিলাম—ওঃ,",
+      "transcription_had": "বলিয়া গেলিলাম, আমি চিনি না! বলিবামাত্রই কে যেন আমাকে কশাঘাত করিল। পরের মুহূর্তেই বলিলাম—ওঃ,",
+      "note": "ফেলিলাম on scan page ৫৮; মুহূর্ত্তেই is on scan page ৫৯ (revision 1662592)."
+     },
+     {
+      "scan_page": "৫৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৯",
+      "scan_page_revision": 1662592,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 51,
+      "printed": "আলোটা ধর!",
+      "transcription_had": "আলোটা ধর।",
+      "note": "Exclamation mark after আলোটা ধর."
+     },
+     {
+      "scan_page": "৫৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫৯",
+      "scan_page_revision": 1662592,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 56,
+      "printed": "না। পুরাণো ঝি",
+      "transcription_had": "না। পু্রাণো ঝি",
+      "note": "পুরাণো."
+     },
+     {
+      "scan_page": "৬০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬০",
+      "scan_page_revision": 1662593,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 59,
+      "printed": "বেড়াইয়া আনি।—",
+      "transcription_had": "বেড়াইয়া আনি।–",
+      "note": "Long dash after আনি।"
+     },
+     {
+      "scan_page": "৬০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬০",
+      "scan_page_revision": 1662593,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 61,
+      "printed": "দিন ডাক্তারের বাড়িতেই আহার করিলাম। ফিরিয়া আসিতে রাত হইল। আসিয়া দেখি, আমার স্ত্রী ছট্‌ফট্‌ করিতেছেন। অনুতাপে বিদ্ধ হইয়া জিজ্ঞাসা করিলাম তোমার কি ব্যথা বাড়িয়াছে?—",
+      "transcription_had": "দিন ভাক্তারের বাড়িতেই আহার করিলাম। ফিরিয়া আসিতে রাত হইল। আসিয়া দেখি, আমার স্ত্রী ছট্‌ফট্‌ করিতেছেন। অনুতাপে বিদ্ধ হইয়া জিজ্ঞাসা করিলাম তোমার কি ব্যথা বাড়িয়াছে?",
+      "note": "ডাক্তারের; long dash after বাড়িয়াছে?"
+     },
+     {
+      "scan_page": "৬১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬১",
+      "scan_page_revision": 1662594,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 67,
+      "printed": "আমাকে তাঁহার মনের কথা বুঝাইতে চেষ্টা করিলেন। কেবল তাঁহার সেই করুণ স্পর্শের দ্বারাই আমাকে বারম্বার করিয়া বলিতে লাগিলেন—শোক করিয়ো না, ভালই হইয়াছে—তুমি সুখী",
+      "transcription_had": "আমাকে তাহার মনের কথা বুঝাইতে চেষ্টা করিলেন। কেবল তাঁহার সেই করুণ স্পর্শের দ্বারাই আমাকে বারম্বার করিয়া বলিতে লাগিলেন—শোক করিয়ো না, ভালই হইয়াছে-তুমি সুখী",
+      "note": "তাঁহার মনের; long dash after হইয়াছে."
+     },
+     {
+      "scan_page": "৬১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬১",
+      "scan_page_revision": 1662594,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 69,
+      "printed": "খাইয়া বলিলেম, উঃ বড় গরম! বলিয়া দ্রুত বাহির হইয়া বারকয়েক বারান্দায় পায়চারি করিয়া আসিয়া বসিলেন। বেশ বোঝা গেল তিনি বলিতে চাহেন না কিন্তু আমি যেন যাদু করিয়া তাঁহার নিকট হইতে কথা কাড়িয়া লইতেছি। আবার আরম্ভ করিলেম—",
+      "transcription_had": "খাইয়া বলিলেন, উঃ বড় গরম! বলিয়া দ্রুত বাহির হইয়া বারকয়েক বারান্দায় পায় চারি করিয়া আসিয়া বসিলেন। বেশ বোঝা গেল তিনি বলিতে চাহেন না কিন্তু আমি যেন যাদু করিয়া তাঁহার নিকট হইতে কথা কাড়িয়া লইতেছি। আবার আরম্ভ করিলেন—",
+      "note": "বলিলেম, পায়চারি (hyphenated across a line), আরম্ভ করিলেম."
+     },
+     {
+      "scan_page": "৬২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬২",
+      "scan_page_revision": 1473431,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 71,
+      "printed": "পিতার সম্মতিক্রমে আমাকে",
+      "transcription_had": "পিতার সন্মতিক্রমে আমাকে",
+      "note": "সম্মতিক্রমে."
+     },
+     {
+      "scan_page": "৬২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬২",
+      "scan_page_revision": 1473431,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 73,
+      "printed": "বাসায় ডানা ঝাড়িবার শব্দটুকুও নাই। কেবল বেড়াইবার পথের দুই ধারে ঘন ছায়াবৃত ঝাউগাছ বাতাসে সশব্দে",
+      "transcription_had": "বাসায় ডান বাড়িবার শব্দুকুও নাই। কেবল বেড়াইবার পথের দুই ধারে ঘন ছায়াবৃত ঝাউগাছ বাতালে সশব্দে",
+      "note": "ডানা ঝাড়িবার, শব্দটুকুও, বাতাসে."
+     },
+     {
+      "scan_page": "৬২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬২",
+      "scan_page_revision": 1473431,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 74,
+      "printed": "করিতেই মনোরমা সেই",
+      "transcription_had": "করিতেই মনোরম সেই",
+      "note": "মনোরমা."
+     },
+     {
+      "scan_page": "৬৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৩",
+      "scan_page_revision": 1516405,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 76,
+      "printed": "আসিল তখন বনচ্ছায়াতলে পাণ্ডুরবর্ণে অঙ্কিত সেই শিথিল অঞ্চল শ্রান্তকায় রমণীর আবছায়া মূর্ত্তিটি আমার মনে এক অনিবার্য্য আবেগের সঞ্চার করিল। মনে হইল, ও যেন একটি ছায়া, ওকে যেন কিছুতেই দুই বাহু দিয়া ধরিতে পারিব না।",
+      "transcription_had": "আসিল তথন বনচ্ছায়াতলে পাণ্ডুরবর্ণে অঙ্কিত সেই শিথিল অঞ্চল শ্রান্তকায় রমণীর আবছায়া মূর্ত্তিটি আমার মনে এক অনিবার্য্য আবেগের সঞ্চার করিল। মনে হইল, ও যেন একটি ছায়া, ওকে যেন কিছুতেই দুই বাহু দিয়া ধরিতে পারি না।",
+      "note": "তখন, পারিব না."
+     },
+     {
+      "scan_page": "৬৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৩",
+      "scan_page_revision": 1516405,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 78,
+      "printed": "গঙ্গার সুদূর পশ্চিম পার পর্য্যন্ত হাহা—হাহা—হাহা—করিয়া অতি",
+      "transcription_had": "গঙ্গার সুদুর পশ্চিম পার পর্যন্ত হাহা-হাহা-হাহা—করিয়া অতি",
+      "note": "সুদূর, পর্য্যন্ত, long dashes in হাহা—হাহা—হাহা—."
+     },
+     {
+      "scan_page": "৬৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৫",
+      "scan_page_revision": 1516409,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 83,
+      "printed": "চিহ্নশূন্য দিগন্তপ্রসারিত বালির চর ধূ ধূ করিতেছে—এবং দক্ষিণের উচ্চ পাড়ের উপর গ্রামের আমবাগানগুলি এই রাক্ষসীনদীর নিতান্ত মুখের কাছে যোড়হস্তে দাঁড়াইয়া কাঁপিতেছে;—পদ্মা ঘুমের ঘোরে এক",
+      "transcription_had": "চিহ্নশূন্য দিগন্ত প্রসারিত বালির চর ধূ ধূ করিতেছে—এবং দক্ষিণের উচ্চ পাড়ের উপর গ্রামের আমবাগানগুলি এই রাক্ষসীনদীর নিতান্ত মুখের কাছে যোড়হস্তে দাঁড়াইয়া কাঁপিতেছে;—পদ্মা ঘুমের ঘরে এক",
+      "note": "দিগন্তপ্রসারিত (one word), ঘোরে."
+     },
+     {
+      "scan_page": "৬৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৫",
+      "scan_page_revision": 1516409,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 85,
+      "printed": "উচ্ছ্বসিত জ্যোৎস্না একেবারে আকাশের সীমান্ত পর্য্যন্ত প্রসারিত হইয়া গেল—তখন মনে হইল যেন জনশূন্য চন্দ্রলোকের অসীম",
+      "transcription_had": "উচ্ছ্বসিত জ্যোৎঙ্গা একেবারে আকাশের সীমান্ত পর্য্যন্ত প্রসারিত হইয়া গেল—তখন মনে হইল যেন জনশূন্য চন্দ্রালোকের অসীম",
+      "note": "জ্যোৎস্না, জনশূন্য চন্দ্রলোকের (printed without আ-কার after দ্র)."
+     },
+     {
+      "scan_page": "৬৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৬",
+      "scan_page_revision": 1505711,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 86,
+      "printed": "মত হইয়াছে—পদ্মা সরিয়া",
+      "transcription_had": "মত হইয়াছে-পদ্মা সরিয়া",
+      "note": "Long dash after হইয়াছে."
+     },
+     {
+      "scan_page": "৬৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৭",
+      "scan_page_revision": 1738139,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 90,
+      "printed": "শুইলাম; শ্রান্তশরীরে মনোরমা",
+      "transcription_had": "শুইলাম; শ্রান্ত শরীরে মনোরমা",
+      "note": "শ্রান্তশরীরে (hyphenated across a line)."
+     },
+     {
+      "scan_page": "৬৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৭",
+      "scan_page_revision": 1738139,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 92,
+      "printed": "উঠিয়া দেশালাই জ্বালাইয়া বাতি ধরাইলাম। সেই মুহূর্ত্তেই ছায়ামূর্ত্তি মিলাইয়া গিয়া, আমার মশারি কাঁপাইয়া, বোট দুলাইয়া, আমার সমস্ত ঘর্ম্মাক্ত শরীরের রক্ত হিম করিয়া দিয়া হাহা—হাহা—হাহা করিয়া একটা হাসি অন্ধকার রাত্রির ভিতর দিয়া বহিয়া চলিয়া গেল। পদ্মা পার হইল, পদ্মার চর পার হইল, তাহার পরবর্ত্তী সমস্ত সুপ্ত দেশ গ্রাম নগর পার হইয়া গেল—যেন তাহা চিরকাল ধরিয়া দেশদেশান্তর লোকলোকান্তর পার হইয়া ক্রমশঃ ক্ষীণ, ক্ষীণতর, ক্ষীণতম হইয়া অসীম সুদূরে চলিয়া যাইতেছে,—ক্রমে যেন তাহা জন্মমৃত্যুর দেশ ছাড়াইয়া গেল—ক্রমে তাহা যেন সূচির অগ্রভাগের ন্যায় ক্ষীণতম হইয়া আসিল—এত ক্ষীণ শব্দ কখন শুনি নাই, কল্পনা করি নাই—আমার মাথার মধ্যে যেন অনন্ত আকাশ রহিয়াছে এবং সেই শব্দ যতই দূরে যাইতেছে, কিছুতেই আমার মস্তিষ্কের সীমা ছাড়াইতে পারিতেছে না;—অবশেষে যখন একান্ত অসহ্য হইয়া আসিল, তখন ভাবিলাম, আলো নিবাইয়া না দিলে ঘুমাইতে পারিব না। যেমন আলো নিবাইয়া শুইলাম, অমনি আমার মশারির পাশে, আমার কনের কাছে",
+      "transcription_had": "উঠিয়া দেশলাই জ্বালাইয়া বাতি ধরাইলাম। সেই মুহূর্ত্তেই ছায়ামূর্ত্তি মিলাইয়া গিয়া, আমার মশারি কাঁপাইয়া, বোট দুলাইয়া, আমার সমস্ত ঘর্ম্মাক্ত শরীরের রক্ত হিম করিয়া দিয়া হাহা-হাহা-হাহা করিয়া একটা হাসি অন্ধকার রাত্রির ভিতর দিয়া বহিয়া চলিয়া গেল। পদ্মা পার হইল, পদ্মার চর পার হইল, তাহার পরবর্ত্তী সমস্ত সুপ্ত দেশ গ্রাম নগর পার হইয়া গেল—যেন তাহা চিরকাল ধরিয়া দেশদেশান্তর লোকলোকান্তর পার হইয়া ক্রমশঃ ক্ষীণ, ক্ষীণতর, ক্ষীণতম হইয়া অসীম সুদূরে চলিয়া যাইতেছে,—ক্রমে যেন তাহা জন্মমৃত্যুর দেশ ছাড়াইয়া গেল—ক্রমে তাহা যেন সূচির অগ্রভাগের ন্যায় ক্ষীণতম হইয়া আসিল—এত ক্ষীণ শব্দ কখন শুনি নাই, কল্পনা করি নাই—আমার মাথার মধ্যে যেন অনন্ত আকাশ রহিয়াছে এবং সেই শব্দ যতই দূরে যাইতেছে, কিছুতেই আমার মস্তিষ্কের সীমা ছাড়াইতে পারিতেছে না;—অবশেষে যখন একান্ত অসহ্য হইয়া আসিল, তখন ভাবিলাম, আলো নিবাইয়া না দিলে ঘুমাইতে পারি না। যেমন আলো নিবাইয়া শুইলাম, অমনি আমার মশারির পাশে, আমার কানের কাছে",
+      "note": "দেশালাই, হাহা—হাহা—হাহা on scan page ৬৭; পারিব না and কনের (printed so, without আ-কার) are on scan page ৬৮ (revision 1505715)."
+     },
+     {
+      "scan_page": "৬৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৮",
+      "scan_page_revision": 1505715,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 93,
+      "printed": "আসিলেন, তাঁহার কণ্ঠস্বর রুদ্ধ হইয়া আসিল। আমি তাঁহাকে স্পর্শ করিয়া কহিলাম একটু জল খান। এমন সময় হঠাৎ আমার কেরোসিনের শিখাটা দপ্‌দপ্‌ করিতে করিতে নিবিয়া গেল। হঠাৎ দেখিতে পাইলাম, বাহিরে আলো হইয়াছে। কাক ডাকিয়া উঠিল। দোয়েল শিশ্‌ দিতে লাগিল। আমার বাড়ির সম্মুখবর্ত্তী পথে একটা মহিষের গাড়ির ক্যাঁচ্‌ ক্যাঁচ্‌ শব্দ জাগিয়া উঠিল। তখন দক্ষিণাবাবুর মুখের ভাব একেবারে বদল হইয়া গেল। ভয়ের কিছুমাত্র চিহ্ন রহিল না। রাত্রির কুহকে, কাল্পনিক শঙ্কার মত্ততায় আমার কাছে যে এত কথা বলিয়া ফেলিয়াছেন সে জন্য যেন অত্যন্ত লজ্জিত এবং আমার উপর আন্তরিক ক্রুদ্ধ",
+      "transcription_had": "আসিলেন, তাঁঁহার কণ্ঠস্বর রুদ্ধ হইয়া আসিল। আমি তাঁহাকে স্পর্শ করিয়া কহিলাম একটু জল খান। এমন সময় হঠাৎ আমার কেরোসিনের শিখাটা দপ্‌দপ্‌ করিতে করিতে নিবিয়া গেল। হঠাৎ দেখিতে পাইলাম, বাহিরে আলো হইয়াছে। কাক ডাকিয়া উঠিল। দোয়েল শিশ্‌ দিতে লাগিল। আমার বাড়ির সম্মুখবর্ত্তী পথে একটা মহিষের গাড়ির ক্যাঁচ ক্যাঁচ শব্দ জাগিয়া উঠিল। তখন দক্ষিণাবাবুর মুখের ভাব একেবারে বদল হইয়া গেল। ভয়ের কিছুমাত্র চিহ্ন রহিল না। রাত্রির কুহকে, কাল্পনিক শঙ্কার মত্ততায় আমার কাছে যে এত কথা বলিয়া ফেলিয়াছেন সে জন্য যেন অত্যন্ত লজ্জিত এবং আমার উপর অতিরিক্ত ক্রুদ্ধ",
+      "note": "তাঁহার on scan page ৬৮; ক্যাঁচ্‌ ক্যাঁচ্‌ and আন্তরিক ক্রুদ্ধ are on scan page ৬৯ (revision 1505716)."
+     },
+     {
+      "scan_page": "৬৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬৯",
+      "scan_page_revision": 1505716,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 94,
+      "printed": "আমার দ্বারে আসিয়া",
+      "transcription_had": "আমার গায়ে আসিয়া",
+      "note": "দ্বারে আসিয়া ঘা."
+     }
+    ],
+    "scope": "Text corrections to the print in 36 paragraphs; 1 unit, 94 paragraphs and every paragraph kind unchanged. The print's seven blank-line section breaks are not represented."
+   }
   }
  }
 }

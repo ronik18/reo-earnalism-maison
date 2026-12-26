@@ -16,14 +16,14 @@
   "description": "Insulted at a feast in the house of the zamindars her family has long served, the proud and beautiful Indrani must reckon with an inherited loyalty and with her own burning desire for revenge."
  },
  "source": {
-  "sha256": "52f40a22a65f47e8708b5e72d97093d0eaccaaffe283952e06251220cb8dd038",
+  "sha256": "cb16c62addb37d0dd3139b100189671c107190fe1dc4ee1ce7b3029a11db07db",
   "bytes": 37065,
   "content_type": "application/json",
   "format": "earnalism.book_source.v1"
  },
  "provenance": {
   "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BF%E0%A6%82%E0%A6%B8%E0%A6%BE&oldid=1624863",
-  "source_edition": "Translation of packet pratihingsa (source sha256 57e97c32b37bc9969ae75af14de33df9ed8a5d0b01d634b3eea2ecd165b4338d); method ai; model claude; 2026-12-23. Source edition: Galpa-Dashak (গল্প-দশক), Calcutta: Sahitya-Jantra, printed by Gopalchandra Ray, published by Kalidas Chakravarti, 1302 BS (1895); sole author Rabindranath Tagore. Validated (level 4) Wikisource scan pages with recorded page revisions; conversion rules as recorded for kshudhita-pashan plus verse, section-heading, rule and centered-line handling; the closing book-end marker of the 1895 volume is omitted; every page-end hyphen rejoins a single word (none kept).",
+  "source_edition": "Translation of packet pratihingsa (source sha256 6f01bf0d1ca60ce713972f113f353adcd8dbcf43b5920ec5342a071f62e8f9ec); method ai; model claude; 2026-12-23. Source edition: Galpa-Dashak (গল্প-দশক), Calcutta: Sahitya-Jantra, printed by Gopalchandra Ray, published by Kalidas Chakravarti, 1302 BS (1895); sole author Rabindranath Tagore. Validated (level 4) Wikisource scan pages with recorded page revisions; conversion rules as recorded for kshudhita-pashan plus verse, section-heading, rule and centered-line handling; the closing book-end marker of the 1895 volume is omitted; every page-end hyphen rejoins a single word (none kept).",
   "rights_note": "The translation is a new work by Earnalism (method ai, unedited; model claude) of a public-domain source. Source edition: রবীন্দ্রনাথ ঠাকুর died 1941; first published 1895. Term screen verdict for 2026: screen_pass. Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; ShareAlike applies to the delivered transcription only. Draft: owner approval of the clearance record and a cover with owner-held provenance are still required. Draft: the cover and owner approval of this edition's clearance record are pending owner review.",
   "rights_evidence_refs": [
    "reo-earnalism-maison:docs/evidence/publication-clearance-pratihingsa-en-draft.json"

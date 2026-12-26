@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "madhyabartini",
+    "score": 100,
+    "source_sha256": "5fdf4d8abab1131db47d31577927499dfc9f31433af29994b8990c065f19db9c",
+    "review": "docs/evidence/original-reviews/madhyabartini/review-round-3.md",
+    "review_sha256": "a44ee53512a3d08dab4e3e06a4b238a3b868f1448b6d8387bb5664f9bb3b0730"
+  },
+  "translation": {
+    "slug": "madhyabartini-en",
+    "score": 100,
+    "source_sha256": "54f121841e34a79784817d79fa10f4bc9c3bb06fc9681dd864a1315dfff4d6f2",
+    "review": "docs/evidence/translation-reviews/madhyabartini-en/review-round-4.md",
+    "review_sha256": "9a30bc4117d0e78f0f10269ad957e081bf0a1fe6c041b692325436feb99b26f0"
+  }
+}

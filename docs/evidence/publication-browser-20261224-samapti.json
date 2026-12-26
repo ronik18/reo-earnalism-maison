@@ -1,0 +1,91 @@
+{
+ "schema": "earnalism.publication-browser-acceptance.v1",
+ "recorded_on": "2026-12-24",
+ "scope": "release_code_replica_staff_draft_review",
+ "method": "Chromium (Playwright, headless) against the release code (f1170044) serving a local PostgreSQL 16 replica on 127.0.0.1; no production, Render, Neon, Cloudflare or provider call. The served tree is a snapshot of the working tree (f1170044 plus the uncommitted corrected packets, translations and critic approvals); MAISON_DESIGN=tt, MAISON_FREE_ACCESS and MAISON_AUDIO on, private storage local (not R2), static/maison/dist from the release build. The replica first reproduced what is live: samapti and pratihingsa imported, evidenced with their 26 Nov browser records and published from a git-archive copy of f1170044 with the production publisher identity (649b8725-9f77-4dfd-bad9-74eacd7a973c, a local staff user) and the deterministic operation IDs; both live content sha256 matched those records. The approval under which they first went live was SIMULATED in that throwaway copy only (its clearance records marked OWNER_APPROVED). Then `revise --book samapti` ran from the working tree and made draft revision 7b859af1-01b6-4aae-90b6-690d495ab1bf of edition 2be3bc99-f143-4aa4-b080-ade26f7e381a. The staff draft review serves a draft only while the edition has no live revision, so the review ran on a copy of that replica database in which the old live revision was withdrawn with the release code's own staff withdraw transition; the draft revision itself is unchanged (method of the 27 Nov kshudhita-pashan record). Signed in through the sign-in form as the replica staff publisher; desktop 1440x900 and mobile 390x844 (touch emulation); the title page (covers) and the reader (text). Not checked: a real device, Safari, Firefox, turning the pages of the book view (text and anchors were read from the reader document), R2 delivery, or anything on production.",
+ "criteria": [
+  "every paragraph rendered in order with its exact anchor and text (compared with the revision rows, themselves equal to the packet source.json)",
+  "front and back cover images load (800x1200) and are the packet's front.jpg/back.jpg bytes",
+  "no horizontal overflow",
+  "no page or console errors"
+ ],
+ "books": {
+  "samapti": {
+   "status": "pass",
+   "sha256": "4de86c717d8adc4e77916f5904ef26933b90afc6c98f7ae07f1f2e055b6af2f3",
+   "revision_id": "7b859af1-01b6-4aae-90b6-690d495ab1bf",
+   "source_sha256": "4a8f6581b87aec262c4f19f4e2eda5106ef1ac7ec95c6d620ad2cddfa8d2038e",
+   "ui_locale": "bn",
+   "checks": {
+    "desktop": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 147,
+     "paragraphs_expected": 147,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 147,
+     "first": "প্রথম পরিচ্ছেদ।",
+     "last": "কটি হাস্যবাধায় অসম্পন্ন চেষ্টা আজ অশ্রুজলধারায় সমাপ্ত হইল।",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": []
+    },
+    "mobile": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 147,
+     "paragraphs_expected": 147,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 147,
+     "first": "প্রথম পরিচ্ছেদ।",
+     "last": "কটি হাস্যবাধায় অসম্পন্ন চেষ্টা আজ অশ্রুজলধারায় সমাপ্ত হইল।",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": []
+    }
+   }
+  }
+ }
+}

@@ -44,7 +44,66 @@ jobs:
       - run: python -m unittest discover -s skills/earnalism-security-monitor/scripts/tests -t skills/earnalism-security-monitor/scripts
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate --noinput
-      - run: python manage.py test --noinput --verbosity 2
+      # Everything, with the reader-journey tests in Chromium. Only the tests of e2e/live_smoke.py (tag live-smoke) are
+      # left to the reader-journeys jobs, to stay within the time limit. GitHub does not require this check: main had no
+      # branch protection and no ruleset on 23 December 2026, so a red run does not block a merge.
+      - run: python manage.py test --noinput --verbosity 2 --exclude-tag=live-smoke
+  reader-journeys:
+    # What a reader sees and does, again, in Chromium, Firefox and WebKit, and the tests of the live-site check. Apart from
+    # the other job, so that it stays within its time limit, and one job for each engine, so that a failure or a timeout in
+    # one does not hide what the others found. An engine that does not start fails its job.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    services:
+      postgres:
+        image: postgres:18@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc
+        env:
+          POSTGRES_USER: maison
+          POSTGRES_PASSWORD: ephemeral-ci-only
+          POSTGRES_DB: maison
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U maison -d maison"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      MAISON_ENV: test
+      DATABASE_URL: postgres://maison:ephemeral-ci-only@127.0.0.1:5432/maison?sslmode=disable
+      MAISON_REQUIRE_BROWSER: '1'
+      MAISON_BROWSER_ENGINES: ${{ matrix.engine }}
+      MAISON_FAILURE_SHOTS: /tmp/maison-failure-shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install playwright==1.63.0 && python -m playwright install --with-deps ${{ matrix.engine }}
+      # test_downloads_page is not built for each engine (it always opens Chromium), so only the Chromium job runs it.
+      - run: >-
+          python manage.py test --noinput --verbosity 2
+          integration_tests.test_page_health integration_tests.test_reader_journeys integration_tests.test_live_smoke
+          ${{ matrix.engine == 'chromium' && 'integration_tests.test_downloads_page' || '' }}
+      # What a failed cover check saw. Synthetic test data only.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-shots-${{ matrix.engine }}
+          path: /tmp/maison-failure-shots
+          if-no-files-found: ignore
+          retention-days: 7
   eav-skill-tests:
     # The earnalism-audiovisual suite (about 18 minutes; no database) runs beside postgres-acceptance, so
     # neither job comes near the other's time limit.

@@ -15,6 +15,7 @@ from django.templatetags.static import static
 from django.test import TestCase, override_settings
 
 from library.models import Edition, Revision
+from web.i18n import STRINGS
 
 ORIGIN = "https://theearnalism.com"
 EN = "20000000-0000-4000-8000-000000000001"
@@ -294,7 +295,7 @@ class SiteQualityTests(TestCase):
             self.assertEqual(parser.found, [], path)
 
     def test_local_build_notice_is_not_shown_to_readers(self):
-        notice = "Offline delivery is not qualified in this local build yet."
+        notice = STRINGS["download_unavailable"][0]
 
         def visible(path):
             # The inert UI catalogue (a JSON script) lists every string; only rendered text matters here.

@@ -18,6 +18,12 @@ CLEARANCE = "docs/evidence/publication-clearance-kshudhita-pashan.json"
 CORRECTED_CLEARANCE = "docs/evidence/publication-clearance-kshudhita-pashan-draft.json"
 # The scan-verified correction of 27 Nov 2026 (scan pages ১৭৬, ১৮২): (corrected, as first published).
 CORRECTIONS = (("রাত্রিযাপন করিবেন না।", "রাত্রিযাপন করিবেন।"), ("জানি না কিন্তু", "জানি কিন্তু"))
+# The two ক্ষুধিত পাষাণ packets and their clearance records as the 27 Nov 2026 correction left them. The live
+# files have been corrected again since (23 Dec 2026), so these tests read this unchanging copy.
+FROZEN = Path(__file__).resolve().parent / "fixtures" / "kshudhita-correction-20261127"
+FROZEN_PACKET = FROZEN / "library" / "intake" / "kshudhita-pashan"
+# The নিশীথে pair and its clearance drafts as published before the scan-verified correction of 23 Dec 2026.
+FROZEN_NISHITHE = Path(__file__).resolve().parent / "fixtures" / "nishithe-before-correction-20261223"
 
 
 def first_published_bytes(raw):
@@ -66,7 +72,7 @@ class PublishPacketDiscoveryTests(TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.intake = self.root / "library" / "intake"
-        shutil.copytree(command.INTAKE / "kshudhita-pashan", self.intake / "kshudhita-pashan")
+        shutil.copytree(FROZEN_PACKET, self.intake / "kshudhita-pashan")
         as_first_published(self.intake / "kshudhita-pashan")
         (self.root / CLEARANCE).parent.mkdir(parents=True)
         shutil.copy(command.ROOT / CLEARANCE, self.root / CLEARANCE)
@@ -166,11 +172,11 @@ class CriticApprovalTests(TestCase):
         self.root = Path(directory.name)
         self.intake = self.root / "library" / "intake"
         for slug in (self.SLUG, self.EN):
-            shutil.copytree(command.INTAKE / slug, self.intake / slug)
+            shutil.copytree(FROZEN_NISHITHE / "library" / "intake" / slug, self.intake / slug)
             (self.intake / slug / "critic_approval.json").unlink(missing_ok=True)
             clearance = self.clearance(slug)
             (self.root / clearance).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(command.ROOT / clearance, self.root / clearance)
+            shutil.copy(FROZEN_NISHITHE / clearance, self.root / clearance)
         for name in ("original", "translation"):
             review = self.root / f"docs/evidence/{name}-reviews/review.md"
             review.parent.mkdir(parents=True)
@@ -233,7 +239,7 @@ class CriticApprovalTests(TestCase):
         for change in (lambda r: r.update(status="REJECTED"), lambda r: r.update(territories=["IN", "US"]),
                        lambda r: r.update(formats=["reader", "download"])):
             with self.subTest():
-                shutil.copy(command.ROOT / self.clearance(self.EN), self.root / self.clearance(self.EN))
+                shutil.copy(FROZEN_NISHITHE / self.clearance(self.EN), self.root / self.clearance(self.EN))
                 self.edit_clearance(change)
                 self.assertEqual(self.listed(), [self.SLUG])
 
@@ -270,7 +276,8 @@ class CriticApprovalTests(TestCase):
         self.approve()
         packet = self.packets()[self.SLUG]
         revision = self.make_draft(packet)
-        command.Command().record_evidence(self.make_actor(), packet, None)
+        with mock.patch.object(command, "ROOT", self.root):  # read the frozen clearance record, not the live one
+            command.Command().record_evidence(self.make_actor(), packet, None)
         revision.refresh_from_db()
         evidence = revision.validation_evidence["publication_clearance"]
         self.assertEqual(evidence["evidence_ref"], command.evidence_ref_for(packet))
@@ -349,6 +356,7 @@ class PublishStageGuardTests(TestCase):
         root = Path(directory.name)
         intake = root / "library" / "intake"
         shutil.copytree(command.INTAKE, intake)
+        shutil.copytree(FROZEN_PACKET, intake / "kshudhita-pashan", dirs_exist_ok=True)
         as_first_published(intake / "kshudhita-pashan")
         (root / CLEARANCE).parent.mkdir(parents=True)
         shutil.copy(command.ROOT / CLEARANCE, root / CLEARANCE)
@@ -484,7 +492,7 @@ class TranslationPacketSharesSourceWorkTests(TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.intake = self.root / "library" / "intake"
-        shutil.copytree(command.INTAKE / "kshudhita-pashan", self.intake / "kshudhita-pashan")
+        shutil.copytree(FROZEN_PACKET, self.intake / "kshudhita-pashan")
         as_first_published(self.intake / "kshudhita-pashan")
         (self.root / CLEARANCE).parent.mkdir(parents=True)
         shutil.copy(command.ROOT / CLEARANCE, self.root / CLEARANCE)
@@ -574,7 +582,7 @@ class PreviewPrefixTests(SimpleTestCase):
         return [SimpleNamespace(text=t, anchor_id=uuid.uuid4()) for t in texts]
 
     def real_paragraphs(self):
-        source = json.loads((command.INTAKE / "kshudhita-pashan" / "source.json").read_text(encoding="utf-8"))
+        source = json.loads((FROZEN_PACKET / "source.json").read_text(encoding="utf-8"))
         return self.paragraphs(*[p["text"] for p in source["units"][0]["paragraphs"] if p["kind"] == "paragraph"])
 
     def test_long_opening_paragraph_previews_exact_sentence_prefix(self):

@@ -1,0 +1,100 @@
+{
+ "schema": "earnalism.publication-browser-acceptance.v1",
+ "recorded_on": "2026-12-24",
+ "scope": "release_code_replica_staff_draft_review",
+ "method": "Chromium (Playwright, headless) against the release code (f1170044) serving a local PostgreSQL 16 replica on 127.0.0.1; no production, Render, Neon, Cloudflare or provider call. The served tree is a snapshot of the working tree (f1170044 plus the uncommitted corrected packets, translations and critic approvals); MAISON_DESIGN=tt, MAISON_FREE_ACCESS and MAISON_AUDIO on, private storage local (not R2), static/maison/dist from the release build. The replica first reproduced what is live: prayashchitta imported, evidenced with its 26 Nov browser record and published from a git-archive copy of f1170044 with the production publisher identity (649b8725-9f77-4dfd-bad9-74eacd7a973c, a local staff user) and the deterministic operation IDs; the live content sha256 matched that record. The approval under which it first went live was SIMULATED in that throwaway copy only (its clearance record marked OWNER_APPROVED). The corrected original was then revised and published in the replica. The translation prayashchitta-en was imported with `import --book prayashchitta-en` as draft revision d73818c0-27c3-4e1f-9d0f-640a40a0bdac of edition fbec9fc3-30e2-4d85-aace-62e6e016229c and reviewed as a staff draft (no live revision). Signed in through the sign-in form as the replica staff publisher; desktop 1440x900 and mobile 390x844 (touch emulation); the title page (covers) and the reader (text). Not checked: a real device, Safari, Firefox, turning the pages of the book view (text and anchors were read from the reader document), R2 delivery, or anything on production.",
+ "criteria": [
+  "every paragraph rendered in order with its exact anchor and text (compared with the revision rows, themselves equal to the packet source.json)",
+  "front and back cover images load (800x1200) and are the packet's front.jpg/back.jpg bytes",
+  "no horizontal overflow",
+  "no page or console errors",
+  "the 'AI translation' label is shown on the title page and the reader"
+ ],
+ "books": {
+  "prayashchitta-en": {
+   "status": "pass",
+   "sha256": "cc1d0e4d5c92e8c3bb544318215216dc98ec0e5ade1a268ea29cd54cb0832d62",
+   "revision_id": "d73818c0-27c3-4e1f-9d0f-640a40a0bdac",
+   "source_sha256": "03f757b64917e125a3b5f8c3143f69b7c732ab21986f5d77031cd5b2328a69bc",
+   "ui_locale": "en",
+   "checks": {
+    "desktop": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 84,
+     "paragraphs_expected": 84,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 84,
+     "first": "Chapter One",
+     "last": "bly, the debate upon the Samhitas could not be raised again.",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": [],
+     "ai_translation_label_shown": {
+      "title_page": true,
+      "reader": true
+     }
+    },
+    "mobile": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 84,
+     "paragraphs_expected": 84,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 84,
+     "first": "Chapter One",
+     "last": "bly, the debate upon the Samhitas could not be raised again.",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": [],
+     "ai_translation_label_shown": {
+      "title_page": true,
+      "reader": true
+     }
+    }
+   }
+  }
+ }
+}

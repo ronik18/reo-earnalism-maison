@@ -16,14 +16,14 @@
   "description": "Young, beautiful and neglected in her husband’s great Calcutta house, Giribala steals out one evening to the theatre he haunts. There, before the lighted stage, she first sees what power beauty can hold."
  },
  "source": {
-  "sha256": "2d7f173493c30bfd5a061dd2e6fae569f530d47f7def33a81ff1a155e3f250d0",
-  "bytes": 28418,
+  "sha256": "bd64f5f820c78f36948e67690ff1351c1197e0381353468d198dc416a313bfc3",
+  "bytes": 28422,
   "content_type": "application/json",
   "format": "earnalism.book_source.v1"
  },
  "provenance": {
   "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%AD%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%A8&oldid=1624866",
-  "source_edition": "Translation of packet manbhanjan (source sha256 f7c887ccee0a9cfa9d9eb6f8bcda0c118cfa65bbc4c9521760ad03b46ff22266); method ai; model claude; 2026-12-23. Source edition: Galpa-Dashak (গল্প-দশক), Calcutta: Sahitya-Jantra, printed by Gopalchandra Ray, published by Kalidas Chakravarti, 1302 BS (1895); sole author Rabindranath Tagore. Validated (level 4) Wikisource scan pages with recorded page revisions; conversion rules as recorded for kshudhita-pashan plus verse, section-heading, rule and centered-line handling; the closing book-end marker of the 1895 volume is omitted; every page-end hyphen rejoins a single word (none kept).",
+  "source_edition": "Translation of packet manbhanjan (source sha256 894b76dfcc5c2a4adf6b4946681251f25272fee66bb86b3a7e2256b26a4c812c); method ai; model claude; 2026-12-23. Source edition: Galpa-Dashak (গল্প-দশক), Calcutta: Sahitya-Jantra, printed by Gopalchandra Ray, published by Kalidas Chakravarti, 1302 BS (1895); sole author Rabindranath Tagore. Validated (level 4) Wikisource scan pages with recorded page revisions; conversion rules as recorded for kshudhita-pashan plus verse, section-heading, rule and centered-line handling; the closing book-end marker of the 1895 volume is omitted; every page-end hyphen rejoins a single word (none kept).",
   "rights_note": "The translation is a new work by Earnalism (method ai, unedited; model claude) of a public-domain source. Source edition: রবীন্দ্রনাথ ঠাকুর died 1941; first published 1895. Term screen verdict for 2026: screen_pass. Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; ShareAlike applies to the delivered transcription only. Draft: owner approval of the clearance record and a cover with owner-held provenance are still required. Draft: the cover and owner approval of this edition's clearance record are pending owner review.",
   "rights_evidence_refs": [
    "reo-earnalism-maison:docs/evidence/publication-clearance-manbhanjan-en-draft.json"

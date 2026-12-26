@@ -1,0 +1,91 @@
+{
+ "schema": "earnalism.publication-browser-acceptance.v1",
+ "recorded_on": "2026-12-24",
+ "scope": "release_code_replica_staff_draft_review",
+ "method": "Chromium (Playwright, headless) against the release code (f1170044) serving a local PostgreSQL 16 replica on 127.0.0.1; no production, Render, Neon, Cloudflare or provider call. The served tree is a snapshot of the working tree (f1170044 plus the uncommitted corrected packets, translations and critic approvals); MAISON_DESIGN=tt, MAISON_FREE_ACCESS and MAISON_AUDIO on, private storage local (not R2), static/maison/dist from the release build. The replica first reproduced what is live: the seven originals imported, evidenced with their earlier browser records and published from a git-archive copy of f1170044 with the production publisher identity (649b8725-9f77-4dfd-bad9-74eacd7a973c, a local staff user) and the deterministic operation IDs; all seven live content sha256 matched those records. The approval under which they first went live was SIMULATED in that throwaway copy only (its clearance records marked OWNER_APPROVED). Then `revise --book thakurda` ran from the working tree and made draft revision aec701fe-fff9-4b5f-b50f-0a77b4da4baf of edition 96b09e3c-11ee-41d0-bcfa-44c8a4549b73. The staff draft review serves a draft only while the edition has no live revision, so the review ran on a copy of that replica database in which the old live revision was withdrawn with the release code's own staff withdraw transition; the draft revision itself is unchanged (method of the 27 Nov kshudhita-pashan record). Signed in through the sign-in form as the replica staff publisher; desktop 1440x900 and mobile 390x844 (touch emulation); the title page (covers) and the reader (text). Not checked: a real device, Safari, Firefox, turning the pages of the book view (text and anchors were read from the reader document), R2 delivery, or anything on production. The live revision reproduced here is the text-only bde56df5-4291-4a5d-820b-1816ff01d7f2; the staged audio revision c849b89a of the 2 Dec record was NOT reproduced, and whether it is live in production was not established. revise refuses a live revision that holds media.",
+ "criteria": [
+  "every paragraph rendered in order with its exact anchor and text (compared with the revision rows, themselves equal to the packet source.json)",
+  "front and back cover images load (800x1200) and are the packet's front.jpg/back.jpg bytes",
+  "no horizontal overflow",
+  "no page or console errors"
+ ],
+ "books": {
+  "thakurda": {
+   "status": "pass",
+   "sha256": "827e7381f0ec00392ff430290b2f5cd1f06990cee1788ff884a02c34b843d002",
+   "revision_id": "aec701fe-fff9-4b5f-b50f-0a77b4da4baf",
+   "source_sha256": "2ec126c410bbe31cfaa053c07052db0884facc689eb7a43d9bf72ca2faa487ca",
+   "ui_locale": "bn",
+   "checks": {
+    "desktop": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 57,
+     "paragraphs_expected": 57,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 57,
+     "first": "প্রথম পরিচ্ছেদ।",
+     "last": " বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": []
+    },
+    "mobile": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 57,
+     "paragraphs_expected": 57,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 57,
+     "first": "প্রথম পরিচ্ছেদ।",
+     "last": " বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": []
+    }
+   }
+  }
+ }
+}

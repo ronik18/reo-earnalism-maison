@@ -1,0 +1,46 @@
+import copy
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from direction_check import check  # noqa: E402
+
+GOOD = {
+    "shots": [{"id": 1, "seconds": 8, "source": "footage", "assets": ["a"],
+               "texts": [{"words": 3, "cap_px": 40, "seconds": 2.0}]}],
+    "assets": {"a": {"licence": "public-domain", "commercial_use": "yes", "source_url": "https://x", "sha256": "0" * 64}},
+    "cue_sheet": [{"kind": "hook", "at": 0}] + [{"kind": "lift", "at": i} for i in (60, 120, 180)],
+    "look_proof": {"maker": "m", "reviewer": "r",
+                   "verdicts": {k: "COMPARABLE" for k in ("realism", "depth", "motion", "finish", "sound")}},
+}
+
+
+def broken(change):
+    plan = copy.deepcopy(GOOD)
+    change(plan)
+    return " | ".join(check(plan))
+
+
+def test_good_plan_passes():
+    assert check(GOOD) == []
+
+
+def test_flat_2d_film_fails():
+    assert "at least 70%" in broken(lambda p: p["shots"][0].update(source="2d"))
+
+
+def test_unsafe_licence_fails():
+    assert "not allowed" in broken(lambda p: p["assets"]["a"].update(licence="cc-by-nc"))
+
+
+def test_short_or_small_text_fails():
+    out = broken(lambda p: p["shots"][0]["texts"][0].update(cap_px=20, seconds=1))
+    assert "30 px" in out and "needs" in out
+
+
+def test_self_reviewed_proof_fails():
+    assert "independent" in broken(lambda p: p["look_proof"].update(reviewer="m"))
+
+
+def test_empty_plan_fails():
+    assert check({}) == ["no shots"]
