@@ -1,0 +1,50 @@
+{
+ "shot": 6,
+ "clip": "shot-06-finished.mp4",
+ "clip_sha256": "040d909cc1b0f9707c239e9d5330cdc3dc43508695da2a91377f105b7fc332ca",
+ "bytes": 18659672,
+ "frames": 258,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 8,
+  "preset": "medium",
+  "pix_fmt": "yuv422p10le"
+ },
+ "drivers": {
+  "shot06.py": "a6c1d6fb9793adf4993cb72bf8b75ec87ec52f4cf391663c631d5f2d7fb2aa65",
+  "shot05.py": "b008968a337d3e4aee15849286294c95bb93c29ffd334fad7e81b84c33096a28",
+  "close_p2.py": "03b43e814c4caa097c1beeee972c240da245a49d8e97b307a27cf1ed325bd188",
+  "shots_close.py": "cb6c946600629c1a0424796cecc18f89c7b2eee7fcc5f46eaf7524106a4d6ca3",
+  "lib.py": "f8c33aa082c6235c31c55f9458a087583119bb6c5951df6f07e34d4327594e48",
+  "glyphs.py": "8ff5d4da24f55570b4f95f1a4ee5b2c10d37876ad3e1142ae7f883570d22ac50",
+  "mv2_synth.py": "b7788d70e258dc4a4716d8ab04de7daba322e81de0e045b5ae968d57d276f30d"
+ },
+ "base_clip": {
+  "folder": "diagram-master-v22a",
+  "file": "shot-06-finished.mp4",
+  "sha256": "a17f326ba2e40429b9f3552ef340d718d8f7b457adca30b82d54ac24cc60a120"
+ },
+ "changed": {
+  "frames": [
+   0,
+   9
+  ],
+  "box_xyxy": [
+   680,
+   650,
+   1240,
+   796
+  ]
+ },
+ "inputs": {
+  "day_8192_june_ice.png": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+  "cloud_combined_2048.tif": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c"
+ },
+ "note": "the day map the first build used is no longer on disk; the mended copy (plates-4k-v10) serves only the background inside the box",
+ "state": "maker's build; not accepted"
+}
