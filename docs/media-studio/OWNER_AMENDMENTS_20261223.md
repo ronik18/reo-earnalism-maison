@@ -1322,3 +1322,11 @@ review and the score are skipped. Once the built file passes the build's own tec
 PUBLISH (owner's exception) and says what was not reviewed; it claims no pass of anything skipped. It is not a legal or
 rights clearance, changes no contract, pass mark or other title, gives no one else authority to publish (the delegated
 press of section CH keeps its 95+ condition), and does not by itself release "Hold Earth" (section CX).
+
+## DL. 26 December 2026: cinematic direction intelligence (standing)
+
+> "Learn from my follow up asks and build the autonomous the cinematic direction intelligence which I am looking for. Push it for use by Codex and other tools."
+
+Reading: the owner's follow-ups become one director's brief for every agent and tool
+(`skills/earnalism-audiovisual/references/cinematic-direction.md`, checked in part by `software/direction_check.py`).
+It sets taste and method. It widens no spending, publication, rights or release authority.

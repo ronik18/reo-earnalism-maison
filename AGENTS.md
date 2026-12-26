@@ -208,3 +208,6 @@ Owner answer, 25 December 2026 (Earth held): saved in `docs/media-studio/OWNER_A
 
 
 Owner answer, 25 December 2026 (3D animated story-telling line): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CY). "Yes, and then send me the final list." 3D Animated Story-telling is its own content line; the list of record is `docs/media-studio/editorial/content-lines.md`. No share, title, spend or publication follows.
+
+
+Owner instruction, 26 December 2026 (cinematic direction; standing): saved word for word in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section DL). "Learn from my follow up asks and build the autonomous the cinematic direction intelligence which I am looking for. Push it for use by Codex and other tools." Every new film follows `skills/earnalism-audiovisual/references/cinematic-direction.md`: real footage, photographs or photoreal 3D over flat animation, real ambient sound, a score composed to the cut, a short look-and-sound proof against the benchmark before the build, and one pass without asking the owner to steer. It widens no spending, publication, rights or release authority.
