@@ -51,5 +51,17 @@ def test_clip_reused_too_often_fails():
     assert "at most 2" in broken(lambda p: p["shots"].extend([dict(p["shots"][0], id=i) for i in (2, 3)]))
 
 
+def test_film_over_nine_minutes_fails():
+    assert "at most 540" in broken(lambda p: p["shots"][0].update(seconds=522))
+    assert "at most 540" not in broken(lambda p: p["shots"][0].update(seconds=521))
+
+
+def test_ocean_exemption_has_its_own_limit():
+    def ocean(seconds):
+        return broken(lambda p: (p.update(length_exemption="DQ"), p["shots"][0].update(seconds=seconds)))
+    assert "at most" not in ocean(500)
+    assert "at most 570" in ocean(560)
+
+
 def test_empty_plan_fails():
     assert check({}) == ["no shots"]
