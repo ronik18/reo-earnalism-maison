@@ -20,3 +20,11 @@ contract-scores.json 751998fc55930632ee698de20942ce290bb06ab5bab05e4415b1e44d545
 Both complete decodes measured using existing verify_narration.is_form plus eav.audiocheck. Whisper strict 49/1153, written forms 27/1153. Wav2Vec2 strict 40/1153, written forms 22/1153. Preserve every raw edit. No hearing inferred from scores. Complete listening, take-level checks and independent review still owed. First animatic diagnostic only. V2 picture timing in progress, monitor existing writer before touching it. Next in private development directory run
 `tail -5 animatic2-progress.txt; cat qc2.log`
 No final renders until G4 acceptance. No uploads.
+
+## G4 private first full animatic — HOLD
+Next command in private development workspace
+`shasum -a 256 Ocean-animatic-v1.mp4 Ocean-v1.en.srt rights/assets.json`
+Expected film 68c4a8f3bf74830db016d2d6d14f398f89bd718dbc1071c75809c4344f443d19
+Captions unchanged from G3. Private working ledger 447fa9907d134b392ebcf32ff011946ff199e0b6c61279542e55c149b824e5bc
+Check Ocean-animatic-v1.qc.json and contract-scores.json before any recheck. All 12408 frame PTS and durations, 143 subtitle cues and audio duration checked. 517 s, 24 fps, 1920x1080. Encoded narration -14.31 LUFS and -2.63 dBTP. Layout patch preserved all AAC and subtitle packets.
+Independent sampled board review addressed waterline, draught scale disclosure, gill reversal, cold layer, circulation, uptake and recap. Six decoded frames retested for credit and emblem spacing. This is not whole-film approval. Next complete 1x listening at joins and phone-size check of motion, keys, remaining layout repetition and caption pace. Provisional E and logo, temp credits and score-free narration. No new recording for unchanged lines. Confirmed persistent boundary failure after two edits requires a single grouped pickup with neighbour, included-only costs recorded. Keep final production and publication held. Do not modify Earth.
