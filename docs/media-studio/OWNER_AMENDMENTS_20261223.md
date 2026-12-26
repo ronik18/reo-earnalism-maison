@@ -1390,3 +1390,12 @@ Plan:
   the four parts. It is the only Thakurda exception to the 9:00 limit (section DR) and does not extend to another title.
 - Unchanged: reviews, rights, money limits, and that the owner uploads and publishes. Ads pay only once the channel is
   in the YouTube Partner Program.
+
+## DT. 27 December 2026: Thakurda's full film comes first
+
+Asked "Should Thakurda go out as the one full film first?", the owner answered "Full film first".
+
+- The full-story video (section DS) is built and released first. The four parts follow later, cut from the approved
+  full film; their part-only work (recaps, word cards, part openings, endings and thumbnails) waits.
+- The length check accepts it as `"length_exemption": "DT"` (about 30 minutes, ceiling 33:00); no other film.
+- Unchanged: every review, gate, rights and money rule, and that the owner uploads and publishes.
