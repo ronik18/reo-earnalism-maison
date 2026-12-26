@@ -1,0 +1,51 @@
+{
+ "shot": 17,
+ "clip": "shot-17-finished.mp4",
+ "clip_sha256": "e5f494c240af1c1a8b559cfa7941c13c02ea1362645d59ff7bd3fa22a7d27da9",
+ "bytes": 7915452,
+ "frames": 278,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "layout_check": [],
+ "code": {
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/rev8.py": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+  "docs/media-studio/render/vector/rev_v10.py": "57dcf02efd1c8a7dea043dd7d95f2c92d91e0cd2e6d57ffafc60996685b1d3dd",
+  "docs/media-studio/render/vector/rev_v10_17.py": "efd3cf2195074a6a52f72499d33234422349fe5f7ac81ecab22b96adaa168ba0",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+  "production/audiovisual/earth-stops/master-v15/composite/globes_v15.py": "2ecb7ac1293f72d8125c324a410d071bc064adcb326fba8cc7480b7e8f6d8b87",
+  "production/audiovisual/earth-stops/master-v15/composite/rev_v17_diagrams.py": "7cf9f5a51b66789dcee71715bcd5613bf742be572c5abc48196af367411693ea",
+  "production/audiovisual/earth-stops/master-v15/composite/rev_v17_stage.py": "0dc035e4c62cb57e12c5651d1b1a28f6605ecf8bd2940664d67d4056a5f26d8a",
+  "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_diagrams.py": "90d252e59499d11ed00f110ee76ccdc26cc8bb94f54e666e79f0f03b9f9fe649",
+  "production/audiovisual/earth-stops/master-v20a/composite/changes.py": "e204d649a8a5dcbe0d8293a04a9ad484e8ba314343962819291773d8f9469768",
+  "production/audiovisual/earth-stops/master-v20a/composite/rev_v20a_diagrams.py": "1a4df4599ff91a74e44702bff4d903f7da8b81fdf50fcf83683d0e7e0002efc6",
+  "production/audiovisual/earth-stops/master-v22a/diag_p2.py": "21a5497cd52e1537b72aaf4b60d56e8f1a420d8ffe8c01eba676cdd3cd00b9e4",
+  "production/audiovisual/earth-stops/master-v22a/look.py": "b0d0f14018e6da726897f41ea3ae85fe80acba48e67f53091b3b8963dc5860f8",
+  "production/audiovisual/earth-stops/master-v22a/safe.py": "b4ed1d9e916c51e24b28c7be9f5b79da37dd108ea7d65def233fd2ba55267132",
+  "production/audiovisual/earth-stops/master-v22a/shot17.py": "b896f9261a26d91c701455f40a5079d79938baff15a9e3bcad3f40b1087f0fd9",
+  "production/audiovisual/earth-stops/master-v22c/scripts/cues_v22c.py": "786df20000a85a8dedd43ca94e75afaab0bbfaef8297f4c4c359506177722235",
+  "production/audiovisual/earth-stops/master-v22c/scripts/look_v22c.py": "04b3749b656c0e435293b7c48732fbb982e1b7a4b4a8666c5d1ee3af751ae09b",
+  "production/audiovisual/earth-stops/master-v22c/scripts/mv3_v22c.py": "20a6d5c3dc398ed5a520cc48e26d88ea2514b2e686de1691d4ff00f99eeb986e",
+  "production/audiovisual/earth-stops/master-v22c/scripts/s_case2.py": "785448e8e07ddf1bdb5d48b425e51523998bdd39c0fc0c7d9bf15b1f423a0e2f",
+  "production/audiovisual/earth-stops/master-v22c/scripts/s_core.py": "d9b0bcda102bf2d56525f4146e0c0ef4efbe3c822e6a166ce42c20183e22da01",
+  "production/audiovisual/earth-stops/master-v24a/shot17_v24.py": "ca303ba60a90390313730c40ac0f5aee9e3d617c1c2cc3b6aa7d8db5804c1318",
+  "skills/earnalism-audiovisual/software/eav/rightsintake.py": "e3e8dc3ccfb30a21dda686625504e981379e85be37d4ba02db1218c3c86565cc"
+ },
+ "wall_seconds": 684,
+ "state": "maker's build; not accepted"
+}
