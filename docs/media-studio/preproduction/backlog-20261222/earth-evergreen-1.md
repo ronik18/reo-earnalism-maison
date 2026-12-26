@@ -1,6 +1,6 @@
 # Why the Days Are Getting Longer
 
-> **Length cap (owner, 26 December 2026, section DO): 5:00 at most, end sequence included.** It overrides every longer
+> **Length cap (owner, 26 December 2026, section DR): 9:00 at most, end sequence included.** It overrides every longer
 > figure below; re-plan to it before any script freeze.
 
 Lane: Earth and space evergreen. State: **SCRIPT DRAFT** (preproduction; nothing frozen, cleared or approved). Prepared 22 December 2026.

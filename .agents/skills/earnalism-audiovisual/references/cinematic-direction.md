@@ -15,8 +15,8 @@ For any agent or tool making an Earnalism film. Learned from the owner's own fol
 - **Ready to publish.** Every YouTube field given as a paste-ready value.
 These set direction. Standing rules in `AGENTS.md`, contracts, spending caps and release gates still bind.
 
-**Length (owner, 26 December 2026): 5:00 at most, end sequence included.** Plan the story for about 4:30, roughly
-550 to 600 spoken words, one question, three acts at most. The Ocean film alone keeps its plan (section DQ).
+**Length (owner, 26 December 2026): 9:00 at most, end sequence included.** Plan the story for about 8:30, roughly
+1,050 to 1,150 spoken words, one question, four acts at most. The Ocean film alone keeps its plan (section DQ).
 
 ## 2. Method, in order
 1. **Intake.** Find what already exists, in the repository and outside it (earlier cuts, takes, paid history), and

@@ -1367,3 +1367,11 @@ publication, rights, spending or frozen-contract change follows; a new cut needs
 
 Reading: the five-minute cap of section DO does not apply to the Ocean film. Its script, contract v2 (510 to 570 s,
 end sequence included) and Codex order stand as before the cap. Every other film keeps the cap.
+
+## DR. 26 December 2026: nine minutes at most for long videos (standing)
+
+> "Okay, update the maximum duration of long videos to 9 minutes from the 5 minutes immediately."
+
+Reading: 9:00, end sequence included, replaces the 5:00 of section DO. Sections DP (the two story films are split into
+parts, now up to 9:00 each: about four for Thakurda, two for The Selfish Giant, planning figures) and DQ (the Ocean film
+keeps its plan and contract v2, 510 to 570 s) stand.

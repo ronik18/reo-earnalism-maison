@@ -58,7 +58,7 @@ A blocked item stops only itself. Ask me only for money, a sign-in, a rights fac
 one list. Push at every gate with `CONTINUATION.md` current. Final report: one table with the playable file, verdict,
 what was not checked, spend and my next action.
 
-Length: this film keeps its plan and contract v2; the five-minute rule does not apply (section DQ). Set
+Length: this film keeps its plan and contract v2; the length cap does not apply (section DQ). Set
 `"length_exemption": "DQ"` in its shot plan for `direction_check.py`.
 
 ## 8. Reviews: FV-1 and Gemini, as for Earth (required; my words, section DM)
