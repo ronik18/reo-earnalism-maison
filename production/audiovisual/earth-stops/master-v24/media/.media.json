@@ -1,0 +1,24 @@
+{
+ "files": {
+  "private-master-v24.mp4": {
+   "bytes": 322514793,
+   "key": "media/sha256/86/862b06e0cc60e1bb45c0723c829b92d1fd618f1ab70469b47b79dd07287fcd8e.mp4",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "6b4446f75c2c8b8ec4f86935d1161e83847e8d9c5b49d39a95dfd09699eb75e0"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "60174d8ff13c6d120340fd8453fee40aec76b416a1f7a85016ce3cdfa8fabf3b"
+    },
+    {
+     "bytes": 54079337,
+     "sha256": "5b54fde1fe7464a66f85f6ef252a64dbdc62168241dc3234efcdc9aa4b5039da"
+    }
+   ],
+   "sha256": "862b06e0cc60e1bb45c0723c829b92d1fd618f1ab70469b47b79dd07287fcd8e"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}
