@@ -1,0 +1,172 @@
+{
+  "schema": "thakurda-r03-source-readback/1",
+  "title": "ঠাকুর্দ্দা",
+  "state": "HOLD",
+  "baseline_merge": "76db2e150faf5f6688eaa6163aea528f61b649d0",
+  "upstream_main": "4a2a3729ee1024bee21d9ddb7e5d252ab2c56bfa",
+  "contract_v3_sha256": "aef80e73a9d0aeaa388230723f7cb7cbf92896d12a8219785c55b9dfb66d8640",
+  "r02_manifest_sha256": "aae5e962d6c711698ecbc4d0ded08810a24ea33a88f71de9bb0debb6b5923d9f",
+  "rebuild_inventory_sha256": "8bb705dd328cc1008d9f4d651d11442f557822f65cdae03d84dfede675e282b3",
+  "readback_scope": "Exact matching by size and SHA-256 against available title files and ZIP members. No provider or foreign copy accessed.",
+  "rebuild_results": {
+    "AD-AF pickup": {
+      "checked": 2,
+      "found": 0
+    },
+    "F6 canonical still": {
+      "checked": 1,
+      "found": 0
+    },
+    "depth_png": {
+      "checked": 113,
+      "found": 0
+    },
+    "shot_media": {
+      "checked": 16,
+      "found": 4
+    },
+    "wav": {
+      "checked": 29,
+      "found": 0
+    }
+  },
+  "recovered_picture_bytes": [
+    {
+      "sha256": "9c019f48f9f957a75e70ab5c0bd8bede5731ceff8e52a2c9625ed68729808760",
+      "bytes": 1244745,
+      "state": "locally recovered by exact alias readback"
+    },
+    {
+      "sha256": "fec4ae9ddd33e4d34fe5ce1780065adcfce72e22253ff00a0fb086f3ced28807",
+      "bytes": 1016643,
+      "state": "locally recovered by exact alias readback"
+    },
+    {
+      "sha256": "b801f5c8956d1a4340ace549d0ab978a76fd4c01a0991ce027cb75e9cb9ad3f7",
+      "bytes": 1057223,
+      "state": "locally recovered by exact alias readback"
+    },
+    {
+      "sha256": "cbd69506ed02a25d162349dd53f33aca3b9f04aceb488f51ea34717d7be8a834",
+      "bytes": 1037263,
+      "state": "locally recovered by exact alias readback"
+    }
+  ],
+  "pickup_readback": [
+    {
+      "part": 1,
+      "cue_local_id": 104,
+      "window_seconds": [
+        328.49,
+        332.738
+      ],
+      "current_caption": "করিয়া হবে",
+      "required_reading": "করিয়া তবে",
+      "pickup_expected_sha256": "43d912b518fa22765c9e932881076ccef186b7bd8e18c61f0907267ff873376b",
+      "r02_video_sha256": "e4f8aac5a292e873be452acfb27f786359d8c037e8be2ae67c1437d935fcd1b8",
+      "pickup_bytes": "not recovered locally",
+      "r03_mix_and_listening": "UNTESTED; no adoption"
+    },
+    {
+      "part": 4,
+      "cue_local_id": 92,
+      "window_seconds": [
+        315.127,
+        316.317
+      ],
+      "current_caption": "জানতুম ভাই",
+      "required_reading": "জানতুম না ভাই",
+      "pickup_expected_sha256": "9d3e006ae2e635d881b91579379da0eb75af2dba60bc91faf3b79e1e2f9effc8",
+      "r02_video_sha256": "e672528441239ab1c426a2bdd8d6e2631972075f666016fe58e017fe0f13a5a4",
+      "pickup_bytes": "not recovered locally",
+      "r03_mix_and_listening": "UNTESTED; no adoption"
+    }
+  ],
+  "f5_source_preflight": {
+    "source_frame_interval_end_exclusive": [
+      32325,
+      33299
+    ],
+    "qualified_source_slots": 13,
+    "state": "all local source hashes verified; output rendering paused by low disk"
+  },
+  "gemini_locator_readback_sha256": "b56dbc7be718a50b35829c0eec8a3c4fd859369056a77a2eac2489525f2e8f01",
+  "gemini_dispositions": [
+    {
+      "id": "P1",
+      "proxy_locator": "00:09",
+      "part_seconds": [
+        [
+          1,
+          21.5,
+          21.5
+        ]
+      ],
+      "result": "Clipping not reproduced; the complete cue is legible and inside the exact frame."
+    },
+    {
+      "id": "P2",
+      "proxy_locator": "00:34-00:46",
+      "part_seconds": [
+        [
+          2,
+          35,
+          42
+        ],
+        [
+          2,
+          102,
+          107
+        ]
+      ],
+      "result": "Proxy 00:41 is an excerpt boundary. Character styling differs across the actual scenes. No in-film transition at that locator."
+    },
+    {
+      "id": "KUSUM",
+      "proxy_locator": "02:13-02:15",
+      "part_seconds": [
+        [
+          4,
+          42,
+          44
+        ]
+      ],
+      "result": "Confirmed actual picture and character discontinuity. The existing K1-v5/K2a-v7 sequence and aligned neighboring sources are preflighted for R03."
+    },
+    {
+      "id": "KAILASH_EMBRACE",
+      "proxy_locator": "02:48-02:55",
+      "part_seconds": [
+        [
+          4,
+          303,
+          310
+        ]
+      ],
+      "result": "Confirmed the narration describes an embrace while the two figures remain apart. No qualified local clasp asset was recovered."
+    },
+    {
+      "id": "KAILASH_IDENTITY",
+      "proxy_locator": "02:31-02:56",
+      "part_seconds": [
+        [
+          4,
+          252,
+          260
+        ],
+        [
+          4,
+          275,
+          283
+        ],
+        [
+          4,
+          302,
+          311
+        ]
+      ],
+      "result": "Montage cuts at 02:39 and 02:47. Independent direct samples still confirm real face, hair, facial hair and clothing differences across actual scenes. The exact canonical source needed for two repair slots was not recovered."
+    }
+  ],
+  "unreviewed": "Full R03 timeline, its corrected Bengali audio and continuous independent picture/audio playback are untested."
+}
