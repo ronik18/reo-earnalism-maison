@@ -1375,3 +1375,18 @@ end sequence included) and Codex order stand as before the cap. Every other film
 Reading: 9:00, end sequence included, replaces the 5:00 of section DO. Sections DP (the two story films are split into
 parts, now up to 9:00 each: about four for Thakurda, two for The Selfish Giant, planning figures) and DQ (the Ocean film
 keeps its plan and contract v2, 510 to 570 s) stand.
+
+## DS. 26 December 2026: Thakurda planned for ad revenue, with a full-story video
+
+> "We want Ad Revenue, so plan the Thakurda video series accordingly."
+
+Asked "Do you want that full-story video added as an exception?" (a single upload of about 30 minutes, over the 9:00
+limit), the owner answered "Add the full-story video".
+
+Plan:
+- Four parts of 8:05 to 9:00 each, so each can carry a mid-roll ad. Breaks moved to balance them; at most 60 s per part
+  of added value (a short recap, a card explaining old words). No slowed clips, stretched stills, repeats or dead air.
+- One full-story video of the whole text, about 30 minutes, with chapters and mid-rolls at scene breaks, published after
+  the four parts. It is the only Thakurda exception to the 9:00 limit (section DR) and does not extend to another title.
+- Unchanged: reviews, rights, money limits, and that the owner uploads and publishes. Ads pay only once the channel is
+  in the YouTube Partner Program.
