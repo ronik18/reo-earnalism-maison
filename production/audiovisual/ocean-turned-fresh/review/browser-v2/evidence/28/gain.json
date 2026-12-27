@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "voice.wav": "c10d2896e1b74b9e96a1006d826ddb816124423914780aa065b9867cc93feecd",
+    "bed.wav": "6d090fcd1cd930f636fc86caaa960463857954c8fb79e708c53e37243d2c5890",
+    "score.wav": "cd2141eb39a7ee84fe6742ccc6de50d7e6939954c1939d97fade78bceaaa20c3",
+    "orchestration.wav": "8981d454cd5d49fa6ca3d30b556ae8c01590f870b218aa8b5e6481b8b6d5ae1e",
+    "automation.npz": "881d242f78f5eb35c0a122d8b5c4b5ea5dc7a0a18f031eb75c14613a62dee7e9",
+    "cues.json": "089898633b31e135e0b0819a68fdafc0ac059d27b69eee58ee6fa46f7857342c",
+    "tide28.py": "a51492c783ea905b41d5957f301ae2221c4344247169cd955af68938981525df"
+  },
+  "reference_bed": "63939bb1c75b4009765094c6ac0b77c2bffd746b80ba4142506917a59a797f11",
+  "max_extra_duck_db": 0.0,
+  "outputs": {
+    "mix.wav": "fc69648cf2e844a65c8ef6e3e377e3d95a2d0e7b84730ac8055b9b4d03417340",
+    "bed.wav": "3477bcd8ac616a391b444a51744c67e0813eb575ce0555b76616d19a74ccbeda",
+    "voice.wav": "c10d2896e1b74b9e96a1006d826ddb816124423914780aa065b9867cc93feecd",
+    "mix.m4a": "a03ab15c84e46b9379d67d316abb6ab1d76240d073f0700b88d19a1ad1333eed"
+  }
+}

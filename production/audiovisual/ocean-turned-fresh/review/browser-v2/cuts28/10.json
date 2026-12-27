@@ -1,0 +1,16 @@
+{
+  "assets": [
+    "box"
+  ],
+  "sha256": "3848f3700771be2a9aa21e28c7ff33a5b3795708a48c6e7411d29a357cc02ef3",
+  "source_sha256": "5d1d300541318cb029e6c6500091860ddd4f0f3cf9d6e49d7ec24948d4d1116a",
+  "overlay_sha256": "35ffa769c25abf8e0c2d717a6cbaf8eb9c479561bb816f428f7b4c9730c1ca6b",
+  "composited_rgb_sha256": "c774a85214989abce7e329836f9a9491f80eb4a09ddd16c8408d5f167485ad4a",
+  "file": "cuts28/10.mp4",
+  "dependencies": {
+    "cut9/10.png": "35ffa769c25abf8e0c2d717a6cbaf8eb9c479561bb816f428f7b4c9730c1ca6b",
+    "cuts26/10.png": "e33ca116e25f47c8db9f44651a21bf324ebf4d906208a81d677073b2130380a7",
+    "ship28.cpp": "2c0f9b2e16d065e35db1750da181d4c7ac8f0a5e921dfdbea39aca9f1e55e67c",
+    "ship28.py": "e1b5e9069d5e2a579ccc25fbb2ea36c6b301652569afe58b97aeaeb84724d370"
+  }
+}

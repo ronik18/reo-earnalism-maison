@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6502,
+ "body_sha256": "cb1621c9be9fa6082c43b0c54bb812f4ad20f3ec3ec8621491d148cedba19e4f",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean28-picture28-b4cb32c0f8039262#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Narration and visual elements align consistently throughout the film, including the ship hull, fish physiology, comparative bays, ice formation, Atlantic circulation, and rock weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity, background music, voiceover level, and sound effects maintain proper balance across scene transitions without jumps, pumping, or masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"Credits, teaser, and end cards display correctly with matching audio cues; no unintended audio or defects detected.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"Labels in the cooling and freezing diagrams, gill cell exchange, ship hull, and ion exchange models remain clearly legible without bubble or particle obstruction.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"Fish osmoregulatory anatomy, polar winter density inversion and ice formation, and brine drainage sequences are physically and directionally accurate.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"The Earth views, Atlantic overturning circulation loop, deep-sea benthic organisms, and orbital twilight shots properly illustrate the spoken concepts.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"Osmotic flow reversal, freshwater fish adaptations, winter ice stratification models, geochemical weathering pathways, and hull waterline changes are clearly and accurately depicted.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 411,
+  "promptTokenCount": 49676,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1269
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 964,
+  "totalTokenCount": 51051
+ }
+}

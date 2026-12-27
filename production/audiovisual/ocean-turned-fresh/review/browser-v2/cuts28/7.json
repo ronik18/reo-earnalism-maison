@@ -1,0 +1,22 @@
+{
+  "assets": [
+    "box"
+  ],
+  "sha256": "29c73e904c5c3a214c5420e0ae2076f8e8d7867fff26e5c21bd93e1b0153b65e",
+  "source_sha256": "5d1d300541318cb029e6c6500091860ddd4f0f3cf9d6e49d7ec24948d4d1116a",
+  "overlay_sha256": "fabd230b9de7943642ec5fb24cf4464ad614532b521f01b2526da35ab3d51b14",
+  "composited_rgb_sha256": "8da5409181a8eb3ee50291ccff8744fc5acb6bfb6f36060e4755da4a261d95ea",
+  "file": "cuts28/7.mp4",
+  "dependencies": {
+    "cut9/7.png": "fabd230b9de7943642ec5fb24cf4464ad614532b521f01b2526da35ab3d51b14",
+    "earth-Inter-Bold.otf": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+    "ship28b.cpp": "0521e3ee915d99fd544f36a28eee854a15f95979aea7ac637f2b50aedeaaf658",
+    "ship28b.py": "3f3607cc433f07ae73b93c21e3cb184e2993cdf85dd9d9bd97a1b2b52108a268"
+  },
+  "added_text": {
+    "line": "28× detail",
+    "cap_px": 41,
+    "words": 2,
+    "seconds": 4.291666666666667
+  }
+}

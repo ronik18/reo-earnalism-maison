@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "8d374e70e375c6e55790074c397c205b6bceb7aea386c2c85d0aa7f8a485787b"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean28-picture28-b4cb32c0f8039262#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "b4cb32c0f80392626fdd832e0c26d4ce67ce4cb7c27dbc27b8a96cec52d2f584"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean28-picture28-b4cb32c0f8039262#1",
+ "identity": "f51a1bc7e1c2e766b5fda66f3558eb216114a96484c8579d35ccdf41a0e2b092",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Narration and visual elements align consistently throughout the film, including the ship hull, fish physiology, comparative bays, ice formation, Atlantic circulation, and rock weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity, background music, voiceover level, and sound effects maintain proper balance across scene transitions without jumps, pumping, or masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "Credits, teaser, and end cards display correctly with matching audio cues; no unintended audio or defects detected."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "Labels in the cooling and freezing diagrams, gill cell exchange, ship hull, and ion exchange models remain clearly legible without bubble or particle obstruction."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Fish osmoregulatory anatomy, polar winter density inversion and ice formation, and brine drainage sequences are physically and directionally accurate."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The Earth views, Atlantic overturning circulation loop, deep-sea benthic organisms, and orbital twilight shots properly illustrate the spoken concepts."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "Osmotic flow reversal, freshwater fish adaptations, winter ice stratification models, geochemical weathering pathways, and hull waterline changes are clearly and accurately depicted."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "a7667222e4981d373da5771e80b9520d1f4ff4ee93206220391a8de4350dacee"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "8d374e70e375c6e55790074c397c205b6bceb7aea386c2c85d0aa7f8a485787b",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "61628e51cb4e9a664179322c3dabcd408f4c8d5e63615bd029d71de5774fc7d6",
+ "result_sha256": "78c735eddab8a818d64d4f8f79fbfb92829621f47ea4b26693059eefc9c9d374",
+ "review_id": "ocean28-picture28-b4cb32c0f8039262",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1269,
+   "video": 48407
+  },
+  "output_tokens": 1375
+ },
+ "usage_usd": "0.042414",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T09:39:03Z"
+}

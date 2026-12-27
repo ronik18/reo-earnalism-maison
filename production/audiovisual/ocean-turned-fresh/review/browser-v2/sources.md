@@ -14,11 +14,11 @@ Master `6abc6bcc4b79e9ef99fe8625b57fa89ef296af20dca82a83d55afd4a3126dea3`. This 
 
 This is a production research supplement. Independent review of the complete source register and comparison to the named visual references are separate judgments.
 
-## V2.7 spoken register
+## V2.8 spoken register
 
-### Ocean v2.7 science evidence
+### Ocean v2.8 science evidence
 
-Master 8c9ce4151096cd04986adbaeddf07e92360b032fc0783f1889cbc053a120e6b6. The complete sentence index is at the end of [sources.md](sources.md). The 128 included entries reconstruct the frozen script and caption text. Twenty unused proposals are listed in [the independent source review](science26.md). That review predates these additions. Its initial hold remains a historical finding. Each section below uses the opened sources and excerpts from its corresponding section there, supplemented where stated. The old v2.5 supplement is retained for provenance.
+Master 72361023d052ff41a898f4429e65dd0956628da985ad4f74d5bb8c238d8ac05e. The complete sentence index is at the end of [sources.md](sources.md). The 128 included entries reconstruct the frozen script and caption text. Twenty unused proposals are listed in [the independent source review](science26.md). That review predates these additions. Its initial hold remains a historical finding. Each section below uses the opened sources and excerpts from its corresponding section there, supplemented where stated. The old v2.5 supplement is retained for provenance.
 
 **A · Scope.** One imagined midnight, one removal confined to ocean water. Organisms retain their salts. No destination is modelled. Initial currents and temperature are fixed by stipulation. A freely floating ship has room to sink a little. The two sheltered bays in the first polar winter are idealized boundary conditions. The comparison excludes incoming salts in the fresh bay. The rain path is a separate example, with ordinary runoff. Time of day, first winter and the journey of one drop are storytelling choices. A single drop need not reach the sea that morning.
 
@@ -199,6 +199,12 @@ Each section letter keys the opened evidence above and its linked independent re
 
 ## Description links · R-F3
 
-All four previously indirect links are now explicit. The [NOAA JetStream page](https://www.noaa.gov/jetstream/ocean/sea-water) opened on 27 December 2026. Its discussion of salinity varying geographically is useful background. Its approximate grams-per-litre wording is not used to derive the film’s mass fraction. Use the NOAA reference in OC-025 and the freezing source in E for those quantities.
+All four previously indirect links are now explicit. The [NOAA JetStream page](https://www.noaa.gov/jetstream/ocean/sea-water) opened on 27 December 2026. Its discussion of salinity varying geographically is useful background. Its approximate grams-per-litre wording is not used to derive the film’s mass fraction. Use the NOAA reference in OC-011 and the freezing source in E for those quantities.
 
 Read opened in science26.md, entries 025–051 and 080–106. [OpenStax passive transport](https://openstax.org/books/biology-2e/pages/5-2-passive-transport) supports movement of water across a selective membrane. The [renal review](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.664588/full) covers differences in salt and water handling in fish. [NOAA AMOC](https://oceanservice.noaa.gov/facts/amoc.html) describes Atlantic heat transport and return circulation. Section B and the opening supplement already bind the two remaining description links.
+
+## V2.8 on-screen quantities
+
+- Shot 4 illustrates the same one kilogram and approximately 35 g already registered in OC-011. The markers represent dissolved salts collectively. Their count is arbitrary.
+- In shots 6 and 7 “28× detail” compares camera scale with the main projection. ship28b.cpp defines baseScale at 20 pixels per metre and the close view at 560 pixels per metre. Their ratio is 28. This magnification is editorial. The vertical-sided numerical example that follows uses a different model.
+- The 5× inset remains at 5× geometric scale with additional subpixel sampling. The ISS textures have no associated on-screen date or measured climate claim.

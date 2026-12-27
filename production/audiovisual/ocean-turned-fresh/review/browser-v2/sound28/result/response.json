@@ -1,0 +1,28 @@
+{
+ "body_bytes": 13252,
+ "body_sha256": "cae1b93bb629f7719e8caeded0551d9d5611731806018464d3620e4382997fd4",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean28-sound28-7f8511f7b9ded56b#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"8\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"9\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"10\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"11\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio accurately matches the text exactly as transcribed.\"\n    },\n    {\n      \"id\": \"12\",\n      \"answer\": \"yes\",\n      \"note\": \"No defects, unexpected speech, clicks, dropped syllables, pumping, or technical audio issues observed.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 495,
+  "promptTokenCount": 16187,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2893
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13294
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1949,
+  "totalTokenCount": 18631
+ }
+}
