@@ -1,9 +1,10 @@
-# What If the Ocean Turned Fresh Overnight?
+# Ocean v3.6 · PUBLISH
 
-**PUBLISH · Ocean v3.5 · Owner decision**
+Owner decision for manual YouTube upload. No external publication performed.
 
-Use ocean-master-v3.5.mp4. Runtime 08:41.750. SHA-256 6bdd09c9cf66dcc775a822e30a33f154a4796eb61b36b8f5a89e081c5f71a3ee. The owner uploads and controls release.
+ocean-master-v3.6.mp4 · 08:41.750 · 1920 × 1080 at 24 fps · stereo AAC · English captions
+SHA-256 32570531bce7b62d9e492ce141087ba17e7a16801b179b4a85c7cc8d9ae391bf
 
-All 22 master and Shorts delivery checksums matched. Full decode, frame timing, embedded captions, audio levels and all eight changed shots passed. All 287 asset and lineage entries have a licence, credit and SHA-256.
+The 95+ target guided this pass. No new independent score is claimed. The six criteria cover factual accuracy, visual craft, motion, storytelling, voice and captions, and platform readability.
 
-The owner explicitly approved this unchanged master for publication and will upload it personally. This decision supersedes the earlier score hold for v3.5 only. The quality target remains 95+. The last independent full screening scored v3.4 at 91/100. Both v3.4 Gemini checks returned no findings. No new screening or score is claimed for v3.5.
+Shot 10 strengthens the ship scale. Shots 53, 58 and 59 use irregular rock relief, distinct land and seabed lighting and continuous ion trajectories across the underwater cut. The other 76 shots, audio and caption timing are retained. The master decoded fully, its audio packet hash matched v3.5, and the embedded subtitles matched the English SRT. All 293 inventory entries include licence, credit and SHA-256.

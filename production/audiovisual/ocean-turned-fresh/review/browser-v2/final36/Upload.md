@@ -1,0 +1,1 @@
+Use ocean-master-v3.6.mp4 and thumbnail-01-ship.jpg. Paste title.txt and description.md including the credits. Upload Ocean.en.srt with timing. English, general audience, disclose synthetic content. One optional mid-roll at 04:42.292. Owner uploads.
