@@ -63,5 +63,12 @@ def test_ocean_exemption_has_its_own_limit():
     assert "at most 570" in ocean(560)
 
 
+def test_full_story_exemption_has_its_own_limit():
+    def story(seconds):
+        return broken(lambda p: (p.update(length_exemption="DT"), p["shots"][0].update(seconds=seconds)))
+    assert "at most" not in story(1800)
+    assert "at most 1980" in story(1970)
+
+
 def test_empty_plan_fails():
     assert check({}) == ["no shots"]

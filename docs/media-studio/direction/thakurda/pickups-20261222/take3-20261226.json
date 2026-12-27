@@ -1,0 +1,47 @@
+{
+ "schema": "eav.narration-pickup-note/1",
+ "title": "thakurda",
+ "date": "2026-12-26",
+ "place": 2,
+ "state": "CANDIDATES, HOLD: nothing accepted, spliced or heard",
+ "authority": "section AF (1,200 included credits, these two corrections); the owner's answer 'Record one more take'",
+ "reason": "Codex's retest: scene 28 voice characterisation open (youthful)",
+ "original_piece": {
+  "pitch_median_hz": 187.3,
+  "duration_s": 9.56,
+  "lufs": -13.2
+ },
+ "candidates": [
+  {
+   "file": "p2-t02-tuned.wav",
+   "sha256": "5a9b47074301644d204c789c9a94a5208144642180e2a84b2d501f248e037bbc",
+   "made": "Praat change-gender on take 02: formants unchanged, pitch median 206.6 to 186 Hz, duration x0.90, level; no generation",
+   "pitch_median_hz": 186.0,
+   "duration_s": 10.01,
+   "lufs": -15.8,
+   "peak_dbfs": -0.8,
+   "recommended": true
+  },
+  {
+   "file": "p2-t03.mp3",
+   "sha256": "6e7b8b155c3c0af7235d9a4061e6dce78d4ee589fb05764bcf2d801e94657447",
+   "made": "one eleven_v3 generation, same voice, tag [an old man, low warm voice, joyful through tears], same sentence",
+   "credits": 77,
+   "pitch_median_hz": 117.3,
+   "duration_s": 11.6,
+   "lufs": -17.2,
+   "peak_dbfs": -2.2,
+   "recommended": false,
+   "why": "pitch 37 per cent under the original; words not transcribed"
+  }
+ ],
+ "checks_owed": [
+  "listening to the chosen file and both joins",
+  "words of take 03 if it is ever used",
+  "the title's ElevenLabs ledger and decisions.jsonl entry, by the title owner"
+ ],
+ "delivery": {
+  "zip_sha256": "15509b69568386689bb344c55c6f55859d2bce1b9932d79db3dc56afed97a402",
+  "bytes": 1087737
+ }
+}
