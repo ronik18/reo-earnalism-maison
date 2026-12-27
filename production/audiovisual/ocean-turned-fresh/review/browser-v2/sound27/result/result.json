@@ -1,0 +1,134 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "1df329ba708d2bd8961de0207a7931c3682076baae703d70afc8671a39de0452"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean27-sound27-d572d92351199cea#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "d572d92351199cea3913de7ff820da5320c4d96d7dc1f1201bbd89e05a2d602d"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 12,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean27-sound27-d572d92351199cea#1",
+ "identity": "e1dbc8a127f406bacf427b65f433bcc9402a7af3448174c057914cd8d3be2e8f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "8",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "9",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "10",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "11",
+    "note": "The spoken audio matches the text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "12",
+    "note": "The audio is clean throughout; the narration concludes around 08:09 followed by an ambient outro with music and ocean sounds fading to silence without defects."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "7c5453fe27fe8d1cd21d65c2024c8f69f01e05a04413576a319c6355123da515"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "1df329ba708d2bd8961de0207a7931c3682076baae703d70afc8671a39de0452",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "9e11e9e17dd6ca3f77f41c0be118ea825ee467b2fc99000a56b5f98b7941c701",
+ "result_sha256": "f19210d225ee55ddc1f905688120f7eab3ac840e952b7ef4d621a599d83d8878",
+ "review_id": "ocean27-sound27-d572d92351199cea",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13294,
+   "text": 2921
+  },
+  "output_tokens": 2431
+ },
+ "usage_usd": "0.021278",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T08:48:55Z"
+}

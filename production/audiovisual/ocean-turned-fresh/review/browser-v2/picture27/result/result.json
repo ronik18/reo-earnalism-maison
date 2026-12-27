@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "6a8c3c5f6262c6c5455057fdbe83399796042da6a8585fca5a6f944de3a403c6"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean27-picture27-20601e854ba2cc13#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "20601e854ba2cc13d3d6e95df909061beb10a9f2a6cfdbecd8b8efda144c33fe"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean27-picture27-20601e854ba2cc13#1",
+ "identity": "ee0400aafe26167d2f4474a12d94c3e9ce70bac8555553635818525b8e86bd9f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Narration and visual elements remain well-synchronized across the entire video, including sequences depicting hull draft, fish osmoregulation, polar bay cooling, sea-ice formation, Atlantic thermohaline circulation, and terrestrial rock weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity is smooth throughout; voiceover level, background music, and ambient sound effects are well-balanced across scene transitions without clipping, masking, or abrupt jumps."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "Credits, attribution cards, upcoming episode teaser, and final channel branding appear cleanly in sequence without unwanted audio artifacts or visual defects."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The circulation arrows (3:28–3:34), river footage illustrating freshwater freezing conditions (4:31), and the on-screen question card on freezing and salinity (7:06–7:10) are clear and directly relevant to the narration."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Biological mechanisms in the freshwater fish model, physical properties of freshwater density inversion versus seawater convection, and brine rejection during sea-ice freezing are depicted accurately in timing, direction, and scientific principles."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Visual sequences including global solar insolation, the North Atlantic circulation loop, deep-sea benthic organisms, and orbital twilight shots align accurately with the spoken text."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "Diagrammatic models—including membrane osmotic flux reversal, freshwater fish excretion, seasonal bay freezing, geochemical rock weathering, seabed hydrothermal circulation, and ship waterline changes—are scientifically consistent and visually clear."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "dc0ffb1e389f305154699baacc43ef31d350768d3fe81db16c016f63281491af"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "6a8c3c5f6262c6c5455057fdbe83399796042da6a8585fca5a6f944de3a403c6",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "c2d12e80e2d805c53e5fa049de0b8e438510da38b160839b4922aea6c683828f",
+ "result_sha256": "745f8f3a1dd609b739719efe53fb65b3e804808142f844981227c5e6c1de82cb",
+ "review_id": "ocean27-picture27-20601e854ba2cc13",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1202,
+   "video": 48407
+  },
+  "output_tokens": 1967
+ },
+ "usage_usd": "0.044583",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T08:48:36Z"
+}

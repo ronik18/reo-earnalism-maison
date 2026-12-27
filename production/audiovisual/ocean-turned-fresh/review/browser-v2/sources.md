@@ -14,11 +14,11 @@ Master `6abc6bcc4b79e9ef99fe8625b57fa89ef296af20dca82a83d55afd4a3126dea3`. This 
 
 This is a production research supplement. Independent review of the complete source register and comparison to the named visual references are separate judgments.
 
-## V2.6 spoken register
+## V2.7 spoken register
 
-### Ocean v2.6 science evidence
+### Ocean v2.7 science evidence
 
-Master 717b82710bdf23c4f14e10a8d926b52c613a4375e3da1f407cf47fdfbc9db663. The complete sentence index is at the end of [sources.md](sources.md). The 128 included entries reconstruct the frozen script and caption text. Twenty unused proposals are listed in [the independent source review](science26.md). That review predates these additions. Its initial hold remains a historical finding. Each section below uses the opened sources and excerpts from its corresponding section there, supplemented where stated. The old v2.5 supplement is retained for provenance.
+Master 8c9ce4151096cd04986adbaeddf07e92360b032fc0783f1889cbc053a120e6b6. The complete sentence index is at the end of [sources.md](sources.md). The 128 included entries reconstruct the frozen script and caption text. Twenty unused proposals are listed in [the independent source review](science26.md). That review predates these additions. Its initial hold remains a historical finding. Each section below uses the opened sources and excerpts from its corresponding section there, supplemented where stated. The old v2.5 supplement is retained for provenance.
 
 **A · Scope.** One imagined midnight, one removal confined to ocean water. Organisms retain their salts. No destination is modelled. Initial currents and temperature are fixed by stipulation. A freely floating ship has room to sink a little. The two sheltered bays in the first polar winter are idealized boundary conditions. The comparison excludes incoming salts in the fresh bay. The rain path is a separate example, with ordinary runoff. Time of day, first winter and the journey of one drop are storytelling choices. A single drop need not reach the sea that morning.
 
@@ -40,7 +40,7 @@ Master 717b82710bdf23c4f14e10a8d926b52c613a4375e3da1f407cf47fdfbc9db663. The com
 
 **J · Read opened.** OC-137 uses mass balance. Salt mass changes by inputs minus outputs. Predicting concentration would also require the water mass. OC-141–143 compare ordinary rain-driven runoff with the missing inventory. The shot labels this assumption. [WHOI](https://www.whoi.edu/press-room/news-release/whoi-study-calculates-volume-and-depth-of-the-worlds-oceans/) reports “1.332 billion cubic kilometers”. Use a round low density of 1,000 kg/m³, the average mass fraction in B, and 10⁹ m³/km³. Representative dissolved mass = 1.332 × 10⁹ × 10⁹ × 1,000 × 0.035 = 4.662 × 10¹⁹ kg. [NOAA](https://oceanservice.noaa.gov/facts/riversnotsalty.html) estimates “four billion tons of dissolved salts” per year globally. Even assigning a whole ordinary year's river delivery to one morning, allowing 1,100 kg per ton to cover ton conventions and ignoring all losses, gives 4.4 × 10¹² kg, below one ten-millionth of that inventory. This is a scale comparison under ordinary supply, with no forecast of runoff after the event, travel time or recovery date. Reproduce with register26.py.
 
-**Source and editorial numbers.** The night-light composite uses [NASA’s 2012 data](https://science.nasa.gov/svs/earth-at-night-2/). [ISS071-E-67117](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS071&roll=E&frame=67117) is the 8 May 2024 photograph per the NASA archive record. CC BY 4.0 denotes the applicable licence version. The register includes no named climate simulation.
+**Source and editorial numbers.** The night-light composite uses [NASA’s 2012 data](https://science.nasa.gov/svs/earth-at-night-2/). The orbital twilight illustration replaces the earlier ISS photograph. The new model depicts no specific date. CC BY 4.0 denotes the applicable licence version. The register includes no named climate simulation.
 
 ### Claims popular videos make that we could NOT support
 
@@ -50,9 +50,9 @@ A fixed time until fish die, an instant halt to all ocean currents, an exact wea
 
 Read opened, [NASA SVS 3827](https://svs.gsfc.nasa.gov/3827/) and the dated [1080p30 export](https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003800/a003827/perpetual_ocean_1080p30.mp4). The source selector in library/polar/agency.py takes entry zero for 3827 in library/polar/sv.json. The downloaded file is 449,237,340 bytes, SHA-256 81e910599cba485d3231bfc8624338529ce625b91343918fc1f638fea36fed37. Only its picture was used. The numbers below transcribe month and year of model time from the actual frames.
 
-| ID | Shot and scenario | Labels on screen | Exact source interval |
+| ID | Shot and scenario | Labels on screen | Nominal source window |
 |---|---|---|---|
-| A2-38 | 04:54.750–05:03.250, illustrative surface flow | Jul 2005, Aug 2005, Sep 2005 | 7.700–16.200 seconds |
+| A2-38 | 04:54.750–04:59.500 (114 frames), illustrative surface flow | Jul 2005, Aug 2005, Sep 2005 | 7.700–12.450 seconds |
 | A2-48 | 05:58.000–06:04.542, illustration only, no forecast | Mar 2005, Apr 2005, May 2005 | 96.000–102.542 seconds |
 
 The catalogue describes “June 2005 through December 2007”. The dated movie has multiple passes. At source times 87.5, 92.5, 97.5, 102.5 and 107.5 seconds the upper-right counter reads Sep 2007, Jan 2005, Apr 2005, May 2005 and Jun 2005. The embedded chronology resets within NASA’s file, before the second excerpt. This explains why the second excerpt has earlier labels. The page summary does not cover every month printed in that export. No Ocean edit changed the year or month. These are the source’s own labels, with no independent assertion that the underlying model output represents an observation on any given date.
@@ -196,3 +196,9 @@ Each section letter keys the opened evidence above and its linked independent re
 | OC-146 | P | D | The direction water moves by osmosis across a fish’s gills. |
 | OC-147 | S | F | The brine that drains from growing sea ice. |
 | OC-148 | P | G | And perhaps even the path that warmth takes through the sea. |
+
+## Description links · R-F3
+
+All four previously indirect links are now explicit. The [NOAA JetStream page](https://www.noaa.gov/jetstream/ocean/sea-water) opened on 27 December 2026. Its discussion of salinity varying geographically is useful background. Its approximate grams-per-litre wording is not used to derive the film’s mass fraction. Use the NOAA reference in OC-025 and the freezing source in E for those quantities.
+
+Read opened in science26.md, entries 025–051 and 080–106. [OpenStax passive transport](https://openstax.org/books/biology-2e/pages/5-2-passive-transport) supports movement of water across a selective membrane. The [renal review](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.664588/full) covers differences in salt and water handling in fish. [NOAA AMOC](https://oceanservice.noaa.gov/facts/amoc.html) describes Atlantic heat transport and return circulation. Section B and the opening supplement already bind the two remaining description links.

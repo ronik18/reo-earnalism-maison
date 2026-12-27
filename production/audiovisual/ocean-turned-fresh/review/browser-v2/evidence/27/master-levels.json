@@ -1,0 +1,75 @@
+{
+  "checks": {
+    "master_loudness": {
+      "integrated_lufs": -14.1,
+      "lra_lu": 5.7,
+      "status": "pass",
+      "threshold_integrated_target": -14.0,
+      "threshold_integrated_tolerance": 1.0,
+      "threshold_max_true_peak": -1.0,
+      "true_peak_dbtp": -2.1
+    },
+    "music_under_speech": {
+      "below_margin_at_s": [],
+      "min_margin_lu": 12.5,
+      "min_speech_fraction": 0.5,
+      "speech_source": "silence_threshold_-45.0dBFS",
+      "speech_windows": 4650,
+      "status": "pass",
+      "threshold_min_margin_lu": 12.0
+    },
+    "narration_short_term": {
+      "below_floor_at_s": [],
+      "min_lufs": -17.9,
+      "min_speech_fraction": 0.5,
+      "speech_source": "silence_threshold_-45.0dBFS",
+      "speech_windows": 4650,
+      "status": "pass",
+      "threshold_min_lufs": -18.0,
+      "windows_total": 4858
+    },
+    "word_error_rate": {
+      "reason": "no input given for script, transcript",
+      "status": "not_run"
+    }
+  },
+  "contract_requirements": {
+    "master_loudness": "R-C2",
+    "music_under_speech": "R-C3",
+    "narration_short_term": "R-C2",
+    "word_error_rate": "R-C1"
+  },
+  "failed": 0,
+  "inputs": {
+    "master": {
+      "path": "/private/tmp/eo-208d/production/audiovisual/ocean-turned-fresh/review/browser-v2/final27/ocean-master-v2.7.mp4",
+      "sha256": "8c9ce4151096cd04986adbaeddf07e92360b032fc0783f1889cbc053a120e6b6"
+    },
+    "music": {
+      "path": "/private/tmp/eo-208d/production/audiovisual/ocean-turned-fresh/review/browser-v2/sessions/balance27/bed.wav",
+      "sha256": "63939bb1c75b4009765094c6ac0b77c2bffd746b80ba4142506917a59a797f11"
+    },
+    "narration": {
+      "path": "/private/tmp/eo-208d/production/audiovisual/ocean-turned-fresh/review/browser-v2/sessions/balance27/voice.wav",
+      "sha256": "c10d2896e1b74b9e96a1006d826ddb816124423914780aa065b9867cc93feecd"
+    }
+  },
+  "judged_by": "measurement",
+  "not_run": 1,
+  "overall": "incomplete",
+  "ran": 3,
+  "thresholds": {
+    "integrated_target": -14.0,
+    "integrated_tolerance": 1.0,
+    "max_true_peak": -1.0,
+    "max_wer": 0.03,
+    "min_margin": 12.0,
+    "min_short_term": -18.0
+  },
+  "window_parameters": {
+    "bridge_s": 0.3,
+    "min_speech_fraction": 0.5,
+    "silence_db": -45.0,
+    "speech_from": "detected in the narration stem"
+  }
+}

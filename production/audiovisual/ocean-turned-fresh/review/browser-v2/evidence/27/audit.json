@@ -1,0 +1,23 @@
+{
+  "master": "8c9ce4151096cd04986adbaeddf07e92360b032fc0783f1889cbc053a120e6b6",
+  "assets": 208,
+  "shots": 80,
+  "overlays": {
+    "72": {
+      "frames": 192,
+      "white_pixels": 53873,
+      "minimum_bright_fraction": 0.99979581608598
+    },
+    "73": {
+      "frames": 192,
+      "white_pixels": 55931,
+      "minimum_bright_fraction": 0.9993742289606837
+    }
+  },
+  "decoded_orbit": {
+    "25": "SHA256=8a8000f6e14f7b5617eef913ea23ae1f1e7e2d69a04b72bf6e509d56ef7604ee",
+    "37": "SHA256=f3bc93c6b5931f4e7a219b99915eaca69a56789ee2f11ead7543166867677eda",
+    "65": "SHA256=02042cdad0c61bc3658bd427f2e820e92d1528e1d11e21e8820537ca9bb6318f",
+    "90": "SHA256=7f1ccdf9082aaaddaa2a2614928d2ab6fb8a50355172ae7f2b55744733f1550e"
+  }
+}

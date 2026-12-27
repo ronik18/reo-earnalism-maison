@@ -1,19 +1,15 @@
 # What If the Ocean Turned Fresh Overnight?
 
-**DO NOT PUBLISH · Ocean v2.6 · 83/100**
+**DO NOT PUBLISH · Ocean v2.7 · 84.5/100**
 
-Private master ocean-master-v2.6.mp4, 08:51.750, SHA-256 717b82710bdf23c4f14e10a8d926b52c613a4375e3da1f407cf47fdfbc9db663. Owner uploads. No publication or new paid generation or narration.
+Private master ocean-master-v2.7.mp4, 08:51.750, SHA-256 8c9ce4151096cd04986adbaeddf07e92360b032fc0783f1889cbc053a120e6b6. Owner uploads. No publication or new paid generation or narration.
 
-## Release decision
+## Independent decision
 
-The requested single correction batch changed 22 of 80 shots. The fresh independent Codex reviewer preferred eight of eleven revised sequences. The total is below 95, motion scored 15/20 against a 16-point floor, and two high findings remain. Both 1× Chrome screenings played through all 143 cues with sound. Portrait had brief resize warnings and full size dropped one frame. Perception used live samples and sequential mono extracts. The independent science retests passed all seven checks. The two word error checks passed with form normalization, with Wav2Vec2 at 3.99% before normalization.
+The correction batch changed 20 of 80 shots. Both v2.6 high findings were fixed. The new globe has independent cloud motion, the day/night boundary is clearer and the organism remains through the final word. In the blind comparison the reviewer preferred 11 of 12 changes. Both uninterrupted Chrome playbacks delivered 12,762 frames and 143 captions with sound at 1× without drops or warnings. Perception used live screenshots and separate sequential listening. See review/browser-v2/review27.md and v27-playback.json.
 
-* 04:42–04:55 needs a genuine time sequence with a separate cloud layer and stronger separation across the day/night boundary. The single projected Pacific image cannot establish independent cloud evolution.
-* 07:34–07:41 cuts away from organisms before the sentence ends. Retain the organism through 07:36.735. Use moving twilight footage with sufficient time for its required attribution.
-* R01, R03 and R05 were comparable. R02 and R04 lacked sufficient evidence. R06 was below. Earth v9 realism was comparable. Depth, motion, finish and sound were below. The full cross-format release package including independently reviewed Shorts remains outstanding. No disclosure or release approval is inferred.
+Visual craft scored 15/20 and the total falls short of 95. Sunrise and twilight remain below R02 and R03. Earth v9 depth, motion, finish and sound remain stronger. The water masks estimate 35.89% with classification uncertainty. The new bubble overlap and narrower concerns are documented in the review. The four science links raised in the report were reconciled in sources.md after scoring. No waiver of release requirements.
 
-## Evidence
+Gemini 3.8 Flash reported zero findings for each proxy. The picture proxy was 512 × 288 at 1 fps with mono audio. The stereo 128 kbps audio proxy came with the caption text. Both receipts verified against their requests and ledger. Each ran once after reconciliation with Claude branch f2b98332. Combined QA cost was US$0.065861.
 
-See review/browser-v2/review26.md, verification26.md, science-retest26.md, science-dates26.md, rights26.md and reference26.json. The final26 package includes the 202-row asset inventory and upload fields. All 13 delivery checksums matched.
-
-Gemini 3.8 Flash returned zero findings in both picture26 and sound26. A 512 × 288 one-frame-per-second picture proxy with mono audio and a separate 128 kbps stereo proxy with all caption words were reviewed. The advisory receipts verified against both requests and the ledger. Each call ran once. Claude branch f2b98332 had no missing rows. Combined counted QA cost was US$0.064617. The independent hold remains binding.
+See verification27.md, rights27.md, science27.md, sources.md and reference27.json. The final27 package includes the 208-row asset inventory and upload fields. All 13 checksums matched. Use 04:42.292 as the preferred optional break if released.

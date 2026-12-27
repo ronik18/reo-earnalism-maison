@@ -13,16 +13,17 @@ def fingerprint(values):
     return hashlib.sha256(('\n'.join(values)+'\n').encode()).hexdigest()
 revision='--clarify' in sys.argv
 old=packets(sys.argv[1])
-if '--finish' in sys.argv:
-    new=packets(here/'final26/ocean-master-v2.6.mp4')
+if '--finish' in sys.argv or '--direct' in sys.argv:
+    ver=27 if '--direct' in sys.argv else 26
+    new=packets(here/f'final{ver}/ocean-master-v2.{ver%10}.mp4')
     diff=[]
-    for a,b in zip(*[json.loads((here/f'conform-{v}.json').read_text())['shots'] for v in [25,26]],strict=True):
+    for a,b in zip(*[json.loads((here/f'conform-{v}.json').read_text())['shots'] for v in [ver-1,ver]],strict=True):
         assert a['id']==b['id']
         x,y=[fingerprint(t[s['start']:s['start']+s['frames']]) for t,s in [(old,a),(new,b)]]
         diff.append(dict(id=b['id'],old=x,new=y,changed=x!=y))
     changed=sorted(i['id'] for i in diff if i['changed'])
-    assert changed==json.loads((here/'final26/master-report.json').read_text())['changed_shots_only'],changed
-    (here/'evidence/comparison26.json').write_text(json.dumps(diff,indent=2)+'\n')
+    assert changed==json.loads((here/f'final{ver}/master-report.json').read_text())['changed_shots_only'],changed
+    (here/f'evidence/comparison{ver}.json').write_text(json.dumps(diff,indent=2)+'\n')
     print(changed)
     sys.exit()
 new=[] if '--continuity' in sys.argv or '--polish' in sys.argv else packets(here/'final23/ocean-master-v2.3.mp4') if revision else packets(here/'final/ocean-master-v2.2.mp4')

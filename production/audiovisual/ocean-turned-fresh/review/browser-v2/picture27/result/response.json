@@ -1,0 +1,28 @@
+{
+ "body_bytes": 9673,
+ "body_sha256": "7d068e50cd705fa66c9fd198fb5849495553cdc051078d83c46e87cdd238ff22",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean27-picture27-20601e854ba2cc13#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\"id\": \"1\", \"answer\": \"yes\", \"note\": \"Narration and visual elements remain well-synchronized across the entire video, including sequences depicting hull draft, fish osmoregulation, polar bay cooling, sea-ice formation, Atlantic thermohaline circulation, and terrestrial rock weathering.\"},\n    {\"id\": \"2\", \"answer\": \"yes\", \"note\": \"Audio continuity is smooth throughout; voiceover level, background music, and ambient sound effects are well-balanced across scene transitions without clipping, masking, or abrupt jumps.\"},\n    {\"id\": \"3\", \"answer\": \"yes\", \"note\": \"Credits, attribution cards, upcoming episode teaser, and final channel branding appear cleanly in sequence without unwanted audio artifacts or visual defects.\"},\n    {\"id\": \"4\", \"answer\": \"yes\", \"note\": \"The circulation arrows (3:28–3:34), river footage illustrating freshwater freezing conditions (4:31), and the on-screen question card on freezing and salinity (7:06–7:10) are clear and directly relevant to the narration.\"},\n    {\"id\": \"5\", \"answer\": \"yes\", \"note\": \"Biological mechanisms in the freshwater fish model, physical properties of freshwater density inversion versus seawater convection, and brine rejection during sea-ice freezing are depicted accurately in timing, direction, and scientific principles.\"},\n    {\"id\": \"6\", \"answer\": \"yes\", \"note\": \"Visual sequences including global solar insolation, the North Atlantic circulation loop, deep-sea benthic organisms, and orbital twilight shots align accurately with the spoken text.\"},\n    {\"id\": \"7\", \"answer\": \"yes\", \"note\": \"Diagrammatic models—including membrane osmotic flux reversal, freshwater fish excretion, seasonal bay freezing, geochemical rock weathering, seabed hydrothermal circulation, and ship waterline changes—are scientifically consistent and visually clear.\"}\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 421,
+  "promptTokenCount": 49609,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1202
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1546,
+  "totalTokenCount": 51576
+ }
+}
