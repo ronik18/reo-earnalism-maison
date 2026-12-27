@@ -1,0 +1,81 @@
+{
+  "master": "90e4a43e67b72256ad14d5052cba042fd31468aaa9a9189a1df834eb08442845",
+  "engine": "whisper",
+  "strict": 0.014744145706851692,
+  "forms": 0.008673026886383347,
+  "errors": 10,
+  "edits": [
+    [
+      13,
+      "harbour",
+      "harbor",
+      false
+    ],
+    [
+      146,
+      "metre",
+      "meter",
+      true
+    ],
+    [
+      157,
+      "fresh water",
+      "freshwater",
+      true
+    ],
+    [
+      163,
+      "metre draught",
+      "meter draft",
+      false
+    ],
+    [
+      167,
+      "metres",
+      "meters",
+      true
+    ],
+    [
+      171,
+      "centimetres",
+      "centimeters",
+      true
+    ],
+    [
+      376,
+      "fresh water",
+      "freshwater",
+      true
+    ],
+    [
+      607,
+      "gets",
+      "get",
+      false
+    ],
+    [
+      657,
+      "bays",
+      "base",
+      false
+    ],
+    [
+      992,
+      "sulphate",
+      "sulfate",
+      false
+    ],
+    [
+      1109,
+      "harbour",
+      "harbor",
+      false
+    ],
+    [
+      1153,
+      "",
+      "thanks for watching",
+      false
+    ]
+  ]
+}

@@ -13,9 +13,9 @@ def fingerprint(values):
     return hashlib.sha256(('\n'.join(values)+'\n').encode()).hexdigest()
 revision='--clarify' in sys.argv
 old=packets(sys.argv[1])
-if '--revised' in sys.argv or '--finish' in sys.argv or '--direct' in sys.argv:
-    ver=28 if "--revised" in sys.argv else 27 if '--direct' in sys.argv else 26
-    new=packets(here/f'final{ver}/ocean-master-v2.{ver%10}.mp4')
+if '--v32' in sys.argv or '--v31' in sys.argv or '--v30' in sys.argv or '--final29' in sys.argv or '--revised' in sys.argv or '--finish' in sys.argv or '--direct' in sys.argv:
+    ver=32 if "--v32" in sys.argv else 31 if "--v31" in sys.argv else 30 if '--v30' in sys.argv else 29 if '--final29' in sys.argv else 28 if "--revised" in sys.argv else 27 if '--direct' in sys.argv else 26
+    new=packets(here/f'final{ver}/ocean-master-v{ver//10}.{ver%10}.mp4')
     diff=[]
     for a,b in zip(*[json.loads((here/f'conform-{v}.json').read_text())['shots'] for v in [ver-1,ver]],strict=True):
         assert a['id']==b['id']

@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "94767bd37a7b2369ff40a478cac64e0e414958d90b79c3b9e0a69889cfecf315"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean31-picture31-657d76edf07c1f9b#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "657d76edf07c1f9bc277ba2d0b7ba5c2f689727b245bb77e87e1611230ae1e3c"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean31-picture31-657d76edf07c1f9b#1",
+ "identity": "99a16a5f66d3d6313c5de3be8b001b7a15dc605b4b4ca850f48a9138fbbded3c",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Images and narration align accurately throughout the film, including the ship hull waterline shifts, fish osmoregulation, the comparative two bays model, ice formation dynamics, Atlantic circulation loop, and terrestrial rock weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity is smooth across all scene transitions, with balanced voiceover levels, clean ambient effects, and no audible clipping, pumping, or masking at the highlighted intervals."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The credits, upcoming episode teaser ('Why the Days Are Getting Longer'), and animated end cards are synchronized cleanly with no audio overlaps or technical defects."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "Text overlays and liquid labels remain fully legible without bubble obstruction, and ion transport arrows and color-coding schemes are clearly identifiable."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Depictions of fish physiological adaptation, polar winter temperature stratification (including freshwater density inversion at 4 °C), and brine rejection mechanics adhere to physical principles and correct directional flows."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Visual assets including the global composite, North Atlantic overturning circulation model, deep-sea benthic organisms, and orbital twilight shots correctly match the spoken narrative."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "Osmotic reversal diagrams, winter freeze comparisons, hydrothermal/weathering ion transfer animations, and the harbor waterline visual match the conceptual thought experiment clearly without confusing cues."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "63f25a448b44799100dc3ebbade10ab8edd048e70742dc1cb3f42efba4fae488"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "94767bd37a7b2369ff40a478cac64e0e414958d90b79c3b9e0a69889cfecf315",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "f6439b70eedbe4103aea62039271b8f5759ac7208d1562e5a30fe0143559b9ad",
+ "result_sha256": "eba37747a8e2d8a73f48ecaab8ac50a27ad471d744edf8ec0f34ebf50269aef9",
+ "review_id": "ocean31-picture31-657d76edf07c1f9b",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1232,
+   "video": 48407
+  },
+  "output_tokens": 2436
+ },
+ "usage_usd": "0.046365",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T13:34:56Z"
+}

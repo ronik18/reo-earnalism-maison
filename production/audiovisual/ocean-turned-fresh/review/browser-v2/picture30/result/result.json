@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "0ecc4a6a47c4dc0ed5351826971356025331a37637d6e7f180a654b54b337b34"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean30-picture30-cc0afccf4f816820#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "cc0afccf4f816820e076e76cfd16003aed534aaa1b2a4e58d66d397b93edfdee"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean30-picture30-cc0afccf4f816820#1",
+ "identity": "61eecd19405c6131fbc2aa201177f3c3eb299b244c732d1c6cc2f0aa36678f7f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Narration and visual elements align consistently throughout the video, including the hull displacement, fish osmoregulation, Greenland and polar bay scenarios, sea ice and brine processes, Atlantic circulation, and terrestrial rock weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio levels, narration presence, ambient foley, and musical score maintain balanced continuity across all scene transitions without noticeable jumps, pumping, or masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The end sequence, source attribution cards, CC BY 4.0 notices, score credits, 'Coming next' teaser card, and animated outro card align with the audio outro with no defects."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "All on-screen labels and text overlays remain unobstructed and legible against animated bubbles, fluid models, membrane schematics, ship markings, and rock fracture insets."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "The scientific modeling and diagrams accurately represent freshwater fish osmoregulation, the density anomaly of freshwater near 4 °C, surface ice capping, seawater depression of freezing point to ~-2 °C, and brine rejection dynamics."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The visuals across the planetary globe, solar terminator composite, North Atlantic overturning loop, deep-sea fauna, colonial hydrozoan/octocoral, and orbital twilight match the spoken text."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "Diagrams depicting osmotic reversal, density layering, geochemical weathering and hydrothermal exchange, prompt cards, and the final waterline comparison are coherent and clearly presented."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "e698f6096577bb3d0655d44acf1b4767e62863e414c23832749e26e9682c313a"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "0ecc4a6a47c4dc0ed5351826971356025331a37637d6e7f180a654b54b337b34",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "018b7e593302ecd2ca8c4a46788553956ee2029c1177d20659d9dc25c2d495ae",
+ "result_sha256": "4e10b7f6d34396b466dd5e779f462c4061c09d13ad574f8f5b0e54f742939dbd",
+ "review_id": "ocean30-picture30-cc0afccf4f816820",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1267,
+   "video": 48407
+  },
+  "output_tokens": 2145
+ },
+ "usage_usd": "0.045300",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T13:01:31Z"
+}

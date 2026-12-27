@@ -1,0 +1,15 @@
+{
+  "assets": [
+    "box"
+  ],
+  "sha256": "cdbd72f906f17a54f962d20dd399831b3df3d4e406ab43403bf16c2b585fdfd8",
+  "source_sha256": "5d1d300541318cb029e6c6500091860ddd4f0f3cf9d6e49d7ec24948d4d1116a",
+  "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+  "composited_rgb_sha256": "019745ccfa8d62dc36ea78ddcd3432ddb9d48bdbbe0364cb4ed2c58674cf04b9",
+  "file": "cuts30/10.mp4",
+  "dependencies": {
+    "cut9/20.png": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+    "ship28.cpp": "2c0f9b2e16d065e35db1750da181d4c7ac8f0a5e921dfdbea39aca9f1e55e67c",
+    "draft30.py": "6950210c4b06637e2e4233ad59f94dc70df5c622914e1c72ac95339d71b8de5a"
+  }
+}

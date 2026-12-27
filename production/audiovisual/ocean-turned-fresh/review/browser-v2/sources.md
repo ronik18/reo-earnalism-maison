@@ -36,7 +36,7 @@ Master 72361023d052ff41a898f4429e65dd0956628da985ad4f74d5bb8c238d8ac05e. The com
 
 **H · Read opened.** [Harvard thermodynamics and acidity](https://projects.iq.harvard.edu/files/lifesciences1abookv1/files/3_-_thermodynamics_acidity_revised_9-24-2018.pdf#page=6) confirms “only a small fraction of it is converted to carbonic acid”. See NPS, NOAA, Hawaiʻi and WHOI in the independent 107–143 reading. Soil CO₂ dissolves in water, some hydrates, and acid can weather susceptible minerals. Ions travel dissolved, and biological uptake removes some from solution.
 
-**I · Read opened.** The NOAA and WHOI hydrothermal sources document “magnesium loss” and sulfate removal in anhydrite. Shots 58 and 59 now explicitly say “Today / Salty ocean” across OC-126–128. The feedwater contains ions. The process does not require magnesium in a stripped parcel.
+**I · Read opened.** The NOAA and WHOI hydrothermal sources document “magnesium loss” and sulfate removal in anhydrite. Shots 58 and 59 show the ocean-floor model across OC-126–128. The seawater entering rock is ordinary seawater. The feedwater contains ions. The process does not require magnesium in a stripped parcel.
 
 **J · Read opened.** OC-137 uses mass balance. Salt mass changes by inputs minus outputs. Predicting concentration would also require the water mass. OC-141–143 compare ordinary rain-driven runoff with the missing inventory. The shot labels this assumption. [WHOI](https://www.whoi.edu/press-room/news-release/whoi-study-calculates-volume-and-depth-of-the-worlds-oceans/) reports “1.332 billion cubic kilometers”. Use a round low density of 1,000 kg/m³, the average mass fraction in B, and 10⁹ m³/km³. Representative dissolved mass = 1.332 × 10⁹ × 10⁹ × 1,000 × 0.035 = 4.662 × 10¹⁹ kg. [NOAA](https://oceanservice.noaa.gov/facts/riversnotsalty.html) estimates “four billion tons of dissolved salts” per year globally. Even assigning a whole ordinary year's river delivery to one morning, allowing 1,100 kg per ton to cover ton conventions and ignoring all losses, gives 4.4 × 10¹² kg, below one ten-millionth of that inventory. This is a scale comparison under ordinary supply, with no forecast of runoff after the event, travel time or recovery date. Reproduce with register26.py.
 
@@ -208,3 +208,16 @@ Read opened in science26.md, entries 025–051 and 080–106. [OpenStax passive 
 - Shot 4 illustrates the same one kilogram and approximately 35 g already registered in OC-011. The markers represent dissolved salts collectively. Their count is arbitrary.
 - In shots 6 and 7 “28× detail” compares camera scale with the main projection. ship28b.cpp defines baseScale at 20 pixels per metre and the close view at 560 pixels per metre. Their ratio is 28. This magnification is editorial. The vertical-sided numerical example that follows uses a different model.
 - The 5× inset remains at 5× geometric scale with additional subpixel sampling. The ISS textures have no associated on-screen date or measured climate claim.
+
+## Ocean v2.9
+
+The 148-row claim review continues to apply to the same narration, script and SRT in master 90e4a43e67b72256ad14d5052cba042fd31468aaa9a9189a1df834eb08442845. The freshwater trout footage shows the animal at a hatchery. The labels on 19, 21 and 22 refer to distinct salt transport and water regulation mechanisms discussed in the existing [physiology reference](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.664588/full). The water flowing over rock illustrates contact, while the words explain the chemical process. The question about losing all ocean salt remains hypothetical. The orbital illumination treatment is described in solar29.md. The species and location are credited in rights29.md.
+
+## Ocean v3.0
+
+The same narration and captions apply. The 28× and 5× inset notes above are historical. The current film uses an uninterrupted hull close-up followed by the separate, vertical-sided box calculation. For the same floating mass, the assumed density ratio 1,025/1,000 gives 10.25 m for the initial 10 m draft. This is a 25 cm increase under the assumptions given. The freshwater maximum density is qualified with “near”. The fissure and ion markers are illustrative. In v3.0 gold and cyan distinguished directions of exchange, without implying fixed exchange rates, ionic species, or the proportions of ions in the ocean.
+
+
+## Ocean v3.2
+
+The original narration, script and captions continue unchanged. The current 58–59 model labels the ocean floor, the seawater and the dots representing ions. Gold shows release into water and violet shows uptake by rock. These particles illustrate direction only. The rainwater example and sea-floor circulation are different routes. The question about freezing appears only after the sulphate caption. The Acadia vessel footage illustrates the setting, with buoyancy explained by the model. No draft or salinity measurement is attributed to a photographed boat.

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 10326,
+ "body_sha256": "9d4943ef694249ed4425e26b8c48f41eb48fc64626456bfa696a48fa917e505b",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean30-picture30-cc0afccf4f816820#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Narration and visual elements align consistently throughout the video, including the hull displacement, fish osmoregulation, Greenland and polar bay scenarios, sea ice and brine processes, Atlantic circulation, and terrestrial rock weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio levels, narration presence, ambient foley, and musical score maintain balanced continuity across all scene transitions without noticeable jumps, pumping, or masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The end sequence, source attribution cards, CC BY 4.0 notices, score credits, 'Coming next' teaser card, and animated outro card align with the audio outro with no defects.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen labels and text overlays remain unobstructed and legible against animated bubbles, fluid models, membrane schematics, ship markings, and rock fracture insets.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"The scientific modeling and diagrams accurately represent freshwater fish osmoregulation, the density anomaly of freshwater near 4 °C, surface ice capping, seawater depression of freezing point to ~-2 °C, and brine rejection dynamics.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"The visuals across the planetary globe, solar terminator composite, North Atlantic overturning loop, deep-sea fauna, colonial hydrozoan/octocoral, and orbital twilight match the spoken text.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"Diagrams depicting osmotic reversal, density layering, geochemical weathering and hydrothermal exchange, prompt cards, and the final waterline comparison are coherent and clearly presented.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 477,
+  "promptTokenCount": 49674,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1267
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1668,
+  "totalTokenCount": 51819
+ }
+}

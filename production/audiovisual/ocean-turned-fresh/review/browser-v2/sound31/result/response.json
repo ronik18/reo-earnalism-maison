@@ -1,0 +1,28 @@
+{
+ "body_bytes": 15520,
+ "body_sha256": "92e18cdb20921ae317557fd7fc5cc29ec73d8fe31bbba79f8629ab91ed4a416a",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean31-sound31-5173d93a66ced629#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"8\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"9\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"10\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"11\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio matches the provided caption text exactly with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"12\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio quality is clear throughout narration and subsequent music outro with no clicks, dropped syllables, pumping, masking, or level anomalies detected.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 579,
+  "promptTokenCount": 16271,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13294
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 2977
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 2172,
+  "totalTokenCount": 19022
+ }
+}

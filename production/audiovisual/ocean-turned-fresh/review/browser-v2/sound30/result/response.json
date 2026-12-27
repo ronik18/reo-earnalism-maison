@@ -1,0 +1,28 @@
+{
+ "body_bytes": 13519,
+ "body_sha256": "d0d9f158b5e634d94dda95493e24baa8b5c26f527206105a88c2f16c3dad0ca5",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean30-sound30-8067689b22c25240#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"8\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"9\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"10\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"11\",\n      \"answer\": \"yes\",\n      \"note\": \"Exact match with audio.\"\n    },\n    {\n      \"id\": \"12\",\n      \"answer\": \"yes\",\n      \"note\": \"No defects, unexpected speech, or acoustic anomalies detected throughout the recording.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 435,
+  "promptTokenCount": 16217,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13294
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 2923
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1992,
+  "totalTokenCount": 18644
+ }
+}

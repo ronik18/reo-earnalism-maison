@@ -1,0 +1,539 @@
+{
+  "master": "90e4a43e67b72256ad14d5052cba042fd31468aaa9a9189a1df834eb08442845",
+  "method": "Visual shot classification including underwater views and sea ice. Static ROI estimates, each frame tested for obstruction or change. Not semantic segmentation.",
+  "frames": 4580,
+  "whole_shots_frames": 4580,
+  "total": 12762,
+  "shots": [
+    {
+      "id": 1,
+      "count": 125,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 125,
+      "excluded": [],
+      "max_delta": 15.04
+    },
+    {
+      "id": 3,
+      "count": 144,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 144,
+      "excluded": [],
+      "max_delta": 5.22
+    },
+    {
+      "id": 4,
+      "count": 385,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 385,
+      "excluded": [],
+      "max_delta": 24.63
+    },
+    {
+      "id": 8,
+      "count": 97,
+      "roi": 0.3656,
+      "boxes": [
+        [
+          0,
+          38,
+          29,
+          62
+        ],
+        [
+          70,
+          38,
+          30,
+          62
+        ]
+      ],
+      "qualified": 97,
+      "excluded": [],
+      "max_delta": 2.78
+    },
+    {
+      "id": 12,
+      "count": 95,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 95,
+      "excluded": [],
+      "max_delta": 6.92
+    },
+    {
+      "id": 13,
+      "count": 328,
+      "roi": 0.7556,
+      "boxes": [
+        [
+          0,
+          20,
+          100,
+          76
+        ]
+      ],
+      "qualified": 328,
+      "excluded": [],
+      "max_delta": 18.47
+    },
+    {
+      "id": 14,
+      "count": 120,
+      "roi": 0.7556,
+      "boxes": [
+        [
+          0,
+          20,
+          100,
+          76
+        ]
+      ],
+      "qualified": 120,
+      "excluded": [],
+      "max_delta": 15.57
+    },
+    {
+      "id": 16,
+      "count": 216,
+      "roi": 0.7556,
+      "boxes": [
+        [
+          0,
+          20,
+          100,
+          76
+        ]
+      ],
+      "qualified": 216,
+      "excluded": [],
+      "max_delta": 22.75
+    },
+    {
+      "id": 20,
+      "count": 107,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 107,
+      "excluded": [],
+      "max_delta": 2.24
+    },
+    {
+      "id": 24,
+      "count": 102,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 102,
+      "excluded": [],
+      "max_delta": 2.91
+    },
+    {
+      "id": 26,
+      "count": 273,
+      "roi": 0.4067,
+      "boxes": [
+        [
+          0,
+          27,
+          10,
+          48
+        ],
+        [
+          40,
+          27,
+          20,
+          48
+        ],
+        [
+          90,
+          27,
+          10,
+          48
+        ],
+        [
+          0,
+          76,
+          100,
+          21
+        ]
+      ],
+      "qualified": 273,
+      "excluded": [],
+      "max_delta": 5.1
+    },
+    {
+      "id": 79,
+      "count": 168,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 168,
+      "excluded": [],
+      "max_delta": 16.08
+    },
+    {
+      "id": 27,
+      "count": 169,
+      "roi": 0.4067,
+      "boxes": [
+        [
+          0,
+          27,
+          10,
+          48
+        ],
+        [
+          40,
+          27,
+          20,
+          48
+        ],
+        [
+          90,
+          27,
+          10,
+          48
+        ],
+        [
+          0,
+          76,
+          100,
+          21
+        ]
+      ],
+      "qualified": 169,
+      "excluded": [],
+      "max_delta": 15.08
+    },
+    {
+      "id": 28,
+      "count": 232,
+      "roi": 0.3922,
+      "boxes": [
+        [
+          0,
+          24,
+          16,
+          49
+        ],
+        [
+          84,
+          24,
+          16,
+          49
+        ],
+        [
+          0,
+          74,
+          100,
+          24
+        ]
+      ],
+      "qualified": 232,
+      "excluded": [],
+      "max_delta": 11.43
+    },
+    {
+      "id": 31,
+      "count": 150,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 150,
+      "excluded": [],
+      "max_delta": 15.57
+    },
+    {
+      "id": 33,
+      "count": 204,
+      "roi": 0.4133,
+      "boxes": [
+        [
+          11,
+          51,
+          78,
+          30
+        ],
+        [
+          11,
+          27,
+          78,
+          23
+        ]
+      ],
+      "qualified": 204,
+      "excluded": [],
+      "max_delta": 21.83
+    },
+    {
+      "id": 34,
+      "count": 96,
+      "roi": 0.4133,
+      "boxes": [
+        [
+          11,
+          51,
+          78,
+          30
+        ],
+        [
+          11,
+          27,
+          78,
+          23
+        ]
+      ],
+      "qualified": 96,
+      "excluded": [],
+      "max_delta": 5.41
+    },
+    {
+      "id": 35,
+      "count": 84,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 84,
+      "excluded": [],
+      "max_delta": 2.37
+    },
+    {
+      "id": 36,
+      "count": 187,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 187,
+      "excluded": [],
+      "max_delta": 30.76
+    },
+    {
+      "id": 41,
+      "count": 138,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 138,
+      "excluded": [],
+      "max_delta": 5.86
+    },
+    {
+      "id": 44,
+      "count": 154,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 154,
+      "excluded": [],
+      "max_delta": 50.49
+    },
+    {
+      "id": 45,
+      "count": 85,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 85,
+      "excluded": [],
+      "max_delta": 11.32
+    },
+    {
+      "id": 46,
+      "count": 115,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 115,
+      "excluded": [],
+      "max_delta": 7.64
+    },
+    {
+      "id": 47,
+      "count": 168,
+      "roi": 0.3889,
+      "boxes": [
+        [
+          0,
+          61,
+          100,
+          39
+        ]
+      ],
+      "qualified": 168,
+      "excluded": [],
+      "max_delta": 17.15
+    },
+    {
+      "id": 49,
+      "count": 91,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 91,
+      "excluded": [],
+      "max_delta": 13.6
+    },
+    {
+      "id": 60,
+      "count": 133,
+      "roi": 0.5778,
+      "boxes": [
+        [
+          0,
+          31,
+          100,
+          58
+        ]
+      ],
+      "qualified": 133,
+      "excluded": [],
+      "max_delta": 1.22
+    },
+    {
+      "id": 64,
+      "count": 103,
+      "roi": 0.7667,
+      "boxes": [
+        [
+          0,
+          20,
+          100,
+          77
+        ]
+      ],
+      "qualified": 103,
+      "excluded": [],
+      "max_delta": 12.0
+    },
+    {
+      "id": 69,
+      "count": 170,
+      "roi": 0.7556,
+      "boxes": [
+        [
+          0,
+          20,
+          100,
+          76
+        ]
+      ],
+      "qualified": 170,
+      "excluded": [],
+      "max_delta": 14.62
+    },
+    {
+      "id": 71,
+      "count": 141,
+      "roi": 0.7,
+      "boxes": [
+        [
+          0,
+          24,
+          100,
+          70
+        ]
+      ],
+      "qualified": 141,
+      "excluded": [],
+      "max_delta": 16.57
+    }
+  ]
+}

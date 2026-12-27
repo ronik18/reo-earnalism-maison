@@ -1,0 +1,384 @@
+{
+  "assets": [
+    {
+      "id": "shot-2",
+      "assets": [
+        "real"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "e153cec2571b00a260335d4378f6576efc47361567c153290803f53d824b2a1f",
+      "overlay_sha256": "8b8a6f3f8fa7b72b0f5b09c1ec8daa950b4259be11cfa74fdc41e23e49631079",
+      "source_sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74",
+      "composited_rgb_sha256": "757e1c76db0fbeb31e4ad0e73b92ad0d0e20eae7f2d8e9706496d1e2b7a181e5",
+      "file": "cuts28/2.mp4",
+      "dependencies": {
+        "../cut10/2.png": "8b8a6f3f8fa7b72b0f5b09c1ec8daa950b4259be11cfa74fdc41e23e49631079",
+        "look/stripe.png": "038b412bc1f60c1cc318aaf56ad4c6d5029d25774a69b8f89f93e023fb7e529a",
+        "ship28.cpp": "2c0f9b2e16d065e35db1750da181d4c7ac8f0a5e921dfdbea39aca9f1e55e67c",
+        "ship28.py": "e1b5e9069d5e2a579ccc25fbb2ea36c6b301652569afe58b97aeaeb84724d370"
+      }
+    },
+    {
+      "id": "real",
+      "file": "look/real.mp4",
+      "sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74",
+      "licence": "Earnalism original render incorporating CC0 1.0 bow footage",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism Ocean original derivative; underlying bow footage credited to Extemporalist.",
+      "rights_registry_release": "CLEAR_FOR_LISTED_CUTS",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "look/real.mp4",
+        "prior_registry_status": [
+          "HOLD"
+        ],
+        "shots": [
+          2,
+          78
+        ],
+        "dependencies": [
+          "bow",
+          "look/real.cpp"
+        ],
+        "review": "Original procedural hull and CC0 footage. No third-party mark in the used ranges.",
+        "snapshots": {
+          "Forward_View_of_CCGS_McIntyre_Bay.html": "56aaaed2c5e66dd23bbd8fa68823018322e30f110c82ba1f72c38b3dcc0511ac"
+        }
+      }
+    },
+    {
+      "id": "harbor",
+      "file": "library/surface/harbor.mp4",
+      "sha256": "05cfdf2b5a9e8f0054723c17f70e66a73f5fe5d182217e2d90b9a3751366062a",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://npgallery.nps.gov/AssetDetail/09020b83-5e2f-4855-ada1-53782e2665e1",
+      "credit": "NPS Video, Acadia National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-harbor"
+      }
+    },
+    {
+      "id": "92787550",
+      "file": "library/sea4/92787550.ogv",
+      "sha256": "13ed4e339cfedc36931bdbee9cb37622a77059d1e8b35ad980fd2dc759b6922d",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_03.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 03.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "92787550"
+      }
+    },
+    {
+      "id": "20444930",
+      "file": "library/polar/20444930.mp4",
+      "sha256": "9fef8a00cfade3ac22c25b373e8a285239091f9bff702039bd209fba8da72b5a",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Video_recording_of_broken_ice_floes_from_Observation_of_anomalous_spectral_downshifting_of_waves_in_the_Okhotsk_Sea_Marginal_Ice_Zone/20444930",
+      "credit": "Takuji Waseda, Alberto Alberello, Takehiko Nose, Takenobu Toyota, Tsubasa Kodaira, Yasushi Fujiwara — 10.6084/m9.figshare.20444930.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-20444930"
+      }
+    },
+    {
+      "file": "sections27.cpp",
+      "sha256": "8985f8d6145e561607cd544fff255ee034b2d48f110c976429321517403552d9",
+      "licence": "own",
+      "commercial_use": "yes",
+      "id": "sections27",
+      "credit": "Earnalism • Anatomical, ice and weathering sections",
+      "date": "2026-12-27"
+    },
+    {
+      "file": "orbit27.cpp",
+      "sha256": "2d83fe93e15bd0151af469ecaddf9aacbea3152daeae85cbc296b02d93911f85",
+      "licence": "own",
+      "commercial_use": "yes",
+      "id": "orbit27",
+      "credit": "Earnalism • Ray-traced atmosphere and moving map layers",
+      "date": "2026-12-27"
+    },
+    {
+      "file": "direct27.py",
+      "sha256": "b71a9e306b26cd4b0430c3a6a7b8f4759ac790b4e689133d2ccf490944a5520c",
+      "licence": "own",
+      "commercial_use": "yes",
+      "id": "direct27",
+      "credit": "Earnalism • Animated overlays and compositing",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "Inter",
+      "file": "earth-Inter-Bold.otf",
+      "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+      "licence": "SIL OFL 1.1, licence sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "clearance_evidence": {
+        "path": "earth-Inter-Bold.otf",
+        "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49"
+      }
+    },
+    {
+      "id": "Cormorant",
+      "file": "end/static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "licence": "SIL OFL 1.1, licence sha256 732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) CormorantGaramond-Italic[wght].ttf: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
+      "clearance_evidence": {
+        "path": "end/static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2",
+        "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+      }
+    },
+    {
+      "id": "DM Sans",
+      "file": "end/static/maison/fonts/dm-sans-latin-standard-normal.woff2",
+      "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
+      "licence": "SIL OFL 1.1, licence sha256 6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)",
+      "clearance_evidence": {
+        "path": "end/static/maison/fonts/dm-sans-latin-standard-normal.woff2",
+        "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+      }
+    },
+    {
+      "id": "levelled-narration",
+      "file": "voice.wav",
+      "sha256": "c10d2896e1b74b9e96a1006d826ddb816124423914780aa065b9867cc93feecd",
+      "credit": "Earnalism • levelled-narration",
+      "licence": "Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.",
+      "commercial_use": "yes",
+      "derived_from": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07"
+    },
+    {
+      "id": "background",
+      "file": "bed.wav",
+      "sha256": "4ca26f6c10ca37410ee0a4bd2ad2d973261cd7fde6f2fff59273cc9847537d78",
+      "credit": "Earnalism • background",
+      "licence": "Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.",
+      "commercial_use": "yes",
+      "derived_from": "2ebc2ffc8d6a840b5f927e195802a91df869f493f50b156a0d8199cff2903ccb"
+    },
+    {
+      "id": "ocean-narration",
+      "file": "Ocean-voice-level-v4.wav",
+      "sha256": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065",
+      "licence": "ElevenLabs Creator commercial licence for existing non-beta narration. See source rows.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism narration; voice label Magellan - Deep Documentary Narrator.",
+      "clearance_evidence": {
+        "path": "Ocean-voice-level-v4.wav",
+        "sha256": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065"
+      }
+    },
+    {
+      "id": "score",
+      "file": "score-full/score.wav",
+      "sha256": "cd2141eb39a7ee84fe6742ccc6de50d7e6939954c1939d97fade78bceaaa20c3",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "repo:score/currents.py",
+      "credit": "Original instrumental score for Earnalism, composed programmatically with AI assistance",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "ocean-currents"
+      }
+    },
+    {
+      "id": "fluid33.py",
+      "file": "fluid33.py",
+      "sha256": "99db232ce2d8ca8c788ae661e1992135ddac6a55b5fa153bc85a79c4b953f0d9",
+      "credit": "Earnalism • fluid33.py",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "fluid34.py",
+      "file": "fluid34.py",
+      "sha256": "379c8b2e0b339d2d1b433cc58b632d9457d0966721929c13e084361cc120d526",
+      "credit": "Earnalism • fluid34.py",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "ice33.cpp",
+      "file": "ice33.cpp",
+      "sha256": "753aeafd6d8e50048bacaa651988614d71728289aa5b974b791233217df3d307",
+      "credit": "Earnalism • ice33.cpp",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "vertical29.py",
+      "file": "vertical29.py",
+      "sha256": "a1cc92a7ec97723b485f48dca3073433692a8030ad977f1a15d5f9cb571bc27c",
+      "credit": "Earnalism • vertical29.py",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "alignshort29.py",
+      "file": "alignshort29.py",
+      "sha256": "0a9c0fcd8d736c8a15cf401e3290d1aab25809c99ff1153273abae1080f62a7b",
+      "credit": "Earnalism • alignshort29.py",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "outro29.py",
+      "file": "outro29.py",
+      "sha256": "568f534f9adfc2031b99ad094275c25d6f45be0d0fd97d76cd7380c08f3217f8",
+      "credit": "Earnalism • outro29.py",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "20.png",
+      "file": "cut9/20.png",
+      "sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "credit": "Earnalism • 20.png",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "portrait.mp4",
+      "file": "sessions/v29/vertical/portrait.mp4",
+      "sha256": "8ffd07e69bd4715dc06e26eccaf7b884f01793ea411f736b04486ebc1ab7470e",
+      "credit": "Earnalism • portrait.mp4",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "outro.mp4",
+      "file": "sessions/v29/vertical/outro.mp4",
+      "sha256": "f86f4df2337072f3ca75bb19e9364170abf0d6257de6457942dd7a92f3102828",
+      "credit": "Earnalism • outro.mp4",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "cta.wav",
+      "file": "sessions/v29/vertical/cta.wav",
+      "sha256": "2feb0c64bab07e8ce28214db243f21a06b43a2fc55be511335b04fdca64201c2",
+      "credit": "Earnalism • cta.wav",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "local.js",
+      "file": "end/skills/earnalism-audiovisual/assets/subscribe-pointer/local.js",
+      "sha256": "de52bbd6005363ec84a691da6e2976c42b6e50a89410f822a8cc6ebe5447bdb0",
+      "credit": "Earnalism • local.js",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "anim3.html",
+      "file": "end/skills/earnalism-audiovisual/assets/subscribe-pointer/anim3.html",
+      "sha256": "af126f5efadd9d80bd713445e243cbcf5596cbfc56a031b6a9218c0cbbee3d42",
+      "credit": "Earnalism • anim3.html",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "end_sequence.py",
+      "file": "end/skills/earnalism-audiovisual/software/scripts/end_sequence.py",
+      "sha256": "4141250b6a251a6ed61d3682c15a70ac08feda1958baa61d38574d43072b765f",
+      "credit": "Earnalism • end_sequence.py",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "Ocean.en.srt",
+      "file": "final29/Ocean.en.srt",
+      "sha256": "ed4bbea501fcc021902f3da97fdfdf1f7f43dcb0947a9b94ec9f9743528d3e58",
+      "credit": "Earnalism • Ocean.en.srt",
+      "licence": "Own production with registered components",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "waterline.mp4",
+      "file": "waterline.mp4",
+      "sha256": "e02f4c14b515396c777da9d1d701547b34c73bf199077cc8ea3b6b57f3af6b7b",
+      "credit": "Earnalism",
+      "licence": "Original vertical edit with underlying terms in this register",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "waterline.jpg",
+      "file": "waterline.jpg",
+      "sha256": "0474ddd741fc66ee3933485b4bcc56627a4e6572ebda595e8758bc33081caa99",
+      "credit": "Earnalism",
+      "licence": "Original vertical edit with underlying terms in this register",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "waterline.srt",
+      "file": "waterline.srt",
+      "sha256": "11e2275ca7a265bccefb24533b873158025851b59d6bfa96b8c4a84e3e07518b",
+      "credit": "Earnalism",
+      "licence": "Original vertical edit with underlying terms in this register",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "ice.mp4",
+      "file": "ice.mp4",
+      "sha256": "1ad65f67d42e186eead2b76240a1eadd1feca8094f622efde6b9e4cc84b6bbfa",
+      "credit": "Earnalism",
+      "licence": "Original vertical edit with underlying terms in this register",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "ice.jpg",
+      "file": "ice.jpg",
+      "sha256": "8603bc7687e8a517c76acc61df7999d1c66342e8cf65ea5867242acb1318230e",
+      "credit": "Earnalism",
+      "licence": "Original vertical edit with underlying terms in this register",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "ice.srt",
+      "file": "ice.srt",
+      "sha256": "0f6711d126fca6d259998181a86e58c3366411fadf502da6f4b176eb006b8ead",
+      "credit": "Earnalism",
+      "licence": "Original vertical edit with underlying terms in this register",
+      "date": "2026-12-27"
+    }
+  ],
+  "audit": {
+    "waterline": {
+      "frames": 588,
+      "lufs": -14.6,
+      "peak": -1.3,
+      "sha256": "e02f4c14b515396c777da9d1d701547b34c73bf199077cc8ea3b6b57f3af6b7b"
+    },
+    "ice": {
+      "frames": 635,
+      "lufs": -14.4,
+      "peak": -2.3,
+      "sha256": "1ad65f67d42e186eead2b76240a1eadd1feca8094f622efde6b9e4cc84b6bbfa"
+    }
+  }
+}

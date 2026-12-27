@@ -1,0 +1,134 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "d54be6321193297eeee34cbf614c62fbdce47192a0f0a5a65acb833795c7251d"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean30-sound30-8067689b22c25240#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "8067689b22c25240249cb2e116baa2a7ab0bec58c8074eec2d687af7c23eece0"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 12,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean30-sound30-8067689b22c25240#1",
+ "identity": "eb0df8156af220b348dc15926b1612dc0fba16feff955ecf3ddf8f68205979ae",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "8",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "9",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "10",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "11",
+    "note": "Exact match with audio."
+   },
+   {
+    "answer": "yes",
+    "id": "12",
+    "note": "No defects, unexpected speech, or acoustic anomalies detected throughout the recording."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "4ff99a4386ad3d883f6be7d9356ea2d59eba95ae2c57ac242992a31dc890fb70"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "d54be6321193297eeee34cbf614c62fbdce47192a0f0a5a65acb833795c7251d",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "6607b8a3b9de6ff02738c392970fd3053c81faada4097acb0473cf9df162b005",
+ "result_sha256": "79d0a155838a80910e38164cfb08291350b15eed5e5d64e4784813065696028b",
+ "review_id": "ocean30-sound30-8067689b22c25240",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13294,
+   "text": 2923
+  },
+  "output_tokens": 2427
+ },
+ "usage_usd": "0.021264",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T13:01:52Z"
+}

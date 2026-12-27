@@ -22,16 +22,20 @@ if polish:
     changed=sorted((set(changed)|set(last))-{31})
     conform='conform-25'
     out=here/'final25'
-revised='--revised' in sys.argv
+fifth='--v32' in sys.argv
+fourth=fifth or '--v31' in sys.argv
+third=fourth or '--v30' in sys.argv
+nextcut=third or '--final29' in sys.argv
+revised=nextcut or '--revised' in sys.argv
 direct=revised or '--direct' in sys.argv
 finish=direct or '--finish' in sys.argv
-rev='28' if revised else '27' if direct else '26'
+rev='32' if fifth else '31' if fourth else '30' if third else '29' if nextcut else '28' if revised else '27' if direct else '26'
 if finish:
     mix=here/f'sessions/balance{rev}'
-    if revised:mix=here/'sessions/balance28c'
+    if revised and not nextcut:mix=here/'sessions/balance28c'
     review_fixes=True
     changed=sorted(int(p.stem) for p in Path(f'cuts{rev}').glob('[0-9]*.json'))
-    if revised:assert changed==json.loads(Path('cuts28/list.json').read_text())
+    if revised:assert changed==json.loads(Path(f'cuts{rev}/list.json').read_text())
     else:assert len(changed)==(20 if direct else 22)
     conform=f'conform-{rev}'
     out=here/f'final{rev}'
@@ -53,7 +57,7 @@ def write(path,obj):
 candidate=out/'ocean-master-v2.3.mp4' if revision else out/('ocean-master-v2.2.mp4' if review_fixes else 'ocean-master-v2.1.mp4')
 if continuity:candidate=out/'ocean-master-v2.4.mp4'
 if polish:candidate=out/'ocean-master-v2.5.mp4'
-if finish:candidate=out/f'ocean-master-v2.{rev[-1]}.mp4'
+if finish:candidate=out/f'ocean-master-v{rev[0]}.{rev[-1]}.mp4'
 base=json.loads((root/'delivery/master-report.json').read_text())
 assert sha(old)==base['sha256']=='ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07'
 gain=json.loads((mix/'gain.json').read_text())
@@ -65,11 +69,11 @@ if polish:
     d=out/'description.md'
     d.write_text(d.read_text().rstrip()+'\n\nNASA, NOAA and the National Park Service supplied source material. They do not endorse this independent Earnalism film.\n')
 if finish:
-    previous=here/('final27' if revised else 'final26' if direct else 'final25')
+    previous=here/('final31' if fifth else 'final30' if fourth else 'final29' if third else 'final28' if nextcut else 'final27' if revised else 'final26' if direct else 'final25')
     prior=json.loads((previous/'master-report.json').read_text())
     source=json.loads((previous/'final-assets.json').read_text())
     assert source['master_sha256']==prior['sha256']==sha(previous/prior['master'])
-    paths=[l[6:-1] for l in Path('sessions/assembly27.txt' if revised else 'sessions/assembly26.txt' if direct else 'sessions/assembly.txt').read_text().splitlines() if l.startswith('file')]
+    paths=[l[6:-1] for l in Path('sessions/assembly31.txt' if fifth else 'sessions/assembly30.txt' if fourth else 'sessions/assembly29.txt' if third else 'sessions/assembly28.txt' if nextcut else 'sessions/assembly27.txt' if revised else 'sessions/assembly26.txt' if direct else 'sessions/assembly.txt').read_text().splitlines() if l.startswith('file')]
     rows={i['id']:i for i in source['assets']}
     base['segments']=[dict(s,source=p,sha256=rows['shot-'+str(s['id'])]['sha256']) for p,s in zip(paths,json.loads(Path(f'conform-{rev}.json').read_text())['shots'],strict=True)]
     extra=json.loads(Path(f'cuts{rev}/sources.json').read_text())
@@ -80,6 +84,7 @@ if finish:
         text+='Orbital sunrise and twilight, cloud drift, ice, fish anatomy and currents are illustrations. Cloud data from NASA Goddard, Reto Stöckli.\n'
     if revised:
         text=(previous/'description.md').read_text().rstrip()+'\nImage courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Orbital models use photographs ISS067-E-264803 and ISS071-E-67117. https://eol.jsc.nasa.gov/\n'
+    if nextcut:text=Path('description29.md').read_text()
     assert len(text)<5000
     (out/'description.md').write_text(text)
 if review_fixes and not candidate.exists():

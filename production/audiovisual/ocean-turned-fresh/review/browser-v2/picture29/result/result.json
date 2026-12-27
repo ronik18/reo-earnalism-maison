@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "7a035427e827745919eb04875a1501a08d3a784bf82e58b681fb20a07246f291"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean29-picture29-e9c993737acc72f9#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "e9c993737acc72f986c81f5c6970960656cead1e2c78ec20078a70a9e5980cc3"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean29-picture29-e9c993737acc72f9#1",
+ "identity": "8c3fdc2298e19f95f5ef6d06a1529f46a6391c67b85f6400ba77351426d55e5d",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Images and narration align properly throughout the film, including sequences depicting the hull displacement, marine fish osmoregulation, the cooling comparison of the two bays, sea ice formation, North Atlantic circulation, and mineral weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity, background score, ambient sound effects, and voiceover leveling remain consistent and balanced across all reviewed transitions with no evident jumps, clipping, or masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "Credits, next-episode teaser, and final branding cards display proper alignment and clean audio termination without extraneous sounds or errors."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "Labels and overlays at 2:10, 3:45–4:06, and 6:59–7:03 are clearly legible without obstruction from animated bubble or particle effects."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Fish physiological processes, polar sunrise imagery, fresh versus saltwater cooling dynamics near 4 °C, and brine rejection physics are illustrated accurately and timed correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Visual sequences from 4:42 through 7:41.5—including planetary illumination, the North Atlantic circulation loop, benthic organisms, and orbital footage—accurately align with the narration."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The reversal of osmotic flow arrows at 2:24, freshwater fish adaptations, freeze/convection diagrams, geological weathering sequences, and the waterline reference on the hull are clearly presented without confusing or erroneous visuals."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "5866a0aa477486c09c5aa197688997c747fa189fa8e4a357cd53012d1be07b24"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "7a035427e827745919eb04875a1501a08d3a784bf82e58b681fb20a07246f291",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "bf24570a2f2f1264d1d0425127caed38a676f0305a43ddedae208b45a16c1ba8",
+ "result_sha256": "cbfd44b898e6cae867e1ced9a8c98902a629492c35f8f89903a95787d910a279",
+ "review_id": "ocean29-picture29-e9c993737acc72f9",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1250,
+   "video": 48407
+  },
+  "output_tokens": 1511
+ },
+ "usage_usd": "0.042909",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T12:28:05Z"
+}

@@ -1,0 +1,16 @@
+{
+  "assets": [
+    "box"
+  ],
+  "sha256": "00cab81fba930e4d6c5bad8bff20675f26a76cecb9e02acd0096730aa84926a0",
+  "source_sha256": "5d1d300541318cb029e6c6500091860ddd4f0f3cf9d6e49d7ec24948d4d1116a",
+  "overlay_sha256": "fabd230b9de7943642ec5fb24cf4464ad614532b521f01b2526da35ab3d51b14",
+  "composited_rgb_sha256": "1aad6dfc7972aee14ee144c06ba0c6397994672cbb43f369b4baf47dedc97c57",
+  "file": "cuts30/7.mp4",
+  "dependencies": {
+    "cut9/7.png": "fabd230b9de7943642ec5fb24cf4464ad614532b521f01b2526da35ab3d51b14",
+    "earth-Inter-Bold.otf": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+    "hull30.cpp": "fa45218313c2b2b1d4f62f81f9cd0296603033ad934cf32e46c1619c712b6ec9",
+    "hull30.py": "54e55903c27b17a06f6971322ddf03a0f1503d212067b1dc17bae4abb951cf65"
+  }
+}

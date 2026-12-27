@@ -1,0 +1,28 @@
+{
+ "body_bytes": 10825,
+ "body_sha256": "4a7701d4472b6f4f8ca4b9fef211f248d88d1cd1f5bcce0b3ea7b23ffad26700",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean31-picture31-657d76edf07c1f9b#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Images and narration align accurately throughout the film, including the ship hull waterline shifts, fish osmoregulation, the comparative two bays model, ice formation dynamics, Atlantic circulation loop, and terrestrial rock weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity is smooth across all scene transitions, with balanced voiceover levels, clean ambient effects, and no audible clipping, pumping, or masking at the highlighted intervals.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The credits, upcoming episode teaser ('Why the Days Are Getting Longer'), and animated end cards are synchronized cleanly with no audio overlaps or technical defects.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"Text overlays and liquid labels remain fully legible without bubble obstruction, and ion transport arrows and color-coding schemes are clearly identifiable.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"Depictions of fish physiological adaptation, polar winter temperature stratification (including freshwater density inversion at 4 °C), and brine rejection mechanics adhere to physical principles and correct directional flows.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"Visual assets including the global composite, North Atlantic overturning circulation model, deep-sea benthic organisms, and orbital twilight shots correctly match the spoken narrative.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"Osmotic reversal diagrams, winter freeze comparisons, hydrothermal/weathering ion transfer animations, and the harbor waterline visual match the conceptual thought experiment clearly without confusing cues.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 446,
+  "promptTokenCount": 49639,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1232
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1990,
+  "totalTokenCount": 52075
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "master": "3ced23e34daa7ad812159ab82a069a9dbd9c492c8b4754b3cd06e20623650c8d",
+  "assets": 245,
+  "shots": 80,
+  "overlays": {
+    "72": {
+      "frames": 192,
+      "white_pixels": 53873,
+      "minimum_bright_fraction": 0.99979581608598
+    },
+    "73": {
+      "frames": 192,
+      "white_pixels": 55931,
+      "minimum_bright_fraction": 0.9993742289606837
+    }
+  },
+  "decoded_orbit": {
+    "6": "SHA256=c9e9109f134ba68ba68237d4e7b210dbdd269a3a802e92d2caedf7a1d503a4ef",
+    "7": "SHA256=ee52f8bee211b879e63a3e45c4933d3b107088dd7e5433158bbd6db1a33ada77",
+    "10": "SHA256=fb8e028a3cd5462e0bbc0692d485cf3941ec185357966bd758bc31238cddcd90",
+    "21": "SHA256=b8b296ae477b988e647b4b78a774ebae1171d2743a9d83be1e5612e8582ffed1",
+    "22": "SHA256=3ffe5bb3226278d1cde0a44458d65debb000ec0af182f97a27bb3b93554dbab1",
+    "25": "SHA256=82e2675ae845814717ae695a531e87fe8d72b108853b2c8a20147ddb5dcf2884",
+    "28": "SHA256=6e146dea014d25c0c3d56dd57b74dffe8a0bf89a7f42530c8341702ff5bdb8d5",
+    "29": "SHA256=72b47839688ee4bf4890d2085cdfc32e6373541ecb28bd943b51ab1982cc8bc9",
+    "30": "SHA256=12e18ee8dcfe0097b3c11afcf3ea3e5cde00199334bd138fde27b80a4ba21920",
+    "37": "SHA256=026dc5d51c7da660b162a2fdafd512dbecd69ff83881c2cf8e895e3df96db998",
+    "53": "SHA256=9cf67863c1c5d41628c3dd9cbc5a8e422c3499cc0b79c2449d12ef13c6105c97",
+    "58": "SHA256=cdfc038652a4413ed708b75ae527050c6ccc335080984fc490a3be3c589f43d9",
+    "59": "SHA256=531367b89c41c65071261551a50e40ff8a7039d65c77cfec02ce73e8a94c9c08",
+    "60": "SHA256=3936a8b1f90f98574a0ff7a8a1710714ce985b2057772315f012e8138aba1bc5",
+    "65": "SHA256=c42cd3bec49390657af60e28add95b957d00a0db267e96299368ddcaf3c468f2",
+    "90": "SHA256=7f1ccdf9082aaaddaa2a2614928d2ab6fb8a50355172ae7f2b55744733f1550e"
+  }
+}

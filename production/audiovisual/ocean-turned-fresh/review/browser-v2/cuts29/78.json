@@ -1,0 +1,16 @@
+{
+  "assets": [
+    "real"
+  ],
+  "sha256": "893d30e3417bea670a2af46af989be59a405e36261fdd57fec934989a349cb55",
+  "source_sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74",
+  "overlay_sha256": "7a9e9a58e0819d2bde99c0d026876a959adeabdc3e4d93b5fa13e455e3df5e0b",
+  "composited_rgb_sha256": "999870c993a1df0e28f06661344114ceeb924166b4dc9b743bf6630ebfe8c048",
+  "file": "cuts29/78.mp4",
+  "dependencies": {
+    "cut9/78.png": "7a9e9a58e0819d2bde99c0d026876a959adeabdc3e4d93b5fa13e455e3df5e0b",
+    "look/stripe.png": "038b412bc1f60c1cc318aaf56ad4c6d5029d25774a69b8f89f93e023fb7e529a",
+    "ship28.cpp": "2c0f9b2e16d065e35db1750da181d4c7ac8f0a5e921dfdbea39aca9f1e55e67c",
+    "stripe29.py": "f8b0c162f8e7aea93b6566d2d479b011772a73bf528d6b700ef371cc55e762e8"
+  }
+}

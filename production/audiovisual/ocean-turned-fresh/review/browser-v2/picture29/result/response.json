@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7829,
+ "body_sha256": "9c3f4d5f83426cda6bd5f39f033fff00e7aabaacd1a3d163ac2417c7a39a9a90",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean29-picture29-e9c993737acc72f9#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Images and narration align properly throughout the film, including sequences depicting the hull displacement, marine fish osmoregulation, the cooling comparison of the two bays, sea ice formation, North Atlantic circulation, and mineral weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity, background score, ambient sound effects, and voiceover leveling remain consistent and balanced across all reviewed transitions with no evident jumps, clipping, or masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"Credits, next-episode teaser, and final branding cards display proper alignment and clean audio termination without extraneous sounds or errors.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"Labels and overlays at 2:10, 3:45–4:06, and 6:59–7:03 are clearly legible without obstruction from animated bubble or particle effects.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"Fish physiological processes, polar sunrise imagery, fresh versus saltwater cooling dynamics near 4 °C, and brine rejection physics are illustrated accurately and timed correctly.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"Visual sequences from 4:42 through 7:41.5—including planetary illumination, the North Atlantic circulation loop, benthic organisms, and orbital footage—accurately align with the narration.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"The reversal of osmotic flow arrows at 2:24, freshwater fish adaptations, freeze/convection diagrams, geological weathering sequences, and the waterline reference on the hull are clearly presented without confusing or erroneous visuals.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 479,
+  "promptTokenCount": 49657,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1250
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1032,
+  "totalTokenCount": 51168
+ }
+}

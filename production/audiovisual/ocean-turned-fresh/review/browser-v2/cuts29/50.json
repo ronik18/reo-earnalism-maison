@@ -1,0 +1,16 @@
+{
+  "assets": [
+    "155139673",
+    "128703550"
+  ],
+  "sha256": "f279574f2b0a0b2439f9a4633e68dbd0613cc8dc56116d8518db2c6d2720193d",
+  "source_sha256": "17dfe6e9154647ab7bb1942227d1a38cdcde2f3afc00bc75684b62c9abc24e39",
+  "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+  "composited_rgb_sha256": "ff61e6bd32738b60354d279543c23d3f8ea3992856a8b148037cac4f50441c09",
+  "file": "cuts29/50.mp4",
+  "dependencies": {
+    "cut9/50.png": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+    "runoff29.py": "a35fe615ad95ce2f97910425c1db08d0e82b21e9b3c4785da7d4c2d12d0ea2cc",
+    "library/rain/128703550.webm": "ef48bf77a5144306c596bac88f599e0e23129858d854c43a4c6bd5a81e18fb6d"
+  }
+}

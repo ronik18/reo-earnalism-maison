@@ -1,0 +1,134 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "3be96209dad6b77aaac5f2b6f5916b98c57ed3cdcbc8d0080f1205d88135a598"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean31-sound31-5173d93a66ced629#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "5173d93a66ced6291d674728ca2b857cf0c3b9f01283067e143609dad85d073a"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 12,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean31-sound31-5173d93a66ced629#1",
+ "identity": "ac28c4956ea5d992085d32fa84cd3a728c64df7449972f7702e2d8cd28236408",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "8",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "9",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "10",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "11",
+    "note": "The audio matches the provided caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "12",
+    "note": "Audio quality is clear throughout narration and subsequent music outro with no clicks, dropped syllables, pumping, masking, or level anomalies detected."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "070dc996c25422f7d69b214d1cd8c429a9cf8b3e93ab4b078ed1beccd7253aef"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "3be96209dad6b77aaac5f2b6f5916b98c57ed3cdcbc8d0080f1205d88135a598",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "c1dcdac32f597b41fe39460ad16ef6af196a1d2c026260b15659494d28c74360",
+ "result_sha256": "06453e258d7492017986e835b2b790ea045f64793f61840d34b3781c5b6fef08",
+ "review_id": "ocean31-sound31-5173d93a66ced629",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13294,
+   "text": 2977
+  },
+  "output_tokens": 2751
+ },
+ "usage_usd": "0.022520",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T13:35:15Z"
+}

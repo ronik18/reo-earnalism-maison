@@ -1,0 +1,134 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "bee78b11f59f2c0dc51aceb6309ec6e028c9e606401002d4ca850cdcf58a4fa8"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean32-sound32-7dce3cf0c6944226#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "7dce3cf0c69442267f392c92926a4dac68498571d3156225487de97f85f27cdb"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 12,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean32-sound32-7dce3cf0c6944226#1",
+ "identity": "99bec4702a7f1471040697f12c15c4e22e541a23bbf8d0eb56aa4ea481ee5193",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "8",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "9",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "10",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "11",
+    "note": "The audio accurately matches the provided text without omissions, substitutions, or additions."
+   },
+   {
+    "answer": "yes",
+    "id": "12",
+    "note": "No audio defects, unexpected speech, clicks, dropped syllables, pumping, masking, or awkward level changes detected."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "9c1c3a9629a56f754fbd9a3e454422689c00fc3f535e51125cf9cc331fb7b565"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "bee78b11f59f2c0dc51aceb6309ec6e028c9e606401002d4ca850cdcf58a4fa8",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "9df8a021b98d4f24bb216e0d0839d642282edccb092760ef884b7d8c1b20778d",
+ "result_sha256": "c2db49bbe4bbfec319e3c57ba4ef290952eea1cea32ccc26db4d565242a1dc22",
+ "review_id": "ocean32-sound32-7dce3cf0c6944226",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13294,
+   "text": 2977
+  },
+  "output_tokens": 3583
+ },
+ "usage_usd": "0.025640",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T14:09:57Z"
+}

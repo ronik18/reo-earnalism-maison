@@ -1,0 +1,28 @@
+{
+ "body_bytes": 10426,
+ "body_sha256": "26c04cd0007229639c8d69fbd0f7f5998cdd946026a7246e2e8e4638aa395fc3",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean32-picture32-af5e92a4fdb0c1e1#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Narration and visual sequences align consistently across all key segments, including the hull settlement, fish osmoregulation, bay cooling models, Atlantic overturning circulation, and continental weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity, voiceover clarity, ambient effects, and musical background remain balanced across all scene transitions without noticeable jumps, pumping, or masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"Ending sequence, attribution credits, teaser card, and animated outro card are properly timed and free of graphical or audio defects.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"All text overlays, callouts, and liquid labels remain fully legible without obstruction from rising bubbles, particles, or background color shifts.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"Fish physiological processes, polar cooling dynamics, water column density inversion at 4 °C, and brine exclusion mechanics are scientifically and directionally sound.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"Imagery across the globe composite, North Atlantic circulation loop, benthic organisms, and orbital horizon matches the spoken exposition throughout.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"Osmotic flow direction shifts, freshwater adaptations, weathering animations, hydrothermal vent exchanges, and waterline comparisons are clearly depicted and accurate to the narration.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 416,
+  "promptTokenCount": 49675,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1268
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1740,
+  "totalTokenCount": 51831
+ }
+}

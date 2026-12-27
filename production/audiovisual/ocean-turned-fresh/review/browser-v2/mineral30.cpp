@@ -1,0 +1,64 @@
+// Photographic rock surface projected across a pair of moving relief faces.
+#include <cmath>
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+using namespace std;
+const int W=1080,H=760;
+using B=unsigned char;
+double sq(double a){return a*a;}
+double sat(double a){return clamp(a,0.,1.);}
+double lit(double a){return 1./(1+a*a);}
+double hash2(int x,int y){
+ unsigned a=unsigned(x)*319711u+unsigned(y)*47117u;
+ a=(a^(a>>13))*1274126177u;return (a^(a>>16))/4294967296.;
+}
+double rock(double x,double y){
+ int i=floor(x),j=floor(y);x-=i;y-=j;x=x*x*(3-2*x);y=y*y*(3-2*y);
+ return (1-y)*((1-x)*hash2(i,j)+x*hash2(i+1,j))+y*((1-x)*hash2(i,j+1)+x*hash2(i+1,j+1));
+}
+int wrap(int n,int r){n=abs(n)%(2*r);return n>=r?2*r-n-1:n;}
+int main(int argc,char** argv){
+ vector<B> tex(1920*1080*3),out(W*H*4);
+ if(fread(tex.data(),1,tex.size(),stdin)!=tex.size())return 2;
+ int mode=atoi(argv[1]),count=atoi(argv[2]);
+ for(int f=0;f<count;f++){
+  double t=f/24.,angle=-.19+.31*t/(count/24.);
+  for(int y=0;y<H;y++){
+   double sy=y+18*t;
+   double center=535+62*sin(sy*.012)+42*rock(sy*.031,2)+13*rock(sy*.146,23);
+   double width=101+31*sin(sy*.024)+45*rock(sy*.045,3)+12*rock(sy*.25,11);
+   double head=mode?1.:sat((t*370-y+20)/32);
+   for(int x=0;x<W;x++){
+    double side=x<center?-1:1;
+    double edge=abs(x-center)-width;
+    double depth=clamp(edge/99.,-1.,1.);
+    double h=rock(.015*x,.022*sy)*.55+rock(.06*x,.058*sy)*.3+rock(.29*x,.25*sy)*.15;
+    double z=92*depth+h*84;
+    int xx=wrap(int((x+z*angle+7*h)*.99),510)+20;
+    int yy=wrap(int(sy+14*h+.14*z),1060);
+    int i=(yy*1920+xx)*3;
+    double e=edge+(h-.5)*46;
+    double rim=lit(e/6.)*.78+lit((e-26)/15.)*.3;
+    double q=sat((e+71)/136.);
+    double l=(.33+q*.72+rim+.7*(h-.5))*(.8+.15*side);
+    double damp=sat((head-.42)*2.)*sat((43-e)/57.);
+    double scatter=lit((e+16)/9.)*.47+lit((e+66)/38.)*.24;
+    double caustic=sin(.061*sy+.014*x-3*t+3.2*sin(.031*x+.033*y-1.72*t));
+    double ref=lit(8*(caustic-.55));
+    double stream=lit((e+14+8*caustic)/3.)*.58+ref*.24;
+    int k=(y*W+x)*4;
+    double alpha=sat((x-10)/73.)*sat((W-x-10)/73.)*sat((y-13)/90.)*sat((H-y-13)/90.);
+    for(int c=0;c<3;c++){
+     double base=tex[i+c]*l;
+     if(mode)base=.53*base+tex[i+1]*l*(.17+c*.16);
+     double liquid=(mode?24+c*18:30+c*20)+46*scatter+stream*121+19*h;
+     double value=base*(1-damp*.72)+damp*.72*liquid+rim*18+hash2(x,y)*3;
+     out[k+c]=clamp(value,0.,255.);
+    }
+    out[k+3]=255*alpha;
+   }
+  }
+  fwrite(out.data(),1,out.size(),stdout);
+ }
+}

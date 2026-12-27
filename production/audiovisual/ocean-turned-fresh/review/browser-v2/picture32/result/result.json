@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "6d5860ba58a5df5045344f879d8354883e5ec7424723d6b10166734764ff861a"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean32-picture32-af5e92a4fdb0c1e1#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "af5e92a4fdb0c1e1137a2f1dc196c27307d491fb78cdc9e444d9b494e5e83791"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean32-picture32-af5e92a4fdb0c1e1#1",
+ "identity": "88140451ee7456ddb6093b7b2532f822d74e74d24cfa2d91603dc38221f559cf",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Narration and visual sequences align consistently across all key segments, including the hull settlement, fish osmoregulation, bay cooling models, Atlantic overturning circulation, and continental weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity, voiceover clarity, ambient effects, and musical background remain balanced across all scene transitions without noticeable jumps, pumping, or masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "Ending sequence, attribution credits, teaser card, and animated outro card are properly timed and free of graphical or audio defects."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "All text overlays, callouts, and liquid labels remain fully legible without obstruction from rising bubbles, particles, or background color shifts."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Fish physiological processes, polar cooling dynamics, water column density inversion at 4 °C, and brine exclusion mechanics are scientifically and directionally sound."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Imagery across the globe composite, North Atlantic circulation loop, benthic organisms, and orbital horizon matches the spoken exposition throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "Osmotic flow direction shifts, freshwater adaptations, weathering animations, hydrothermal vent exchanges, and waterline comparisons are clearly depicted and accurate to the narration."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "e7c37b5f0585d23e462cd0d1f4918233f5c0dce6a8fb5c1465564c62b6be1442"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "6d5860ba58a5df5045344f879d8354883e5ec7424723d6b10166734764ff861a",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "067b76923b36aa85cf44764ca2c4f29d94530871e0b67631d5c2de8158b858f0",
+ "result_sha256": "a4d7e6e6654db7dd7960b380b30e59ef22baf9edbe9cdfd792a47eecbdc89aee",
+ "review_id": "ocean32-picture32-af5e92a4fdb0c1e1",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1268,
+   "video": 48407
+  },
+  "output_tokens": 2156
+ },
+ "usage_usd": "0.045342",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T14:09:32Z"
+}
