@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7795,
+ "body_sha256": "4593c56312d64acad603de20515b7eac3c6d97837ffe1d3dc38ff719ac5f4363",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean33-picture33-7ffd1d987361ff78#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Narration and visuals align consistently across all key sequences, including the ship hull waterline changes, gill osmosis mechanics, comparative bay freezing, North Atlantic circulation, and mineral weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity is maintained across all scene transitions with balanced narration, ambient sound effects, and musical score without detectable jumps, pumping, or masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"Credits, attribution cards, teaser for the upcoming film, and end cards are appropriately timed with no unintended audio or visual artifacts.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"All text labels, arrows, and diagram indicators remain legible and unobstructed throughout the water column, cell membrane, and seabed hydrothermal animations.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"Physical and physiological processes are depicted accurately, including freshwater teleost osmoregulation, density maximum at 4 °C for freshwater, convective sinking, and sea ice brine rejection.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"The Earth renders, day/night lighting composite, AMOC loop diagram, benthic organisms, and orbital twilight shots correctly match the spoken script.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"The membrane concentration flips, mineral weathering models, seafloor ion exchange, and returning ship hull stripe sequences are logically presented and clear.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 425,
+  "promptTokenCount": 49656,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1249
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1175,
+  "totalTokenCount": 51256
+ }
+}

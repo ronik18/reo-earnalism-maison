@@ -221,3 +221,7 @@ The same narration and captions apply. The 28× and 5× inset notes above are hi
 ## Ocean v3.2
 
 The original narration, script and captions continue unchanged. The current 58–59 model labels the ocean floor, the seawater and the dots representing ions. Gold shows release into water and violet shows uptake by rock. These particles illustrate direction only. The rainwater example and sea-floor circulation are different routes. The question about freezing appears only after the sulphate caption. The Acadia vessel footage illustrates the setting, with buoyancy explained by the model. No draft or salinity measurement is attributed to a photographed boat.
+
+## Ocean v3.3
+
+At 00:45 the tracked hull marks the vessel beside the pier. The worked example still uses the box and its stated assumptions. At 02:05 the batfish is a second marine fish illustrating the general explanation. The image does not document an individual swallowing. At 06:54 the seawater leader enters the dark fluid-filled channel. Neither the line nor its endpoint represents a moving ion. The underlying facts and spoken wording are unchanged.

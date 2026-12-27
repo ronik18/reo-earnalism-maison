@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "717a4ba722c0ff914c42c13a6ecce37b5eebc4db508e3331c60030aed2c77378"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean33-picture33-7ffd1d987361ff78#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "7ffd1d987361ff78d564357e18bf9a4a4a84beef3e63e874d6af4d8cba16632e"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean33-picture33-7ffd1d987361ff78#1",
+ "identity": "2cb92d0a51123e8ba05812b904b46d9587fcf94c3a18fdfa3d88e6b78da07617",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Narration and visuals align consistently across all key sequences, including the ship hull waterline changes, gill osmosis mechanics, comparative bay freezing, North Atlantic circulation, and mineral weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity is maintained across all scene transitions with balanced narration, ambient sound effects, and musical score without detectable jumps, pumping, or masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "Credits, attribution cards, teaser for the upcoming film, and end cards are appropriately timed with no unintended audio or visual artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "All text labels, arrows, and diagram indicators remain legible and unobstructed throughout the water column, cell membrane, and seabed hydrothermal animations."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Physical and physiological processes are depicted accurately, including freshwater teleost osmoregulation, density maximum at 4 °C for freshwater, convective sinking, and sea ice brine rejection."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The Earth renders, day/night lighting composite, AMOC loop diagram, benthic organisms, and orbital twilight shots correctly match the spoken script."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The membrane concentration flips, mineral weathering models, seafloor ion exchange, and returning ship hull stripe sequences are logically presented and clear."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "c56229fc1a28b4152bb371c6d04282f37eab089c644fa9d66943cc96e0318bd5"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "717a4ba722c0ff914c42c13a6ecce37b5eebc4db508e3331c60030aed2c77378",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "1b8c7d2e4d26a088a157d88b3443ada702d670296c1423c33f5ceb06208cdc97",
+ "result_sha256": "59d96b2acc5dc6e64ef251ef765277af363bac6cdb65004c5e6a712ce0255623",
+ "review_id": "ocean33-picture33-7ffd1d987361ff78",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1249,
+   "video": 48407
+  },
+  "output_tokens": 1600
+ },
+ "usage_usd": "0.043242",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T14:44:14Z"
+}

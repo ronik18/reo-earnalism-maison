@@ -22,14 +22,15 @@ if polish:
     changed=sorted((set(changed)|set(last))-{31})
     conform='conform-25'
     out=here/'final25'
-fifth='--v32' in sys.argv
+sixth='--v33' in sys.argv
+fifth=sixth or '--v32' in sys.argv
 fourth=fifth or '--v31' in sys.argv
 third=fourth or '--v30' in sys.argv
 nextcut=third or '--final29' in sys.argv
 revised=nextcut or '--revised' in sys.argv
 direct=revised or '--direct' in sys.argv
 finish=direct or '--finish' in sys.argv
-rev='32' if fifth else '31' if fourth else '30' if third else '29' if nextcut else '28' if revised else '27' if direct else '26'
+rev='33' if sixth else '32' if fifth else '31' if fourth else '30' if third else '29' if nextcut else '28' if revised else '27' if direct else '26'
 if finish:
     mix=here/f'sessions/balance{rev}'
     if revised and not nextcut:mix=here/'sessions/balance28c'
@@ -69,11 +70,11 @@ if polish:
     d=out/'description.md'
     d.write_text(d.read_text().rstrip()+'\n\nNASA, NOAA and the National Park Service supplied source material. They do not endorse this independent Earnalism film.\n')
 if finish:
-    previous=here/('final31' if fifth else 'final30' if fourth else 'final29' if third else 'final28' if nextcut else 'final27' if revised else 'final26' if direct else 'final25')
+    previous=here/('final32' if sixth else 'final31' if fifth else 'final30' if fourth else 'final29' if third else 'final28' if nextcut else 'final27' if revised else 'final26' if direct else 'final25')
     prior=json.loads((previous/'master-report.json').read_text())
     source=json.loads((previous/'final-assets.json').read_text())
     assert source['master_sha256']==prior['sha256']==sha(previous/prior['master'])
-    paths=[l[6:-1] for l in Path('sessions/assembly31.txt' if fifth else 'sessions/assembly30.txt' if fourth else 'sessions/assembly29.txt' if third else 'sessions/assembly28.txt' if nextcut else 'sessions/assembly27.txt' if revised else 'sessions/assembly26.txt' if direct else 'sessions/assembly.txt').read_text().splitlines() if l.startswith('file')]
+    paths=[l[6:-1] for l in Path('sessions/assembly32.txt' if sixth else 'sessions/assembly31.txt' if fifth else 'sessions/assembly30.txt' if fourth else 'sessions/assembly29.txt' if third else 'sessions/assembly28.txt' if nextcut else 'sessions/assembly27.txt' if revised else 'sessions/assembly26.txt' if direct else 'sessions/assembly.txt').read_text().splitlines() if l.startswith('file')]
     rows={i['id']:i for i in source['assets']}
     base['segments']=[dict(s,source=p,sha256=rows['shot-'+str(s['id'])]['sha256']) for p,s in zip(paths,json.loads(Path(f'conform-{rev}.json').read_text())['shots'],strict=True)]
     extra=json.loads(Path(f'cuts{rev}/sources.json').read_text())
@@ -103,13 +104,17 @@ if review_fixes and not candidate.exists():
         entries.append(f"file '{src}'\nduration {shot['frames']/24:.9f}\n")
     if revised:
         # Budget all video containers and 20 MB for inline AAC and mux overhead.
+        if sixth:estimate=2*sum(cut_path(n).with_suffix(".mp4").stat().st_size for n in changed)
         free=shutil.disk_usage(out).free
         print('available, input containers, reserve',free,estimate,550_000_000,flush=True)
         assert free>estimate+550_000_000
     concat=here/(f'sessions/assembly{rev}.txt' if finish else 'sessions/assembly.txt')
     concat.write_text(''.join(entries))
     partial=out/'partial.mp4'
-    sp.run(['ffmpeg','-nostdin','-v','error','-n','-f','concat','-safe','0','-i',str(concat),
+    if sixth:
+        from mux33 import assemble
+        assemble(previous/prior['master'],partial,base['segments'],changed)
+    else:sp.run(['ffmpeg','-nostdin','-v','error','-n','-f','concat','-safe','0','-i',str(concat),
         '-i',str(mix/('mix.wav' if revised else 'mix.m4a')),'-i',str(out/'Ocean.en.srt'),'-map','0:v','-map','1:a','-map','2:s',
         '-c:v','copy','-bsf:v','setts=pts=round(PTS/1000)*1000:dts=round(DTS/1000)*1000:duration=1000',
         *(['-c:a','aac','-b:a','320k'] if revised else ['-c:a','copy']),'-c:s','mov_text','-metadata:s:s:0','language=eng','-disposition:s:0','default',

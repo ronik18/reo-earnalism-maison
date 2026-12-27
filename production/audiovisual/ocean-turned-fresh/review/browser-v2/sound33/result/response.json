@@ -1,0 +1,28 @@
+{
+ "body_bytes": 22237,
+ "body_sha256": "445d5e8cd03c8c8adda2105fce68f5dff4dfeaff8ae8ba03a53b9883b6f6c2bb",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean33-sound33-7dce3cf0c6944226#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"8\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"9\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"10\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"11\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken audio matches the caption text exactly.\"\n    },\n    {\n      \"id\": \"12\",\n      \"answer\": \"yes\",\n      \"note\": \"No audio defects, unexpected speech, clicks, dropped syllables, masking, or awkward level changes were detected throughout the entire recording.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 490,
+  "promptTokenCount": 16299,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13294
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 3005
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3394,
+  "totalTokenCount": 20183
+ }
+}

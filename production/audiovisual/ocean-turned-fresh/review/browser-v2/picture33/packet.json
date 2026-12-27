@@ -1,0 +1,42 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "Ocean v3.3 picture33",
+  "review_id": "ocean33-picture33-7ffd1d987361ff78",
+  "candidate": {
+    "path": "film.mp4",
+    "sha256": "7ffd1d987361ff78d564357e18bf9a4a4a84beef3e63e874d6af4d8cba16632e",
+    "role": "video",
+    "mime_type": "video/mp4"
+  },
+  "checklist": [
+    {
+      "id": "1",
+      "ask": "Check the complete film with the revised audio. Do images and narration align, particularly at the hull, fish, two bays, ice, Atlantic and weathering? State any mismatch and timestamp."
+    },
+    {
+      "id": "2",
+      "ask": "Evaluate audio continuity, effects and voice balance across every scene change, especially 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47 and 5:58–6:09. Report any audible jumps, pumping or masking."
+    },
+    {
+      "id": "3",
+      "ask": "Check the ending, credits, teaser and final cards. Look for mismatches and any unintended audio. Distinguish the one-frame-per-second proxy from defects. Give severity and time for each finding."
+    },
+    {
+      "id": "4",
+      "ask": "Check liquid labels for bubble obstruction at 3:45–4:06, gill cells 2:10, the ship, ion transfer 6:59–7:03 and all colour changes."
+    },
+    {
+      "id": "5",
+      "ask": "Assess 2:39–2:51 fish anatomy, polar sunrise and Greenland at 3:01, both water columns and brine drainage 3:45–4:31. Flag physical, directional or timing mistakes."
+    },
+    {
+      "id": "6",
+      "ask": "Check 4:42–4:55 globe, clouds, day and night boundary, 4:59–5:16 deep circulation, 5:22 camera-lit octopus, organism at 7:34–7:36.735 and orbital twilight through 7:41.5. Is the picture aligned with the words?"
+    },
+    {
+      "id": "7",
+      "ask": "Check salt removal and flow change at 2:19–2:24, fish at 2:43, winter diagrams 3:45–4:30, rock and water models at 6:26 and 6:54, the question transition 7:03–7:10 and the stripe return 7:52–7:54. Flag specific wrong or confusing visuals."
+    }
+  ]
+}
