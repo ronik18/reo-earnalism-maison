@@ -1,0 +1,126 @@
+{
+  "master": "76d962b8fa21ebc4c1d281ebfb0a9b12499e2ce36c506681c2a84a6bca01c056",
+  "benchmark": "862b06e0cc60e1bb45c0723c829b92d1fd618f1ab70469b47b79dd07287fcd8e",
+  "pack": "877ccaceea687fd65e20073e46f462bd1cc9076ce4f145ba47f16564b88186e6",
+  "review_only": true,
+  "comparisons": [
+    {
+      "ref": "R01",
+      "sha256": "f2a88864c1e5ea6b20d27961429e7190f0eff9a731633e622a7ed2b3c341d310",
+      "original_size": [
+        1024,
+        574
+      ],
+      "seconds": [
+        282.5
+      ],
+      "pair_sha256": "3fbde949aa88f6288d7e73837cc26d82c4243edf0d5bf0c46cb22565ee97f3b0"
+    },
+    {
+      "ref": "R02",
+      "sha256": "70c84755d7ffb1d6f9998219a573495ff997ba6377b5239268acfa63783083ed",
+      "original_size": [
+        720,
+        480
+      ],
+      "seconds": [
+        181.5,
+        183.5,
+        185.35
+      ],
+      "pair_sha256": "92c6f2675bbe60fc6c5b8cdfba6b742e6654a937e0450d18967882fb1f414eba"
+    },
+    {
+      "ref": "R03",
+      "sha256": "b39d04f397514c23585bd31a86a5f7de9bcc257d9c90c2d5dc348cd407fe5246",
+      "original_size": [
+        720,
+        360
+      ],
+      "seconds": [
+        456.95,
+        459,
+        461.4
+      ],
+      "pair_sha256": "b9ee19a425ca4586e15b6fd5efe63bf23e2a12ad03b9ccfefeaeaa0a6f3ae95c"
+    },
+    {
+      "ref": "R04",
+      "sha256": "54384f0a532ef6e6e4b10154090e88f282e85e4840047b2eecce1c71f0689173",
+      "original_size": [
+        1024,
+        576
+      ],
+      "seconds": [
+        283.25,
+        285,
+        287.4
+      ],
+      "pair_sha256": "855c6d0e15af9f928f6ab1b4c104336a622adb64a48208dec125e8c368b1dadd"
+    },
+    {
+      "ref": "R05",
+      "sha256": "80d973b7ae73ca0c002030931705d860dd92ae8385a241330b1e29bf9c48c13e",
+      "original_size": [
+        1024,
+        768
+      ],
+      "seconds": [
+        288,
+        291,
+        294
+      ],
+      "pair_sha256": "d5ea4d594fa98648c3f7c06281a3cfc7c75e95a993a8a445954fb352f78a1f7b",
+      "region": {
+        "time": 294,
+        "reference": [
+          451,
+          155,
+          596,
+          300
+        ],
+        "ocean": [
+          815,
+          5,
+          1594,
+          784
+        ],
+        "sha256": "7dbaa2c94eec32b61ad0633abd4b7b66e887142cb3ad337ea1bc7b9f3b2b4f2b"
+      }
+    },
+    {
+      "ref": "R06",
+      "sha256": "36cd8c0c9f8608efa7449f218f32c03b1b4a19a27e82a2e7b05b43671ee48372",
+      "original_size": [
+        1024,
+        1024
+      ],
+      "seconds": [
+        287.7,
+        291,
+        294.5
+      ],
+      "pair_sha256": "33ff6143c8aa60e18e9bb49952a23f96259cb03267e5eda0dd0a9cf1d70237d7",
+      "region": {
+        "time": 288.3,
+        "reference": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "ocean": [
+          796,
+          30,
+          1501,
+          735
+        ],
+        "sha256": "f9eaa66831834ba396e71cc0ae6f1734f61534072ffe774570706e1d8f131170"
+      }
+    }
+  ],
+  "r01_matched_disc_px": [
+    502,
+    500
+  ]
+}

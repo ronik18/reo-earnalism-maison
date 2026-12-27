@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5438,
+ "body_sha256": "d576a049c4f1688c6015800851ccebaa8c4f537d032370293df6a0819a9f4d5e",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean34-picture34-29bc3afa198a1725#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Visual sequences and narration align accurately across all featured topics including the ship hull, fish physiology, twin bay cooling comparison, sea ice formation, North Atlantic circulation, and mineral weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity is clean and consistent across all specified transition points (0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09) without audible clipping, sudden volume jumps, pumping, or dialogue masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"End credits, upcoming topic teaser, and closing branded end cards transition smoothly without audio bleeding or graphical errors.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"All text overlays, callouts, and animated labels remain fully legible without obstruction from foreground bubble animations or background elements.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"Physical and biological mechanisms—including fish osmoregulatory organs, freshwater density inversion at 4 °C, surface ice capping, and seawater brine expulsion—are depicted accurately.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"Global illumination, AMOC/ocean conveyor loop animation, benthic deep-sea footage, and orbital twilight sequences directly match the script narrative.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"Diagrammatic transitions, osmotic flow vector reversals, geothermal/rock dissolution schematics, and the ship hull waterline comparisons operate clearly and accurately.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 473,
+  "promptTokenCount": 49638,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1231
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 603,
+  "totalTokenCount": 50714
+ }
+}

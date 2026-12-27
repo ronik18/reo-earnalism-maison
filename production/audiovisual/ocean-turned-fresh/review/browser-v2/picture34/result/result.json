@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "2ab7283d49a04c447ea902401c8b957bf3693b0ac6cb373f1dfc35e87c66092f"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean34-picture34-29bc3afa198a1725#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "29bc3afa198a17250f0907d8139aef787b4e303a614e7b34da9df49298f9cba0"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean34-picture34-29bc3afa198a1725#1",
+ "identity": "c38643b47d6084368289879c2944940c462693aa852583a62b94e51e860cf24f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Visual sequences and narration align accurately across all featured topics including the ship hull, fish physiology, twin bay cooling comparison, sea ice formation, North Atlantic circulation, and mineral weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity is clean and consistent across all specified transition points (0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09) without audible clipping, sudden volume jumps, pumping, or dialogue masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "End credits, upcoming topic teaser, and closing branded end cards transition smoothly without audio bleeding or graphical errors."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "All text overlays, callouts, and animated labels remain fully legible without obstruction from foreground bubble animations or background elements."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "Physical and biological mechanisms—including fish osmoregulatory organs, freshwater density inversion at 4 °C, surface ice capping, and seawater brine expulsion—are depicted accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Global illumination, AMOC/ocean conveyor loop animation, benthic deep-sea footage, and orbital twilight sequences directly match the script narrative."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "Diagrammatic transitions, osmotic flow vector reversals, geothermal/rock dissolution schematics, and the ship hull waterline comparisons operate clearly and accurately."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "67f33bfb2768321e671bad2ace7ca00b4568ed6a09e3397ac869f55fcc0dbdad"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "2ab7283d49a04c447ea902401c8b957bf3693b0ac6cb373f1dfc35e87c66092f",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "beaa0edac67aecc40d705549d4705ff8415caa19f18282b9cfa486ee6c85eb15",
+ "result_sha256": "f904449e43668bd92f953febe058eddcbecbdf0202bfb16caf9dcc482ba4de37",
+ "review_id": "ocean34-picture34-29bc3afa198a1725",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1231,
+   "video": 48407
+  },
+  "output_tokens": 1076
+ },
+ "usage_usd": "0.041264",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T15:22:53Z"
+}

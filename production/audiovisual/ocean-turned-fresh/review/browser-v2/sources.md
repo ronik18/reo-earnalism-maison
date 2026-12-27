@@ -225,3 +225,9 @@ The original narration, script and captions continue unchanged. The current 58â€
 ## Ocean v3.3
 
 At 00:45 the tracked hull marks the vessel beside the pier. The worked example still uses the box and its stated assumptions. At 02:05 the batfish is a second marine fish illustrating the general explanation. The image does not document an individual swallowing. At 06:54 the seawater leader enters the dark fluid-filled channel. Neither the line nor its endpoint represents a moving ion. The underlying facts and spoken wording are unchanged.
+
+## Ocean v3.4
+
+The hollow ring follows the continuous painted band at the bow. The box uses a fixed orthographic scale with a heavier 25 cm minor scale. The two temperature markers show a hypothetical initial condition over a Grand Canyon river shot. The dates at 04:54.750 and 05:58.000 are the ranges of the source counters documented in A2-38 and A2-48 above. The original source frame windows are unchanged. The crops exclude the rapidly varying month counters. The labels give the entire excerpt range, not a date for an individual frame.
+
+The circulation model is an illustrative vertical section. It uses Hansen et al. supplementary video 3 from 7.25 seconds as a moving underwater backdrop in shot 39. In shot 40, the section uses a separate surface view from 92787550. The animal footage is not an observation of North Atlantic circulation. No magnitude or trajectory is inferred from the movement of animals. Tidal question at the transition to the Moon preview is a prompt only. All spoken claims, captions, and the original narration remain unchanged.

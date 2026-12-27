@@ -1,0 +1,1737 @@
+{
+  "master": "76d962b8fa21ebc4c1d281ebfb0a9b12499e2ce36c506681c2a84a6bca01c056",
+  "method": "Isolated voice 16 kHz, 5 ms RMS blocks. Search for 40 ms silence preceding speech near the second recognizer start, or cue time when absent. Thresholds -50/-45/-40 dBFS. Negative values at search limit indicate continuous speech. Compare with cue-window transport test on master.",
+  "total": 143,
+  "all_three_in_range": 135,
+  "whisper_exceptions": 73,
+  "whisper_exceptions_resolved_all_three": 73,
+  "quiet_whisper_starts": 62,
+  "check_continuous": [
+    3,
+    20,
+    37,
+    46,
+    50,
+    73,
+    96,
+    98
+  ],
+  "results": [
+    {
+      "cue": 1,
+      "word": "Imagine",
+      "whisper_ms": -360,
+      "robust_ms": null,
+      "energy_ms": [
+        0,
+        0,
+        5
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 2,
+      "word": "In",
+      "whisper_ms": -40,
+      "robust_ms": 60,
+      "energy_ms": [
+        25,
+        30,
+        40
+      ],
+      "whisper_window_peak_db": -59.1
+    },
+    {
+      "cue": 3,
+      "word": "ship",
+      "whisper_ms": -180,
+      "robust_ms": 60,
+      "energy_ms": [
+        -835,
+        -835,
+        -835
+      ],
+      "whisper_window_peak_db": -7.5
+    },
+    {
+      "cue": 4,
+      "word": "This",
+      "whisper_ms": -40,
+      "robust_ms": 60,
+      "energy_ms": [
+        -5,
+        0,
+        0
+      ],
+      "whisper_window_peak_db": -18.6
+    },
+    {
+      "cue": 5,
+      "word": "What",
+      "whisper_ms": 40,
+      "robust_ms": 80,
+      "energy_ms": [
+        55,
+        60,
+        65
+      ],
+      "whisper_window_peak_db": -10.4
+    },
+    {
+      "cue": 6,
+      "word": "Look",
+      "whisper_ms": 15,
+      "robust_ms": 75,
+      "energy_ms": [
+        55,
+        60,
+        60
+      ],
+      "whisper_window_peak_db": -17.4
+    },
+    {
+      "cue": 7,
+      "word": "Nothing",
+      "whisper_ms": 75,
+      "robust_ms": 55,
+      "energy_ms": [
+        -65,
+        -65,
+        -60
+      ],
+      "whisper_window_peak_db": -5.2
+    },
+    {
+      "cue": 8,
+      "word": "In",
+      "whisper_ms": -45,
+      "robust_ms": 55,
+      "energy_ms": [
+        15,
+        30,
+        30
+      ],
+      "whisper_window_peak_db": -63.3
+    },
+    {
+      "cue": 9,
+      "word": "from",
+      "whisper_ms": -5,
+      "robust_ms": 55,
+      "energy_ms": [
+        35,
+        55,
+        60
+      ],
+      "whisper_window_peak_db": -47.3
+    },
+    {
+      "cue": 10,
+      "word": "The",
+      "whisper_ms": -545,
+      "robust_ms": 55,
+      "energy_ms": [
+        45,
+        45,
+        50
+      ],
+      "whisper_window_peak_db": -11.6
+    },
+    {
+      "cue": 11,
+      "word": "Its",
+      "whisper_ms": 35,
+      "robust_ms": 35,
+      "energy_ms": [
+        -5,
+        0,
+        0
+      ],
+      "whisper_window_peak_db": -9.4
+    },
+    {
+      "cue": 12,
+      "word": "In",
+      "whisper_ms": -268,
+      "robust_ms": 52,
+      "energy_ms": [
+        35,
+        35,
+        35
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 13,
+      "word": "the",
+      "whisper_ms": 92,
+      "robust_ms": 52,
+      "energy_ms": [
+        65,
+        70,
+        70
+      ],
+      "whisper_window_peak_db": -7.3
+    },
+    {
+      "cue": 14,
+      "word": "At",
+      "whisper_ms": -408,
+      "robust_ms": 32,
+      "energy_ms": [
+        -30,
+        -25,
+        -15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 15,
+      "word": "Freeze",
+      "whisper_ms": -453,
+      "robust_ms": 67,
+      "energy_ms": [
+        -40,
+        -25,
+        -15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 16,
+      "word": "That",
+      "whisper_ms": 67,
+      "robust_ms": 47,
+      "energy_ms": [
+        50,
+        60,
+        60
+      ],
+      "whisper_window_peak_db": -7.8
+    },
+    {
+      "cue": 17,
+      "word": "So",
+      "whisper_ms": -58,
+      "robust_ms": 62,
+      "energy_ms": [
+        30,
+        35,
+        35
+      ],
+      "whisper_window_peak_db": -73.9
+    },
+    {
+      "cue": 18,
+      "word": "Picture",
+      "whisper_ms": -297,
+      "robust_ms": 63,
+      "energy_ms": [
+        50,
+        65,
+        65
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 19,
+      "word": "Suppose",
+      "whisper_ms": 103,
+      "robust_ms": 63,
+      "energy_ms": [
+        -5,
+        0,
+        0
+      ],
+      "whisper_window_peak_db": -7.8
+    },
+    {
+      "cue": 20,
+      "word": "thousand",
+      "whisper_ms": -37,
+      "robust_ms": 63,
+      "energy_ms": [
+        -830,
+        -830,
+        60
+      ],
+      "whisper_window_peak_db": -16.4
+    },
+    {
+      "cue": 21,
+      "word": "A",
+      "whisper_ms": -281,
+      "robust_ms": 39,
+      "energy_ms": [
+        0,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 22,
+      "word": "For",
+      "whisper_ms": -287,
+      "robust_ms": 53,
+      "energy_ms": [
+        20,
+        25,
+        35
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 23,
+      "word": "Now",
+      "whisper_ms": -313,
+      "robust_ms": 67,
+      "energy_ms": [
+        5,
+        5,
+        10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 24,
+      "word": "Here's",
+      "whisper_ms": -255,
+      "robust_ms": 85,
+      "energy_ms": [
+        35,
+        35,
+        40
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 25,
+      "word": "Look",
+      "whisper_ms": -319,
+      "robust_ms": 61,
+      "energy_ms": [
+        20,
+        25,
+        25
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 26,
+      "word": "Water",
+      "whisper_ms": -679,
+      "robust_ms": 41,
+      "energy_ms": [
+        -15,
+        -10,
+        -10
+      ],
+      "whisper_window_peak_db": -18.7
+    },
+    {
+      "cue": 27,
+      "word": "The",
+      "whisper_ms": -278,
+      "robust_ms": 62,
+      "energy_ms": [
+        55,
+        70,
+        75
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 28,
+      "word": "But",
+      "whisper_ms": -98,
+      "robust_ms": 62,
+      "energy_ms": [
+        75,
+        75,
+        75
+      ],
+      "whisper_window_peak_db": -72.8
+    },
+    {
+      "cue": 29,
+      "word": "The",
+      "whisper_ms": 82,
+      "robust_ms": 62,
+      "energy_ms": [
+        70,
+        70,
+        80
+      ],
+      "whisper_window_peak_db": -7.3
+    },
+    {
+      "cue": 30,
+      "word": "Imagine",
+      "whisper_ms": -320,
+      "robust_ms": 40,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 31,
+      "word": "With",
+      "whisper_ms": 0,
+      "robust_ms": 60,
+      "energy_ms": [
+        50,
+        50,
+        60
+      ],
+      "whisper_window_peak_db": null
+    },
+    {
+      "cue": 32,
+      "word": "That's",
+      "whisper_ms": -269,
+      "robust_ms": 71,
+      "energy_ms": [
+        60,
+        75,
+        75
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 33,
+      "word": "So",
+      "whisper_ms": -323,
+      "robust_ms": 57,
+      "energy_ms": [
+        -10,
+        -10,
+        -5
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 34,
+      "word": "How",
+      "whisper_ms": -306,
+      "robust_ms": 74,
+      "energy_ms": [
+        45,
+        45,
+        50
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 35,
+      "word": "It",
+      "whisper_ms": -26,
+      "robust_ms": 34,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -10.5
+    },
+    {
+      "cue": 36,
+      "word": "It",
+      "whisper_ms": 54,
+      "robust_ms": 54,
+      "energy_ms": [
+        20,
+        20,
+        25
+      ],
+      "whisper_window_peak_db": -8.7
+    },
+    {
+      "cue": 37,
+      "word": "absorbs",
+      "whisper_ms": -106,
+      "robust_ms": 14,
+      "energy_ms": [
+        -880,
+        -880,
+        -880
+      ],
+      "whisper_window_peak_db": -8.4
+    },
+    {
+      "cue": 38,
+      "word": "Special",
+      "whisper_ms": -358,
+      "robust_ms": 62,
+      "energy_ms": [
+        -25,
+        -15,
+        -15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 39,
+      "word": "That",
+      "whisper_ms": -43,
+      "robust_ms": 57,
+      "energy_ms": [
+        20,
+        25,
+        25
+      ],
+      "whisper_window_peak_db": -53.1
+    },
+    {
+      "cue": 40,
+      "word": "Then",
+      "whisper_ms": -297,
+      "robust_ms": 63,
+      "energy_ms": [
+        -5,
+        0,
+        0
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 41,
+      "word": "Take",
+      "whisper_ms": -437,
+      "robust_ms": 63,
+      "energy_ms": [
+        45,
+        50,
+        55
+      ],
+      "whisper_window_peak_db": -15.6
+    },
+    {
+      "cue": 42,
+      "word": "The",
+      "whisper_ms": -312,
+      "robust_ms": 48,
+      "energy_ms": [
+        40,
+        45,
+        45
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 43,
+      "word": "Now",
+      "whisper_ms": -422,
+      "robust_ms": 58,
+      "energy_ms": [
+        -20,
+        -15,
+        -15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 44,
+      "word": "Meanwhile,",
+      "whisper_ms": 413,
+      "robust_ms": 54,
+      "energy_ms": [
+        25,
+        25,
+        30
+      ],
+      "whisper_window_peak_db": -11.2
+    },
+    {
+      "cue": 45,
+      "word": "It",
+      "whisper_ms": -319,
+      "robust_ms": 41,
+      "energy_ms": [
+        10,
+        15,
+        15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 46,
+      "word": "A",
+      "whisper_ms": 1,
+      "robust_ms": 41,
+      "energy_ms": [
+        -425,
+        -65,
+        5
+      ],
+      "whisper_window_peak_db": -8.2
+    },
+    {
+      "cue": 47,
+      "word": "Its",
+      "whisper_ms": -333,
+      "robust_ms": 47,
+      "energy_ms": [
+        25,
+        25,
+        25
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 48,
+      "word": "In",
+      "whisper_ms": 7,
+      "robust_ms": 47,
+      "energy_ms": [
+        10,
+        10,
+        20
+      ],
+      "whisper_window_peak_db": -9.2
+    },
+    {
+      "cue": 49,
+      "word": "Some",
+      "whisper_ms": -351,
+      "robust_ms": 69,
+      "energy_ms": [
+        -20,
+        -20,
+        -15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 50,
+      "word": "kidneys",
+      "whisper_ms": -11,
+      "robust_ms": 69,
+      "energy_ms": [
+        -825,
+        -825,
+        -825
+      ],
+      "whisper_window_peak_db": -9.3
+    },
+    {
+      "cue": 51,
+      "word": "Others",
+      "whisper_ms": 29,
+      "robust_ms": 49,
+      "energy_ms": [
+        -10,
+        -5,
+        0
+      ],
+      "whisper_window_peak_db": -10.8
+    },
+    {
+      "cue": 52,
+      "word": "Follow",
+      "whisper_ms": 129,
+      "robust_ms": 69,
+      "energy_ms": [
+        -10,
+        0,
+        20
+      ],
+      "whisper_window_peak_db": -7.2
+    },
+    {
+      "cue": 53,
+      "word": "Picture",
+      "whisper_ms": 109,
+      "robust_ms": 49,
+      "energy_ms": [
+        60,
+        60,
+        60
+      ],
+      "whisper_window_peak_db": -6.6
+    },
+    {
+      "cue": 54,
+      "word": "One",
+      "whisper_ms": -452,
+      "robust_ms": 48,
+      "energy_ms": [
+        -120,
+        -120,
+        -115
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 55,
+      "word": "The",
+      "whisper_ms": -72,
+      "robust_ms": 48,
+      "energy_ms": [
+        50,
+        55,
+        55
+      ],
+      "whisper_window_peak_db": -74.7
+    },
+    {
+      "cue": 56,
+      "word": "In",
+      "whisper_ms": -350,
+      "robust_ms": 50,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 57,
+      "word": "A",
+      "whisper_ms": -344,
+      "robust_ms": 36,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 58,
+      "word": "At",
+      "whisper_ms": -325,
+      "robust_ms": 55,
+      "energy_ms": [
+        30,
+        35,
+        35
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 59,
+      "word": "They",
+      "whisper_ms": 101,
+      "robust_ms": 41,
+      "energy_ms": [
+        70,
+        70,
+        75
+      ],
+      "whisper_window_peak_db": -14.3
+    },
+    {
+      "cue": 60,
+      "word": "Water",
+      "whisper_ms": 161,
+      "robust_ms": 41,
+      "energy_ms": [
+        20,
+        20,
+        20
+      ],
+      "whisper_window_peak_db": -7.2
+    },
+    {
+      "cue": 61,
+      "word": "Now",
+      "whisper_ms": -309,
+      "robust_ms": 71,
+      "energy_ms": [
+        -5,
+        0,
+        0
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 62,
+      "word": "At",
+      "whisper_ms": -389,
+      "robust_ms": 51,
+      "energy_ms": [
+        30,
+        30,
+        35
+      ],
+      "whisper_window_peak_db": -23.2
+    },
+    {
+      "cue": 63,
+      "word": "Near",
+      "whisper_ms": -449,
+      "robust_ms": 51,
+      "energy_ms": [
+        20,
+        20,
+        20
+      ],
+      "whisper_window_peak_db": -20.5
+    },
+    {
+      "cue": 64,
+      "word": "Cool",
+      "whisper_ms": -489,
+      "robust_ms": 31,
+      "energy_ms": [
+        35,
+        35,
+        35
+      ],
+      "whisper_window_peak_db": -18.0
+    },
+    {
+      "cue": 65,
+      "word": "Water",
+      "whisper_ms": -314,
+      "robust_ms": 46,
+      "energy_ms": [
+        5,
+        5,
+        5
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 66,
+      "word": "Our",
+      "whisper_ms": -214,
+      "robust_ms": 26,
+      "energy_ms": [
+        -55,
+        -55,
+        -55
+      ],
+      "whisper_window_peak_db": -76.6
+    },
+    {
+      "cue": 67,
+      "word": "At",
+      "whisper_ms": -423,
+      "robust_ms": 37,
+      "energy_ms": [
+        -10,
+        -10,
+        -10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 68,
+      "word": "It,",
+      "whisper_ms": -43,
+      "robust_ms": 37,
+      "energy_ms": [
+        -20,
+        -15,
+        -15
+      ],
+      "whisper_window_peak_db": -7.0
+    },
+    {
+      "cue": 69,
+      "word": "Under",
+      "whisper_ms": 57,
+      "robust_ms": 57,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -6.4
+    },
+    {
+      "cue": 70,
+      "word": "Look",
+      "whisper_ms": -249,
+      "robust_ms": 71,
+      "energy_ms": [
+        40,
+        40,
+        45
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 71,
+      "word": "At",
+      "whisper_ms": 31,
+      "robust_ms": 51,
+      "energy_ms": [
+        15,
+        20,
+        20
+      ],
+      "whisper_window_peak_db": -8.8
+    },
+    {
+      "cue": 72,
+      "word": "Typical",
+      "whisper_ms": -327,
+      "robust_ms": 53,
+      "energy_ms": [
+        50,
+        50,
+        50
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 73,
+      "word": "freezing",
+      "whisper_ms": -107,
+      "robust_ms": 53,
+      "energy_ms": [
+        -840,
+        -840,
+        -840
+      ],
+      "whisper_window_peak_db": -11.3
+    },
+    {
+      "cue": 74,
+      "word": "Growing",
+      "whisper_ms": 133,
+      "robust_ms": 53,
+      "energy_ms": [
+        -30,
+        -30,
+        -30
+      ],
+      "whisper_window_peak_db": -5.3
+    },
+    {
+      "cue": 75,
+      "word": "Some",
+      "whisper_ms": -47,
+      "robust_ms": 73,
+      "energy_ms": [
+        -55,
+        -55,
+        -55
+      ],
+      "whisper_window_peak_db": -15.9
+    },
+    {
+      "cue": 76,
+      "word": "That",
+      "whisper_ms": -351,
+      "robust_ms": 49,
+      "energy_ms": [
+        5,
+        5,
+        5
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 77,
+      "word": "On",
+      "whisper_ms": 9,
+      "robust_ms": 49,
+      "energy_ms": [
+        25,
+        25,
+        30
+      ],
+      "whisper_window_peak_db": -14.2
+    },
+    {
+      "cue": 78,
+      "word": "So",
+      "whisper_ms": 149,
+      "robust_ms": 189,
+      "energy_ms": [
+        130,
+        130,
+        135
+      ],
+      "whisper_window_peak_db": -13.3
+    },
+    {
+      "cue": 79,
+      "word": "just",
+      "whisper_ms": -92,
+      "robust_ms": -92,
+      "energy_ms": [
+        -110,
+        -110,
+        -110
+      ],
+      "whisper_window_peak_db": -13.9
+    },
+    {
+      "cue": 80,
+      "word": "Now",
+      "whisper_ms": -359,
+      "robust_ms": 61,
+      "energy_ms": [
+        15,
+        15,
+        15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 81,
+      "word": "In",
+      "whisper_ms": -284,
+      "robust_ms": 56,
+      "energy_ms": [
+        35,
+        35,
+        35
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 82,
+      "word": "Sunlight",
+      "whisper_ms": 177,
+      "robust_ms": 57,
+      "energy_ms": [
+        -60,
+        -55,
+        -55
+      ],
+      "whisper_window_peak_db": -7.7
+    },
+    {
+      "cue": 83,
+      "word": "Currents",
+      "whisper_ms": 297,
+      "robust_ms": 57,
+      "energy_ms": [
+        30,
+        30,
+        30
+      ],
+      "whisper_window_peak_db": -8.5
+    },
+    {
+      "cue": 84,
+      "word": "In",
+      "whisper_ms": 36,
+      "robust_ms": 36,
+      "energy_ms": [
+        25,
+        25,
+        30
+      ],
+      "whisper_window_peak_db": -9.4
+    },
+    {
+      "cue": 85,
+      "word": "As",
+      "whisper_ms": 17,
+      "robust_ms": 57,
+      "energy_ms": [
+        25,
+        25,
+        30
+      ],
+      "whisper_window_peak_db": -12.2
+    },
+    {
+      "cue": 86,
+      "word": "water",
+      "whisper_ms": 117,
+      "robust_ms": 57,
+      "energy_ms": [
+        15,
+        15,
+        15
+      ],
+      "whisper_window_peak_db": -8.0
+    },
+    {
+      "cue": 87,
+      "word": "Some",
+      "whisper_ms": -29,
+      "robust_ms": 51,
+      "energy_ms": [
+        -30,
+        -20,
+        -20
+      ],
+      "whisper_window_peak_db": -16.9
+    },
+    {
+      "cue": 88,
+      "word": "Together,",
+      "whisper_ms": 91,
+      "robust_ms": 71,
+      "energy_ms": [
+        55,
+        55,
+        55
+      ],
+      "whisper_window_peak_db": -8.2
+    },
+    {
+      "cue": 89,
+      "word": "Picture",
+      "whisper_ms": 112,
+      "robust_ms": 52,
+      "energy_ms": [
+        50,
+        65,
+        65
+      ],
+      "whisper_window_peak_db": -7.4
+    },
+    {
+      "cue": 90,
+      "word": "That",
+      "whisper_ms": -314,
+      "robust_ms": 66,
+      "energy_ms": [
+        5,
+        5,
+        5
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 91,
+      "word": "The",
+      "whisper_ms": -263,
+      "robust_ms": 57,
+      "energy_ms": [
+        65,
+        65,
+        70
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 92,
+      "word": "Oxygen,",
+      "whisper_ms": 37,
+      "robust_ms": 57,
+      "energy_ms": [
+        -40,
+        -40,
+        -40
+      ],
+      "whisper_window_peak_db": -9.0
+    },
+    {
+      "cue": 93,
+      "word": "In",
+      "whisper_ms": -358,
+      "robust_ms": 42,
+      "energy_ms": [
+        15,
+        20,
+        20
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 94,
+      "word": "Now",
+      "whisper_ms": -294,
+      "robust_ms": 46,
+      "energy_ms": [
+        -20,
+        -20,
+        -20
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 95,
+      "word": "Where",
+      "whisper_ms": -296,
+      "robust_ms": 64,
+      "energy_ms": [
+        30,
+        30,
+        30
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 96,
+      "word": "salt",
+      "whisper_ms": -96,
+      "robust_ms": 44,
+      "energy_ms": [
+        -850,
+        -850,
+        -850
+      ],
+      "whisper_window_peak_db": -10.3
+    },
+    {
+      "cue": 97,
+      "word": "Near",
+      "whisper_ms": 124,
+      "robust_ms": 64,
+      "energy_ms": [
+        10,
+        15,
+        15
+      ],
+      "whisper_window_peak_db": -4.0
+    },
+    {
+      "cue": 98,
+      "word": "freezing",
+      "whisper_ms": 4,
+      "robust_ms": 44,
+      "energy_ms": [
+        -850,
+        -850,
+        -850
+      ],
+      "whisper_window_peak_db": -22.3
+    },
+    {
+      "cue": 99,
+      "word": "Would",
+      "whisper_ms": -231,
+      "robust_ms": 49,
+      "energy_ms": [
+        80,
+        80,
+        80
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 100,
+      "word": "No.",
+      "whisper_ms": 29,
+      "robust_ms": 69,
+      "energy_ms": [
+        -30,
+        -30,
+        -25
+      ],
+      "whisper_window_peak_db": -10.5
+    },
+    {
+      "cue": 101,
+      "word": "Wind",
+      "whisper_ms": -361,
+      "robust_ms": 59,
+      "energy_ms": [
+        -35,
+        -35,
+        -30
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 102,
+      "word": "Tides",
+      "whisper_ms": -316,
+      "robust_ms": 64,
+      "energy_ms": [
+        40,
+        45,
+        45
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 103,
+      "word": "Which",
+      "whisper_ms": 64,
+      "robust_ms": 44,
+      "energy_ms": [
+        20,
+        25,
+        25
+      ],
+      "whisper_window_peak_db": -6.4
+    },
+    {
+      "cue": 104,
+      "word": "We\u2019d",
+      "whisper_ms": -327,
+      "robust_ms": 73,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 105,
+      "word": "These",
+      "whisper_ms": -379,
+      "robust_ms": 61,
+      "energy_ms": [
+        35,
+        40,
+        40
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 106,
+      "word": "We",
+      "whisper_ms": -263,
+      "robust_ms": 57,
+      "energy_ms": [
+        70,
+        70,
+        70
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 107,
+      "word": "Listen",
+      "whisper_ms": 157,
+      "robust_ms": 77,
+      "energy_ms": [
+        55,
+        55,
+        55
+      ],
+      "whisper_window_peak_db": -7.6
+    },
+    {
+      "cue": 108,
+      "word": "Somewhere",
+      "whisper_ms": 97,
+      "robust_ms": 58,
+      "energy_ms": [
+        -65,
+        -60,
+        -55
+      ],
+      "whisper_window_peak_db": -7.2
+    },
+    {
+      "cue": 109,
+      "word": "Let's",
+      "whisper_ms": -266,
+      "robust_ms": 54,
+      "energy_ms": [
+        35,
+        60,
+        60
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 110,
+      "word": "As",
+      "whisper_ms": -385,
+      "robust_ms": 55,
+      "energy_ms": [
+        5,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 111,
+      "word": "Carbon",
+      "whisper_ms": -239,
+      "robust_ms": 61,
+      "energy_ms": [
+        45,
+        45,
+        55
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 112,
+      "word": "A",
+      "whisper_ms": 21,
+      "robust_ms": 41,
+      "energy_ms": [
+        15,
+        15,
+        20
+      ],
+      "whisper_window_peak_db": -7.9
+    },
+    {
+      "cue": 113,
+      "word": "The",
+      "whisper_ms": -330,
+      "robust_ms": 50,
+      "energy_ms": [
+        25,
+        25,
+        30
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 114,
+      "word": "Leave",
+      "whisper_ms": -282,
+      "robust_ms": 58,
+      "energy_ms": [
+        25,
+        35,
+        40
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 115,
+      "word": "As",
+      "whisper_ms": 78,
+      "robust_ms": 58,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -9.7
+    },
+    {
+      "cue": 116,
+      "word": "We",
+      "whisper_ms": 33,
+      "robust_ms": 53,
+      "energy_ms": [
+        55,
+        60,
+        60
+      ],
+      "whisper_window_peak_db": -5.7
+    },
+    {
+      "cue": 117,
+      "word": "A",
+      "whisper_ms": 13,
+      "robust_ms": 53,
+      "energy_ms": [
+        15,
+        20,
+        20
+      ],
+      "whisper_window_peak_db": -10.6
+    },
+    {
+      "cue": 118,
+      "word": "The",
+      "whisper_ms": 53,
+      "robust_ms": 53,
+      "energy_ms": [
+        70,
+        70,
+        75
+      ],
+      "whisper_window_peak_db": -15.2
+    },
+    {
+      "cue": 119,
+      "word": "Part",
+      "whisper_ms": -282,
+      "robust_ms": 38,
+      "energy_ms": [
+        40,
+        40,
+        40
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 120,
+      "word": "At",
+      "whisper_ms": -338,
+      "robust_ms": 42,
+      "energy_ms": [
+        10,
+        10,
+        15
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 121,
+      "word": "And",
+      "whisper_ms": -280,
+      "robust_ms": 60,
+      "energy_ms": [
+        70,
+        70,
+        75
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 122,
+      "word": "Water",
+      "whisper_ms": 180,
+      "robust_ms": 60,
+      "energy_ms": [
+        15,
+        15,
+        15
+      ],
+      "whisper_window_peak_db": -5.7
+    },
+    {
+      "cue": 123,
+      "word": "Some",
+      "whisper_ms": 45,
+      "robust_ms": 65,
+      "energy_ms": [
+        -20,
+        -20,
+        -15
+      ],
+      "whisper_window_peak_db": -12.6
+    },
+    {
+      "cue": 124,
+      "word": "The",
+      "whisper_ms": -298,
+      "robust_ms": 42,
+      "energy_ms": [
+        20,
+        20,
+        20
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 125,
+      "word": "Could",
+      "whisper_ms": 102,
+      "robust_ms": 42,
+      "energy_ms": [
+        45,
+        45,
+        45
+      ],
+      "whisper_window_peak_db": -7.1
+    },
+    {
+      "cue": 126,
+      "word": "Think",
+      "whisper_ms": 82,
+      "robust_ms": 62,
+      "energy_ms": [
+        -15,
+        -10,
+        5
+      ],
+      "whisper_window_peak_db": -9.4
+    },
+    {
+      "cue": 127,
+      "word": "Most",
+      "whisper_ms": 62,
+      "robust_ms": 42,
+      "energy_ms": [
+        -40,
+        -35,
+        -35
+      ],
+      "whisper_window_peak_db": -4.3
+    },
+    {
+      "cue": 128,
+      "word": "Some",
+      "whisper_ms": 62,
+      "robust_ms": 82,
+      "energy_ms": [
+        -55,
+        -55,
+        -50
+      ],
+      "whisper_window_peak_db": -11.2
+    },
+    {
+      "cue": 129,
+      "word": "Freezing",
+      "whisper_ms": 82,
+      "robust_ms": 62,
+      "energy_ms": [
+        -50,
+        -40,
+        -30
+      ],
+      "whisper_window_peak_db": -11.5
+    },
+    {
+      "cue": 130,
+      "word": "It",
+      "whisper_ms": 7,
+      "robust_ms": 47,
+      "energy_ms": [
+        -15,
+        -15,
+        -15
+      ],
+      "whisper_window_peak_db": -11.1
+    },
+    {
+      "cue": 131,
+      "word": "And",
+      "whisper_ms": -33,
+      "robust_ms": 47,
+      "energy_ms": [
+        -40,
+        -40,
+        -40
+      ],
+      "whisper_window_peak_db": -10.6
+    },
+    {
+      "cue": 132,
+      "word": "You'd",
+      "whisper_ms": -284,
+      "robust_ms": 56,
+      "energy_ms": [
+        65,
+        70,
+        70
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 133,
+      "word": "Right",
+      "whisper_ms": -301,
+      "robust_ms": 59,
+      "energy_ms": [
+        20,
+        20,
+        20
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 134,
+      "word": "In",
+      "whisper_ms": -501,
+      "robust_ms": 59,
+      "energy_ms": [
+        10,
+        10,
+        10
+      ],
+      "whisper_window_peak_db": -21.4
+    },
+    {
+      "cue": 135,
+      "word": "One",
+      "whisper_ms": -363,
+      "robust_ms": 57,
+      "energy_ms": [
+        -70,
+        -70,
+        -65
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 136,
+      "word": "One",
+      "whisper_ms": -381,
+      "robust_ms": 59,
+      "energy_ms": [
+        -65,
+        -65,
+        -65
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 137,
+      "word": "That",
+      "whisper_ms": -321,
+      "robust_ms": 59,
+      "energy_ms": [
+        35,
+        35,
+        40
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 138,
+      "word": "But",
+      "whisper_ms": -401,
+      "robust_ms": 59,
+      "energy_ms": [
+        70,
+        75,
+        75
+      ],
+      "whisper_window_peak_db": -21.3
+    },
+    {
+      "cue": 139,
+      "word": "Back",
+      "whisper_ms": -241,
+      "robust_ms": 59,
+      "energy_ms": [
+        60,
+        70,
+        70
+      ],
+      "whisper_window_peak_db": -56.7
+    },
+    {
+      "cue": 140,
+      "word": "Now",
+      "whisper_ms": -461,
+      "robust_ms": 59,
+      "energy_ms": [
+        -20,
+        -10,
+        -5
+      ],
+      "whisper_window_peak_db": -27.5
+    },
+    {
+      "cue": 141,
+      "word": "The",
+      "whisper_ms": -320,
+      "robust_ms": 60,
+      "energy_ms": [
+        40,
+        45,
+        45
+      ],
+      "whisper_window_peak_db": -120.0
+    },
+    {
+      "cue": 142,
+      "word": "The",
+      "whisper_ms": -180,
+      "robust_ms": 60,
+      "energy_ms": [
+        5,
+        5,
+        5
+      ],
+      "whisper_window_peak_db": -75.7
+    },
+    {
+      "cue": 143,
+      "word": "And",
+      "whisper_ms": -100,
+      "robust_ms": 60,
+      "energy_ms": [
+        -45,
+        -40,
+        -40
+      ],
+      "whisper_window_peak_db": -58.1
+    }
+  ]
+}

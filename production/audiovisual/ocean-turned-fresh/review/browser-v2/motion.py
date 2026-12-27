@@ -4,7 +4,7 @@ import json,subprocess,hashlib,sys
 import numpy as np
 from PIL import Image,ImageDraw
 root=Path(__file__).resolve().parent
-v='33' if '--v33' in sys.argv else '32' if '--v32' in sys.argv else '31' if '--v31' in sys.argv else '30' if '--v30' in sys.argv else '29' if '--final29' in sys.argv else '28' if '--revised' in sys.argv else '27' if '--direct' in sys.argv else '26' if '--finish' in sys.argv else '25' if '--polish' in sys.argv else '24' if '--continuity' in sys.argv else '23'
+v='34' if '--v34' in sys.argv else '33' if '--v33' in sys.argv else '32' if '--v32' in sys.argv else '31' if '--v31' in sys.argv else '30' if '--v30' in sys.argv else '29' if '--final29' in sys.argv else '28' if '--revised' in sys.argv else '27' if '--direct' in sys.argv else '26' if '--finish' in sys.argv else '25' if '--polish' in sys.argv else '24' if '--continuity' in sys.argv else '23'
 master=root/f'final{v}/ocean-master-v{v[0]}.{v[-1]}.mp4'
 report=json.loads((master.parent/'master-report.json').read_text())
 with master.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==report['sha256']

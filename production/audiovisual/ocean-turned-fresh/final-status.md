@@ -1,11 +1,9 @@
 # What If the Ocean Turned Fresh Overnight?
 
-**DO NOT PUBLISH · Ocean v3.3 · 90.5/100**
+**DO NOT PUBLISH · Ocean v3.4 · 91/100**
 
-The private master is ocean-master-v3.3.mp4, 08:51.750, SHA-256 d2bbbb46dc2fa2e80d9bc9bd6a7f68b2b5ec98fb5f3caa2cbb86a26b4e1d7644. The required score is 95. No new high or critical finding. Opening minute comparable to Earth on all five attributes. Six named reference comparisons comparable, with limited temporal evidence for R04. Realistic coverage remains conditional on the hybrid sections.
+Private master ocean-master-v3.4.mp4, 08:51.750, SHA-256 76d962b8fa21ebc4c1d281ebfb0a9b12499e2ce36c506681c2a84a6bca01c056. All 22 delivery checksums passed. Both Gemini proxies returned no findings. FV-1 remains below the 95-point threshold. The two hypothetical bays need a model disclosure from the start. All six named references were comparable. The separate Earth opening still needs independent motion and sound verification.
 
-The independent reviewer completed both 1× Chrome playbacks, portrait then full size. All 143 captions registered with zero drops or warnings. The reviewer saw periodic live screenshots and heard separately timed chronological stereo extracts. Continuous human-equivalent vision, precise sync and stereo speaker quality remain unverified. Both Gemini reviews returned no findings. These checks do not supersede the hold.
+Chrome played both uninterrupted 1× runs with all 143 captions. One portrait playback drop, zero in full size. The reviewer used intermittent screenshots and chronological mono extracts. See Review/verification34.md and Review/review34.md for limitations.
 
-The blind comparisons favoured all three revisions. The guide for the painted stripe and the short July and September date labels remain medium findings. Closing pace and circulation need further work. The separate Shorts scored 90 for Waterline and 92 for Ice and passed editorial review.
-
-All 22 delivery hashes matched. Only the owner uploads. Private platform checks and release authority are outstanding. No publication or new paid generation or narration.
+The companion Shorts scored 90 for Waterline and 92 for Ice. No publication or paid generation or narration. Only the owner uploads. Private platform checks and release authority remain outstanding.

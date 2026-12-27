@@ -1,0 +1,134 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "aef2be1f9a6297628333c0a6eede999053ffb78ded64b16e1eef37af1e2a053b"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean34-sound34-7dce3cf0c6944226#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "7dce3cf0c69442267f392c92926a4dac68498571d3156225487de97f85f27cdb"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 12,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean34-sound34-7dce3cf0c6944226#1",
+ "identity": "ad6fe2f7ac86a9b4f56213c92e6f050bfaff0bd3865684a51a743b8a9a7acf83",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "8",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "9",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "10",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "11",
+    "note": "The narration exactly matches the text provided."
+   },
+   {
+    "answer": "yes",
+    "id": "12",
+    "note": "No audio defects, clicks, dropped syllables, or unexpected sounds observed throughout the track."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "ab010d598b6042e0c0307dba5ff5d610f04f98dbc146a4fc634c27d52c1e801f"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "aef2be1f9a6297628333c0a6eede999053ffb78ded64b16e1eef37af1e2a053b",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "005a16cca8f76df031320c33a9215816c28c6031b9cf4b690b6a9958885b368c",
+ "result_sha256": "88a6df1b78d68e3207192071921604dd0ee05bed3f7f62d8fe3b44d5f87a34d9",
+ "review_id": "ocean34-sound34-7dce3cf0c6944226",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13294,
+   "text": 2921
+  },
+  "output_tokens": 3811
+ },
+ "usage_usd": "0.026453",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T15:23:17Z"
+}

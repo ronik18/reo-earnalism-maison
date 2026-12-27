@@ -1,0 +1,3482 @@
+{
+  "length_exemption": "DQ",
+  "shots": [
+    {
+      "id": 1,
+      "start": 0,
+      "frames": 125,
+      "seconds": 5.208333333333333,
+      "source": "footage",
+      "assets": [
+        "12204356"
+      ],
+      "offset": 14.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 5.208333333333333,
+          "words": 1
+        },
+        {
+          "line": "What if the ocean lost its salt?",
+          "cap_px": 41,
+          "seconds": 5.208333333333333,
+          "words": 7
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 2,
+      "start": 125,
+      "frames": 439,
+      "seconds": 18.291666666666668,
+      "source": "3d",
+      "assets": [
+        "real"
+      ],
+      "offset": 0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model   /   Hull detail",
+          "words": 4,
+          "seconds": 18.291666666666668,
+          "cap_px": 38
+        },
+        {
+          "line": "Painted stripe",
+          "words": 2,
+          "seconds": 14.5,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "line34"
+    },
+    {
+      "id": 3,
+      "start": 564,
+      "frames": 144,
+      "seconds": 6.0,
+      "source": "footage",
+      "assets": [
+        "22248161"
+      ],
+      "offset": 2.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 6.0,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 4,
+      "start": 708,
+      "frames": 385,
+      "seconds": 16.041666666666668,
+      "source": "footage",
+      "assets": [
+        "92787551",
+        "salts28"
+      ],
+      "offset": 1,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today   /   Seawater",
+          "cap_px": 40,
+          "words": 3,
+          "seconds": 7.417
+        },
+        {
+          "line": "Model   /   Dissolved salts",
+          "words": 4,
+          "seconds": 8.624666666666668,
+          "cap_px": 40
+        },
+        {
+          "line": "1 kg seawater",
+          "words": 3,
+          "seconds": 8.624666666666668,
+          "cap_px": 40
+        },
+        {
+          "line": "~35 g salts",
+          "words": 3,
+          "seconds": 8.624666666666668,
+          "cap_px": 40
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "salts28"
+    },
+    {
+      "id": 5,
+      "start": 1093,
+      "frames": 131,
+      "seconds": 5.458333333333333,
+      "source": "footage",
+      "assets": [
+        "harbor"
+      ],
+      "offset": 49.15,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "words": 1,
+          "seconds": 5.458333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "Displacement",
+          "words": 1,
+          "seconds": 5.458333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "Hull",
+          "words": 1,
+          "seconds": 5.458333333333333,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "examples33",
+      "source_frames": 92,
+      "retime": "track5.json"
+    },
+    {
+      "id": 6,
+      "start": 1224,
+      "frames": 133,
+      "seconds": 5.541666666666667,
+      "source": "3d",
+      "assets": [
+        "box"
+      ],
+      "offset": 131.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model",
+          "cap_px": 41,
+          "seconds": 5.541666666666667,
+          "words": 1
+        },
+        {
+          "line": "Same space   /   Less weight",
+          "cap_px": 41,
+          "seconds": 5.541666666666667,
+          "words": 5
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "hull30py"
+    },
+    {
+      "id": 7,
+      "start": 1357,
+      "frames": 103,
+      "seconds": 4.291666666666667,
+      "source": "3d",
+      "assets": [
+        "box"
+      ],
+      "offset": 264.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model",
+          "cap_px": 41,
+          "seconds": 4.291666666666667,
+          "words": 1
+        },
+        {
+          "line": "The hull settles",
+          "cap_px": 41,
+          "seconds": 4.291666666666667,
+          "words": 3
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "hull30py"
+    },
+    {
+      "id": 8,
+      "start": 1460,
+      "frames": 97,
+      "seconds": 4.041666666666667,
+      "source": "3d",
+      "assets": [
+        "box"
+      ],
+      "offset": 367.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model",
+          "cap_px": 41,
+          "seconds": 4.041666666666667,
+          "words": 1
+        },
+        {
+          "line": "Vertical sides",
+          "cap_px": 41,
+          "seconds": 4.041666666666667,
+          "words": 2
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 9,
+      "start": 1557,
+      "frames": 184,
+      "seconds": 7.666666666666667,
+      "source": "3d",
+      "assets": [
+        "box"
+      ],
+      "offset": 464.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model",
+          "cap_px": 41,
+          "seconds": 7.666666666666667,
+          "words": 1
+        },
+        {
+          "line": "Seawater    1,025 kg/m³",
+          "cap_px": 41,
+          "seconds": 7.666666666666667,
+          "words": 3
+        },
+        {
+          "line": "Fresh water    1,000 kg/m³",
+          "cap_px": 41,
+          "seconds": 7.666666666666667,
+          "words": 4
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 10,
+      "start": 1741,
+      "frames": 112,
+      "seconds": 4.666666666666667,
+      "source": "3d",
+      "assets": [
+        "box"
+      ],
+      "offset": 648.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model   10 m   →   10.25 m",
+          "words": 6,
+          "seconds": 4.666666666666667,
+          "cap_px": 40
+        },
+        {
+          "line": "+25 cm",
+          "words": 2,
+          "seconds": 4.666666666666667,
+          "cap_px": 40
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "draft34"
+    },
+    {
+      "id": 11,
+      "start": 1853,
+      "frames": 100,
+      "seconds": 4.166666666666667,
+      "source": "footage",
+      "assets": [
+        "bow"
+      ],
+      "offset": 16,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today   /   At sea",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 4.166666666666667
+        },
+        {
+          "line": "Curved hull   /   Shape matters",
+          "cap_px": 40,
+          "words": 5,
+          "seconds": 4.166666666666667
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 12,
+      "start": 1953,
+      "frames": 95,
+      "seconds": 3.9583333333333335,
+      "source": "footage",
+      "assets": [
+        "22248158"
+      ],
+      "offset": 3.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 3.9583333333333335,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 13,
+      "start": 2048,
+      "frames": 328,
+      "seconds": 13.666666666666666,
+      "source": "footage",
+      "assets": [
+        "11"
+      ],
+      "offset": 23,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 13.666666666666666,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 14,
+      "start": 2376,
+      "frames": 120,
+      "seconds": 5.0,
+      "source": "footage",
+      "assets": [
+        "20"
+      ],
+      "offset": 19.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 5.0,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 15,
+      "start": 2496,
+      "frames": 288,
+      "seconds": 12.0,
+      "source": "3d",
+      "assets": [
+        "membrane",
+        "membrane-15"
+      ],
+      "offset": 0.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model",
+          "cap_px": 41,
+          "seconds": 12.0,
+          "words": 1
+        },
+        {
+          "line": "Body   /   Sea",
+          "cap_px": 41,
+          "seconds": 12.0,
+          "words": 3
+        },
+        {
+          "line": "Water in cyan   •   Salt in amber",
+          "cap_px": 41,
+          "seconds": 4,
+          "words": 7
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "direct27"
+    },
+    {
+      "id": 16,
+      "start": 2784,
+      "frames": 216,
+      "seconds": 9.0,
+      "source": "footage",
+      "assets": [
+        "11"
+      ],
+      "offset": 14,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 9.0,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 17,
+      "start": 3000,
+      "frames": 120,
+      "seconds": 5.0,
+      "source": "footage",
+      "assets": [
+        "79"
+      ],
+      "offset": 15,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Another fish",
+          "words": 4,
+          "seconds": 5.0,
+          "cap_px": 38
+        },
+        {
+          "line": "Batfish",
+          "words": 1,
+          "seconds": 5.0,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "examples33"
+    },
+    {
+      "id": 18,
+      "start": 3120,
+      "frames": 216,
+      "seconds": 9.0,
+      "source": "3d",
+      "assets": [
+        "biology28",
+        "sections27",
+        "orbit27"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model   /   Gill cells",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 9.0
+        },
+        {
+          "line": "Blood",
+          "cap_px": 40,
+          "words": 1,
+          "seconds": 9.0
+        },
+        {
+          "line": "Seawater",
+          "cap_px": 40,
+          "words": 1,
+          "seconds": 9.0
+        },
+        {
+          "line": "Salt out",
+          "cap_px": 40,
+          "words": 2,
+          "seconds": 7
+        }
+      ],
+      "static_seconds": 0,
+      "speed": 1,
+      "overlay_generator": "direct28"
+    },
+    {
+      "id": 19,
+      "start": 3336,
+      "frames": 384,
+      "seconds": 16.0,
+      "source": "3d",
+      "assets": [
+        "membrane",
+        "membrane-19"
+      ],
+      "offset": 288.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model",
+          "cap_px": 41,
+          "seconds": 16.0,
+          "words": 1
+        },
+        {
+          "line": "Body   /   Fresh water",
+          "cap_px": 41,
+          "seconds": 11.4,
+          "words": 4
+        },
+        {
+          "line": "Body   /   Salt disappearing",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 4.6
+        },
+        {
+          "line": "Water in cyan   •   Salt in amber",
+          "words": 7,
+          "seconds": 6,
+          "cap_px": 40
+        },
+        {
+          "line": "Salt leaks out through other pathways",
+          "words": 6,
+          "seconds": 4.833333333333333,
+          "cap_px": 40
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "field29"
+    },
+    {
+      "id": 20,
+      "start": 3720,
+      "frames": 107,
+      "seconds": 4.458333333333333,
+      "source": "footage",
+      "assets": [
+        "11447823"
+      ],
+      "offset": 5.45,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 4.458333333333333,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 21,
+      "start": 3827,
+      "frames": 181,
+      "seconds": 7.541666666666667,
+      "source": "footage",
+      "assets": [
+        "lake29"
+      ],
+      "offset": 19.35,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today   /   Lake trout",
+          "words": 4,
+          "seconds": 7.541666666666667,
+          "cap_px": 40
+        },
+        {
+          "line": "Kidneys release excess water",
+          "words": 4,
+          "seconds": 3.4583333333333335,
+          "cap_px": 40
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "field30",
+      "speed": 0.61
+    },
+    {
+      "id": 22,
+      "start": 4008,
+      "frames": 114,
+      "seconds": 4.75,
+      "source": "footage",
+      "assets": [
+        "lake29"
+      ],
+      "offset": 2.95,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Today   /   Lake trout",
+          "words": 4,
+          "seconds": 4.75,
+          "cap_px": 40
+        },
+        {
+          "line": "Gills take in ions",
+          "words": 4,
+          "seconds": 4.75,
+          "cap_px": 40
+        }
+      ],
+      "static_seconds": 0,
+      "conform": "Hold final decoded frame one additional tick to preserve 24fps timing",
+      "overlay_generator": "field30",
+      "speed": 0.61
+    },
+    {
+      "id": 23,
+      "start": 4122,
+      "frames": 126,
+      "seconds": 5.25,
+      "source": "footage",
+      "assets": [
+        "134286652"
+      ],
+      "offset": 11.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 5.25,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 24,
+      "start": 4248,
+      "frames": 102,
+      "seconds": 4.25,
+      "source": "footage",
+      "assets": [
+        "11447823"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 4.25,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 25,
+      "start": 4350,
+      "frames": 210,
+      "seconds": 8.75,
+      "source": "3d",
+      "assets": [
+        "sun29",
+        "orbit27",
+        "rise28",
+        "13472"
+      ],
+      "offset": 0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model   /   First polar winter",
+          "cap_px": 40,
+          "seconds": 4.25,
+          "words": 5
+        },
+        {
+          "line": "Today   /   Greenland",
+          "cap_px": 40,
+          "seconds": 4.5,
+          "words": 3
+        }
+      ],
+      "static_seconds": 0,
+      "speed": 1,
+      "overlay_generator": "sun29py"
+    },
+    {
+      "id": 26,
+      "start": 4560,
+      "frames": 273,
+      "seconds": 11.375,
+      "source": "footage",
+      "assets": [
+        "nps26-1"
+      ],
+      "offset": 13,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "words": 1,
+          "seconds": 11.375,
+          "cap_px": 38
+        },
+        {
+          "line": "Seawater",
+          "words": 1,
+          "seconds": 10.875,
+          "cap_px": 38
+        },
+        {
+          "line": "Fresh water",
+          "words": 2,
+          "seconds": 8.625,
+          "cap_px": 38
+        },
+        {
+          "line": "Model   /   Two bays",
+          "words": 4,
+          "seconds": 5.958333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "6 °C",
+          "words": 2,
+          "seconds": 5.958333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "6 °C",
+          "words": 2,
+          "seconds": 5.958333333333333,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "speed": 1,
+      "overlay_generator": "labels34"
+    },
+    {
+      "id": 79,
+      "start": 4833,
+      "frames": 168,
+      "seconds": 7.0,
+      "source": "footage",
+      "assets": [
+        "92787573"
+      ],
+      "offset": 1,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today   /   Ocean surface",
+          "cap_px": 40,
+          "words": 3,
+          "seconds": 7.0
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 27,
+      "start": 5001,
+      "frames": 169,
+      "seconds": 7.041666666666667,
+      "source": "footage",
+      "assets": [
+        "92787573"
+      ],
+      "offset": 8.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model   /   Cooling",
+          "words": 3,
+          "seconds": 7.041666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Fresh water",
+          "words": 2,
+          "seconds": 7.041666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Sea water",
+          "words": 2,
+          "seconds": 7.041666666666667,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "winter31"
+    },
+    {
+      "id": 28,
+      "start": 5170,
+      "frames": 232,
+      "seconds": 9.666666666666666,
+      "source": "footage",
+      "assets": [
+        "river"
+      ],
+      "offset": 2,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Fresh water",
+          "words": 4,
+          "seconds": 9.666666666666666,
+          "cap_px": 40
+        },
+        {
+          "line": "Densest near 4 °C",
+          "words": 4,
+          "seconds": 7.458333333333333,
+          "cap_px": 40
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "weather30"
+    },
+    {
+      "id": 29,
+      "start": 5402,
+      "frames": 283,
+      "seconds": 11.791666666666666,
+      "source": "footage",
+      "assets": [
+        "river",
+        "wave7"
+      ],
+      "offset": 12,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model   /   Cooling",
+          "words": 3,
+          "seconds": 11.791666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "Fresh water",
+          "words": 2,
+          "seconds": 11.791666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "Sea water",
+          "words": 2,
+          "seconds": 11.791666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "Below 4 °C",
+          "words": 3,
+          "seconds": 11.791666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "4 °C",
+          "words": 2,
+          "seconds": 9.166666666666666,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "layers32",
+      "second_offset": 8
+    },
+    {
+      "id": 30,
+      "start": 5685,
+      "frames": 219,
+      "seconds": 9.125,
+      "source": "3d",
+      "assets": [
+        "fresh31",
+        "orbit27",
+        "92787551"
+      ],
+      "offset": 8,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model   /   Freezing",
+          "words": 3,
+          "seconds": 9.125,
+          "cap_px": 38
+        },
+        {
+          "line": "Fresh water",
+          "words": 2,
+          "seconds": 9.125,
+          "cap_px": 38
+        },
+        {
+          "line": "Sea water",
+          "words": 2,
+          "seconds": 9.125,
+          "cap_px": 38
+        },
+        {
+          "line": "Ice",
+          "words": 1,
+          "seconds": 7.083333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "Liquid",
+          "words": 1,
+          "seconds": 5.25,
+          "cap_px": 38
+        },
+        {
+          "line": "Liquid at 0 °C",
+          "words": 4,
+          "seconds": 9.125,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "layers32",
+      "second_offset": 8
+    },
+    {
+      "id": 31,
+      "start": 5904,
+      "frames": 150,
+      "seconds": 6.25,
+      "source": "footage",
+      "assets": [
+        "92787550"
+      ],
+      "offset": 7,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 6.25,
+          "words": 1
+        },
+        {
+          "line": "Seawater   /   Still liquid at 0 °C",
+          "cap_px": 40,
+          "words": 7,
+          "seconds": 6.25
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 32,
+      "start": 6054,
+      "frames": 150,
+      "seconds": 6.25,
+      "source": "footage",
+      "assets": [
+        "thule"
+      ],
+      "offset": 0.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today   /   Sea ice",
+          "cap_px": 40,
+          "seconds": 6.25,
+          "words": 4
+        },
+        {
+          "line": "Seawater freezes near −2 °C",
+          "cap_px": 40,
+          "seconds": 6.25,
+          "words": 5
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "direct27"
+    },
+    {
+      "id": 33,
+      "start": 6204,
+      "frames": 204,
+      "seconds": 8.5,
+      "source": "3d",
+      "assets": [
+        "sections27",
+        "orbit27"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model   /   Growing sea ice",
+          "cap_px": 40,
+          "seconds": 8.5,
+          "words": 5
+        },
+        {
+          "line": "Salt left in the water",
+          "cap_px": 40,
+          "seconds": 4,
+          "words": 5
+        },
+        {
+          "line": "Brine pockets",
+          "cap_px": 40,
+          "seconds": 4.5,
+          "words": 2
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "direct27"
+    },
+    {
+      "id": 34,
+      "start": 6408,
+      "frames": 96,
+      "seconds": 4.0,
+      "source": "3d",
+      "assets": [
+        "sections27",
+        "orbit27"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model   /   Sea ice",
+          "cap_px": 40,
+          "seconds": 4.0,
+          "words": 4
+        },
+        {
+          "line": "Brine can sink",
+          "cap_px": 40,
+          "seconds": 4.0,
+          "words": 3
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "direct27"
+    },
+    {
+      "id": 35,
+      "start": 6504,
+      "frames": 84,
+      "seconds": 3.5,
+      "source": "footage",
+      "assets": [
+        "155139673"
+      ],
+      "offset": 19,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   River",
+          "cap_px": 40,
+          "words": 3,
+          "seconds": 3.5
+        },
+        {
+          "line": "Model   /   Fresh water releases no brine",
+          "cap_px": 40,
+          "words": 7,
+          "seconds": 3.5
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 36,
+      "start": 6588,
+      "frames": 187,
+      "seconds": 7.791666666666667,
+      "source": "footage",
+      "assets": [
+        "20444930"
+      ],
+      "offset": 6.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 7.791666666666667,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 37,
+      "start": 6775,
+      "frames": 125,
+      "seconds": 5.208333333333333,
+      "source": "3d",
+      "assets": [
+        "globe29",
+        "globe29py",
+        "orbit27",
+        "nasa-cloud-2048",
+        "glimpse",
+        "derived-day-8192-jan-mv2-encoding"
+      ],
+      "offset": 0.0,
+      "ambience": "quiet",
+      "texts": [
+        {
+          "line": "Earth   /   Render",
+          "cap_px": 41,
+          "seconds": 5.208333333333333,
+          "words": 3
+        }
+      ],
+      "static_seconds": 0.75,
+      "overlay_generator": "globe29py"
+    },
+    {
+      "id": 90,
+      "start": 6900,
+      "frames": 174,
+      "seconds": 7.25,
+      "source": "data_viz",
+      "assets": [
+        "orbit27",
+        "nasa-cloud-2048",
+        "derived-day-8192-jan-mv2-encoding",
+        "nasa-night-lights-2012-13500"
+      ],
+      "offset": 0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Data composite   /   Day and night",
+          "cap_px": 40,
+          "words": 6,
+          "seconds": 7.25
+        },
+        {
+          "line": "2012 night lights",
+          "cap_px": 40,
+          "words": 3,
+          "seconds": 7.25
+        }
+      ],
+      "static_seconds": 0,
+      "speed": 1,
+      "overlay_generator": "direct27"
+    },
+    {
+      "id": 38,
+      "start": 7074,
+      "frames": 114,
+      "seconds": 4.75,
+      "source": "data_viz",
+      "assets": [
+        "sv3827"
+      ],
+      "offset": 7.7,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Surface flow only   /   NASA model",
+          "words": 6,
+          "seconds": 4.75,
+          "cap_px": 38
+        },
+        {
+          "line": "Jul – Sep 2005",
+          "words": 4,
+          "seconds": 4.75,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "labels34"
+    },
+    {
+      "id": 39,
+      "start": 7188,
+      "frames": 244,
+      "seconds": 10.166666666666666,
+      "source": "footage",
+      "assets": [
+        "22248158",
+        "drift34"
+      ],
+      "offset": 7.25,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model   /   Ocean circulation",
+          "words": 4,
+          "seconds": 10.166666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "South",
+          "words": 1,
+          "seconds": 10.166666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "North",
+          "words": 1,
+          "seconds": 10.166666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "Warm surface flow",
+          "words": 3,
+          "seconds": 10.166666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "Cold deep return",
+          "words": 3,
+          "seconds": 6.625,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "drift34"
+    },
+    {
+      "id": 40,
+      "start": 7432,
+      "frames": 158,
+      "seconds": 6.583333333333333,
+      "source": "footage",
+      "assets": [
+        "92787550",
+        "drift34"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model   /   Ocean circulation",
+          "words": 4,
+          "seconds": 6.583333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "South",
+          "words": 1,
+          "seconds": 6.583333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "North",
+          "words": 1,
+          "seconds": 6.583333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "Net heat north",
+          "words": 3,
+          "seconds": 6.583333333333333,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "drift34"
+    },
+    {
+      "id": 41,
+      "start": 7590,
+      "frames": 138,
+      "seconds": 5.75,
+      "source": "footage",
+      "assets": [
+        "22248161"
+      ],
+      "offset": 8.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 5.75,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 42,
+      "start": 7728,
+      "frames": 155,
+      "seconds": 6.458333333333333,
+      "source": "footage",
+      "assets": [
+        "33"
+      ],
+      "offset": 19.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Deep sea",
+          "cap_px": 40,
+          "seconds": 6.458333333333333,
+          "words": 4
+        },
+        {
+          "line": "Camera lights",
+          "cap_px": 40,
+          "seconds": 6.458333333333333,
+          "words": 2
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "direct27"
+    },
+    {
+      "id": 43,
+      "start": 7883,
+      "frames": 187,
+      "seconds": 7.791666666666667,
+      "source": "footage",
+      "assets": [
+        "13472"
+      ],
+      "offset": 19,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Greenland",
+          "cap_px": 40,
+          "words": 3,
+          "seconds": 7.791666666666667
+        },
+        {
+          "line": "Model   /   Fresh water releases no brine",
+          "cap_px": 40,
+          "words": 7,
+          "seconds": 7.791666666666667
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 44,
+      "start": 8070,
+      "frames": 154,
+      "seconds": 6.416666666666667,
+      "source": "footage",
+      "assets": [
+        "13477"
+      ],
+      "offset": 44,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Sea ice",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 6.416666666666667
+        },
+        {
+          "line": "Model   /   Cold surface, warmer below",
+          "cap_px": 40,
+          "words": 6,
+          "seconds": 6.416666666666667
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 45,
+      "start": 8224,
+      "frames": 85,
+      "seconds": 3.5416666666666665,
+      "source": "footage",
+      "assets": [
+        "92787574"
+      ],
+      "offset": 3.0,
+      "ambience": "quiet",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 3.5416666666666665,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 46,
+      "start": 8309,
+      "frames": 115,
+      "seconds": 4.791666666666667,
+      "source": "footage",
+      "assets": [
+        "wave7"
+      ],
+      "offset": 3,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 4.791666666666667,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 47,
+      "start": 8424,
+      "frames": 168,
+      "seconds": 7.0,
+      "source": "footage",
+      "assets": [
+        "92787580"
+      ],
+      "offset": 1.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 7.0,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "labels34"
+    },
+    {
+      "id": 48,
+      "start": 8592,
+      "frames": 157,
+      "seconds": 6.541666666666667,
+      "source": "data_viz",
+      "assets": [
+        "sv3827"
+      ],
+      "offset": 96,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "NASA model   /   No forecast",
+          "words": 5,
+          "seconds": 6.541666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Mar – May 2005",
+          "words": 4,
+          "seconds": 6.541666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Surface currents",
+          "words": 2,
+          "seconds": 6.541666666666667,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "labels34"
+    },
+    {
+      "id": 49,
+      "start": 8749,
+      "frames": 91,
+      "seconds": 3.7916666666666665,
+      "source": "footage",
+      "assets": [
+        "92787574"
+      ],
+      "offset": 8.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 3.7916666666666665,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 50,
+      "start": 8840,
+      "frames": 124,
+      "seconds": 5.166666666666667,
+      "source": "footage",
+      "assets": [
+        "155139673",
+        "128703550"
+      ],
+      "offset": 7,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 5.166666666666667,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "runoff29"
+    },
+    {
+      "id": 51,
+      "start": 8964,
+      "frames": 180,
+      "seconds": 7.5,
+      "source": "footage",
+      "assets": [
+        "nps25-0"
+      ],
+      "offset": 16,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 7.5,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "runoff29"
+    },
+    {
+      "id": 52,
+      "start": 9144,
+      "frames": 104,
+      "seconds": 4.333333333333333,
+      "source": "footage",
+      "assets": [
+        "109379730"
+      ],
+      "offset": 0.0,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 4.333333333333333,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 53,
+      "start": 9248,
+      "frames": 196,
+      "seconds": 8.166666666666666,
+      "source": "3d",
+      "assets": [
+        "nps14-0",
+        "mineral32"
+      ],
+      "offset": 0,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Model   /   Rock on land",
+          "words": 5,
+          "seconds": 8.166666666666666,
+          "cap_px": 38
+        },
+        {
+          "line": "Rainwater",
+          "words": 1,
+          "seconds": 3.5833333333333335,
+          "cap_px": 38
+        },
+        {
+          "line": "Weak acid",
+          "words": 2,
+          "seconds": 4.583333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "Minerals change",
+          "words": 2,
+          "seconds": 4.583333333333333,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "speed": 1,
+      "overlay_generator": "fracture32",
+      "texture_seconds": 1
+    },
+    {
+      "id": 54,
+      "start": 9444,
+      "frames": 166,
+      "seconds": 6.916666666666667,
+      "source": "footage",
+      "assets": [
+        "nps08-4"
+      ],
+      "offset": 0,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 6.916666666666667,
+          "words": 1
+        },
+        {
+          "line": "Weathering   /   Rock releases ions",
+          "cap_px": 40,
+          "words": 5,
+          "seconds": 6.916666666666667
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 55,
+      "start": 9610,
+      "frames": 59,
+      "seconds": 2.4583333333333335,
+      "source": "footage",
+      "assets": [
+        "nps25-0"
+      ],
+      "offset": 5,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 2.4583333333333335,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0,
+      "speed": 1
+    },
+    {
+      "id": 56,
+      "start": 9669,
+      "frames": 129,
+      "seconds": 5.375,
+      "source": "footage",
+      "assets": [
+        "nps08-1"
+      ],
+      "offset": 4.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 5.375,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 57,
+      "start": 9798,
+      "frames": 110,
+      "seconds": 4.583333333333333,
+      "source": "footage",
+      "assets": [
+        "134286652"
+      ],
+      "offset": 23.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 4.583333333333333,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 58,
+      "start": 9908,
+      "frames": 172,
+      "seconds": 7.166666666666667,
+      "source": "3d",
+      "assets": [
+        "6",
+        "mineral32"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Dots = ions",
+          "words": 3,
+          "seconds": 7.166666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Model   /   Ocean floor",
+          "words": 4,
+          "seconds": 7.166666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Seawater",
+          "words": 1,
+          "seconds": 3.8333333333333335,
+          "cap_px": 38
+        },
+        {
+          "line": "Heat and reaction",
+          "words": 3,
+          "seconds": 3.3333333333333335,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "fracture33",
+      "texture_seconds": 54
+    },
+    {
+      "id": 59,
+      "start": 10080,
+      "frames": 155,
+      "seconds": 6.458333333333333,
+      "source": "3d",
+      "assets": [
+        "6",
+        "mineral32"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Dots = ions",
+          "words": 3,
+          "seconds": 6.458333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "Model   /   Ocean floor",
+          "words": 4,
+          "seconds": 6.458333333333333,
+          "cap_px": 38
+        },
+        {
+          "line": "Ions into water",
+          "words": 3,
+          "seconds": 2.5833333333333335,
+          "cap_px": 38
+        },
+        {
+          "line": "Ions into rock",
+          "words": 3,
+          "seconds": 3.875,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "fracture32",
+      "texture_seconds": 54
+    },
+    {
+      "id": 60,
+      "start": 10235,
+      "frames": 133,
+      "seconds": 5.541666666666667,
+      "source": "footage",
+      "assets": [
+        "22146224"
+      ],
+      "offset": 1.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Under ice",
+          "words": 4,
+          "seconds": 5.541666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Can freezing remove all the salt?",
+          "words": 6,
+          "seconds": 5.541666666666667,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "harbor32"
+    },
+    {
+      "id": 61,
+      "start": 10368,
+      "frames": 180,
+      "seconds": 7.5,
+      "source": "footage",
+      "assets": [
+        "13475"
+      ],
+      "offset": 23,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Sea ice",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 7.5
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 62,
+      "start": 10548,
+      "frames": 240,
+      "seconds": 10.0,
+      "source": "footage",
+      "assets": [
+        "nps08-4"
+      ],
+      "offset": 10,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 10.0,
+          "words": 1
+        },
+        {
+          "line": "Salt returns when inputs exceed losses",
+          "cap_px": 40,
+          "words": 6,
+          "seconds": 10.0
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 63,
+      "start": 10788,
+      "frames": 72,
+      "seconds": 3.0,
+      "source": "footage",
+      "assets": [
+        "138253909"
+      ],
+      "offset": 1.0,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 3.0,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 64,
+      "start": 10860,
+      "frames": 103,
+      "seconds": 4.291666666666667,
+      "source": "footage",
+      "assets": [
+        "30"
+      ],
+      "offset": 44.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 2.0,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 65,
+      "start": 10963,
+      "frames": 114,
+      "seconds": 4.75,
+      "source": "3d",
+      "assets": [
+        "ray28",
+        "orbit27",
+        "set28"
+      ],
+      "offset": 0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Model   /   Orbital twilight",
+          "cap_px": 40,
+          "seconds": 4.75,
+          "words": 4
+        }
+      ],
+      "static_seconds": 0,
+      "speed": 1,
+      "overlay_generator": "proof28"
+    },
+    {
+      "id": 66,
+      "start": 11077,
+      "frames": 83,
+      "seconds": 3.4583333333333335,
+      "source": "footage",
+      "assets": [
+        "123174458"
+      ],
+      "offset": 1.0,
+      "ambience": "surf",
+      "texts": [
+        {
+          "line": "Scenario   /   Ordinary runoff",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 3.4583333333333335
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 67,
+      "start": 11160,
+      "frames": 104,
+      "seconds": 4.333333333333333,
+      "source": "footage",
+      "assets": [
+        "ray"
+      ],
+      "offset": 3,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 4.333333333333333,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 68,
+      "start": 11264,
+      "frames": 48,
+      "seconds": 2.0,
+      "source": "footage",
+      "assets": [
+        "harbor"
+      ],
+      "offset": 45.12,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "words": 1,
+          "seconds": 2.0,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "tracking32",
+      "source_frames": 48,
+      "retime": "track68.json"
+    },
+    {
+      "id": 78,
+      "start": 11312,
+      "frames": 76,
+      "seconds": 3.1666666666666665,
+      "source": "3d",
+      "assets": [
+        "real"
+      ],
+      "offset": 11.916666666666666,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Model   /   Hull detail",
+          "words": 4,
+          "seconds": 3.1666666666666665,
+          "cap_px": 38
+        },
+        {
+          "line": "Painted stripe",
+          "words": 2,
+          "seconds": 3.1666666666666665,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "continuation": "Return to hull",
+      "overlay_generator": "line34"
+    },
+    {
+      "id": 69,
+      "start": 11388,
+      "frames": 170,
+      "seconds": 7.083333333333333,
+      "source": "footage",
+      "assets": [
+        "20"
+      ],
+      "offset": 33,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Deep-sea fish",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 7.083333333333333
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 70,
+      "start": 11558,
+      "frames": 79,
+      "seconds": 3.2916666666666665,
+      "source": "footage",
+      "assets": [
+        "thule"
+      ],
+      "offset": 5.0,
+      "ambience": "swell",
+      "texts": [
+        {
+          "line": "Today   /   Sea ice",
+          "cap_px": 40,
+          "words": 4,
+          "seconds": 3.2916666666666665
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 71,
+      "start": 11637,
+      "frames": 141,
+      "seconds": 5.875,
+      "source": "footage",
+      "assets": [
+        "12204356"
+      ],
+      "offset": 10.875,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "cap_px": 41,
+          "seconds": 5.875,
+          "words": 1
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 72,
+      "start": 11778,
+      "frames": 192,
+      "seconds": 8.0,
+      "source": "footage",
+      "assets": [
+        "26114812"
+      ],
+      "offset": 1.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "words": 1,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "Ocean exploration",
+          "words": 2,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "NOAA",
+          "words": 1,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "Water and sound",
+          "words": 3,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "National Park Service",
+          "words": 3,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "Earth, ice and Moon",
+          "words": 4,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "NASA SVS",
+          "words": 2,
+          "seconds": 8.0,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "credits34"
+    },
+    {
+      "id": 73,
+      "start": 11970,
+      "frames": 192,
+      "seconds": 8.0,
+      "source": "footage",
+      "assets": [
+        "26114812"
+      ],
+      "offset": 9.0,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "words": 1,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "CC BY 4.0   /   Edited",
+          "words": 5,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "A. Colefax et al.",
+          "words": 4,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "M. Hansen et al.",
+          "words": 4,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "M. Licht et al.",
+          "words": 4,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "C. Stevens et al.",
+          "words": 4,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "T. Waseda et al.",
+          "words": 4,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "A. Jernung",
+          "words": 2,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "S. Stierch   •   Nesnad",
+          "words": 4,
+          "seconds": 8.0,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "credits34"
+    },
+    {
+      "id": 74,
+      "start": 12162,
+      "frames": 192,
+      "seconds": 8.0,
+      "source": "footage",
+      "assets": [
+        "92787580"
+      ],
+      "offset": 6,
+      "ambience": "wind",
+      "texts": [
+        {
+          "line": "Today",
+          "words": 1,
+          "seconds": 8.0,
+          "cap_px": 38
+        },
+        {
+          "line": "Original score",
+          "words": 2,
+          "seconds": 4.916666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "A Line in the Water",
+          "words": 5,
+          "seconds": 4.916666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Earnalism",
+          "words": 1,
+          "seconds": 4.916666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "Full credits in description",
+          "words": 4,
+          "seconds": 4.916666666666667,
+          "cap_px": 38
+        },
+        {
+          "line": "What pulls on the ocean?",
+          "words": 5,
+          "seconds": 3.0833333333333335,
+          "cap_px": 38
+        }
+      ],
+      "static_seconds": 0,
+      "overlay_generator": "credits34"
+    },
+    {
+      "id": 75,
+      "start": 12354,
+      "frames": 144,
+      "seconds": 6.0,
+      "source": "data_viz",
+      "assets": [
+        "sv5587"
+      ],
+      "offset": 70.0,
+      "ambience": "quiet",
+      "texts": [
+        {
+          "line": "Coming next: Why the Days Are Getting Longer",
+          "cap_px": 41,
+          "seconds": 6.0,
+          "words": 8
+        }
+      ],
+      "static_seconds": 0
+    },
+    {
+      "id": 76,
+      "start": 12498,
+      "frames": 72,
+      "seconds": 3.0,
+      "source": "2d",
+      "assets": [
+        "logo"
+      ],
+      "offset": 0.0,
+      "ambience": "quiet",
+      "texts": [],
+      "static_seconds": 0
+    },
+    {
+      "id": 77,
+      "start": 12570,
+      "frames": 192,
+      "seconds": 8.0,
+      "source": "2d",
+      "assets": [
+        "cta"
+      ],
+      "offset": 0.0,
+      "ambience": "quiet",
+      "texts": [],
+      "static_seconds": 0
+    }
+  ],
+  "assets": {
+    "12204356": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_2_Assessing_White_Shark_Carcharodon_carcharias_Behavior_Along_Coastal_Beaches_for_Conservation-Focused_Shark_Mitigation_MP4/12204356",
+      "sha256": "7bf666b02415745b52e296db36dd66126790c084eaf518548f833b86de20bd78",
+      "file": "library/marine/12204356.MP4"
+    },
+    "real": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74",
+      "file": "look/real.mp4"
+    },
+    "22248161": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Supp_Video_2_Marlin_attack_behaviour_from_California_sea_lions_interfere_with_striped_marlin_hunting_behaviour_in_multi-species_predator_aggregations/22248161",
+      "sha256": "2b92c3824d8827a8e6ebd8c07c940ccf2ac10786604891605ed4d3b9a4368e91",
+      "file": "library/marine/22248161.MP4"
+    },
+    "salt": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/4814/",
+      "sha256": "64817943800bdf23556356a4f320a9ac7b5c698bdccb4fa552a177c0d238f295",
+      "file": "look/salt.mp4"
+    },
+    "box": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "sha256": "5d1d300541318cb029e6c6500091860ddd4f0f3cf9d6e49d7ec24948d4d1116a",
+      "file": "box/section.cpp"
+    },
+    "22248158": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Supp_Video_3_Sea_lion_attack_behaviour_from_California_sea_lions_interfere_with_striped_marlin_hunting_behaviour_in_multi-species_predator_aggregations/22248158",
+      "sha256": "7140a292fa957ec059f310c4c9365fc92f4cb0a7360cec684650bcbb70499621",
+      "file": "library/marine/22248158.MP4"
+    },
+    "11": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/cuskeel-3/",
+      "sha256": "7a6428e3abac293f7cf6a986819a8043139cec56791e480c7b3394ec7ab537d7",
+      "file": "library/marine/11.mp4"
+    },
+    "20": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/cuskeel-2/",
+      "sha256": "8918d368368ea08af31b431cea4bd93b927a8436c8c5ff15a1ac19d5e8f67861",
+      "file": "library/marine/20.mp4"
+    },
+    "membrane": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "sha256": "4a3dc6bb5ceca8a0477aac3bee094cf53b79f67eb42c3e8891b4aa7065ce3f94",
+      "file": "membrane/osmosis.cpp"
+    },
+    "79": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1605-pizzafish/",
+      "sha256": "bfab8a544b7cd7db38add5550931663a1132853cdec6a24af569716321723a89",
+      "file": "library/marine/79.mp4"
+    },
+    "83": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1905-monkfish/",
+      "sha256": "9c977b21360f557f37b1a8df5d6be616a9f944602a7cccd70799a6e949e08804",
+      "file": "library/marine/83.mp4"
+    },
+    "90": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1803-jelly/",
+      "sha256": "a547bcd3ca4685864d6c6909d47470b2218857b54aa052d4bb7e581508b6622c",
+      "file": "library/marine/90.mp4"
+    },
+    "155139673": {
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Misty_river.webm",
+      "sha256": "17dfe6e9154647ab7bb1942227d1a38cdcde2f3afc00bc75684b62c9abc24e39",
+      "file": "library/rain/155139673.webm"
+    },
+    "136745169": {
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_brook_flows_into_Adyr-Su_river.webm",
+      "sha256": "6767eeb08fddc6be9cd70c7bfc1b79410f08f8f5685ba3cee0a73a9e959d1190",
+      "file": "library/rain/136745169.webm"
+    },
+    "134286652": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jorefjordens_naturreservat_och_S%C3%A4vhedkilarna_norrifr%C3%A5n.webm",
+      "sha256": "845a6e0ac7321cc96666757822ff42b122f79657a00b79c86f37ccc3dd8a8b83",
+      "file": "library/rain/134286652.webm"
+    },
+    "89": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1907-d4-jelly/",
+      "sha256": "b2ab521999b857bceda0a2d73c18aa754abb00aee4e0b7eeade4bfd47473bdbf",
+      "file": "library/marine/89.mp4"
+    },
+    "bays": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "sha256": "636e15a4660a8ce693fd935a4b91113495389a03a165211f9cd4e690641a3cdd",
+      "file": "bays/bays.cpp"
+    },
+    "20444930": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Video_recording_of_broken_ice_floes_from_Observation_of_anomalous_spectral_downshifting_of_waves_in_the_Okhotsk_Sea_Marginal_Ice_Zone/20444930",
+      "sha256": "9fef8a00cfade3ac22c25b373e8a285239091f9bff702039bd209fba8da72b5a",
+      "file": "library/polar/20444930.mp4"
+    },
+    "thule": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13478/",
+      "sha256": "670838335f2565f5f53627e23e1e5760f1ed0839fa9c757941af1c2761cf496e",
+      "file": "library/polar/thule.mp4"
+    },
+    "22146224": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_2_Ocean_turbulent_boundary-layer_influence_on_ice_crystal_behaviour_beneath_fast_ice_in_an_Antarctic_ice_shelf_water_plume_The_dirty_ice_mp4/22146224",
+      "sha256": "dc64c5d9dc4caabc6c5caea874e1ead3a0d77056f19bd7507ec068f566483ecc",
+      "file": "library/polar/22146224.mp4"
+    },
+    "22146218": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_1_Ocean_turbulent_boundary-layer_influence_on_ice_crystal_behaviour_beneath_fast_ice_in_an_Antarctic_ice_shelf_water_plume_The_dirty_ice_mp4/22146218",
+      "sha256": "42845885b247d2c1c8e471f5b31a0b43b29ca009b2a20d449a2debbdd6187d7d",
+      "file": "library/polar/22146218.mp4"
+    },
+    "glimpse": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": null,
+      "sha256": "fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc",
+      "file": "../restore43/ocean-glimpse-earth-render-v1.png"
+    },
+    "sv3827": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/3827/",
+      "sha256": "81e910599cba485d3231bfc8624338529ce625b91343918fc1f638fea36fed37",
+      "file": "library/polar/sv3827.mp4"
+    },
+    "6": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/large-polymetallic-nodules/",
+      "sha256": "85d58774530e9fcb9f2e47afc9ab2626853adf1fc52d36d1e2b46f89efa134ef",
+      "file": "library/marine/6.mp4"
+    },
+    "33": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/octopus-3/",
+      "sha256": "27eea5e10838e5b05cd87ac5e9ab4ff80aba6aa7311f8c1ab19eb2d4f5e61e5b",
+      "file": "library/marine/33.mp4"
+    },
+    "92787574": {
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_05.ogv",
+      "sha256": "57df884ea739dc267b20d75cf9ab42512ed74d8a227f71e19b24f7ace4056372",
+      "file": "library/surface/92787574.ogv"
+    },
+    "174336538": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Strong_waves_from_hurricane_Erin_at_white_crest_beach,_Wellfleet,_MA_august_22,_2025.webm",
+      "sha256": "59521adeb0585c6734e9187501765130e420465a8df92f676d0c199ad7451340",
+      "file": "library/surface/174336538.webm"
+    },
+    "92787580": {
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_08.ogv",
+      "sha256": "7047be1279e60efbc658d35c65367e78f635ef6ad91a397b5a1f6660411194a6",
+      "file": "library/surface/92787580.ogv"
+    },
+    "123174458": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rain_at_the_Duck_Pond_in_Sonoma_-_September_2022_-_Sarah_Stierch.webm",
+      "sha256": "4ce15cba49233c4b268332a4e3fbd551cbd6dbf7641dbf394d805e686b3af097",
+      "file": "library/rain/123174458.webm"
+    },
+    "128703550": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rain_drops_-_Japan_-2016_July_20.webm",
+      "sha256": "ef48bf77a5144306c596bac88f599e0e23129858d854c43a4c6bd5a81e18fb6d",
+      "file": "library/rain/128703550.webm"
+    },
+    "109379730": {
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Revulet_at_sun_light.ogg",
+      "sha256": "91240e3f06c5b03bfae2df954cb01f14bedd798669db1b1c05f2645ca430c22f",
+      "file": "library/rain/109379730.ogg"
+    },
+    "nps26-1": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd26.htm",
+      "sha256": "e88d10aa91d5e75b4da4f03bc71c296b4c863a20128bb9d67f76d4bedb26467b",
+      "file": "library/polar/nps26-1.mp4"
+    },
+    "nps25-0": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd25.htm",
+      "sha256": "0caaa644b7662938d0ed0cdfc32621962fa824c955ae01f3aa098c880c1ecac1",
+      "file": "library/polar/nps25-0.mp4"
+    },
+    "nps14-0": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd14.htm",
+      "sha256": "9cce4bb55ebfbe9b50cd623d78be4982356a38b8b2b7a1be0eaaadb4ac230cdc",
+      "file": "library/polar/nps14-0.mp4"
+    },
+    "nps08-1": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd08.htm",
+      "sha256": "40558743a49f82f5f264ae90727cc793a402a34780ee560bc9e63312dd2166c0",
+      "file": "library/polar/nps08-1.mp4"
+    },
+    "50": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/sponges/",
+      "sha256": "7c4c57e29553a56bbde2fec6dac18de5e240e6f06cad0757e0bbb6ce9498b05e",
+      "file": "library/marine/50.mp4"
+    },
+    "nps08-4": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd08.htm",
+      "sha256": "7037d7bc1a12e8302093f4055ef3c04f75d4476f26c48bb0ae06324884dac37d",
+      "file": "library/polar/nps08-4.mp4"
+    },
+    "138253909": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Point_Arena_Creek_-_April_2023_-_Sarah_Stierch.webm",
+      "sha256": "eb0f1fde02ee1b0397efb895b046e4124e3d63516e7adce657d7e75ca809a887",
+      "file": "library/rain/138253909.webm"
+    },
+    "30": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/very-tall-bamboo-coral/",
+      "sha256": "83527963241e86af793419354a342fa5038704921a86fcf0397d3de177c425f5",
+      "file": "library/marine/30.mp4"
+    },
+    "88": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-playlist-best-jellyfish/",
+      "sha256": "4a43dac46c276edd8ceb258dea9cfaa3afc800d8b21a8725910739a54b22148d",
+      "file": "library/marine/88.mp4"
+    },
+    "bow": {
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Forward_View_of_CCGS_McIntyre_Bay.webm",
+      "sha256": "258e28a4cd80cc63039a14efa853daf31fdbfc1d4ed7eabb3bd7d7ca84004b2d",
+      "file": "look/bow.webm"
+    },
+    "26114812": {
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Datasets_supporting_the_article_from_Sailfish_generate_foraging_opportunities_for_seabirds_in_multi-species_predator_aggregations/26114812",
+      "sha256": "1cbd1110567ca059c9a5ed542258d7995e8d12b7d5649a923666ed3fea1ffd12",
+      "file": "library/marine/26114812.mp4"
+    },
+    "sv5587": {
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/5587/",
+      "sha256": "514fb0ce2173aa96bda3a004052e692091553bbf5ff7488f189661baa47c8e30",
+      "file": "library/polar/sv5587.mp4"
+    },
+    "logo": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "repo:skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4",
+      "sha256": "443be73b41cbcef6ae533dc16f843ba701cf9ef44240d33c6ea0e0a912cb421a",
+      "file": "end/logo.mp4"
+    },
+    "cta": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "sha256": "6f4566cf2132eb317a0dbb8c84d0f0b8d488151078ab68cf5ac833bea016548f",
+      "file": "end/build_end.py"
+    },
+    "score": {
+      "id": "ocean-currents",
+      "kind": "music",
+      "title": "A Line in the Water",
+      "path": "score.wav",
+      "sha256": "cd2141eb39a7ee84fe6742ccc6de50d7e6939954c1939d97fade78bceaaa20c3",
+      "used_in": "Ocean full film including credits and ending excluding logo",
+      "licence": "own",
+      "commercial_use": "yes",
+      "credit": "Original instrumental score for Earnalism, composed programmatically with AI assistance",
+      "source_url": "repo:score/currents.py",
+      "generator": {
+        "path": "currents.py",
+        "sha256": "4d8ef6a931ae33e423bec79b719879230e824f89eb22c9e9a399820f4fc80fb6",
+        "licence": "MIT (SPDX identifier in generator source)",
+        "tools": [
+          "NumPy 2.4.6 BSD-3-Clause",
+          "SoundFile 0.14.0 BSD-3-Clause",
+          "libsndfile 1.2.2 LGPL-2.1-or-later"
+        ],
+        "method": "Local additive synthesis. All pitched notes, accents and delay tails synthesized here. No sampled sounds, outside music, weights or online generator. Input narration controls gain only."
+      },
+      "inputs": {
+        "../Ocean-voice-level-v4.wav": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065",
+        "../Ocean-v2.en.srt": "42bbad264bcae8830b7191a547d76ebda9f619f9c1ccc0228cf1df274feda8bc",
+        "cues.json": "089898633b31e135e0b0819a68fdafc0ac059d27b69eee58ee6fa46f7857342c",
+        "cue-sheet.json": "19f20c3e699e65455a5b96f269ce32dcc16a4dc2670ec924c8a54442af293a5f",
+        "levels.json": "0d76a404a3ea51963200b6c28c3d30bf5bbe4c9864af2b15ff7037e4e89b19da"
+      },
+      "duration_s": 531.75,
+      "review": "Unheard. Final mix, independent listening, recognizer checks and platform claim review pending.",
+      "ledger_date": "2026-12-26",
+      "file": "score-full/score.wav",
+      "exclusive_claim": false,
+      "licence_evidence": {
+        "path": "score/currents.py",
+        "sha256": "4d8ef6a931ae33e423bec79b719879230e824f89eb22c9e9a399820f4fc80fb6"
+      }
+    },
+    "turn": {
+      "licence": "own",
+      "commercial_use": "yes",
+      "sha256": "e5855bfc380d95bf8ca9ac307e3d9bd48bc0e58dca2f566365c97b89065eb355",
+      "file": "turn.py"
+    },
+    "13472": {
+      "file": "library/polar4/13472.mp4",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13472/",
+      "sha256": "6eaf33934e079626a855d3e4abf4c9cd82b28d867f7f21f1a58b652fdf913b9f"
+    },
+    "13475": {
+      "file": "library/polar4/13475.mp4",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13475/",
+      "sha256": "80851c70141cd1a4f31d5407c5dc1d1d70d9e9806abf0d1debb52fc3209fbc52"
+    },
+    "13477": {
+      "file": "library/polar4/13477.mp4",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13477/",
+      "sha256": "7ea6a158f352daea945581b85932ab120e3538ff75f068a5e9d38f0fee5e8c2b"
+    },
+    "92787573": {
+      "file": "library/sea4/92787573.ogv",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_04.ogv",
+      "sha256": "0e40bec2ef46ed2e13d76a6463fe421137f16239550dc1be32809db40be0acfc"
+    },
+    "river": {
+      "file": "library/polar/nps11-1.mp4",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd11.htm",
+      "sha256": "93bfd10170e90bf7a5e1cc504a5a0adafb240027b5953c9a75c73f54a5973194"
+    },
+    "92787551": {
+      "file": "library/sea4/92787551.ogv",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves.ogv",
+      "sha256": "e2292707c48b946d99327983b574c7da1951a2b95af67c71bf58ad46ecbffebc"
+    },
+    "92787550": {
+      "file": "library/sea4/92787550.ogv",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_03.ogv",
+      "sha256": "13ed4e339cfedc36931bdbee9cb37622a77059d1e8b35ad980fd2dc759b6922d"
+    },
+    "harbor": {
+      "file": "library/surface/harbor.mp4",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://npgallery.nps.gov/AssetDetail/09020b83-5e2f-4855-ada1-53782e2665e1",
+      "sha256": "05cfdf2b5a9e8f0054723c17f70e66a73f5fe5d182217e2d90b9a3751366062a"
+    },
+    "river7": {
+      "file": "library/polar/nps11-0.mp4",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd11.htm",
+      "sha256": "ab638d333b2c7b0142a758c94d4deb6f1bf257b44d807e557bedadd611cc8a6a"
+    },
+    "wave7": {
+      "file": "library/sea4/92787549.ogv",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_02.ogv",
+      "sha256": "45ef2053aa3c740e292ca4a2b4eed78b673d9a0184712c9f2a2e1df36efbf4f7"
+    },
+    "ray": {
+      "file": "library/marine/60.mp4",
+      "source_url": "https://oceanexplorer.noaa.gov/news/fish-distribution/",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "sha256": "48a92378af948a6729aca32ed7a7d7366c472429863f68bc7700f89e0c73ca99"
+    },
+    "4": {
+      "file": "library/marine/4.mp4",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/unknown-isopod/",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "sha256": "2dc4150cbafc97acb7dc9520daa69da9387e744b3d6bc80a55f0bbab3750698c"
+    },
+    "11447823": {
+      "file": "library/marine/11447823.mp4",
+      "source_url": "https://rs.figshare.com/articles/media/Video_S2_from_Linking_hunting_weaponry_to_attack_strategies_in_sailfish_and_striped_marlin/11447823",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "sha256": "2a848280a08bbbce6273586f7dec37671748bd51def74bad16e3e58254978875"
+    },
+    "acadia": {
+      "file": "library/surface/acadia.mp4",
+      "source_url": "https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "sha256": "3b9c2f22db35d66c279017e672c1b70413219ebff8064313fd651ea9416a9ac6"
+    },
+    "polar-sunrise": {
+      "file": "pl07-4k-r12.png",
+      "sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": null
+    },
+    "nasa-iss071e067117": {
+      "file": "source-iss071e067117.jpg",
+      "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS071&roll=E&frame=67117"
+    },
+    "nasa-night-lights-2012-13500": {
+      "file": "night.jpg",
+      "sha256": "43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg"
+    },
+    "derived-day-8192-jan-mv2-encoding": {
+      "file": "day_8192.png",
+      "sha256": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg"
+    },
+    "model26": {
+      "file": "finish26.py",
+      "sha256": "a61dcba9ecc66869c7890b6aa899ddf9df1e30d08752b0ffb748a2c4c3db31b2",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": null
+    },
+    "nasa-cloud-2048": {
+      "licence": "public-domain",
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.tif",
+      "commercial_use": "yes",
+      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+      "file": "cloud_combined_2048.tif"
+    },
+    "orbit27": {
+      "file": "orbit27.cpp",
+      "sha256": "2d83fe93e15bd0151af469ecaddf9aacbea3152daeae85cbc296b02d93911f85",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "sections27": {
+      "file": "sections27.cpp",
+      "sha256": "8985f8d6145e561607cd544fff255ee034b2d48f110c976429321517403552d9",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "direct27": {
+      "file": "direct27.py",
+      "sha256": "b71a9e306b26cd4b0430c3a6a7b8f4759ac790b4e689133d2ccf490944a5520c",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "tide27": {
+      "file": "tide27.py",
+      "sha256": "c9b22019112517ea4fa29290f018a4f3c96e2fef14e6fa24e9f9c1658dcbdd15",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "orchestration27": {
+      "file": "sessions/balance27/orchestration.wav",
+      "sha256": "8981d454cd5d49fa6ca3d30b556ae8c01590f870b218aa8b5e6481b8b6d5ae1e",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "membrane-15": {
+      "file": "membrane/104.mp4",
+      "sha256": "417e732eeebe23aa8ca22eeb19dca3bb77475529cfcc7a352b692863bf8e550e",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "membrane-19": {
+      "file": "membrane/139.mp4",
+      "sha256": "6f3c6be736066b39c85855ebfec6d6d29ffb5188978092a45ae1fba9e87fa7fa",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "rise28": {
+      "file": "sessions/v28/sunrise.jpg",
+      "sha256": "57b76bf9d38a27d174065c361b614292ee91d6a41fe2e3c41594e5bd6b660535",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS067&roll=E&frame=264803"
+    },
+    "set28": {
+      "file": "sessions/v28/twilight.jpg",
+      "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS071&roll=E&frame=67117"
+    },
+    "biology28": {
+      "file": "biology28.cpp",
+      "sha256": "4ed5073546a6d1170d3078d84b9324eb688ba71c43cb143c30a5d7a2a972dcae",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "direct28": {
+      "file": "direct28.py",
+      "sha256": "f522621d3137a47a9035722601664d3a26b4ee68170098643cf3adc3f6a6f704",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "sun28": {
+      "file": "sun28.cpp",
+      "sha256": "818bdbd83509b51451e004e832f036be8675ee747255dc53183dc743362650ba",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "ray28": {
+      "file": "limb28.cpp",
+      "sha256": "7e7493fdfe403d98d29c073f47eb27a307f4afc0f09bf23758ef5cf98e685105",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "proof28": {
+      "file": "proof28.py",
+      "sha256": "b123d6c3abb33ceaf2b0e166a1b9edd35144466c7520c7798447851400bf1851",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "sunproof28": {
+      "file": "sun28.py",
+      "sha256": "8633ded64d97d15d593277852037e8647899fe3ad641d66194270db29a96f43e",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "tide28": {
+      "file": "tide28.py",
+      "sha256": "a51492c783ea905b41d5957f301ae2221c4344247169cd955af68938981525df",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "ship28": {
+      "file": "ship28.py",
+      "sha256": "e1b5e9069d5e2a579ccc25fbb2ea36c6b301652569afe58b97aeaeb84724d370",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "mesh28": {
+      "file": "ship28.cpp",
+      "sha256": "2c0f9b2e16d065e35db1750da181d4c7ac8f0a5e921dfdbea39aca9f1e55e67c",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "hull28": {
+      "file": "ship28b.py",
+      "sha256": "3f3607cc433f07ae73b93c21e3cb184e2993cdf85dd9d9bd97a1b2b52108a268",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "angle28": {
+      "file": "ship28b.cpp",
+      "sha256": "0521e3ee915d99fd544f36a28eee854a15f95979aea7ac637f2b50aedeaaf658",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "accents28": {
+      "file": "accents28.py",
+      "sha256": "961b13723b6726e79f233a2d4f2aa94e646145a08f59d63f611a70aa16410428",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "salts28": {
+      "file": "salts28.py",
+      "sha256": "493ac33dd2c85a423e876e69dc9d008105868e580573ae7ef8e20344094804d4",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "resolve28": {
+      "file": "resolve28.py",
+      "sha256": "1ea975868e6cbd6acea2b863ac6392160f8815ac719ab5d1f44a281d29f52ef5",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "lake29": {
+      "file": "sessions/v29/165969096.webm",
+      "sha256": "c556d6784e8e13fd523722357612792a9820bc53e84f7e4f6fe2d53bfbefe1f0",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adult_Lake_Trout_(15540496917).webm"
+    },
+    "sun29": {
+      "file": "sun29.cpp",
+      "sha256": "f0ac287c304136f8d138f0b87e7dea370e3c25f27fadc6d14e3f5ddaeca51966",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "sun29py": {
+      "file": "sun29.py",
+      "sha256": "38b6127e1f8d13dcac96ed6f685e64699dfce07d75d5fd4796b3ab30b2c09271",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "globe29": {
+      "file": "globe29.cpp",
+      "sha256": "c51d8d324a0d2c6620b98e8f53977f2951570f502ff597b9c09e7073fce17a8d",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "globe29py": {
+      "file": "globe29.py",
+      "sha256": "8013514e0c9b11a1e5346f76a194836a02fd30a4e692e13a38ac35f6c0016116",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "runoff29": {
+      "file": "runoff29.py",
+      "sha256": "a35fe615ad95ce2f97910425c1db08d0e82b21e9b3c4785da7d4c2d12d0ea2cc",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "field29": {
+      "file": "field29.py",
+      "sha256": "195ceee8f69b9adb7cfe668d1c43609cfca7b39883374e73a7bd0e804506e42b",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "bridge29": {
+      "file": "bridge29.py",
+      "sha256": "bd3842958b63f1fa6920ac7bb886e6659aa9970d63092d5403b714d98e7834f6",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "stripe29": {
+      "file": "stripe29.py",
+      "sha256": "f8b0c162f8e7aea93b6566d2d479b011772a73bf528d6b700ef371cc55e762e8",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "plan29": {
+      "file": "plan29.py",
+      "sha256": "0378481084cf93c3223e96b1364179be25fb63f7d96709aee1ae5a3c918f3cf7",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "hull30": {
+      "file": "hull30.cpp",
+      "sha256": "fa45218313c2b2b1d4f62f81f9cd0296603033ad934cf32e46c1619c712b6ec9",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "hull30py": {
+      "file": "hull30.py",
+      "sha256": "54e55903c27b17a06f6971322ddf03a0f1503d212067b1dc17bae4abb951cf65",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "mineral30": {
+      "file": "mineral30.cpp",
+      "sha256": "b34a43c783c0cef7120a4cfa73017976a2388561f31e18300cc1ed05debed153",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "draft30": {
+      "file": "draft30.py",
+      "sha256": "6950210c4b06637e2e4233ad59f94dc70df5c622914e1c72ac95339d71b8de5a",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "field30": {
+      "file": "field30.py",
+      "sha256": "b187d6112153c2e65ae74e2ced02407b8cb181fe37bd9aa1be018db2824d999b",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "weather30": {
+      "file": "weather30.py",
+      "sha256": "65fbd445258e6cca5fae37e15d4c5c850f55eaaef99987cd85b8fe0b053d5234",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "coda30": {
+      "file": "coda30.py",
+      "sha256": "d8d0dc1ffe6ff953ee31e861969cfffcde3829ec073005a35a2be00e48e53486",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "plan30": {
+      "file": "plan30.py",
+      "sha256": "6af04f32fdb815c9d602c130cf1c271b821a50ab9de188c20d27f97e28783e2c",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "mineral31": {
+      "file": "mineral31.cpp",
+      "sha256": "be265c5c8d72a91875fac00b872e215d5123d8d33d44138c2feb74572c8bb8a5",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "fresh31": {
+      "file": "fresh31.cpp",
+      "sha256": "784317ba4efea7c1e8c04e82eb0a93456e7ba4fd70e56245d38dfa42d00eec74",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "winter31": {
+      "file": "winter31.py",
+      "sha256": "ee932155901b14e8e7f4671cc7deebc5505897095aa7db8f92b4a30e5e349842",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "field31": {
+      "file": "field31.py",
+      "sha256": "23874eb5dfe7f707ed12c59a47418a342719a4e3e05be81b4ac8194b8a1435e7",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "fracture31": {
+      "file": "fracture31.py",
+      "sha256": "22791edcb7caf9495fa49a256a7641693ab2949004c66bf6565ec76797725e6d",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "overturn31": {
+      "file": "overturn31.py",
+      "sha256": "d53d802b145897477ee677aff3325da43128bc05c3c102559ccbd9d978be4c23",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "coda31": {
+      "file": "coda31.py",
+      "sha256": "c72b612b04d419d65d0f07cce8f7776a0d06bd2262b21f73f08d27342f5355f8",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "plan31": {
+      "file": "plan31.py",
+      "sha256": "bffa2a5276d345856deb5396a2b2fdabe4eff680882ecf00f6ea39022d86a161",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "mineral32": {
+      "file": "mineral32.cpp",
+      "sha256": "d96527819d1408a3715910834acb407249b8a554d2d81027a9cf02765702361d",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "layers32": {
+      "file": "layers32.py",
+      "sha256": "5567b75159b418ffbd3980cc94ee480f1e11cf4d12765967d112cacbd3bf9e72",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "field32": {
+      "file": "field32.py",
+      "sha256": "53248a21d62673fee31d78055d9e176215f04164895ce0bc9ef1add1a80ed544",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "fracture32": {
+      "file": "fracture32.py",
+      "sha256": "44c5d1b006c3861f4aa58194225d78667a31bc752f48337288e56fe1c3e7b31a",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "harbor32": {
+      "file": "harbor32.py",
+      "sha256": "885ce5a9acbd0810519b6eab48f5cc506647599e17c3c8dd653b05b5aa980233",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "pulse32": {
+      "file": "pulse32.py",
+      "sha256": "fdcabce19bfd206dd55bd3303088944fbc3a694939febc2139c8200fad00d56a",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "plan32": {
+      "file": "plan32.py",
+      "sha256": "03f97149115685c5eead7f7668bd3d5fc720e99d157879058bb628b55bdfbc1a",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "pancheck32": {
+      "file": "pancheck32.py",
+      "sha256": "576f9e10818261fd46e15bb066bac16e4b6f952c931d1c7ea4ffbd5f80cc0a49",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "tracking32": {
+      "file": "tracking32.py",
+      "sha256": "764b3e80930bccc38c8e2ce86d5d021058b141db5ff0061a88bab10c8e1eae22",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "field33": {
+      "file": "field33.py",
+      "sha256": "135fe3b6abf138d1f7e122795a02149f6f69d17b4e8b3f2da41bbd51239dcd6d",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "examples33": {
+      "file": "examples33.py",
+      "sha256": "baae5edbc23f0f8282f75fc9a8f9e77b4683e6a559e07d01094c67d66b004d6e",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "fracture33": {
+      "file": "fracture33.py",
+      "sha256": "65651a919e051a15799cb6ae75cf3c9cde06a9228658aaee75407ee9b3f149c3",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "mux33": {
+      "file": "mux33.py",
+      "sha256": "2054edcfd07afaaab0734450e0d2b0eb5a3ae34f49c1451cb1a6a24a600666ab",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "plan33": {
+      "file": "plan33.py",
+      "sha256": "55034f63578eb88b44339fa221645fcc58bf802855090da11e888cfbd509190b",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "field34": {
+      "file": "field34.py",
+      "sha256": "5a4907618ff9924a54d98d44f5e7dbaade5bc5f1e3b66fe87c1c4414515f4c85",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "line34": {
+      "file": "line34.py",
+      "sha256": "e60a23e554c83e9351b3d20d1527741c680fe375392b7f185bf415e1ed3cc695",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "draft34": {
+      "file": "draft34.py",
+      "sha256": "b22249faae5c694d0178b7a390aa79ec3c3ecbf11370a3f4c3d511b15e5591f7",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "labels34": {
+      "file": "labels34.py",
+      "sha256": "64f462835adc2ce274f9ca1d41b05a4b68676dd2519127b1bb4a6643787581b5",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "drift34": {
+      "file": "drift34.py",
+      "sha256": "b4ef3f39211a6e770917a4c6b8f39b701c32deaaf4586cc5139e7aab8b187273",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "credits34": {
+      "file": "credits34.py",
+      "sha256": "fb8ff256e994dd5af08c3fa8680c68918c18004d54a08df34659403a7dc8b2da",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "mux34": {
+      "file": "mux34.py",
+      "sha256": "2b7b75fd2511a40c56654c3ff556df5885bf41645e3e2adccb2d8d03c5d05162",
+      "licence": "own",
+      "commercial_use": "yes"
+    },
+    "plan34": {
+      "file": "plan34.py",
+      "sha256": "a20660baddf759b3183c6829b6c0545a0078c9b663526745e4706e0c3154e79e",
+      "licence": "own",
+      "commercial_use": "yes"
+    }
+  },
+  "cue_sheet": [
+    {
+      "at": 0,
+      "kind": "hook",
+      "scene": "Midnight harbour",
+      "mood": "Startled curiosity",
+      "hit": "Glass D to A over low bowed D, falling third and step"
+    },
+    {
+      "at": 8.18,
+      "kind": "turn",
+      "scene": "Ship",
+      "mood": "Weight",
+      "hit": "Low fifth falls"
+    },
+    {
+      "at": 19.945,
+      "kind": "lift",
+      "scene": "Painted line",
+      "mood": "Attention",
+      "hit": "Bring back glass above measured pizzicato"
+    },
+    {
+      "at": 45.53,
+      "kind": "lift",
+      "scene": "Displacement",
+      "mood": "Clarity",
+      "hit": "Lift the melody into a sixth"
+    },
+    {
+      "at": 81.37,
+      "kind": "lift",
+      "scene": "Dive",
+      "mood": "Wonder",
+      "hit": "Answer high glass with warm lower plucks"
+    },
+    {
+      "at": 114.47,
+      "kind": "turn",
+      "scene": "Osmosis",
+      "mood": "Discovery",
+      "hit": "Two interlocking plucks"
+    },
+    {
+      "at": 138.175,
+      "kind": "lift",
+      "scene": "Midnight",
+      "mood": "Alarm",
+      "hit": "Invert contour over dark pedal"
+    },
+    {
+      "at": 159.46,
+      "kind": "turn",
+      "scene": "Adaptation",
+      "mood": "Relief",
+      "hit": "Open up the harmony"
+    },
+    {
+      "at": 181.235,
+      "kind": "lift",
+      "scene": "Bays",
+      "mood": "Expectation",
+      "hit": "High harmonics over alternating bass"
+    },
+    {
+      "at": 215.415,
+      "kind": "turn",
+      "scene": "Four degrees",
+      "mood": "Suspense",
+      "hit": "Thin to floating glass"
+    },
+    {
+      "at": 236.86,
+      "kind": "lift",
+      "scene": "Ice",
+      "mood": "Stillness",
+      "hit": "Ring high octaves"
+    },
+    {
+      "at": 245.965,
+      "kind": "turn",
+      "scene": "Salt water",
+      "mood": "Contrast",
+      "hit": "Low reply in bowed fifths"
+    },
+    {
+      "at": 282.285,
+      "kind": "lift",
+      "scene": "Pull back",
+      "mood": "Awe",
+      "hit": "Widen strings and restore theme"
+    },
+    {
+      "at": 309.65,
+      "kind": "turn",
+      "scene": "Ocean loop",
+      "mood": "Motion",
+      "hit": "Circle the chord"
+    },
+    {
+      "at": 328.445,
+      "kind": "turn",
+      "scene": "Removing salt",
+      "mood": "Doubt",
+      "hit": "Dark pedal fades out"
+    },
+    {
+      "at": 342.67,
+      "kind": "silence",
+      "scene": "Ocean stops?",
+      "mood": "Suspension",
+      "hit": "Voice alone through No"
+    },
+    {
+      "at": 346.21,
+      "kind": "lift",
+      "scene": "Wind",
+      "mood": "Release",
+      "hit": "Fresh attack in upper strings"
+    },
+    {
+      "at": 364.535,
+      "kind": "lift",
+      "scene": "Rain",
+      "mood": "Intimacy",
+      "hit": "Separate droplets in stereo"
+    },
+    {
+      "at": 400.425,
+      "kind": "lift",
+      "scene": "Stream",
+      "mood": "Momentum",
+      "hit": "Double the pluck pulse"
+    },
+    {
+      "at": 412.845,
+      "kind": "turn",
+      "scene": "Seafloor",
+      "mood": "Mystery",
+      "hit": "Drop the register"
+    },
+    {
+      "at": 426.44,
+      "kind": "lift",
+      "scene": "Salt budget",
+      "mood": "Inquiry",
+      "hit": "Restate opening question"
+    },
+    {
+      "at": 459.29,
+      "kind": "lift",
+      "scene": "Morning",
+      "mood": "Hope",
+      "hit": "Shift towards major"
+    },
+    {
+      "at": 470.97,
+      "kind": "resolve",
+      "scene": "Harbour",
+      "mood": "Recognition",
+      "hit": "Opening motif with raised third"
+    },
+    {
+      "at": 488.75,
+      "kind": "hold",
+      "scene": "Last frame",
+      "mood": "Reflection",
+      "hit": "Bloom into sustain"
+    },
+    {
+      "at": 490.75,
+      "kind": "resolve",
+      "scene": "Credits",
+      "mood": "Warmth",
+      "hit": "Carry theme in long phrases"
+    },
+    {
+      "at": 514.75,
+      "kind": "lift",
+      "scene": "Next glimpse",
+      "mood": "Anticipation",
+      "hit": "High suspended answer"
+    },
+    {
+      "at": 520.75,
+      "kind": "logo",
+      "scene": "Logo",
+      "mood": "Brand",
+      "hit": "Reserve for logo audio"
+    },
+    {
+      "at": 523.75,
+      "kind": "resolve",
+      "scene": "Subscribe",
+      "mood": "Home",
+      "hit": "Final tonic"
+    }
+  ],
+  "score_asset": "score",
+  "look_proof": {
+    "maker": "Codex",
+    "verdicts": {
+      "realism": "COMPARABLE",
+      "depth": "COMPARABLE",
+      "motion": "COMPARABLE",
+      "finish": "COMPARABLE",
+      "sound": "COMPARABLE"
+    },
+    "sha256": "5811c8b0719387bc225ddd094608b2769dcc3d9b65661e7b1d30df9ec3149b1f",
+    "benchmark_sha256": "862b06e0cc60e1bb45c0723c829b92d1fd618f1ab70469b47b79dd07287fcd8e",
+    "reviewer": "sea05_critic",
+    "coverage": "Sampled look review and targeted motion retest at 5.5, 12–19 and 20 s. Sound inherits Sea-05 actual mono listening at 12, 35 and 50 seconds against Earth at 42 and 108 seconds. Packet and timing identity verified via ffmpeg framehash. No complete playback or stereo approval.",
+    "remaining": "Contact line slightly smooth. Require close profile for full-film gill instruction. Full film HOLD."
+  }
+}
