@@ -1399,3 +1399,24 @@ Asked "Should Thakurda go out as the one full film first?", the owner answered "
   full film; their part-only work (recaps, word cards, part openings, endings and thumbnails) waits.
 - The length check accepts it as `"length_exemption": "DT"` (about 30 minutes, ceiling 33:00); no other film.
 - Unchanged: every review, gate, rights and money rule, and that the owner uploads and publishes.
+
+## DU. 27 December 2026: storage is cleared after every render (standing)
+
+The owner asked: "Why the storage is becoming the blocker every time? Isn't there any permanent periodical way to get
+the necessary storage available?" Shown the rule below and asked "Should I record this storage rule in the repo so
+every agent follows it?", the owner answered "Record the storage rule" (the button's words).
+
+The rule, for every film and every agent:
+
+1. Keep the newest verified master, the one before it, anything uploaded or published, and all captions, reports,
+   reviews and checksums.
+2. After a newer master passes its checksum and decodes cleanly, delete without asking: older master exports, and the
+   agent's own temporary renders and frames from the Ocean and Thakurda working and delivery folders (and the same
+   folders of any later film).
+3. Never delete source footage, narration, music, stills, anything in git, uploaded files, or anything outside those
+   folders. Do not touch a folder a running job is using.
+4. Keep one copy of each master, not two.
+5. Check free space before each render and clean up after it. List what was removed and the free space before and after.
+
+It widens no other authority: no spending, publication, rights or release rule changes, the render guard's level stays,
+and an action a tool's own safety check refuses is not worked around.
