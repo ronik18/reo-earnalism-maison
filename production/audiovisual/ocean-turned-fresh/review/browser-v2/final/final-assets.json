@@ -1,0 +1,2352 @@
+{
+  "schema": "eav.ocean-final-rights/1",
+  "film": "What If the Ocean Turned Fresh Overnight?",
+  "master_sha256": "71738ae28e4f4c4783ec0bd324b1d71fd6170ddbb308fd2e84833103f2d1e7ef",
+  "policy": "Every listed asset has a licence statement, credit and SHA-256. Publication remains owner-controlled.",
+  "assets": [
+    {
+      "id": "12204356",
+      "file": "library/marine/12204356.MP4",
+      "sha256": "7bf666b02415745b52e296db36dd66126790c084eaf518548f833b86de20bd78",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_2_Assessing_White_Shark_Carcharodon_carcharias_Behavior_Along_Coastal_Beaches_for_Conservation-Focused_Shark_Mitigation_MP4/12204356",
+      "credit": "Colefax, Andrew P.; Kelaher, Brendan P.; Pagendam, Daniel E.; Butcher, Paul A. (2020). Video_2_Assessing White Shark (Carcharodon carcharias) Behavior Along Coastal Beaches for Conservation-Focused Shark Mitigation.MP4. Frontiers. Media. https://doi.org/10.3389/fmars.2020.00268.s004",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-12204356"
+      }
+    },
+    {
+      "id": "real",
+      "file": "look/real.mp4",
+      "sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74",
+      "licence": "Earnalism original render incorporating CC0 1.0 bow footage",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism Ocean original derivative; underlying bow footage credited to Extemporalist.",
+      "rights_registry_release": "CLEAR_FOR_LISTED_CUTS",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "look/real.mp4",
+        "prior_registry_status": [
+          "HOLD"
+        ],
+        "shots": [
+          2,
+          78
+        ],
+        "dependencies": [
+          "bow",
+          "look/real.cpp"
+        ],
+        "review": "Original procedural hull and CC0 footage. No third-party mark in the used ranges.",
+        "snapshots": {
+          "Forward_View_of_CCGS_McIntyre_Bay.html": "56aaaed2c5e66dd23bbd8fa68823018322e30f110c82ba1f72c38b3dcc0511ac"
+        }
+      }
+    },
+    {
+      "id": "22248161",
+      "file": "library/marine/22248161.MP4",
+      "sha256": "2b92c3824d8827a8e6ebd8c07c940ccf2ac10786604891605ed4d3b9a4368e91",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Supp_Video_2_Marlin_attack_behaviour_from_California_sea_lions_interfere_with_striped_marlin_hunting_behaviour_in_multi-species_predator_aggregations/22248161",
+      "credit": "Hansen, M. J.; Kurvers, R. H. J. M.; Licht, M.; Häge, J.; Pacher, K.; Dhellemmes, F.; et al. (2023). Supp_Video_2. Marlin attack behaviour from California sea lions interfere with striped marlin hunting behaviour in multi-species predator aggregations. The Royal Society. Media. https://doi.org/10.6084/m9.figshare.22248161.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-22248161"
+      }
+    },
+    {
+      "id": "box",
+      "file": "box/section.cpp",
+      "sha256": "5d1d300541318cb029e6c6500091860ddd4f0f3cf9d6e49d7ec24948d4d1116a",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "full-box"
+      }
+    },
+    {
+      "id": "22248158",
+      "file": "library/marine/22248158.MP4",
+      "sha256": "7140a292fa957ec059f310c4c9365fc92f4cb0a7360cec684650bcbb70499621",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Supp_Video_3_Sea_lion_attack_behaviour_from_California_sea_lions_interfere_with_striped_marlin_hunting_behaviour_in_multi-species_predator_aggregations/22248158",
+      "credit": "Hansen, M. J.; Kurvers, R. H. J. M.; Licht, M.; Häge, J.; Pacher, K.; Dhellemmes, F.; et al. (2023). Supp_Video_3. Sea lion attack behaviour from California sea lions interfere with striped marlin hunting behaviour in multi-species predator aggregations. The Royal Society. Media. https://doi.org/10.6084/m9.figshare.22248158.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-22248158"
+      }
+    },
+    {
+      "id": "11",
+      "file": "library/marine/11.mp4",
+      "sha256": "7a6428e3abac293f7cf6a986819a8043139cec56791e480c7b3394ec7ab537d7",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/cuskeel-3/",
+      "credit": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-11"
+      }
+    },
+    {
+      "id": "20",
+      "file": "library/marine/20.mp4",
+      "sha256": "8918d368368ea08af31b431cea4bd93b927a8436c8c5ff15a1ac19d5e8f67861",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/cuskeel-2/",
+      "credit": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-20"
+      }
+    },
+    {
+      "id": "membrane",
+      "file": "membrane/osmosis.cpp",
+      "sha256": "4a3dc6bb5ceca8a0477aac3bee094cf53b79f67eb42c3e8891b4aa7065ce3f94",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "full-membrane"
+      }
+    },
+    {
+      "id": "79",
+      "file": "library/marine/79.mp4",
+      "sha256": "bfab8a544b7cd7db38add5550931663a1132853cdec6a24af569716321723a89",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1605-pizzafish/",
+      "credit": "NOAA Ocean Exploration, 2016 Deepwater Exploration of the Marianas",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-79"
+      }
+    },
+    {
+      "id": "83",
+      "file": "library/marine/83.mp4",
+      "sha256": "9c977b21360f557f37b1a8df5d6be616a9f944602a7cccd70799a6e949e08804",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1905-monkfish/",
+      "credit": "NOAA Ocean Exploration, Deep Connections 2019",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-83"
+      }
+    },
+    {
+      "id": "155139673",
+      "file": "library/rain/155139673.webm",
+      "sha256": "17dfe6e9154647ab7bb1942227d1a38cdcde2f3afc00bc75684b62c9abc24e39",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Misty_river.webm",
+      "credit": "Digitura / Misty river.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-155139673"
+      }
+    },
+    {
+      "id": "136745169",
+      "file": "library/rain/136745169.webm",
+      "sha256": "6767eeb08fddc6be9cd70c7bfc1b79410f08f8f5685ba3cee0a73a9e959d1190",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_brook_flows_into_Adyr-Su_river.webm",
+      "credit": "Alexander Roumega / A brook flows into Adyr-Su river.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-136745169"
+      }
+    },
+    {
+      "id": "134286652",
+      "file": "library/rain/134286652.webm",
+      "sha256": "845a6e0ac7321cc96666757822ff42b122f79657a00b79c86f37ccc3dd8a8b83",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jorefjordens_naturreservat_och_S%C3%A4vhedkilarna_norrifr%C3%A5n.webm",
+      "credit": "André Jernung / Jorefjordens naturreservat och Sävhedkilarna norrifrån.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-134286652"
+      }
+    },
+    {
+      "id": "20444930",
+      "file": "library/polar/20444930.mp4",
+      "sha256": "9fef8a00cfade3ac22c25b373e8a285239091f9bff702039bd209fba8da72b5a",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Video_recording_of_broken_ice_floes_from_Observation_of_anomalous_spectral_downshifting_of_waves_in_the_Okhotsk_Sea_Marginal_Ice_Zone/20444930",
+      "credit": "Takuji Waseda, Alberto Alberello, Takehiko Nose, Takenobu Toyota, Tsubasa Kodaira, Yasushi Fujiwara — 10.6084/m9.figshare.20444930.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-20444930"
+      }
+    },
+    {
+      "id": "thule",
+      "file": "library/polar/thule.mp4",
+      "sha256": "670838335f2565f5f53627e23e1e5760f1ed0839fa9c757941af1c2761cf496e",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13478/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA), Nathan Kurtz (NASA/GSFC)",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-thule"
+      }
+    },
+    {
+      "id": "22146224",
+      "file": "library/polar/22146224.mp4",
+      "sha256": "dc64c5d9dc4caabc6c5caea874e1ead3a0d77056f19bd7507ec068f566483ecc",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_2_Ocean_turbulent_boundary-layer_influence_on_ice_crystal_behaviour_beneath_fast_ice_in_an_Antarctic_ice_shelf_water_plume_The_dirty_ice_mp4/22146224",
+      "credit": "Craig Stevens, Natalie Robinson, Gabby O’Connor, Brett Grant — 10.3389/fmars.2023.1103740.s002",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-22146224"
+      }
+    },
+    {
+      "id": "glimpse",
+      "file": "../restore43/ocean-glimpse-earth-render-v1.png",
+      "sha256": "fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": null,
+      "credit": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "render-earth-still-ocean-glimpse"
+      }
+    },
+    {
+      "id": "sv3827",
+      "file": "library/polar/sv3827.mp4",
+      "sha256": "81e910599cba485d3231bfc8624338529ce625b91343918fc1f638fea36fed37",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/3827/",
+      "credit": "NASA Scientific Visualization Studio, Perpetual Ocean, Greg Shirah and Horace Mitchell (NASA/GSFC), Victoria Weeks (HTSI), Hong Zhang (UCLA) and Dimitris Menemenlis (JPL/Caltech)",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-sv3827"
+      }
+    },
+    {
+      "id": "6",
+      "file": "library/marine/6.mp4",
+      "sha256": "85d58774530e9fcb9f2e47afc9ab2626853adf1fc52d36d1e2b46f89efa134ef",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/large-polymetallic-nodules/",
+      "credit": "NOAA Ocean Exploration, 2026 American Samoa ROV + Mapping Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-6"
+      }
+    },
+    {
+      "id": "33",
+      "file": "library/marine/33.mp4",
+      "sha256": "27eea5e10838e5b05cd87ac5e9ab4ff80aba6aa7311f8c1ab19eb2d4f5e61e5b",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/octopus-3/",
+      "credit": "NOAA Ocean Exploration, 2025 Beyond the Blue",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-33"
+      }
+    },
+    {
+      "id": "92787574",
+      "file": "library/surface/92787574.ogv",
+      "sha256": "57df884ea739dc267b20d75cf9ab42512ed74d8a227f71e19b24f7ace4056372",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_05.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 05.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-92787574"
+      }
+    },
+    {
+      "id": "92787580",
+      "file": "library/surface/92787580.ogv",
+      "sha256": "7047be1279e60efbc658d35c65367e78f635ef6ad91a397b5a1f6660411194a6",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_08.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 08.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-92787580"
+      }
+    },
+    {
+      "id": "123174458",
+      "file": "library/rain/123174458.webm",
+      "sha256": "4ce15cba49233c4b268332a4e3fbd551cbd6dbf7641dbf394d805e686b3af097",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rain_at_the_Duck_Pond_in_Sonoma_-_September_2022_-_Sarah_Stierch.webm",
+      "credit": "Sarah Stierch / Rain at the Duck Pond in Sonoma - September 2022 - Sarah Stierch.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-123174458"
+      }
+    },
+    {
+      "id": "128703550",
+      "file": "library/rain/128703550.webm",
+      "sha256": "ef48bf77a5144306c596bac88f599e0e23129858d854c43a4c6bd5a81e18fb6d",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rain_drops_-_Japan_-2016_July_20.webm",
+      "credit": "Nesnad / Rain drops - Japan -2016 July 20.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-128703550"
+      }
+    },
+    {
+      "id": "109379730",
+      "file": "library/rain/109379730.ogg",
+      "sha256": "91240e3f06c5b03bfae2df954cb01f14bedd798669db1b1c05f2645ca430c22f",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Revulet_at_sun_light.ogg",
+      "credit": "Alexander Roumega / Revulet at sun light.ogg",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-109379730"
+      }
+    },
+    {
+      "id": "nps26-1",
+      "file": "library/polar/nps26-1.mp4",
+      "sha256": "e88d10aa91d5e75b4da4f03bc71c296b4c863a20128bb9d67f76d4bedb26467b",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd26.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps26-1"
+      }
+    },
+    {
+      "id": "nps14-0",
+      "file": "library/polar/nps14-0.mp4",
+      "sha256": "9cce4bb55ebfbe9b50cd623d78be4982356a38b8b2b7a1be0eaaadb4ac230cdc",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd14.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps14-0"
+      }
+    },
+    {
+      "id": "nps08-1",
+      "file": "library/polar/nps08-1.mp4",
+      "sha256": "40558743a49f82f5f264ae90727cc793a402a34780ee560bc9e63312dd2166c0",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd08.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps08-1"
+      }
+    },
+    {
+      "id": "nps08-4",
+      "file": "library/polar/nps08-4.mp4",
+      "sha256": "7037d7bc1a12e8302093f4055ef3c04f75d4476f26c48bb0ae06324884dac37d",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd08.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps08-4"
+      }
+    },
+    {
+      "id": "138253909",
+      "file": "library/rain/138253909.webm",
+      "sha256": "eb0f1fde02ee1b0397efb895b046e4124e3d63516e7adce657d7e75ca809a887",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Point_Arena_Creek_-_April_2023_-_Sarah_Stierch.webm",
+      "credit": "Sarah Stierch / Point Arena Creek - April 2023 - Sarah Stierch.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-138253909"
+      }
+    },
+    {
+      "id": "30",
+      "file": "library/marine/30.mp4",
+      "sha256": "83527963241e86af793419354a342fa5038704921a86fcf0397d3de177c425f5",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/very-tall-bamboo-coral/",
+      "credit": "NOAA Ocean Exploration, 2026 American Samoa ROV + Mapping Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-30"
+      }
+    },
+    {
+      "id": "88",
+      "file": "library/marine/88.mp4",
+      "sha256": "4a43dac46c276edd8ceb258dea9cfaa3afc800d8b21a8725910739a54b22148d",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-playlist-best-jellyfish/",
+      "credit": "NOAA Ocean Exploration, 2016 Deepwater Exploration of the Marianas",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-88"
+      }
+    },
+    {
+      "id": "bow",
+      "file": "look/bow.webm",
+      "sha256": "258e28a4cd80cc63039a14efa853daf31fdbfc1d4ed7eabb3bd7d7ca84004b2d",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Forward_View_of_CCGS_McIntyre_Bay.webm",
+      "credit": "Extemporalist, Porpoise Harbour, 2021-05-16",
+      "rights_registry_release": "CLEAR_FOR_LISTED_CUTS",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "look/bow.webm",
+        "prior_registry_status": [
+          "HOLD",
+          null
+        ],
+        "shots": [
+          11
+        ],
+        "review": "CC0 1.0 dedication verified for the source footage, also used by real.",
+        "snapshots": {
+          "Forward_View_of_CCGS_McIntyre_Bay.html": "56aaaed2c5e66dd23bbd8fa68823018322e30f110c82ba1f72c38b3dcc0511ac"
+        }
+      }
+    },
+    {
+      "id": "26114812",
+      "file": "library/marine/26114812.mp4",
+      "sha256": "1cbd1110567ca059c9a5ed542258d7995e8d12b7d5649a923666ed3fea1ffd12",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Datasets_supporting_the_article_from_Sailfish_generate_foraging_opportunities_for_seabirds_in_multi-species_predator_aggregations/26114812",
+      "credit": "Licht, M.; Burns, A. L.; Pacher, K.; Krause, S.; Bartashevich, P.; Romanczuk, P.; et al. (2024). Datasets supporting the article from Sailfish generate foraging opportunities for seabirds in multi-species predator aggregations. The Royal Society. Media. https://doi.org/10.6084/m9.figshare.26114812.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-26114812"
+      }
+    },
+    {
+      "id": "sv5587",
+      "file": "library/polar/sv5587.mp4",
+      "sha256": "514fb0ce2173aa96bda3a004052e692091553bbf5ff7488f189661baa47c8e30",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/5587/",
+      "credit": "NASA Scientific Visualization Studio, Moon Phase and Libration 2026, Ernie Wright (USRA), Noah Petro (NASA/GSFC), James Tralie (eMITS)",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-sv5587"
+      }
+    },
+    {
+      "id": "logo",
+      "file": "end/logo.mp4",
+      "sha256": "443be73b41cbcef6ae533dc16f843ba701cf9ef44240d33c6ea0e0a912cb421a",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "repo:skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "logo-3s"
+      }
+    },
+    {
+      "id": "cta",
+      "file": "end/build_end.py",
+      "sha256": "6f4566cf2132eb317a0dbb8c84d0f0b8d488151078ab68cf5ac833bea016548f",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "full-cta"
+      }
+    },
+    {
+      "id": "score",
+      "file": "score-full/score.wav",
+      "sha256": "cd2141eb39a7ee84fe6742ccc6de50d7e6939954c1939d97fade78bceaaa20c3",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "repo:score/currents.py",
+      "credit": "Original instrumental score for Earnalism, composed programmatically with AI assistance",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "ocean-currents"
+      }
+    },
+    {
+      "id": "turn",
+      "file": "turn.py",
+      "sha256": "e5855bfc380d95bf8ca9ac307e3d9bd48bc0e58dca2f566365c97b89065eb355",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": null,
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "turn"
+      }
+    },
+    {
+      "id": "13472",
+      "file": "library/polar4/13472.mp4",
+      "sha256": "6eaf33934e079626a855d3e4abf4c9cd82b28d867f7f21f1a58b652fdf913b9f",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13472/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA)",
+      "rights_registry_release": "CLEAR_FOR_LISTED_CUTS",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "svs13472",
+        "prior_registry_status": [
+          "HOLD"
+        ],
+        "shots": [
+          25,
+          43
+        ],
+        "review": "Operation IceBridge editorial imagery only. No source audio, third-party insert, visible endorsement or separately credited material in these cuts.",
+        "snapshots": {
+          "13472.html": "2706a370a2fe7f1e326cc718c4e2033bcc0186610ab41aff1c970e48ef26b781",
+          "rights/media.html": "10e96c688e8b67248da114b18ef25541e6b4bcee79946849c4a0c03dc8045583",
+          "rights/svs-terms.html": "f10cb2e7759c303027421aafcd3357e91c70eeb169a026370a5124f99321eb05"
+        }
+      }
+    },
+    {
+      "id": "13475",
+      "file": "library/polar4/13475.mp4",
+      "sha256": "80851c70141cd1a4f31d5407c5dc1d1d70d9e9806abf0d1debb52fc3209fbc52",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13475/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA)",
+      "rights_registry_release": "CLEAR_FOR_LISTED_CUTS",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "svs13475",
+        "prior_registry_status": [
+          "HOLD"
+        ],
+        "shots": [
+          34,
+          61
+        ],
+        "review": "Operation IceBridge editorial imagery only. No source audio, third-party insert, visible endorsement or separately credited material in these cuts.",
+        "snapshots": {
+          "13475.html": "f8a0673f13d0009fab1f80df87343446af6c66d48bc2200c6a2d8875af53eec4",
+          "rights/media.html": "10e96c688e8b67248da114b18ef25541e6b4bcee79946849c4a0c03dc8045583",
+          "rights/svs-terms.html": "f10cb2e7759c303027421aafcd3357e91c70eeb169a026370a5124f99321eb05"
+        }
+      }
+    },
+    {
+      "id": "13477",
+      "file": "library/polar4/13477.mp4",
+      "sha256": "7ea6a158f352daea945581b85932ab120e3538ff75f068a5e9d38f0fee5e8c2b",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13477/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA)",
+      "rights_registry_release": "CLEAR_FOR_LISTED_CUTS",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "svs13477",
+        "prior_registry_status": [
+          "HOLD"
+        ],
+        "shots": [
+          30,
+          44
+        ],
+        "review": "Operation IceBridge editorial imagery only. No source audio, third-party insert, visible endorsement or separately credited material in these cuts.",
+        "snapshots": {
+          "13477.html": "648c6b9d96d016f71832c2190a68ac3923ab1d0633a2c0ba1003f17e8691135e",
+          "rights/media.html": "10e96c688e8b67248da114b18ef25541e6b4bcee79946849c4a0c03dc8045583",
+          "rights/svs-terms.html": "f10cb2e7759c303027421aafcd3357e91c70eeb169a026370a5124f99321eb05"
+        }
+      }
+    },
+    {
+      "id": "92787573",
+      "file": "library/sea4/92787573.ogv",
+      "sha256": "0e40bec2ef46ed2e13d76a6463fe421137f16239550dc1be32809db40be0acfc",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_04.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 04.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "92787573"
+      }
+    },
+    {
+      "id": "river",
+      "file": "library/polar/nps11-1.mp4",
+      "sha256": "93bfd10170e90bf7a5e1cc504a5a0adafb240027b5953c9a75c73f54a5973194",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd11.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps11-1"
+      }
+    },
+    {
+      "id": "92787551",
+      "file": "library/sea4/92787551.ogv",
+      "sha256": "e2292707c48b946d99327983b574c7da1951a2b95af67c71bf58ad46ecbffebc",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves.ogv",
+      "credit": "Mostafameraji / Ocean surface waves.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "92787551"
+      }
+    },
+    {
+      "id": "92787550",
+      "file": "library/sea4/92787550.ogv",
+      "sha256": "13ed4e339cfedc36931bdbee9cb37622a77059d1e8b35ad980fd2dc759b6922d",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_03.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 03.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "92787550"
+      }
+    },
+    {
+      "id": "harbor",
+      "file": "library/surface/harbor.mp4",
+      "sha256": "05cfdf2b5a9e8f0054723c17f70e66a73f5fe5d182217e2d90b9a3751366062a",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://npgallery.nps.gov/AssetDetail/09020b83-5e2f-4855-ada1-53782e2665e1",
+      "credit": "NPS Video, Acadia National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-harbor"
+      }
+    },
+    {
+      "id": "wave7",
+      "file": "library/sea4/92787549.ogv",
+      "sha256": "45ef2053aa3c740e292ca4a2b4eed78b673d9a0184712c9f2a2e1df36efbf4f7",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_02.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 02.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "wave7"
+      }
+    },
+    {
+      "id": "ray",
+      "file": "library/marine/60.mp4",
+      "sha256": "48a92378af948a6729aca32ed7a7d7366c472429863f68bc7700f89e0c73ca99",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/news/fish-distribution/",
+      "credit": "NOAA Ocean Exploration’s 2022 Voyage to the Ridge 3 Expedition",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-60"
+      }
+    },
+    {
+      "id": "4",
+      "file": "library/marine/4.mp4",
+      "sha256": "2dc4150cbafc97acb7dc9520daa69da9387e744b3d6bc80a55f0bbab3750698c",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/unknown-isopod/",
+      "credit": "NOAA Ocean Exploration, 2026 American Samoa ROV + Mapping Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-4"
+      }
+    },
+    {
+      "id": "11447823",
+      "file": "library/marine/11447823.mp4",
+      "sha256": "2a848280a08bbbce6273586f7dec37671748bd51def74bad16e3e58254978875",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Video_S2_from_Linking_hunting_weaponry_to_attack_strategies_in_sailfish_and_striped_marlin/11447823",
+      "credit": "Hansen, M. J.; Krause, S.; Breuker, M.; Kurvers, R. H. J. M.; Dhellemmes, F.; Viblanc, P. E.; et al. (2020). Video S2 from Linking hunting weaponry to attack strategies in sailfish and striped marlin.. The Royal Society. Media. https://doi.org/10.6084/m9.figshare.11447823.v2",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-11447823"
+      }
+    },
+    {
+      "id": "acadia",
+      "file": "library/surface/acadia.mp4",
+      "sha256": "3b9c2f22db35d66c279017e672c1b70413219ebff8064313fd651ea9416a9ac6",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e",
+      "credit": "NPS Video, Acadia National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-acadia"
+      }
+    },
+    {
+      "id": "nasa-bmng-jan-21600",
+      "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+      "credit": "Blue Marble: Next Generation: NASA Earth Observatory.",
+      "licence": "NASA Images and Media Usage Guidelines (United States: generally not subject to copyright; use without explicit permission if factual and not implying endorsement; NASA acknowledged as source). Page read 2026-12-17. Route: NASA's own published conditions of use (NASA does not sign licences); no territorial limit is stated in them; this is not a worldwide public-domain claim.",
+      "commercial_use": "yes",
+      "verification": "Upstream Earth registry digest, rendered PNG verified locally"
+    },
+    {
+      "id": "derived-day-8192-jan",
+      "sha256": "1f5b208b99184812bda367d7211f9196bacad60c905cf1b6cd87d9657d89f87d",
+      "credit": "Blue Marble: Next Generation: NASA Earth Observatory.",
+      "licence": "Derived by Earnalism code from nasa-bmng-jan-21600; carries that source's terms.",
+      "commercial_use": "yes",
+      "verification": "Upstream Earth registry digest, rendered PNG verified locally"
+    },
+    {
+      "id": "nasa-cloud-2048",
+      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+      "credit": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+      "licence": "NASA Images and Media Usage Guidelines (United States: generally not subject to copyright; use without explicit permission if factual and not implying endorsement; NASA acknowledged as source). Page read 2026-12-17. Route: NASA's own published conditions of use (NASA does not sign licences); no territorial limit is stated in them; this is not a worldwide public-domain claim.",
+      "commercial_use": "yes",
+      "verification": "Upstream Earth registry digest, rendered PNG verified locally"
+    },
+    {
+      "id": "derived-water-mask",
+      "sha256": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+      "credit": "Blue Marble: Next Generation: NASA Earth Observatory.",
+      "licence": "Derived by Earnalism code from derived-day-8192-jan; carries that source's terms.",
+      "commercial_use": "yes",
+      "verification": "Upstream Earth registry digest, rendered PNG verified locally"
+    },
+    {
+      "id": "pickup-01.mp3",
+      "sha256": "23dd582c024e646e7fec98de7eba6f6f063d0631fc1fbaa202d81ee4079c39ea",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-02.mp3",
+      "sha256": "ebda23180403ed6f0eec233411a5128a0a80b98ba4daf2656111bfc9cbc84fb3",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-03.mp3",
+      "sha256": "6bec7784b6c62ca6bce94b2c802c8d474697d0cc536d725d9c354a341832dfe3",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-04.mp3",
+      "sha256": "4f9204793f10a359c5e47a6e42e56953c39ea556a59316404c7c5cbf20eb264b",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-05.mp3",
+      "sha256": "e28e2067f8391878df24f956cdd4ec16566ab3f448da9bdd023e4df6900f56ca",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-06.mp3",
+      "sha256": "4885ca8d1c1851eb1814b03c6ec25b81a3de3ca02465e0e0b2b2693117f37231",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-07.mp3",
+      "sha256": "06ee70bf9de84b708cb8c26172264246d0ca62cf3341b3ded8394ea65b254fc0",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-08.mp3",
+      "sha256": "bd881fdb7bc07dfa4df429a2b08cf33e2b1ca608e11ccbc2c1bd7a55ad9207c9",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-09.mp3",
+      "sha256": "3c79e1721aa1bae6004012fc4937f7c7b9d8b53ff798cfbf700151f50d0df185",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-10.mp3",
+      "sha256": "50e3daf143477d9ea75ff0d80f71187d44a335866a65873c03069d4f9d044793",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-11.mp3",
+      "sha256": "254bd83f14f80fd7a7152ac1d21ff2cca2f2c11e1650ab12fea23129427e914a",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-12.mp3",
+      "sha256": "8a4696347b594b8e39cf05c164c46b3cf866af5513e8bb8a966d6744dc178ae9",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-13.mp3",
+      "sha256": "184de87e3d8eebd02e146a37397e6172c23e8422608b52e6b8293a57d43b9026",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-14.mp3",
+      "sha256": "e455391a52cee97ea7c98df406daa09c77affa3880e75dcfcbfc99d0f311588f",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-15.mp3",
+      "sha256": "00f9a24481c8667989fd1ecfb39bae297e522e49a008b769f4d8c320c5d0f1bb",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-16.mp3",
+      "sha256": "145d728c7f36f84384da540d9faad0f0844e97da461807642acd20684f429d71",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-17.mp3",
+      "sha256": "2dbaca2a1a1d63b2abaf2e92b237a30aab8a636a95358a637e4718379d1f499c",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-18.mp3",
+      "sha256": "ae6a5800178fbb1794976423ec5abe8080692228c74ed506b864570fe43cbcdc",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-19.mp3",
+      "sha256": "119c9cc6f02143e12801f73f06833d41c7ae8a3689bc2e78c4656d4c4f4c55c9",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-20.mp3",
+      "sha256": "ecac57e28b15a0ae7c1f64cf1aaf8d2bdb82747a914ea8993ce0b2338c74a150",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-21.mp3",
+      "sha256": "dcc7a2bc34ae0cb58d3a16a7f355ca80142cee57340bec45fa2d995afdb2cd22",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-22.mp3",
+      "sha256": "8a31c13311e93fc258e4bbcc0b4f92f317cc4196d59b4250489611337aa34f04",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-23.mp3",
+      "sha256": "7aa4843472eec8f2ffb653fdb46cfdd38f40695c221ae4c17325e112b0e60b54",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-24.mp3",
+      "sha256": "3ad9060169c5a5830992057d11f7f90213b227a52db1bee627d2dfe0b877eaae",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-25.mp3",
+      "sha256": "155aae48e3e64e09389e5406349c72c3a192ce93b9d6632db6021a8b0edc2c0f",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-26.mp3",
+      "sha256": "a8714160aff351a158eacb513d2f4f950496ae5b69664a15ba797c3288564a67",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "pickup-27.mp3",
+      "sha256": "3c6f66c8629a66f56b4f81e5b5b5d5723785963147e309c68f751dc7574500fe",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "original-magellan",
+      "sha256": "36c8f78abe2db89fac582f7ddb7416e56286cd6c42186a83f39e89392f47c137",
+      "credit": "Magellan, ElevenLabs",
+      "licence": "ElevenLabs Creator, Magellan, Eleven v4, private production. https://elevenlabs.io/pricing",
+      "commercial_use": "Creator paid-plan terms, excluding beta services"
+    },
+    {
+      "id": "ocean-narration",
+      "file": "Ocean-voice-level-v4.wav",
+      "sha256": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065",
+      "licence": "ElevenLabs Creator commercial licence for existing non-beta narration. See source rows.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism narration; voice label Magellan - Deep Documentary Narrator.",
+      "clearance_evidence": {
+        "path": "Ocean-voice-level-v4.wav",
+        "sha256": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065"
+      }
+    },
+    {
+      "id": "ocean-wind",
+      "file": "look/wind.mp3",
+      "sha256": "0740bd4928f6baee054ca3fe5c1c92f212cce22e1cf9eb727af38946c6d8109e",
+      "licence": "NPS public-domain source as recorded in the source registry.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "NPS / C. Gabriele, Glacier Bay, underwater light wind.",
+      "clearance_evidence": {
+        "path": "look/wind.mp3",
+        "sha256": "0740bd4928f6baee054ca3fe5c1c92f212cce22e1cf9eb727af38946c6d8109e"
+      }
+    },
+    {
+      "id": "ocean-swell",
+      "file": "look/swell.mp3",
+      "sha256": "2229c35696ab37905119f5960fdb90b4002cb41e2ef4707b76ed2c9581cac53c",
+      "licence": "NPS public-domain source as recorded in the source registry.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "NPS / C. Gabriele, Glacier Bay, underwater moderate wind.",
+      "clearance_evidence": {
+        "path": "look/swell.mp3",
+        "sha256": "2229c35696ab37905119f5960fdb90b4002cb41e2ef4707b76ed2c9581cac53c"
+      }
+    },
+    {
+      "id": "ocean-surf",
+      "file": "look/surf.mp3",
+      "sha256": "372d12d439a03b5ca1e4eb87b0c7305e352f0a3492adecf99636cfc3813d92f4",
+      "licence": "NPS public-domain source as recorded in the source registry.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "NPS Olympic NP, ocean.",
+      "clearance_evidence": {
+        "path": "look/surf.mp3",
+        "sha256": "372d12d439a03b5ca1e4eb87b0c7305e352f0a3492adecf99636cfc3813d92f4"
+      }
+    },
+    {
+      "id": "ocean-mix-v2-source",
+      "file": "sound3/mix.wav",
+      "sha256": "3b71ef81827c278775af77cd932c859063b615038da7215f52ee839c7c2503ec",
+      "licence": "Original local final mix assembled from the documented narration, score and ambience components.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism final mix.",
+      "clearance_evidence": {
+        "path": "sound3/mix.wav",
+        "sha256": "3b71ef81827c278775af77cd932c859063b615038da7215f52ee839c7c2503ec"
+      }
+    },
+    {
+      "id": "ocean-captions",
+      "file": "delivery/Ocean.en.srt",
+      "sha256": "ed4bbea501fcc021902f3da97fdfdf1f7f43dcb0947a9b94ec9f9743528d3e58",
+      "licence": "Original English captions from the frozen script.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism captions.",
+      "clearance_evidence": {
+        "path": "delivery/Ocean.en.srt",
+        "sha256": "ed4bbea501fcc021902f3da97fdfdf1f7f43dcb0947a9b94ec9f9743528d3e58"
+      }
+    },
+    {
+      "id": "ocean-master-v2-source",
+      "file": "delivery/ocean-master-v2.mp4",
+      "sha256": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07",
+      "licence": "Original local assembly of the documented picture and sound components.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism film master.",
+      "clearance_evidence": {
+        "path": "delivery/ocean-master-v2.mp4",
+        "sha256": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07"
+      }
+    },
+    {
+      "id": "ocean-shot-plan",
+      "file": "shot-plan.json",
+      "sha256": "377b430af2faea47cca0265716060a7e2a4f8c12765d23bc3c652f820f81c36d",
+      "licence": "Original production plan; length exemption DQ is explicitly recorded.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism production plan.",
+      "clearance_evidence": {
+        "path": "shot-plan.json",
+        "sha256": "377b430af2faea47cca0265716060a7e2a4f8c12765d23bc3c652f820f81c36d"
+      }
+    },
+    {
+      "id": "ocean-contract-v2",
+      "file": "prove/contract-v2.json",
+      "sha256": "9402652e7e85f5ee102c9c5e883b0f5649bca4290c539613078830fb73cf2d61",
+      "licence": "Frozen owner-approved contract v2; unchanged in this run.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism production contract v2.",
+      "clearance_evidence": {
+        "path": "prove/contract-v2.json",
+        "sha256": "9402652e7e85f5ee102c9c5e883b0f5649bca4290c539613078830fb73cf2d61"
+      }
+    },
+    {
+      "id": "look/real.cpp",
+      "file": "look/real.cpp",
+      "sha256": "567b3df5fe65e5c1bdded4588111be0b141d2c4fb5df71f57495a44f3f9038a7",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "look/real.cpp",
+        "sha256": "567b3df5fe65e5c1bdded4588111be0b141d2c4fb5df71f57495a44f3f9038a7"
+      }
+    },
+    {
+      "id": "look/stripe.png",
+      "file": "look/stripe.png",
+      "sha256": "038b412bc1f60c1cc318aaf56ad4c6d5029d25774a69b8f89f93e023fb7e529a",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "look/stripe.png",
+        "sha256": "038b412bc1f60c1cc318aaf56ad4c6d5029d25774a69b8f89f93e023fb7e529a"
+      }
+    },
+    {
+      "id": "look/lockup.png",
+      "file": "look/lockup.png",
+      "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "look/lockup.png",
+        "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+      }
+    },
+    {
+      "id": "box/box.mp4",
+      "file": "box/box.mp4",
+      "sha256": "3fa4c4bf9dae123b7de520ca281437be3933eaa99c9dd5764263e4dfb21635d2",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "box/box.mp4",
+        "sha256": "3fa4c4bf9dae123b7de520ca281437be3933eaa99c9dd5764263e4dfb21635d2"
+      }
+    },
+    {
+      "id": "membrane/104.mp4",
+      "file": "membrane/104.mp4",
+      "sha256": "417e732eeebe23aa8ca22eeb19dca3bb77475529cfcc7a352b692863bf8e550e",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "membrane/104.mp4",
+        "sha256": "417e732eeebe23aa8ca22eeb19dca3bb77475529cfcc7a352b692863bf8e550e"
+      }
+    },
+    {
+      "id": "membrane/139.mp4",
+      "file": "membrane/139.mp4",
+      "sha256": "6f3c6be736066b39c85855ebfec6d6d29ffb5188978092a45ae1fba9e87fa7fa",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "membrane/139.mp4",
+        "sha256": "6f3c6be736066b39c85855ebfec6d6d29ffb5188978092a45ae1fba9e87fa7fa"
+      }
+    },
+    {
+      "id": "turn.mp4",
+      "file": "turn.mp4",
+      "sha256": "aa372b9ac00207496c113ebe19f0ef812848fdaa405f3fa4cce7174b9ab118db",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "turn.mp4",
+        "sha256": "aa372b9ac00207496c113ebe19f0ef812848fdaa405f3fa4cce7174b9ab118db"
+      }
+    },
+    {
+      "id": "end/end-264/cta-effects.wav",
+      "file": "end/end-264/cta-effects.wav",
+      "sha256": "38c0604d2d5f4a09b4b1f2b606b4bef023e2933bc39459ab36c14c55d6a0ffe8",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "end/end-264/cta-effects.wav",
+        "sha256": "38c0604d2d5f4a09b4b1f2b606b4bef023e2933bc39459ab36c14c55d6a0ffe8"
+      }
+    },
+    {
+      "id": "end/end-264/logo-cta-silent.mp4",
+      "file": "end/end-264/logo-cta-silent.mp4",
+      "sha256": "ce2222c5c7afd11ad4117eb086e191f00180993748785041e736cfca6e0ffc04",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "end/end-264/logo-cta-silent.mp4",
+        "sha256": "ce2222c5c7afd11ad4117eb086e191f00180993748785041e736cfca6e0ffc04"
+      }
+    },
+    {
+      "id": "review/conform.json",
+      "file": "review/conform.json",
+      "sha256": "f1b035241a35a4d50689ef15dbefefe81e0c9bc9ea5193d25fc19dbca68e6e5e",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "review/conform.json",
+        "sha256": "f1b035241a35a4d50689ef15dbefefe81e0c9bc9ea5193d25fc19dbca68e6e5e"
+      }
+    },
+    {
+      "id": "Ocean-voice-v1.wav",
+      "file": "Ocean-voice-v1.wav",
+      "sha256": "9c12d421c9fbb72ab7ecd6722a6c0234a5a6163e355c43932ca9a3d1c794175e",
+      "licence": "In-house production, underlying component terms apply",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "clearance_evidence": {
+        "path": "Ocean-voice-v1.wav",
+        "sha256": "9c12d421c9fbb72ab7ecd6722a6c0234a5a6163e355c43932ca9a3d1c794175e"
+      }
+    },
+    {
+      "id": "Inter",
+      "file": "earth-Inter-Bold.otf",
+      "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+      "licence": "SIL OFL 1.1, licence sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "clearance_evidence": {
+        "path": "earth-Inter-Bold.otf",
+        "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49"
+      }
+    },
+    {
+      "id": "Cormorant",
+      "file": "end/static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "licence": "SIL OFL 1.1, licence sha256 732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) CormorantGaramond-Italic[wght].ttf: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
+      "clearance_evidence": {
+        "path": "end/static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2",
+        "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+      }
+    },
+    {
+      "id": "DM Sans",
+      "file": "end/static/maison/fonts/dm-sans-latin-standard-normal.woff2",
+      "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
+      "licence": "SIL OFL 1.1, licence sha256 6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)",
+      "clearance_evidence": {
+        "path": "end/static/maison/fonts/dm-sans-latin-standard-normal.woff2",
+        "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+      }
+    },
+    {
+      "id": "shot-1",
+      "assets": [
+        "12204356"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "4bd1b6046d8b8a6c018b2a3510cc9519b008007a93d2ba6a199f7d5c45c0cf6f",
+      "overlay_sha256": "edd6a7f9186713f892508346cafc13609ca92ffdaebe5864c8f461ad5a86c540",
+      "source_sha256": "7bf666b02415745b52e296db36dd66126790c084eaf518548f833b86de20bd78"
+    },
+    {
+      "id": "shot-2",
+      "assets": [
+        "real"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "83f4e228cc5cbff79feeff612712709384b202efb499c80fb0a84390ca082de4",
+      "overlay_sha256": "8b8a6f3f8fa7b72b0f5b09c1ec8daa950b4259be11cfa74fdc41e23e49631079",
+      "source_sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74"
+    },
+    {
+      "id": "shot-3",
+      "assets": [
+        "22248161"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "6bed250ea0a572a17d3d04bc37fb5f0552d3744c66b16ac3763a65ce2e673881",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "2b92c3824d8827a8e6ebd8c07c940ccf2ac10786604891605ed4d3b9a4368e91"
+    },
+    {
+      "id": "shot-4",
+      "assets": [
+        "92787551"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "2d99b680d996a3d7c6afb5326894381cb0035b079c44b31768bc8e7e681890f4",
+      "overlay_sha256": "38ccebc6b36c4176009daf10080e31eae06583308e672909fff5d82179b03ffd",
+      "source_sha256": "e2292707c48b946d99327983b574c7da1951a2b95af67c71bf58ad46ecbffebc"
+    },
+    {
+      "id": "shot-5",
+      "assets": [
+        "harbor"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "602f158096dd17d200a7a4b09e04fbfd582d37a66c3ad62b90c07ea4849a2cc9",
+      "overlay_sha256": "232433175ad8b62d1a7dee1221f5b52f834e80a5ba2b9cf917a3bcada72591a3",
+      "source_sha256": "05cfdf2b5a9e8f0054723c17f70e66a73f5fe5d182217e2d90b9a3751366062a"
+    },
+    {
+      "id": "shot-6",
+      "assets": [
+        "box"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "8fecaf43a02ca19fd6c4f894e90c535ed6ea9014fd7b81b5dc643899a6d47c97",
+      "overlay_sha256": "921c8ad3d5693861a1379ca92af67066f1f81cffb8d530711f14a272cc7dc442",
+      "source_sha256": "3fa4c4bf9dae123b7de520ca281437be3933eaa99c9dd5764263e4dfb21635d2"
+    },
+    {
+      "id": "shot-7",
+      "assets": [
+        "box"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "8b72ec8328a10018240d4268d9cf8d2a055fd4698e566794474b8b5c007a1905",
+      "overlay_sha256": "fabd230b9de7943642ec5fb24cf4464ad614532b521f01b2526da35ab3d51b14",
+      "source_sha256": "3fa4c4bf9dae123b7de520ca281437be3933eaa99c9dd5764263e4dfb21635d2"
+    },
+    {
+      "id": "shot-8",
+      "assets": [
+        "box"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "ea11b66840596e5562c29161f2e0cb1addd1772aaf770158b620978d603e399a",
+      "overlay_sha256": "89fd00780d4406b43bb9476a241eb5c7831336fd3eea835098e086e63346db18",
+      "source_sha256": "3fa4c4bf9dae123b7de520ca281437be3933eaa99c9dd5764263e4dfb21635d2"
+    },
+    {
+      "id": "shot-9",
+      "assets": [
+        "box"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "e6e90cf2a597c78a2aea5deeeb1ed54ea610995b0f18d9a2a00669fb05f290bc",
+      "overlay_sha256": "07a3fdfc965729c31563b3deb3b840ed9be7d34a10452432f2ea16c4ddd1c416",
+      "source_sha256": "3fa4c4bf9dae123b7de520ca281437be3933eaa99c9dd5764263e4dfb21635d2"
+    },
+    {
+      "id": "shot-10",
+      "assets": [
+        "box"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "43f4ccac680e9d840cd16565b54f505e5d151b5b35f2cf27c57678be4f4a5159",
+      "overlay_sha256": "35ffa769c25abf8e0c2d717a6cbaf8eb9c479561bb816f428f7b4c9730c1ca6b",
+      "source_sha256": "3fa4c4bf9dae123b7de520ca281437be3933eaa99c9dd5764263e4dfb21635d2"
+    },
+    {
+      "id": "shot-11",
+      "assets": [
+        "bow"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "ca886149d92ab332f1ea4b8e62bdd67b3c1a3e9e238436eb63fe5c4c703d0668",
+      "overlay_sha256": "3d91aa5d52266d0bf61ff3a7241010a02cf1298e0ca2a4814b84f0ad47d26c5b",
+      "source_sha256": "258e28a4cd80cc63039a14efa853daf31fdbfc1d4ed7eabb3bd7d7ca84004b2d"
+    },
+    {
+      "id": "shot-12",
+      "assets": [
+        "22248158"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "696936cf4eb2e129f3e7b485c8c3e2f4dbc6942aa04c2d25328d60aa66f6c28b",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "7140a292fa957ec059f310c4c9365fc92f4cb0a7360cec684650bcbb70499621"
+    },
+    {
+      "id": "shot-13",
+      "assets": [
+        "11"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "3dd74103345c72a1fcf2d564893f28b6679bf31a5b3c6ca6792d0efa38c62898",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "7a6428e3abac293f7cf6a986819a8043139cec56791e480c7b3394ec7ab537d7"
+    },
+    {
+      "id": "shot-14",
+      "assets": [
+        "20"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "cbc34209468bae0090b1ce5136cb42fb049019a0e85bd840ef5f7a1581e3ccec",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "8918d368368ea08af31b431cea4bd93b927a8436c8c5ff15a1ac19d5e8f67861"
+    },
+    {
+      "id": "shot-15",
+      "assets": [
+        "membrane"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "284a8364d0bfe8d703c635c934df69e7e9764767c82010510e3f35ee23c1df83",
+      "overlay_sha256": "b9ae854cc5c90f8eb5285ba27497100c04c0121917e4473e1dcfaa8dc6290460",
+      "source_sha256": "417e732eeebe23aa8ca22eeb19dca3bb77475529cfcc7a352b692863bf8e550e"
+    },
+    {
+      "id": "shot-16",
+      "assets": [
+        "11"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "3a89edb6f682f2460beb71dfe78116bda4fcc27801a7886abe6a1622730605b0",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "7a6428e3abac293f7cf6a986819a8043139cec56791e480c7b3394ec7ab537d7"
+    },
+    {
+      "id": "shot-17",
+      "assets": [
+        "79"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "11873742aa1da7144832b14f41b1331c2fe7a83bc64a635dd4e26bb6709a5ccd",
+      "overlay_sha256": "ae64257f686cdbb621b53d522c3a9dad41fceb6c918d88c65e9a362587f88375",
+      "source_sha256": "bfab8a544b7cd7db38add5550931663a1132853cdec6a24af569716321723a89"
+    },
+    {
+      "id": "shot-18",
+      "assets": [
+        "83"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "90d3dcbcb6b6a7f2f4378075f09eb5c463ffce52b7cf46eeaf9fcbb693123be5",
+      "overlay_sha256": "3943baf8a1c9b8dac0eb98cdb11927ec862b01006ac010281d0864bea8b44e3e",
+      "source_sha256": "9c977b21360f557f37b1a8df5d6be616a9f944602a7cccd70799a6e949e08804"
+    },
+    {
+      "id": "shot-19",
+      "assets": [
+        "membrane"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "22561eadf223a258e8e8ae5b97e4d3e6b4a8e35d1601ab54b27a575c539553d5",
+      "overlay_sha256": "d02c0b5a40701cad0aa22dda506d3c71db9e9c9e67ddd2caaafa61f591f7def6",
+      "source_sha256": "6f3c6be736066b39c85855ebfec6d6d29ffb5188978092a45ae1fba9e87fa7fa"
+    },
+    {
+      "id": "shot-20",
+      "assets": [
+        "11447823"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "e0a3a8500ad9e4a915425c4563bddb3ea5b6b42979ef89aee4968a87af4e8b49",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "2a848280a08bbbce6273586f7dec37671748bd51def74bad16e3e58254978875"
+    },
+    {
+      "id": "shot-21",
+      "assets": [
+        "155139673"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "d6d4049942e2e9bb23dfd45f78bbf1f7d14d93999cc93694727591ccd46bd4c2",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "17dfe6e9154647ab7bb1942227d1a38cdcde2f3afc00bc75684b62c9abc24e39"
+    },
+    {
+      "id": "shot-22",
+      "assets": [
+        "136745169"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "c7499a593d1fa93d542b64e564e1ee902f81fc867c86e867adef1293cdb608ac",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "6767eeb08fddc6be9cd70c7bfc1b79410f08f8f5685ba3cee0a73a9e959d1190"
+    },
+    {
+      "id": "shot-23",
+      "assets": [
+        "134286652"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "bc925a49062c9a321e83c6af4ba836e10df95afa04bdb9b9423ec5a00eeabca4",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "845a6e0ac7321cc96666757822ff42b122f79657a00b79c86f37ccc3dd8a8b83"
+    },
+    {
+      "id": "shot-24",
+      "assets": [
+        "11447823"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "4b6c44e61a176efe55dafac73b9cac7d3acb77eab2f4a2d8976f81e641a3908e",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "2a848280a08bbbce6273586f7dec37671748bd51def74bad16e3e58254978875"
+    },
+    {
+      "id": "shot-25",
+      "assets": [
+        "13472"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "ff9fafa6ed1d4092af27d79b8a3beb6658624e2945bec31c9ff8f151c0b3d0bd",
+      "overlay_sha256": "0ac0e4ab44e16b5b56553a2fc86b3f620919e48adb8b5f48a9640efd800cb5f5",
+      "source_sha256": "6eaf33934e079626a855d3e4abf4c9cd82b28d867f7f21f1a58b652fdf913b9f"
+    },
+    {
+      "id": "shot-26",
+      "assets": [
+        "acadia"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "7733fa1b46903b75d29745c36501b6aca135424b8d12ee018fc9f4142e7e1ac7",
+      "overlay_sha256": "28f53d9d16c3bfd4cece92bba47ee9906e7d0712dfedb5bf00049883fd9578c1",
+      "source_sha256": "3b9c2f22db35d66c279017e672c1b70413219ebff8064313fd651ea9416a9ac6"
+    },
+    {
+      "id": "shot-79",
+      "assets": [
+        "92787573"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "abffe2dd94c2364efb16fc421fc11eff32e7d0277426a3955b793686704ff4e1",
+      "overlay_sha256": "e37ecb79d59af7c1812115f3a46753d71337164ea1eaf936b2905992e1c6d069",
+      "source_sha256": "0e40bec2ef46ed2e13d76a6463fe421137f16239550dc1be32809db40be0acfc"
+    },
+    {
+      "id": "shot-27",
+      "assets": [
+        "92787573"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "e61c4ce79613abd989d0ef0723a2bb01f12731f6fb255426eb66f199e714d35f",
+      "overlay_sha256": "21e246fc7d90996ffcd45ae652d37e501cf5f6a71c0f37e539f2d91f0cf747ad",
+      "source_sha256": "0e40bec2ef46ed2e13d76a6463fe421137f16239550dc1be32809db40be0acfc"
+    },
+    {
+      "id": "shot-28",
+      "assets": [
+        "river"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "c1da89aa015bdace8514b3f0117bfb769e0c6bfdf49b7fa3aa30eb86d3e47ec7",
+      "overlay_sha256": "171f90bccebdcdd1ee59bb5c3630b77e6f50b32cf1e49945ff9d0642dff8fe90",
+      "source_sha256": "93bfd10170e90bf7a5e1cc504a5a0adafb240027b5953c9a75c73f54a5973194"
+    },
+    {
+      "id": "shot-29",
+      "assets": [
+        "river"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "b71676ddadd1978b4826beb2e04ad1b6d2b9639455f04d2a535f671b57ef9caa",
+      "overlay_sha256": "bc7f9ea6941c3c56b9ccd4ca2c355050f6d5763fef180f69eaa655a391772ded",
+      "source_sha256": "93bfd10170e90bf7a5e1cc504a5a0adafb240027b5953c9a75c73f54a5973194"
+    },
+    {
+      "id": "shot-30",
+      "assets": [
+        "13477"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "850f36be25798b93dae780560368a9c0a11942cd40efd9065185d9bbfee43621",
+      "overlay_sha256": "e19f4f02aa525d412763410a31af0f5b3729b881e9982b3f9e3d98a3454bd090",
+      "source_sha256": "7ea6a158f352daea945581b85932ab120e3538ff75f068a5e9d38f0fee5e8c2b"
+    },
+    {
+      "id": "shot-31",
+      "assets": [
+        "92787550"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "913d74c247a88d3dd9421bd8795373e21237055dc4e1d22860d55493ab6382cd",
+      "overlay_sha256": "006632209f659534bc8b293aae14ce732ee6fcaa1d22da99ded5b31c321cf209",
+      "source_sha256": "13ed4e339cfedc36931bdbee9cb37622a77059d1e8b35ad980fd2dc759b6922d"
+    },
+    {
+      "id": "shot-32",
+      "assets": [
+        "thule"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "595d40f1993bcf720c601249c15946d9b813a819927bbd47b91f9b8bbfe3b0b2",
+      "overlay_sha256": "3689c1bee0dc7a6896530c84aeb5e5b03f00a1726104a2abc585b8fd3c1cfcf9",
+      "source_sha256": "670838335f2565f5f53627e23e1e5760f1ed0839fa9c757941af1c2761cf496e"
+    },
+    {
+      "id": "shot-33",
+      "assets": [
+        "22146224"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "ed80dd74b16e79a796d3afb107aaee42c9611165ca31d301505d38f51505ffdd",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "dc64c5d9dc4caabc6c5caea874e1ead3a0d77056f19bd7507ec068f566483ecc"
+    },
+    {
+      "id": "shot-34",
+      "assets": [
+        "13475"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "4866d13da5489bb50f6fc0a238bb3d90db486e0b814e6f9e857c7882f787ee6f",
+      "overlay_sha256": "4e31266600456743e84c99b5017100c1a3d6f16529c5ba523e1c8650643c6787",
+      "source_sha256": "80851c70141cd1a4f31d5407c5dc1d1d70d9e9806abf0d1debb52fc3209fbc52"
+    },
+    {
+      "id": "shot-35",
+      "assets": [
+        "155139673"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "d4bb63e98af578981e185e3671d3d30c8d521a3ae0f5bbdbe5b6b2c0a5bfffeb",
+      "overlay_sha256": "c7b7382da979f810215f0f397463645c58685c9fc01726dd822c60346da0554e",
+      "source_sha256": "17dfe6e9154647ab7bb1942227d1a38cdcde2f3afc00bc75684b62c9abc24e39"
+    },
+    {
+      "id": "shot-36",
+      "assets": [
+        "20444930"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "3b17a8ae992c76a7f750354457375ed26849817b6c050131da2733776851b3ef",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "9fef8a00cfade3ac22c25b373e8a285239091f9bff702039bd209fba8da72b5a"
+    },
+    {
+      "id": "shot-37",
+      "assets": [
+        "glimpse"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "532be52d251f80b871a44a10dc910d04d5036651c44905175d6003c88b33e830",
+      "overlay_sha256": "9f50aeacb6d55e6c843ecb07bb17cbd2e375f9bec376c75769b4133a2bfc34fd",
+      "source_sha256": "fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc"
+    },
+    {
+      "id": "shot-90",
+      "assets": [
+        "wave7"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "4d6d49d27e79a009b7b69b61e1db2d131dda0ef870b35af6ec89caa3520f491f",
+      "overlay_sha256": "e37ecb79d59af7c1812115f3a46753d71337164ea1eaf936b2905992e1c6d069",
+      "source_sha256": "45ef2053aa3c740e292ca4a2b4eed78b673d9a0184712c9f2a2e1df36efbf4f7"
+    },
+    {
+      "id": "shot-38",
+      "assets": [
+        "sv3827"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "5ea372a9c1b81dc78eb93d3bc697840a0935a86d6c7464508570aab6bc145b44",
+      "overlay_sha256": "dfcb066209dd03ac9c52bbb1a92586044c4ec45c3db0573ead1a6eaa275670fc",
+      "source_sha256": "81e910599cba485d3231bfc8624338529ce625b91343918fc1f638fea36fed37"
+    },
+    {
+      "id": "shot-39",
+      "assets": [
+        "6"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "aacbf974dcbce325b8053524a043691893856897083d5bdb05a5498e7207e222",
+      "overlay_sha256": "cc92a9570fac7691954ff473de66281be74185ae73a5f27c5d7d90f3dda952c3",
+      "source_sha256": "85d58774530e9fcb9f2e47afc9ab2626853adf1fc52d36d1e2b46f89efa134ef"
+    },
+    {
+      "id": "shot-40",
+      "assets": [
+        "turn"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "c6b42267177220836435d59774ea52d6898af6b52ad5daeaab5203948cdb3bfa",
+      "overlay_sha256": "bf245c2302f9818742f987c94362794b0e4df567e12210fa41290473c29f2b20",
+      "source_sha256": "aa372b9ac00207496c113ebe19f0ef812848fdaa405f3fa4cce7174b9ab118db"
+    },
+    {
+      "id": "shot-41",
+      "assets": [
+        "22248161"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "bdb1e56c1e3bf1266d291b06f8a99f556a5cf4fedc928c1e5c25a29e5acfcf4f",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "2b92c3824d8827a8e6ebd8c07c940ccf2ac10786604891605ed4d3b9a4368e91"
+    },
+    {
+      "id": "shot-42",
+      "assets": [
+        "33"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "e8bf724dab2cadaf4409e306b08a09cc2f080e1343d1a3d654901cda283c50ff",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "27eea5e10838e5b05cd87ac5e9ab4ff80aba6aa7311f8c1ab19eb2d4f5e61e5b"
+    },
+    {
+      "id": "shot-43",
+      "assets": [
+        "13472"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "fc729925dd5490cc93f51f55a373e1f79f9559f93b00c39fe4d6781b88b38810",
+      "overlay_sha256": "5069b7a23f393c475ac523c02bfb88ff2533acb6cbaae86d6102bf2480cda8ee",
+      "source_sha256": "6eaf33934e079626a855d3e4abf4c9cd82b28d867f7f21f1a58b652fdf913b9f"
+    },
+    {
+      "id": "shot-44",
+      "assets": [
+        "13477"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "2056ab4accde9cff34afff17c8845a04ada0892b286575819b1eddae543d6366",
+      "overlay_sha256": "7b931685d40c08a62204b9882fbb28e992956c7beaa4b3372a7354c2d54b9aee",
+      "source_sha256": "7ea6a158f352daea945581b85932ab120e3538ff75f068a5e9d38f0fee5e8c2b"
+    },
+    {
+      "id": "shot-45",
+      "assets": [
+        "92787574"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "786f193f8de4f4c706c2f45feb5e233b4afc4dfda0844ef324d6c72c88808d54",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "57df884ea739dc267b20d75cf9ab42512ed74d8a227f71e19b24f7ace4056372"
+    },
+    {
+      "id": "shot-46",
+      "assets": [
+        "wave7"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "1876c2ecb4db181954ad040e05c139682f4bf48ea0c663d964f2f773d9b0d2e3",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "45ef2053aa3c740e292ca4a2b4eed78b673d9a0184712c9f2a2e1df36efbf4f7"
+    },
+    {
+      "id": "shot-47",
+      "assets": [
+        "92787580"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "6cd9c1c5ea9c4180e38a644686d5906533dbc488b026d13b3eb76aebd41090ce",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "7047be1279e60efbc658d35c65367e78f635ef6ad91a397b5a1f6660411194a6"
+    },
+    {
+      "id": "shot-48",
+      "assets": [
+        "sv3827"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "889c4e2e44a203170629ca18d590d0838d1c504d22f1165c73218f6deac637ea",
+      "overlay_sha256": "ea28fc9d36644dc7259f66aef51d67e8ed845e4c47c1edacc0310ad13943d72f",
+      "source_sha256": "81e910599cba485d3231bfc8624338529ce625b91343918fc1f638fea36fed37"
+    },
+    {
+      "id": "shot-49",
+      "assets": [
+        "92787574"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "cd429d7c666d45410b75c2da8f742736a6363d52a78cea1361d0e70335f829f9",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "57df884ea739dc267b20d75cf9ab42512ed74d8a227f71e19b24f7ace4056372"
+    },
+    {
+      "id": "shot-50",
+      "assets": [
+        "123174458"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "d753386904daca91fe976658764907c0177111629c92b631da4601b804df8fef",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "4ce15cba49233c4b268332a4e3fbd551cbd6dbf7641dbf394d805e686b3af097"
+    },
+    {
+      "id": "shot-51",
+      "assets": [
+        "128703550"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "3becab3f5337d9ecb6bb032d8d01f948dad4f080874858ea91a700b90f853385",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "ef48bf77a5144306c596bac88f599e0e23129858d854c43a4c6bd5a81e18fb6d"
+    },
+    {
+      "id": "shot-52",
+      "assets": [
+        "109379730"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "277c29af285373ed3a1f57dbf6743a73842a348c0f950781d881017fdd5e15d2",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "91240e3f06c5b03bfae2df954cb01f14bedd798669db1b1c05f2645ca430c22f"
+    },
+    {
+      "id": "shot-53",
+      "assets": [
+        "nps26-1"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "acf480cac4a2ccfbc066ed3915ccbd00a8fef25b923fb925a699fbb357eec91d",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "e88d10aa91d5e75b4da4f03bc71c296b4c863a20128bb9d67f76d4bedb26467b"
+    },
+    {
+      "id": "shot-54",
+      "assets": [
+        "nps08-4"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "d02caefd4a8a1a52dba3f8f694b6994eb6271bb3e155d6c006c268c16c12da3b",
+      "overlay_sha256": "49504227bd731e5317dea42e192f5ac97481b64549d7a4ee37b52c8f07844534",
+      "source_sha256": "7037d7bc1a12e8302093f4055ef3c04f75d4476f26c48bb0ae06324884dac37d"
+    },
+    {
+      "id": "shot-55",
+      "assets": [
+        "nps14-0"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "02c5b1934c659f479f258904415c5869fb75492b317b9b0d231fdc5c9ad13953",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "9cce4bb55ebfbe9b50cd623d78be4982356a38b8b2b7a1be0eaaadb4ac230cdc"
+    },
+    {
+      "id": "shot-56",
+      "assets": [
+        "nps08-1"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "223fde8ad0a43e88ae6e2b129ec0b8da27bcdc3ad2fefcf9e07fb1cb7bbbb23f",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "40558743a49f82f5f264ae90727cc793a402a34780ee560bc9e63312dd2166c0"
+    },
+    {
+      "id": "shot-57",
+      "assets": [
+        "134286652"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "99e2e11dd3d546e1545f8797b25492a00e6c3c000eb72ba5a14fa3d8eb8166ba",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "845a6e0ac7321cc96666757822ff42b122f79657a00b79c86f37ccc3dd8a8b83"
+    },
+    {
+      "id": "shot-58",
+      "assets": [
+        "4"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "272356c6b5de29ab64150f02d8b6d10e66137d8bae94db556fdfc446b961aa9e",
+      "overlay_sha256": "40899298f8ef1b68598d330443dd889a939679d7d2baab6fa8e3a87c2c970b2e",
+      "source_sha256": "2dc4150cbafc97acb7dc9520daa69da9387e744b3d6bc80a55f0bbab3750698c"
+    },
+    {
+      "id": "shot-59",
+      "assets": [
+        "6"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "ed49b21f92e4c4e0994954729e0d1af49ee2033fbaa91c3ac81c7dd07b3897d9",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "85d58774530e9fcb9f2e47afc9ab2626853adf1fc52d36d1e2b46f89efa134ef"
+    },
+    {
+      "id": "shot-60",
+      "assets": [
+        "22146224"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "612ce0bbc26df42c689ed06c3dfe59fc6e92ac37d6ef87904b598f23905851af",
+      "overlay_sha256": "e764419f9b24a681478b942a991c4c482ff1dcec76e50fe0a7e7f7d3ecb385e3",
+      "source_sha256": "dc64c5d9dc4caabc6c5caea874e1ead3a0d77056f19bd7507ec068f566483ecc"
+    },
+    {
+      "id": "shot-61",
+      "assets": [
+        "13475"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "5e804e4a2afae76d2168cf815a3ade30477789d76c2a2f3f9338af1fb8efa9ea",
+      "overlay_sha256": "f669f577286ad34ce1b948d42b56b640403368a52dfd4beb464c496166af323e",
+      "source_sha256": "80851c70141cd1a4f31d5407c5dc1d1d70d9e9806abf0d1debb52fc3209fbc52"
+    },
+    {
+      "id": "shot-62",
+      "assets": [
+        "nps08-4"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "c0c814e2712c17625f92c53fd1eb2ff921d54029a806540f275e8d515debb45f",
+      "overlay_sha256": "e938864fcd9cd0b0e8f34f5f891b5a98cd40a5d09caab86c166eb67d52aa622f",
+      "source_sha256": "7037d7bc1a12e8302093f4055ef3c04f75d4476f26c48bb0ae06324884dac37d"
+    },
+    {
+      "id": "shot-63",
+      "assets": [
+        "138253909"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "7014a617cc488420cd681b6993075a10fcb40c160322e24b8dd8612249eee5e6",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "eb0f1fde02ee1b0397efb895b046e4124e3d63516e7adce657d7e75ca809a887"
+    },
+    {
+      "id": "shot-64",
+      "assets": [
+        "30"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "c9add849655c687876c160f58500491870a237d4d96793229f27f7cd50219dd4",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "83527963241e86af793419354a342fa5038704921a86fcf0397d3de177c425f5"
+    },
+    {
+      "id": "shot-65",
+      "assets": [
+        "88"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "7ba10e88eac84772faa8aa2ab68e4ee574fb87b2055d088f8ab347dd39c40601",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "4a43dac46c276edd8ceb258dea9cfaa3afc800d8b21a8725910739a54b22148d"
+    },
+    {
+      "id": "shot-66",
+      "assets": [
+        "123174458"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "4b9dd26249e9b66a3613872c9bddec57b64b94a4d4bdb92726e0b8aa75332dab",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "4ce15cba49233c4b268332a4e3fbd551cbd6dbf7641dbf394d805e686b3af097"
+    },
+    {
+      "id": "shot-67",
+      "assets": [
+        "ray"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "4176148d10dfeefa24b9545c10d7175645fb8d9a0b459fbd9e1aa6ee7bc01d35",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "48a92378af948a6729aca32ed7a7d7366c472429863f68bc7700f89e0c73ca99"
+    },
+    {
+      "id": "shot-68",
+      "assets": [
+        "harbor"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "f635b7bc43dbfbfca56acf432e0d044dba4049e4448fd09a0c104766809ab3c8",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "05cfdf2b5a9e8f0054723c17f70e66a73f5fe5d182217e2d90b9a3751366062a"
+    },
+    {
+      "id": "shot-78",
+      "assets": [
+        "real"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "060974450fec5fd569a54e828366a92e02c488376d165d0e0bccc6e8ff5be225",
+      "overlay_sha256": "7a9e9a58e0819d2bde99c0d026876a959adeabdc3e4d93b5fa13e455e3df5e0b",
+      "source_sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74"
+    },
+    {
+      "id": "shot-69",
+      "assets": [
+        "20"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "1d1839a8e7115bc40c22d99f73165c8c7eb589b0eda98cff02537f9caac34018",
+      "overlay_sha256": "3c8f5e392cb3a5e89a21e9c514984f20d1774749de193110142e8816bff70233",
+      "source_sha256": "8918d368368ea08af31b431cea4bd93b927a8436c8c5ff15a1ac19d5e8f67861"
+    },
+    {
+      "id": "shot-70",
+      "assets": [
+        "thule"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "ca8aac2f43fe8789aae02cc78310658a51fb566ec4197eeea834594fd4b4b843",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "670838335f2565f5f53627e23e1e5760f1ed0839fa9c757941af1c2761cf496e"
+    },
+    {
+      "id": "shot-71",
+      "assets": [
+        "12204356"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "19d80cbd4fecb271041135061d00e5321e55f076445f88d8df9573a4d0623f0a",
+      "overlay_sha256": "c3611a97cab0571ea54f38c341d3edc6a8c63d53177043ca09a61fd71c0201b0",
+      "source_sha256": "7bf666b02415745b52e296db36dd66126790c084eaf518548f833b86de20bd78"
+    },
+    {
+      "id": "shot-72",
+      "assets": [
+        "26114812"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "5ae1d3caa99a39b42db3c6abba791b83a8930490ee35998933de8ee5faded480",
+      "overlay_sha256": "c33b0da4bcfc9fe9d695164391b81504daa9b82162305a08d974be7dca0aaf1f",
+      "source_sha256": "1cbd1110567ca059c9a5ed542258d7995e8d12b7d5649a923666ed3fea1ffd12"
+    },
+    {
+      "id": "shot-73",
+      "assets": [
+        "26114812"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "38308569ded649e5e96627d1fbcc771e180f767e5e9b21733a404765243d4575",
+      "overlay_sha256": "70f4e56cc4f37bab087d60050e3dea8def162d58b8056144c7a61582db70c925",
+      "source_sha256": "1cbd1110567ca059c9a5ed542258d7995e8d12b7d5649a923666ed3fea1ffd12"
+    },
+    {
+      "id": "shot-74",
+      "assets": [
+        "92787580"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "7d053d4bc5382ab81db347fc2a7fa1700a6c20f87c86211262cd6f86f39d4df5",
+      "overlay_sha256": "823af59b9356d279a3dd366aa10e30a263e713e98ef43c45c8e224125d8cb57b",
+      "source_sha256": "7047be1279e60efbc658d35c65367e78f635ef6ad91a397b5a1f6660411194a6"
+    },
+    {
+      "id": "shot-75",
+      "assets": [
+        "sv5587"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "7b3cb19ba48b3a28a4dc394670d585c805594c460463709b03de358549911b77",
+      "overlay_sha256": "99c90702d485a65ffec4403f2b620e407812599e5daee668e79342950c26a903",
+      "source_sha256": "514fb0ce2173aa96bda3a004052e692091553bbf5ff7488f189661baa47c8e30"
+    },
+    {
+      "id": "shot-76",
+      "assets": [
+        "logo"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "54c4cf0b3b6430cd24dc60347ad6cf919adcd170696650a90f887a946be67a56",
+      "overlay_sha256": "fc27a0a7af07ab277c8418abc808b48dd2b70f46f23a974262b0f3d3972c1c25",
+      "source_sha256": "ce2222c5c7afd11ad4117eb086e191f00180993748785041e736cfca6e0ffc04"
+    },
+    {
+      "id": "shot-77",
+      "assets": [
+        "cta"
+      ],
+      "credit": "Earnalism edit, see conform shot assets",
+      "licence": "Underlying asset terms and in-house overlays",
+      "sha256": "a0a9bc2227fea81f5b1654e12905982aafa1179e307ec61d95de4df8ea779702",
+      "overlay_sha256": "fc27a0a7af07ab277c8418abc808b48dd2b70f46f23a974262b0f3d3972c1c25",
+      "source_sha256": "ce2222c5c7afd11ad4117eb086e191f00180993748785041e736cfca6e0ffc04"
+    },
+    {
+      "id": "thumbnail-01-ship",
+      "file": "delivery/thumbnail-01-ship.jpg",
+      "sha256": "cc19acc5c2bf46de8aa2f36903c0e1bc4acf3549a841be2cccd47fae8889c812",
+      "licence": "Derivative still from the Ocean master; underlying frame rights follow ocean-master.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism thumbnail frame from the film master.",
+      "clearance_evidence": {
+        "master_sha256": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07",
+        "timestamp_source": "master render"
+      }
+    },
+    {
+      "id": "thumbnail-02-ocean",
+      "file": "delivery/thumbnail-02-ocean.jpg",
+      "sha256": "7abaddff68b64ca8ffaa08cb004ead3721918a2c1fad3a0b792af7be19e76659",
+      "licence": "Derivative still from the Ocean master; underlying frame rights follow ocean-master.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism thumbnail frame from the film master.",
+      "clearance_evidence": {
+        "master_sha256": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07",
+        "timestamp_source": "master render"
+      }
+    },
+    {
+      "id": "thumbnail-03-harbour",
+      "file": "delivery/thumbnail-03-harbour.jpg",
+      "sha256": "c61d6a67dcdbe3bb32d0dbe4936bedce685a696d8ade9766607fba61d1ff491a",
+      "licence": "Derivative still from the Ocean master; underlying frame rights follow ocean-master.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism thumbnail frame from the film master.",
+      "clearance_evidence": {
+        "master_sha256": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07",
+        "timestamp_source": "master render"
+      }
+    },
+    {
+      "id": "levelled-narration",
+      "file": "voice.wav",
+      "sha256": "c10d2896e1b74b9e96a1006d826ddb816124423914780aa065b9867cc93feecd",
+      "credit": "Earnalism • levelled-narration",
+      "licence": "Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.",
+      "commercial_use": "yes",
+      "derived_from": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07"
+    },
+    {
+      "id": "background",
+      "file": "bed.wav",
+      "sha256": "7fb86cc43a6ed6b63770af2f975d4d8695dcc88d891b1ba7213be32e5d46397c",
+      "credit": "Earnalism • background",
+      "licence": "Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.",
+      "commercial_use": "yes",
+      "derived_from": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07"
+    },
+    {
+      "id": "ocean-mix",
+      "file": "mix.wav",
+      "sha256": "b635ee35473c4eda9d8e9cc1c14ad32da77b967df41accf6f7da831d21f501c3",
+      "credit": "Earnalism • ocean-mix",
+      "licence": "Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.",
+      "commercial_use": "yes",
+      "derived_from": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07"
+    },
+    {
+      "id": "encoded-audio",
+      "file": "mix.m4a",
+      "sha256": "810296b428a71cd36a02f128db77ebcbfbf10433db03b00c07ee9b995d486ae4",
+      "credit": "Earnalism • encoded-audio",
+      "licence": "Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.",
+      "commercial_use": "yes",
+      "derived_from": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07"
+    },
+    {
+      "id": "ocean-master",
+      "file": "ocean-master-v2.2.mp4",
+      "sha256": "71738ae28e4f4c4783ec0bd324b1d71fd6170ddbb308fd2e84833103f2d1e7ef",
+      "credit": "Earnalism • ocean-master",
+      "licence": "Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.",
+      "commercial_use": "yes",
+      "derived_from": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07"
+    },
+    {
+      "id": "conform-22",
+      "file": "conform-22.json",
+      "sha256": "bb1d27613199e9583d2215f4c2fd039634d4b1f5ebb7615b4bc54c54d914ed16",
+      "licence": "Original production plan",
+      "credit": "Earnalism",
+      "commercial_use": "yes"
+    }
+  ]
+}

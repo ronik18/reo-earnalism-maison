@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8906,
+ "body_sha256": "2c6ac8ddfb76262eb0072b8925f7de4e73c1a52f64b562a1a074d356cec0a4b7",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean25-picture25-d3805f7d5eacf4e9#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Images and narration align accurately across all sequences, including the ship hull immersion, fish osmoregulation, bay freezing comparisons, North Atlantic overturning circulation, and geochemical weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity, vocal balance, and ambient sound effects transition smoothly across all scene changes without noticeable clipping, pumping, or masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The end credits, teaser card, and end screen are properly timed, correctly formatted, and free of unintended audio artifacts.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"The convective circulation arrows, density particle diagrams, river footage, and on-screen question prompts are clear and contextually appropriate.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"The diagrams for osmotic reversal, freshwater fish excretion, sea ice and brine rejection, rock weathering, sub-seafloor hydrothermal flow, and hull waterline changes are accurate and clear.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"Visual continuity and label conventions remain consistent throughout, with Fresh water consistently maintained on the left and Seawater on the right across all comparison models.\"\n    },\n    {\n      \"id\": \"7\",\n      \"answer\": \"yes\",\n      \"note\": \"The physiological diagrams, ocean surface cutaways, and geological diagrams fully correspond with the spoken narrative.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 414,
+  "promptTokenCount": 49677,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1270
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1374,
+  "totalTokenCount": 51465
+ }
+}

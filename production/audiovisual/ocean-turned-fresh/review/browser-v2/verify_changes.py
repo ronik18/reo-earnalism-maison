@@ -1,0 +1,36 @@
+"""Compare ordered encoded access units on the two sides of every edit."""
+from pathlib import Path
+import subprocess,json,hashlib,sys
+here=Path(__file__).resolve().parent
+def packets(file):
+    obj=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v',
+        '-show_entries','packet=pts,duration,data_hash','-show_data_hash','sha256','-of','json',file]))
+    packets=sorted(obj['packets'],key=lambda p:p['pts'])
+    assert len(packets)==12762
+    for i,p in enumerate(packets):assert p['pts']==1000*i and p['duration']==1000
+    return [p['data_hash'] for p in packets]
+def fingerprint(values):
+    return hashlib.sha256(('\n'.join(values)+'\n').encode()).hexdigest()
+revision='--clarify' in sys.argv
+old=packets(sys.argv[1])
+new=[] if '--continuity' in sys.argv or '--polish' in sys.argv else packets(here/'final23/ocean-master-v2.3.mp4') if revision else packets(here/'final/ocean-master-v2.2.mp4')
+if '--continuity' in sys.argv:new=packets(here/'final24/ocean-master-v2.4.mp4')
+if '--polish' in sys.argv:new=packets(here/'final25/ocean-master-v2.5.mp4')
+report=[]
+for s in json.loads((here/('conform-23.json' if revision else 'conform-22.json')).read_text())['shots']:
+    a=s['start']
+    b=a+s['frames']
+    report.append(dict(shot=s['id'],start_frame=a,end_exclusive=b,changed=old[a:b]!=new[a:b],
+        old=fingerprint(old[a:b]),new=fingerprint(new[a:b])))
+diff=[r['shot'] for r in report if r['changed']]
+print('Changed shots',diff)
+if '--polish' in sys.argv:
+    assert diff==[18,21,22,26,31,53,58]
+    (here/'evidence/comparison25.json').write_text(json.dumps(report,indent=2)+'\n')
+    sys.exit()
+if '--continuity' in sys.argv:
+    assert diff==[5,18,26,27,28,39,59]
+    (here/'evidence/comparison24.json').write_text(json.dumps(report,indent=2)+'\n')
+    sys.exit()
+assert diff==([19,21,29,30,31,32,33,34,53,58,59] if revision else [27,35,60])
+(here/('evidence/comparison23.json' if revision else 'evidence/packet-comparison.json')).write_text(json.dumps(report,indent=2)+'\n')

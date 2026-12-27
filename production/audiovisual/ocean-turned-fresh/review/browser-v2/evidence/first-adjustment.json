@@ -1,0 +1,95 @@
+{
+  "checks": {
+    "master_loudness": {
+      "integrated_lufs": -14.3,
+      "lra_lu": 5.7,
+      "status": "pass",
+      "threshold_integrated_target": -14.0,
+      "threshold_integrated_tolerance": 1.0,
+      "threshold_max_true_peak": -1.0,
+      "true_peak_dbtp": -1.8
+    },
+    "music_under_speech": {
+      "below_margin_at_s": [
+        38.4,
+        195.5,
+        195.6,
+        195.7,
+        202.1,
+        267.5
+      ],
+      "min_margin_lu": 11.3,
+      "min_speech_fraction": 0.5,
+      "speech_source": "silence_threshold_-45.0dBFS",
+      "speech_windows": 4650,
+      "status": "fail",
+      "threshold_min_margin_lu": 12.0
+    },
+    "narration_short_term": {
+      "below_floor_at_s": [
+        38.4,
+        138.1,
+        138.2,
+        138.3,
+        195.3,
+        195.4,
+        195.5,
+        195.6,
+        195.7,
+        202.1,
+        267.5,
+        363.3
+      ],
+      "min_lufs": -18.8,
+      "min_speech_fraction": 0.5,
+      "speech_source": "silence_threshold_-45.0dBFS",
+      "speech_windows": 4650,
+      "status": "fail",
+      "threshold_min_lufs": -18.0,
+      "windows_total": 4858
+    },
+    "word_error_rate": {
+      "reason": "no input given for script, transcript",
+      "status": "not_run"
+    }
+  },
+  "contract_requirements": {
+    "master_loudness": "R-C2",
+    "music_under_speech": "R-C3",
+    "narration_short_term": "R-C2",
+    "word_error_rate": "R-C1"
+  },
+  "failed": 2,
+  "inputs": {
+    "master": {
+      "path": "/private/tmp/eo-208d/production/audiovisual/ocean-turned-fresh/review/browser-v2/sessions/balance1/mix.wav",
+      "sha256": "fccb1936fa3e3c0a3baf72e4bdb052e6939173f58f62af97ce4aca7b040908ba"
+    },
+    "music": {
+      "path": "/private/tmp/eo-208d/production/audiovisual/ocean-turned-fresh/review/browser-v2/sessions/balance1/bed.wav",
+      "sha256": "ccfe8a27366c38802f2598fd3196142b270f566942b814191139cee5f6b59df2"
+    },
+    "narration": {
+      "path": "/private/tmp/eo-208d/production/audiovisual/ocean-turned-fresh/review/browser-v2/sessions/balance1/voice.wav",
+      "sha256": "049872e1f05db8e49241b36d5a7f473a44a72a534e8783ab8487ac42e8a6dd25"
+    }
+  },
+  "judged_by": "measurement",
+  "not_run": 1,
+  "overall": "fail",
+  "ran": 3,
+  "thresholds": {
+    "integrated_target": -14.0,
+    "integrated_tolerance": 1.0,
+    "max_true_peak": -1.0,
+    "max_wer": 0.03,
+    "min_margin": 12.0,
+    "min_short_term": -18.0
+  },
+  "window_parameters": {
+    "bridge_s": 0.3,
+    "min_speech_fraction": 0.5,
+    "silence_db": -45.0,
+    "speech_from": "detected in the narration stem"
+  }
+}

@@ -14,6 +14,20 @@ In this thought experiment only the dissolved salts in ocean water disappear. Th
 07:50 Back at the waterline
 08:10 Credits and next film
 
+Science behind the film
+Buoyancy
+https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle
+Water, salt and ice
+https://www.noaa.gov/jetstream/ocean/sea-water
+Osmosis
+https://openstax.org/books/biology-2e/pages/5-2-passive-transport
+How fish balance water and salts
+https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.664588/full
+Ocean circulation
+https://oceanservice.noaa.gov/facts/amoc.html
+Rock weathering and ocean salt
+https://oceanservice.noaa.gov/facts/whysalty.html
+
 An Earnalism film
 Narration • Magellan, ElevenLabs, AI-generated voice
 Original score • A Line in the Water, composed programmatically for Earnalism with AI assistance

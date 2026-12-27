@@ -1,0 +1,109 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "66aca729cbf0c001d87693adb85d8a360ca257bafb82392557e91ed9cb6e6ba1"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean25-picture25-d3805f7d5eacf4e9#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "d3805f7d5eacf4e9e4472c0dc18a71964b718595da14ca6d64f7b0d6a56b69c3"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean25-picture25-d3805f7d5eacf4e9#1",
+ "identity": "ce28c2b29ba9f18c394b8506f9b9cb6a4555a9e3d4793d323741ed65793ebfd5",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Images and narration align accurately across all sequences, including the ship hull immersion, fish osmoregulation, bay freezing comparisons, North Atlantic overturning circulation, and geochemical weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity, vocal balance, and ambient sound effects transition smoothly across all scene changes without noticeable clipping, pumping, or masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The end credits, teaser card, and end screen are properly timed, correctly formatted, and free of unintended audio artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The convective circulation arrows, density particle diagrams, river footage, and on-screen question prompts are clear and contextually appropriate."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "The diagrams for osmotic reversal, freshwater fish excretion, sea ice and brine rejection, rock weathering, sub-seafloor hydrothermal flow, and hull waterline changes are accurate and clear."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Visual continuity and label conventions remain consistent throughout, with Fresh water consistently maintained on the left and Seawater on the right across all comparison models."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The physiological diagrams, ocean surface cutaways, and geological diagrams fully correspond with the spoken narrative."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "f77e7049136b8f681e3c0bc0ad40fedb8cb8a046642af75218ba9cfe6024df23"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "66aca729cbf0c001d87693adb85d8a360ca257bafb82392557e91ed9cb6e6ba1",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "0cf146e801d8fa74b537854652d00af8be97b899603f8ea494ca6579d1fca349",
+ "result_sha256": "0c801bc43623e429a5da9393ec87e0831f45e777225594658d138bc2013dc94b",
+ "review_id": "ocean25-picture25-d3805f7d5eacf4e9",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1270,
+   "video": 48407
+  },
+  "output_tokens": 1788
+ },
+ "usage_usd": "0.043963",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T06:02:19Z"
+}

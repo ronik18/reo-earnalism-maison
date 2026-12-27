@@ -1,0 +1,134 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "a8a05dca406db3e5291e12458bb1b285666af2b668d6faac1559732b0406f22f"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean23-sound23-d9b5b76904102894#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "d9b5b76904102894ce68b1fe40578a28a4f7f6e62cc54f24c0034ef292451209"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 12,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean23-sound23-d9b5b76904102894#1",
+ "identity": "ca35ab2d187c1c3b3d58172ab236142ed9c3b04a06fe425ffa1bcef498b71244",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "7",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "8",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "9",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "10",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "11",
+    "note": "The spoken audio matches the caption text exactly with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "12",
+    "note": "Full audio quality check completed; no audio defects, unexpected speech, clicks, or awkward level changes detected."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "56e60353166b303d1ae9eb428f292049db9676e106c309a9be50c00bcdebe04b"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "a8a05dca406db3e5291e12458bb1b285666af2b668d6faac1559732b0406f22f",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "8b297d3a53f4ebb9631db82765cd8fa9f9d004b6405ec2aab1d9867c789dec1b",
+ "result_sha256": "a54e19263725839eec3ccfed362c81f275881babbd7d6671f43cfc1c904afe5d",
+ "review_id": "ocean23-sound23-d9b5b76904102894",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13294,
+   "text": 2951
+  },
+  "output_tokens": 2417
+ },
+ "usage_usd": "0.021248",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T04:58:44Z"
+}

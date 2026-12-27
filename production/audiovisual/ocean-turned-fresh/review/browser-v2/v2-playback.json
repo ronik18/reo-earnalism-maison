@@ -1,0 +1,68 @@
+{
+  "identity": {
+    "master_sha256": "ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07",
+    "webvtt_sha256": "5b6d253254ddf8e43d12cec892cf4fe6df6ebc865de6cc6334d6fd652f7fd683",
+    "cues": 143,
+    "bytes": 1071688359
+  },
+  "events_sha256": "8e5e8540aecb8a7c904708944a057f6930a42ba8a0fc4bc4314be3cbbc96b036",
+  "runs": [
+    {
+      "run": "697edb65-c173-403c-aba7-fd15049fcd39",
+      "mode": "portrait",
+      "start_epoch": 1798343398.57704,
+      "viewport": [
+        390,
+        844
+      ],
+      "native": [
+        1920,
+        1080
+      ],
+      "start_s": 0.010667,
+      "end_s": 531.75,
+      "elapsed_s": 531.7455999999643,
+      "ended": true,
+      "warnings": [],
+      "after_end": [
+        "visibility"
+      ],
+      "maximum_clock_difference_s": 0.012636000047706375,
+      "captions_observed": 143,
+      "total_frames": 12762,
+      "dropped": 0,
+      "peak": 0.8191829323768616,
+      "audio_signal_observations": 5308,
+      "audio_observations": 5317
+    },
+    {
+      "run": "cabe6942-0bc9-4059-b02a-bc16e610badf",
+      "mode": "full",
+      "start_epoch": 1798343965.88253,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "native": [
+        1920,
+        1080
+      ],
+      "start_s": 0.005333,
+      "end_s": 531.75,
+      "elapsed_s": 531.7511000000238,
+      "ended": true,
+      "warnings": [],
+      "after_end": [
+        "resize",
+        "visibility"
+      ],
+      "maximum_clock_difference_s": 0.006955000011885204,
+      "captions_observed": 143,
+      "total_frames": 12762,
+      "dropped": 5,
+      "peak": 0.8191829323768616,
+      "audio_signal_observations": 5307,
+      "audio_observations": 5317
+    }
+  ]
+}

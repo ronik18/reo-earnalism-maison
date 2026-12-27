@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Private viewing</title>
+<style>body{margin:0;background:#101114;display:grid;place-items:center;height:100dvh;overflow:hidden}iframe{border:0;width:1920px;height:1080px}iframe.phone{width:min(390px,100vw);height:min(844px,100dvh)}</style>
+<iframe title="Screening" allow="autoplay; fullscreen"></iframe>
+<script>
+const frame=document.querySelector('iframe'), mode=location.pathname.split('/').pop()
+if(mode==='portrait')frame.className='phone'
+frame.src='screen?mode='+mode
+</script>

@@ -1,0 +1,104 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "8e5a502bcda09d31d6d0253cd8dc0e6c7c949b41fafcfeb7d89f0b9bae071d61"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean24-picture24-d2b28054f7cab2bc#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "d2b28054f7cab2bc791deacfb79ca66f73dfcfeaa44faccfde1b87e7a05d2695"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean24-picture24-d2b28054f7cab2bc#1",
+ "identity": "ba96cd7c3370999a4642594e0018e29915d1cb68cff6ea6c26ac4107f5a5804b",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Narration and visual elements align consistently throughout the film across all key subjects including ship displacement, fish osmoregulation, convective cooling in the two bays, sea ice formation, the North Atlantic circulation loop, and terrestrial rock weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity across all scene transitions (including 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09) is smooth with balanced voiceover, clean ambient transitions, and no audible clipping, clicks, or masking."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The end credits, teaser card, and outro bumper are clean, properly timed, and contain no unintended audio or visual errors."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The convective circulation arrows around 3:35, the river visual at 4:31, and the on-screen question card at 7:07 are visually distinct, clear, and relevant to the accompanying narrative explanations."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "All scientific and conceptual models—including osmotic gradient reversal (2:19–2:24), freshwater fish adaptations (2:43), freezing and density anomalies (3:45–4:30), rock weathering diagrams (6:26, 6:54), and the waterline shift comparison (7:52–7:54)—are logically presented and accurately labeled."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "Visual continuity is maintained throughout; the Fresh water (left) vs Seawater (right) layout remains consistent across all comparison diagrams (3:10–4:31), and labels across animal footage, displacement graphics, and ocean circulation models remain accurate and conflict-free."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "42a2852efb44c244ca816156554bac834533e954bd4ebb683ec64c098913bfee"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "8e5a502bcda09d31d6d0253cd8dc0e6c7c949b41fafcfeb7d89f0b9bae071d61",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "8481ef12d2a7f8bc78e5d1358a9ccd57cc56ebb2b6ebadc57340b9eec2e16349",
+ "result_sha256": "becb9cc823f5b56182f3f4b3a1b509bb5025de49fc61b9c306168df6cef09753",
+ "review_id": "ocean24-picture24-d2b28054f7cab2bc",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1131,
+   "video": 48407
+  },
+  "output_tokens": 2513
+ },
+ "usage_usd": "0.046578",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T05:37:52Z"
+}

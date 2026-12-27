@@ -1,0 +1,99 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "ff59fec1854315e40a7535e842a52e9affb95d43179d3d8de60ce9ef07ed8fff"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean23-picture23-d0802272b3d6b96d#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "d0802272b3d6b96dccae16db802e1da437a0611772964fc789edd0a4bbf16864"
+ },
+ "counts": {
+  "answer_no": 3,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean23-picture23-d0802272b3d6b96d#1",
+ "identity": "826904c1fd088f770b9378c58b75be4a35d2990d6b177e756e10be2bd5c9f3c8",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Images and narration align accurately throughout the film, including the ship hull waterline changes, fish osmotic regulation, the comparative two-bay model, sea ice formation, the North Atlantic circulation loop, and terrestrial rock weathering."
+   },
+   {
+    "answer": "no",
+    "id": "2",
+    "note": "Audio continuity, vocal presence, and sound effect levels remain smooth and balanced across all transitions, including 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09, with no audible jumps, pumping, or vocal masking."
+   },
+   {
+    "answer": "no",
+    "id": "3",
+    "note": "No mismatches, visual glitches, or unintended audio cues were found in the closing credits, next-episode teaser, or end-card sequences."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The circulation arrows (3:28–3:35), the river cutaway at 4:31, and the on-screen question prompt at 7:06–7:07 are clear, well-timed, and directly relevant to the script."
+   },
+   {
+    "answer": "no",
+    "id": "5",
+    "note": "All animated diagrams—including the osmotic flow reversal (2:19–2:24), the freshwater fish mechanism (2:43), freezing curves and brine pocket behavior (3:45–4:30), geological weathering models (6:26 and 6:54), question transitions (7:03–7:10), and the hull draft reference mark (7:52–7:54)—are consistent and clear."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "84c044d9142205d824289847d3491928847569ce0faa11f5d223f719dd932590"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "ff59fec1854315e40a7535e842a52e9affb95d43179d3d8de60ce9ef07ed8fff",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "29809d8d985a3b5b2af24ae673ca03da5eb0f94a0dced37b91e7f4366ade1b95",
+ "result_sha256": "c0dc1d06e8e03b27ece3b104e89a081d3193703a1882593a3d88851ff2ee67d1",
+ "review_id": "ocean23-picture23-d0802272b3d6b96d",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1021,
+   "video": 48407
+  },
+  "output_tokens": 1675
+ },
+ "usage_usd": "0.043353",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T04:58:24Z"
+}

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8222,
+ "body_sha256": "d8ee1c61eca98fb90d247eabdfb51b572c717d212923678a6f9e30d06376a2a3",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean23-picture23-d0802272b3d6b96d#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Images and narration align accurately throughout the film, including the ship hull waterline changes, fish osmotic regulation, the comparative two-bay model, sea ice formation, the North Atlantic circulation loop, and terrestrial rock weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"no\",\n      \"note\": \"Audio continuity, vocal presence, and sound effect levels remain smooth and balanced across all transitions, including 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09, with no audible jumps, pumping, or vocal masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"no\",\n      \"note\": \"No mismatches, visual glitches, or unintended audio cues were found in the closing credits, next-episode teaser, or end-card sequences.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"The circulation arrows (3:28–3:35), the river cutaway at 4:31, and the on-screen question prompt at 7:06–7:07 are clear, well-timed, and directly relevant to the script.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"no\",\n      \"note\": \"All animated diagrams—including the osmotic flow reversal (2:19–2:24), the freshwater fish mechanism (2:43), freezing curves and brine pocket behavior (3:45–4:30), geological weathering models (6:26 and 6:54), question transitions (7:03–7:10), and the hull draft reference mark (7:52–7:54)—are consistent and clear.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 478,
+  "promptTokenCount": 49428,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1021
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1197,
+  "totalTokenCount": 51103
+ }
+}

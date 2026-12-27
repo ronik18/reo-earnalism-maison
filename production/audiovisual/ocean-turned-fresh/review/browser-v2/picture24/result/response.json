@@ -1,0 +1,28 @@
+{
+ "body_bytes": 11731,
+ "body_sha256": "3fb921c31328991a2ca28c33023fab68f41e8915df950a0b7810ac8c7aed73d4",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean24-picture24-d2b28054f7cab2bc#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Narration and visual elements align consistently throughout the film across all key subjects including ship displacement, fish osmoregulation, convective cooling in the two bays, sea ice formation, the North Atlantic circulation loop, and terrestrial rock weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity across all scene transitions (including 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09) is smooth with balanced voiceover, clean ambient transitions, and no audible clipping, clicks, or masking.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The end credits, teaser card, and outro bumper are clean, properly timed, and contain no unintended audio or visual errors.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"The convective circulation arrows around 3:35, the river visual at 4:31, and the on-screen question card at 7:07 are visually distinct, clear, and relevant to the accompanying narrative explanations.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"All scientific and conceptual models—including osmotic gradient reversal (2:19–2:24), freshwater fish adaptations (2:43), freezing and density anomalies (3:45–4:30), rock weathering diagrams (6:26, 6:54), and the waterline shift comparison (7:52–7:54)—are logically presented and accurately labeled.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"Visual continuity is maintained throughout; the Fresh water (left) vs Seawater (right) layout remains consistent across all comparison diagrams (3:10–4:31), and labels across animal footage, displacement graphics, and ocean circulation models remain accurate and conflict-free.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 538,
+  "promptTokenCount": 49538,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1131
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1975,
+  "totalTokenCount": 52051
+ }
+}

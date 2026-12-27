@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf-8><title>Screening</title>
+<style>
+body{margin:0;background:black;color:white;font:16px system-ui;overflow:hidden}
+video{width:100vw;height:100dvh;object-fit:contain;display:block}
+@media (orientation:portrait){
+video{position:absolute;top:50%;transform:translateY(-50%);height:min(100dvh,calc(56.25vw + 128px))}
+video::cue{font:15px/1.2 system-ui;color:white;background:rgba(0,0,0,.90)}
+}
+main{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#071724;padding:16px}
+main[hidden]{display:none}button{font:inherit;padding:12px;border:0;border-radius:7px;background:#a5f1ed;color:#071724;cursor:pointer}
+</style>
+<video playsinline preload=auto src="master.mp4"><track kind=captions label="English" srclang=en src="captions.vtt" default></video>
+<main><p id=label></p><p id=state>Loading media</p><button disabled>Play from start</button></main>
+<script>
+const mode=new URLSearchParams(location.search).get('mode'), v=document.querySelector('video'), tr=document.querySelector('track'), track=tr.track, button=document.querySelector('button'), main=document.querySelector('main')
+const run=crypto.randomUUID(),seen=new Set()
+track.mode='showing'
+let ac,an,buf,start,peak=0,active=0,samples=0,timer,first=false,ended=false
+function ready(){
+if(ended)return
+if(innerWidth===1920 && track.cues)for(const cue of track.cues)cue.line=cue.text.includes("\n")?-3:-2
+label.textContent=(mode==='portrait'?'Portrait':'Full size')+' · '+innerWidth+' × '+innerHeight
+if(v.readyState>=2 && tr.readyState===2 && track.cues.length===143 && Math.abs(v.duration-531.75)<0.05){
+ state.textContent='08:51.75 · 1× · English captions · Stereo'
+ button.disabled=false
+}}
+tr.onload=ready;v.onloadeddata=ready;onresize=ready;ready()
+function log(event){
+ const q=v.getVideoPlaybackQuality()
+ const data={run,mode,event,t:v.currentTime,elapsed:(performance.now()-start)/1000,viewport:[innerWidth,innerHeight],native:[v.videoWidth,v.videoHeight],rate:v.playbackRate,paused:v.paused,muted:v.muted,volume:v.volume,visibility:document.visibilityState,audio:ac.state,peak,active,samples,caption:track.mode,seen:seen.size,frames:q.totalVideoFrames,drops:q.droppedVideoFrames}
+ fetch('events',{method:'POST',body:JSON.stringify(data),keepalive:true}).catch(()=>{})
+}
+track.oncuechange=()=>{for(const c of track.activeCues||[])seen.add(c.startTime)}
+button.onclick=async()=>{
+ button.disabled=true
+ ac=new AudioContext()
+ an=ac.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize)
+ const input=ac.createMediaElementSource(v);input.connect(ac.destination);input.connect(an)
+ start=performance.now()
+ for(const e of ['playing','waiting','pause','seeking','seeked','ratechange','volumechange','stalled','error','resize']){
+ v.addEventListener(e,()=>{if(e==='playing'&&!first){first=true;start=performance.now()}log(e)})}
+ document.addEventListener('visibilitychange',()=>log('visibility'))
+ window.addEventListener('resize',()=>log('resize'))
+ ac.onstatechange=()=>log('audio')
+ v.onended=()=>{ended=true;clearInterval(timer);log('ended');main.hidden=false;label.textContent='Viewing complete';state.textContent='Record your immediate response now.';button.hidden=true}
+ try{
+ await Promise.all([ac.resume(),v.play()])
+ main.hidden=true
+ timer=setInterval(()=>{
+ an.getFloatTimeDomainData(buf);let p=0
+ for(let x of buf)p=Math.max(p,Math.abs(x))
+ samples++;peak=Math.max(peak,p);if(p>0.0001)active++
+ if(samples%50===0)log('progress')
+ },100)
+ }catch(e){state.textContent=e.message;log('failure')}
+}
+</script>

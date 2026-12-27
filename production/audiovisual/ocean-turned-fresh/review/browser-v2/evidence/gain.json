@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "mix.wav": "3b71ef81827c278775af77cd932c859063b615038da7215f52ee839c7c2503ec",
+    "Ocean-voice-level-v4.wav": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065"
+  },
+  "outputs": {
+    "voice.wav": "c10d2896e1b74b9e96a1006d826ddb816124423914780aa065b9867cc93feecd",
+    "bed.wav": "7fb86cc43a6ed6b63770af2f975d4d8695dcc88d891b1ba7213be32e5d46397c",
+    "mix.wav": "b635ee35473c4eda9d8e9cc1c14ad32da77b967df41accf6f7da831d21f501c3"
+  },
+  "peak": 0.8065266013145447,
+  "max_boost_db": 6.899999999999999,
+  "max_duck_db": 4.599999999999998,
+  "voice_seconds": 136.71,
+  "duck_seconds": 254.05
+}

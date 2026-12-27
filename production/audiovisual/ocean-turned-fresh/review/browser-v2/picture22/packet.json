@@ -1,0 +1,30 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "Ocean v2.2 picture22",
+  "review_id": "ocean22-picture22-9428814398428cb7",
+  "candidate": {
+    "path": "film.mp4",
+    "sha256": "9428814398428cb78583a804135c7658002b233ebbb4d608eabdb10a01ea2d0d",
+    "role": "video",
+    "mime_type": "video/mp4"
+  },
+  "checklist": [
+    {
+      "id": "1",
+      "ask": "Check the complete film with the revised audio. Do images and narration align, particularly at the hull, fish, two bays, ice, Atlantic and weathering? State any mismatch and timestamp."
+    },
+    {
+      "id": "2",
+      "ask": "Evaluate audio continuity, effects and voice balance across every scene change, especially 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47 and 5:58–6:09. Report any audible jumps, pumping or masking."
+    },
+    {
+      "id": "3",
+      "ask": "Check the ending, credits, teaser and final cards. Look for mismatches and any unintended audio. Distinguish the one-frame-per-second proxy from defects. Give severity and time for each finding."
+    },
+    {
+      "id": "4",
+      "ask": "Check the circulation arrows around 3:35, river illustration at 4:31 and question at 7:07. Are they clear and relevant?"
+    }
+  ]
+}

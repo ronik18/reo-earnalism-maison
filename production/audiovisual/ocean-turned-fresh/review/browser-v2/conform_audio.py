@@ -1,0 +1,131 @@
+"""Stream-copy original picture and captions. Bind the corrected track to a new hash."""
+from pathlib import Path
+import hashlib, json, shutil, subprocess as sp, sys
+here=Path(__file__).resolve().parent
+root=here.parents[1]
+old=Path(sys.argv[1])
+mix=here/'sessions/balance2'
+review_fixes='--picture' in sys.argv
+polish='--polish' in sys.argv
+continuity=polish or '--continuity' in sys.argv
+revision=continuity or '--clarify' in sys.argv
+changed=[19,21,27,29,30,31,32,33,34,35,53,58,59,60] if revision else [27,35,60]
+conform='conform-23' if revision else 'conform-22'
+out=here/'final23' if revision else here/('final' if review_fixes else 'candidate')
+updates=[5,18,26,27,28,39,59] if continuity else []
+if continuity:
+    changed=sorted(set(changed+updates))
+    conform='conform-24'
+    out=here/'final24'
+last=[18,21,22,26,53,58] if polish else []
+if polish:
+    changed=sorted((set(changed)|set(last))-{31})
+    conform='conform-25'
+    out=here/'final25'
+def cut_path(i):
+    if i in last:return here/'cuts25'/str(i)
+    return here/('cuts24' if i in updates else 'cuts')/str(i)
+out.mkdir(exist_ok=True)
+def sha(path):
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def media(path, *flags):
+    return sp.check_output(['ffmpeg','-nostdin','-v','error','-i',str(path),*flags,'-'])
+def digest(path,kind):
+    return media(path,'-map','0:'+kind,'-c','copy','-f','hash','-hash','sha256').decode().strip().split('=')[1]
+def probe(path,*flags):
+    return json.loads(sp.check_output(['ffprobe','-v','error',*flags,'-of','json',str(path)]))
+def write(path,obj):
+    path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+candidate=out/'ocean-master-v2.3.mp4' if revision else out/('ocean-master-v2.2.mp4' if review_fixes else 'ocean-master-v2.1.mp4')
+if continuity:candidate=out/'ocean-master-v2.4.mp4'
+if polish:candidate=out/'ocean-master-v2.5.mp4'
+base=json.loads((root/'delivery/master-report.json').read_text())
+assert sha(old)==base['sha256']=='ec4345d38a4cbad3be57727d78739c4703921d8d87728e602356640934541b07'
+gain=json.loads((mix/'gain.json').read_text())
+for name,h in gain['outputs'].items():assert sha(mix/name)==h
+assert not json.loads((mix/'pcm-levels.json').read_text())['failed']
+for file in ['title.txt','chapters.txt','description.md','mid-roll-times.txt','Ocean.en.srt','thumbnail-01-ship.jpg','thumbnail-02-ocean.jpg','thumbnail-03-harbour.jpg']:
+    shutil.copyfile(root/'delivery'/file,out/file)
+if polish:
+    d=out/'description.md'
+    d.write_text(d.read_text().rstrip()+'\n\nNASA, NOAA and the National Park Service supplied source material. They do not endorse this independent Earnalism film.\n')
+if review_fixes and not candidate.exists():
+    entries=[]
+    assert shutil.disk_usage(out).free>old.stat().st_size+550_000_000
+    for shot in base['segments']:
+        i=shot['id']
+        src=Path(shot['source'])
+        if i in changed:
+            src=cut_path(i).with_suffix('.mp4')
+            assert sha(src)==json.loads(src.with_suffix('.json').read_text())['sha256']
+        else:
+            assert sha(src)==shot['sha256']
+        entries.append(f"file '{src}'\nduration {shot['frames']/24:.9f}\n")
+    concat=here/'sessions/assembly.txt'
+    concat.write_text(''.join(entries))
+    partial=out/'partial.mp4'
+    sp.run(['ffmpeg','-nostdin','-v','error','-n','-f','concat','-safe','0','-i',str(concat),
+        '-i',str(mix/'mix.m4a'),'-i',str(out/'Ocean.en.srt'),'-map','0:v','-map','1:a','-map','2:s',
+        '-c:v','copy','-bsf:v','setts=pts=round(PTS/1000)*1000:dts=round(DTS/1000)*1000:duration=1000',
+        '-c:a','copy','-c:s','mov_text','-metadata:s:s:0','language=eng','-disposition:s:0','default',
+        '-metadata','title=What If the Ocean Turned Fresh Overnight?','-metadata','artist=Earnalism',
+        '-video_track_timescale','24000','-movflags','+faststart',str(partial)],check=True)
+    partial.rename(candidate)
+elif not candidate.exists():
+    assert shutil.disk_usage(out).free>old.stat().st_size+550_000_000
+    partial=out/'partial.mp4'
+    sp.run(['ffmpeg','-nostdin','-v','error','-n','-i',str(old),'-i',str(mix/'mix.m4a'),
+        '-map','0:v:0','-map','1:a:0','-map','0:s:0','-c','copy','-disposition:s:0','default',
+        '-metadata:s:s:0','language=eng','-video_track_timescale','24000','-movflags','+faststart',str(partial)],check=True)
+    partial.rename(candidate)
+streams=probe(candidate,'-show_streams','-show_format')
+v,a,s=streams['streams']
+assert (v['width'],v['height'],v['avg_frame_rate'],v['nb_frames'],v['time_base'])==(1920,1080,'24/1','12762','1/24000')
+assert (a['codec_name'],a['channels'],a['sample_rate'])==('aac',2,'48000')
+assert v['start_time']==a['start_time']=='0.000000' and v['duration']==a['duration']=='531.750000'
+assert s['tags']['language']=='eng' and s['disposition']['default']==1
+video=digest(candidate,'v')
+if not review_fixes: assert video==digest(old,'v')
+audio=digest(candidate,'a')
+assert audio==digest(mix/'mix.m4a','a')
+subs=media(candidate,'-map','0:s:0','-f','srt').decode().strip()
+assert subs==(out/'Ocean.en.srt').read_text().strip() and subs.count('-->')==143
+packets=probe(candidate,'-select_streams','v','-show_entries','packet=pts,duration')['packets']
+assert sorted((p['pts'],p['duration']) for p in packets)==[(i*1000,1000) for i in range(12762)]
+with candidate.open('rb') as f: assert f.read(48).index(b'moov')>0
+h=sha(candidate)
+(out/(candidate.name+'.sha256')).write_text(h+'  '+candidate.name+'\n')
+report=dict(master=candidate.name,sha256=h,bytes=candidate.stat().st_size,previous_master=base['sha256'],
+    frames=12762,duration_seconds=531.75,video_sha256=video,aac_sha256=audio,video_stream_copy=True,caption_cues=143,
+    audio_mix_sha256=gain['outputs']['mix.wav'],subtitle_source_sha256=sha(out/'Ocean.en.srt'),streams=streams,
+    plan_sha256=base['plan_sha256'],contract_v2_sha256=base['contract_v2_sha256'],conform_sha256=base['conform_sha256'],
+    changed_shots_only=[],reused_accepted_shots=80)
+if review_fixes:
+    report.update(changed_shots_only=changed,reused_accepted_shots=80-len(changed),conform_sha256=sha(here/(conform+'.json')),video_stream_copy=False)
+    (out/'identity.txt').write_text(f'Ocean • independent browser viewing\n{candidate.name}\nSHA-256 {h}\n{candidate.stat().st_size} bytes\n531.75 seconds • 12,762 frames • 1920 × 1080 • 24 fps H.264\nStereo AAC • 48 kHz • English captions\n')
+write(out/'master-report.json',report)
+rights=json.loads((root/'rights/final-assets.json').read_text())
+assert rights['master_sha256']==base['sha256']
+rights['master_sha256']=h
+for item in rights['assets']:
+    if item['id']=='ocean-master':
+        item['id']='ocean-master-v2-source'
+    if item['id']=='ocean-mix':
+        item['id']='ocean-mix-v2-source'
+    if item['id'].startswith('thumbnail-'):
+        assert sha(out/Path(item['file']).name)==item['sha256']
+for name,key in [('voice.wav','levelled-narration'),('bed.wav','background'),('mix.wav','ocean-mix'),('mix.m4a','encoded-audio'),(candidate.name,'ocean-master')]:
+    src=candidate if name==candidate.name else mix/name
+    rights['assets'].append(dict(id=key,file=name,sha256=sha(src),credit='Earnalism • '+key,
+       licence='Local edit with retained component terms from the v2 register, including ElevenLabs Creator and original Earnalism score.',
+       commercial_use='yes',derived_from=base['sha256']))
+if review_fixes:
+    rights['assets']=[e for e in rights['assets'] if e['id']!='river7']
+    for row in rights['assets']:
+        if row['id'] in {f'shot-{n}' for n in changed}:
+            row.update(json.loads((cut_path(int(row['id'][5:])).with_suffix('.json')).read_text()))
+    rights['assets'].append(dict(id=conform,file=conform+'.json',sha256=sha(here/(conform+'.json')),licence='Original production plan',credit='Earnalism',commercial_use='yes'))
+if continuity:
+    rights['assets']=[row for row in rights['assets'] if row['id']!='acadia']
+write(out/'final-assets.json',rights)
+print(h,candidate.stat().st_size,flush=True)
