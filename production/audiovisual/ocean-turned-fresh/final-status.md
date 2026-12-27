@@ -1,26 +1,19 @@
 # What If the Ocean Turned Fresh Overnight?
 
-**DO NOT PUBLISH · Ocean v2.5 · 89/100**
+**DO NOT PUBLISH · Ocean v2.6 · 83/100**
 
-Private candidate `ocean-master-v2.5.mp4` · 08:51.750 · SHA-256 `6abc6bcc4b79e9ef99fe8625b57fa89ef296af20dca82a83d55afd4a3126dea3`. The owner handles upload. Earlier candidates are superseded.
+Private master ocean-master-v2.6.mp4, 08:51.750, SHA-256 717b82710bdf23c4f14e10a8d926b52c613a4375e3da1f407cf47fdfbc9db663. Owner uploads. No publication or new paid generation or narration.
 
 ## Release decision
 
-The fresh Codex reviewer made none of this film. The browser method replaces a physical phone as requested. Both uninterrupted Chrome runs completed in order at 1× with sound and all 143 English captions, first at 390 × 844 and then at 1920 × 1080. No pauses, seeks, dropped frames or playback warnings were logged. The portrait counter ended at 12,766 with four frames already counted at start. The encoded master has 12,762 frames. The full-size counter ended at 12,762. The reviewer observed regular screenshots, examined all 79 cut pairs and listened to the complete soundtrack twice in chronological mono extracts. The continuous playback log cannot establish uninterrupted audiovisual perception or speaker reproduction.
+The requested single correction batch changed 22 of 80 shots. The fresh independent Codex reviewer preferred eight of eleven revised sequences. The total is below 95, motion scored 15/20 against a 16-point floor, and two high findings remain. Both 1× Chrome screenings played through all 143 cues with sound. Portrait had brief resize warnings and full size dropped one frame. Perception used live samples and sequential mono extracts. The independent science retests passed all seven checks. The two word error checks passed with form normalization, with Wav2Vec2 at 3.99% before normalization.
 
-The reviewer confirmed the two high-severity corrections from v2.4. The independent score rose from 87 to 89. All six dimensions reached 80% but the total falls short of the required 95. Complete independent science verification and comparable-or-better findings against R01–R06 and Earth v9 remain unestablished. No physical-device handoff is required for this decision.
-
-## Remaining findings
-
-* At 00:51–01:17 the displacement needs a magnified detail. At 02:10–02:19 both close and wide monkfish edits leave the animal difficult to distinguish. A different clear side view or an anatomical model is needed.
-* The winter sequence remains crowded. The 05:42–05:46 voice-only pause is deliberate but stark. The rock model still looks flat. At 07:06 the spoken question depends on the graphic. No new narration was authorized.
-* At 08:01 and 08:04 the images lead the recap. The ice starts at 08:01.000, ahead of the brine cue at 08:01.605. The shoal starts at 08:04.000, ahead of the next cue at 08:04.885. The credits, teaser and brand ending feel prolonged. See review25.md for the complete independent record.
-* Follow-up pixel inspection at 03:13 found zero nontransparent remnants on overlay row 133, previously 689. The mean absolute luma difference from its neighbours fell from 54.834 to 1.381 over columns 280–719.
+* 04:42–04:55 needs a genuine time sequence with a separate cloud layer and stronger separation across the day/night boundary. The single projected Pacific image cannot establish independent cloud evolution.
+* 07:34–07:41 cuts away from organisms before the sentence ends. Retain the organism through 07:36.735. Use moving twilight footage with sufficient time for its required attribution.
+* R01, R03 and R05 were comparable. R02 and R04 lacked sufficient evidence. R06 was below. Earth v9 realism was comparable. Depth, motion, finish and sound were below. The full cross-format release package including independently reviewed Shorts remains outstanding. No disclosure or release approval is inferred.
 
 ## Evidence
 
-The repository evidence is in review/browser-v2. See verification25.md, review25.md, v25-playback.json and sources.md. The final25 directory identifies the private media, accompanying upload fields and 195 asset records. All 13 delivery checksums passed.
+See review/browser-v2/review26.md, verification26.md, science-retest26.md, science-dates26.md, rights26.md and reference26.json. The final26 package includes the 202-row asset inventory and upload fields. All 13 delivery checksums matched.
 
-Gemini found no issues on the final 512 × 288, one-frame-per-second proxy with sound. The complete separate stereo and caption-text check found no discrepancies. Its AAC and subtitle inputs remain byte-identical, documented in evidence/sound25.json. These are advisory findings. The independent hold stands.
-
-The four verified Gemini requests for this browser review cycle counted US$0.155142. Claude branch f2b98332 had no outstanding ledger rows. No new paid media generation, narration, Thakurda requests or publication occurred.
+Gemini 3.8 Flash returned zero findings in both picture26 and sound26. A 512 × 288 one-frame-per-second picture proxy with mono audio and a separate 128 kbps stereo proxy with all caption words were reviewed. The advisory receipts verified against both requests and the ledger. Each call ran once. Claude branch f2b98332 had no missing rows. Combined counted QA cost was US$0.064617. The independent hold remains binding.

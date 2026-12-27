@@ -1,0 +1,104 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "e86f351a90021386b46160f3cba9f12b72e58b0051cc7fcf97ecd7373ecb78f2"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean26-picture26-2e8ac863d734186c#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "2e8ac863d734186c971c455283aad0d42f9d461a7248d082d726cfd49a7862e6"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean26-picture26-2e8ac863d734186c#1",
+ "identity": "b5162b9c0316c7c325e72e06d1c1a092a6831cb86a56f0b206d8f614232f206f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "1",
+    "note": "Images and narration align accurately across all key sequences, including the ship hull, osmoregulation in fish, two bays cooling comparison, sea ice formation, North Atlantic circulation loop, and mineral weathering."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "Audio continuity is consistent across scene transitions (including 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09). Narration voiceover remains clear with well-balanced ambient effects and music."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The ending summary, credit slides, upcoming teaser, and channel end card are synchronized and properly timed with no unintended audio or visual errors."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "The convective circulation arrows around 3:28–3:34, the calm river visual at 4:31, and the on-screen question at 7:07 are clear, readable, and directly relevant to the narration."
+   },
+   {
+    "answer": "yes",
+    "id": "5",
+    "note": "All model animations and scientific diagrams (osmotic gradient flip, freshwater fish adaptations, density inversion and freezing diagrams, geochemical diagrams, and the Plimsoll stripe return) are clear and accurate."
+   },
+   {
+    "answer": "yes",
+    "id": "6",
+    "note": "No conflicts found between spoken explanations and visual depictions of fish kidneys/gills, sea water freezing behavior, or terrestrial/subsea geochemical weathering."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "cad46308cdef9b3389b613cece418e9ee3726afb2d9bf05d2bc1a69aa6e60e04"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "e86f351a90021386b46160f3cba9f12b72e58b0051cc7fcf97ecd7373ecb78f2",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "e25acbdea89b8cad219f695c36b4c2a726f0612ae4db68ed3f4443dec1898f32",
+ "result_sha256": "978ca1c9bf8d5f3b506fb3f4d702f021d2cb7c4d01d06e54cd965bcd1cf36e4e",
+ "review_id": "ocean26-picture26-2e8ac863d734186c",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 1064,
+   "video": 48407
+  },
+  "output_tokens": 1799
+ },
+ "usage_usd": "0.043850",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-27T07:02:24Z"
+}

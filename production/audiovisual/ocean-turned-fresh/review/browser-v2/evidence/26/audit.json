@@ -1,0 +1,27 @@
+{
+  "master": "717b82710bdf23c4f14e10a8d926b52c613a4375e3da1f407cf47fdfbc9db663",
+  "assets": 202,
+  "shots": 80,
+  "overlays": {
+    "65": {
+      "frames": 169,
+      "white_pixels": 38130,
+      "minimum_bright_fraction": 0.9964594807238395
+    },
+    "72": {
+      "frames": 192,
+      "white_pixels": 53873,
+      "minimum_bright_fraction": 0.99979581608598
+    },
+    "73": {
+      "frames": 192,
+      "white_pixels": 55931,
+      "minimum_bright_fraction": 0.9993742289606837
+    },
+    "74": {
+      "frames": 192,
+      "white_pixels": 69793,
+      "minimum_bright_fraction": 0.9933517688020289
+    }
+  }
+}

@@ -13,6 +13,18 @@ def fingerprint(values):
     return hashlib.sha256(('\n'.join(values)+'\n').encode()).hexdigest()
 revision='--clarify' in sys.argv
 old=packets(sys.argv[1])
+if '--finish' in sys.argv:
+    new=packets(here/'final26/ocean-master-v2.6.mp4')
+    diff=[]
+    for a,b in zip(*[json.loads((here/f'conform-{v}.json').read_text())['shots'] for v in [25,26]],strict=True):
+        assert a['id']==b['id']
+        x,y=[fingerprint(t[s['start']:s['start']+s['frames']]) for t,s in [(old,a),(new,b)]]
+        diff.append(dict(id=b['id'],old=x,new=y,changed=x!=y))
+    changed=sorted(i['id'] for i in diff if i['changed'])
+    assert changed==json.loads((here/'final26/master-report.json').read_text())['changed_shots_only'],changed
+    (here/'evidence/comparison26.json').write_text(json.dumps(diff,indent=2)+'\n')
+    print(changed)
+    sys.exit()
 new=[] if '--continuity' in sys.argv or '--polish' in sys.argv else packets(here/'final23/ocean-master-v2.3.mp4') if revision else packets(here/'final/ocean-master-v2.2.mp4')
 if '--continuity' in sys.argv:new=packets(here/'final24/ocean-master-v2.4.mp4')
 if '--polish' in sys.argv:new=packets(here/'final25/ocean-master-v2.5.mp4')

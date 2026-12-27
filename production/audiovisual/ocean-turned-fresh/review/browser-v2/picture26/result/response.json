@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8332,
+ "body_sha256": "634f1c6e1670785fc12ca7e1a5db0a6b0c3d1460b815fbd31b8d49463980825b",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean26-picture26-2e8ac863d734186c#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Images and narration align accurately across all key sequences, including the ship hull, osmoregulation in fish, two bays cooling comparison, sea ice formation, North Atlantic circulation loop, and mineral weathering.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio continuity is consistent across scene transitions (including 0:34–0:41, 2:16–2:20, 3:13–3:23, 5:42–5:47, and 5:58–6:09). Narration voiceover remains clear with well-balanced ambient effects and music.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The ending summary, credit slides, upcoming teaser, and channel end card are synchronized and properly timed with no unintended audio or visual errors.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"The convective circulation arrows around 3:28–3:34, the calm river visual at 4:31, and the on-screen question at 7:07 are clear, readable, and directly relevant to the narration.\"\n    },\n    {\n      \"id\": \"5\",\n      \"answer\": \"yes\",\n      \"note\": \"All model animations and scientific diagrams (osmotic gradient flip, freshwater fish adaptations, density inversion and freezing diagrams, geochemical diagrams, and the Plimsoll stripe return) are clear and accurate.\"\n    },\n    {\n      \"id\": \"6\",\n      \"answer\": \"yes\",\n      \"note\": \"No conflicts found between spoken explanations and visual depictions of fish kidneys/gills, sea water freezing behavior, or terrestrial/subsea geochemical weathering.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 459,
+  "promptTokenCount": 49471,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1064
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1340,
+  "totalTokenCount": 51270
+ }
+}

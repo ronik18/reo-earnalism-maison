@@ -1,0 +1,24 @@
+# What If the Ocean Turned Fresh Overnight?
+
+Master v2.6, SHA-256 717b82710bdf23c4f14e10a8d926b52c613a4375e3da1f407cf47fdfbc9db663. The full-length master is 935,292,283 bytes. English, 531.750 seconds, 1920 × 1080 H.264, 24 progressive frames per second. Stereo AAC, 48 kHz. The embedded English captions and external SRT match.
+
+## Batch
+
+The [encoded packet comparison](evidence/comparison26.json) verifies 58 unchanged shots out of 80 against v2.5. The 22 revised segments preserve running time. Changes include a 5× crop of the moving waterline, a gill transport model replacing the camouflaged fish, calmer water and simplified winter graphics, three orbital sequences and a day/night composite. Authentic surf softens the break before “No”. A weathering close-up and small stream replace the previous fissure and waterfall. Saline feedwater, the salt-removal question and ordinary runoff have explicit cues. The fish, brine and warmth images cut at the spoken transitions. The final three credit cards use larger lettering. The narration, chosen ending, Moon teaser and approved logo and CTA are retained.
+
+## Checks
+
+* The shot plan carries DQ. The SHA-256 values of the plan and frozen v2 contract match the master report. Direction checks passed before build and on the resulting plan. All six preflight tests passed. The 12,762 video timestamps increase in exact 1,000-tick steps at 24,000 ticks per second. Full decode covered 79 cuts with no very dark frames at inspection scale. Four adjacent matches at 320 × 180 occur in the closing graphic.
+* [Sound measurements](evidence/26/master-levels.json) give −14.3 LUFS integrated, −1.8 dBTP and 5.5 LU range. In 4,650 speech windows the lowest speech reading was −17.9 LUFS and minimum separation was 12.3 LU. The unchanged narration stem hashes to c10d2896e1b74b9e96a1006d826ddb816124423914780aa065b9867cc93feecd.
+* The audio meter delegates recognition to separate tests. On the final AAC, [Whisper](evidence/26/whisper.json) measured 1.47% strict and 0.87% after recorded form equivalents. [Wav2Vec2](evidence/26/robust.json) measured 3.99% strict and 2.08% after equivalents. The [cue check](evidence/26/cue-check.json) covers 1,153 words and 143 English cues. Wav2Vec2 located 142 starts within 200 ms. The first was unmatched and retains the isolated-stem check from v2.5. Whisper’s coarse timestamps differ or are missing on 71 cues.
+* All seven science checks passed in [the retest](science-retest26.md) and [the displayed-date addendum](science-dates26.md). Treat the source windows in the [register](sources.md) as nominal offset plus duration. Only the selected 24 fps frames enter the film. In particular October 2005 does not appear in shot 38.
+* The [reference record](reference26.json) binds the six original reference hashes, exact Earth benchmark and decoded film frames. Comparison sheets remain private. R01 matches disc size within two pixels in the comparison. The hemisphere differs. Regional R05 and R06 pairs supplement the full frames. The [blind comparison key](evidence/blind26.json) covers 11 groups of adjacent and corrected shots.
+* Licences, source credits, files and dependencies are in [the asset register](final26/final-assets.json) and [the source assessment](rights26.md). All 13 checksums verified in the private delivery folder. No upload, new paid generation or new narration.
+
+## Upload fields
+
+English, education, science thought experiment. The description identifies the existing synthetic voice, original score and modelled events. Recommended mid-roll is the act break at 04:42.292. Optional alternatives are 03:01.250 and 06:04.542. A card for the next film can start at 08:34.750, frame 12,354, if that video is available. A quiz can follow the new waterline at frame 1,853, 01:17.208. Ask “Why did the box settle deeper?” Correct answer “The same volume of fresh water weighs less.” Distractors “The box gained weight” and “The hull got narrower.” These are suggestions for the owner. No platform settings have been changed.
+
+## Browser telemetry
+
+Both runs ended after 531.75 media seconds at 1× without a seek or mid-film pause, with 143 cues seen on each run. Chrome reported active sound, including 5,315 nonzero observations per run. It recorded 104 resize events in portrait. The 50 transient 1 × 1 readings returned to 390 × 844 within 15.8 ms each. All portrait progress samples show the target viewport. Portrait recorded zero drops and a final counter of 12,766 including four initial frames. At full size the counter ended at 12,762 with one drop first recorded at the 370-second poll. This is playback telemetry, separate from the encoded frame-count test. Reviewer observation used live samples plus sequential mono listening. It does not establish continuous human audiovisual perception, device speaker fidelity or physical-device reproduction.
