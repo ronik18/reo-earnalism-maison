@@ -22,7 +22,8 @@ if polish:
     changed=sorted((set(changed)|set(last))-{31})
     conform='conform-25'
     out=here/'final25'
-seventh='--v34' in sys.argv
+eighth='--v35' in sys.argv
+seventh=eighth or '--v34' in sys.argv
 sixth=seventh or '--v33' in sys.argv
 fifth=sixth or '--v32' in sys.argv
 fourth=fifth or '--v31' in sys.argv
@@ -31,7 +32,7 @@ nextcut=third or '--final29' in sys.argv
 revised=nextcut or '--revised' in sys.argv
 direct=revised or '--direct' in sys.argv
 finish=direct or '--finish' in sys.argv
-rev='34' if seventh else '33' if sixth else '32' if fifth else '31' if fourth else '30' if third else '29' if nextcut else '28' if revised else '27' if direct else '26'
+rev='35' if eighth else '34' if seventh else '33' if sixth else '32' if fifth else '31' if fourth else '30' if third else '29' if nextcut else '28' if revised else '27' if direct else '26'
 if finish:
     mix=here/f'sessions/balance{rev}'
     if revised and not nextcut:mix=here/'sessions/balance28c'
@@ -71,11 +72,11 @@ if polish:
     d=out/'description.md'
     d.write_text(d.read_text().rstrip()+'\n\nNASA, NOAA and the National Park Service supplied source material. They do not endorse this independent Earnalism film.\n')
 if finish:
-    previous=here/('final33' if seventh else 'final32' if sixth else 'final31' if fifth else 'final30' if fourth else 'final29' if third else 'final28' if nextcut else 'final27' if revised else 'final26' if direct else 'final25')
+    previous=here/('final34' if eighth else 'final33' if seventh else 'final32' if sixth else 'final31' if fifth else 'final30' if fourth else 'final29' if third else 'final28' if nextcut else 'final27' if revised else 'final26' if direct else 'final25')
     prior=json.loads((previous/'master-report.json').read_text())
     source=json.loads((previous/'final-assets.json').read_text())
     assert source['master_sha256']==prior['sha256']==sha(previous/prior['master'])
-    paths=[l[6:-1] for l in Path('sessions/assembly33.txt' if seventh else 'sessions/assembly32.txt' if sixth else 'sessions/assembly31.txt' if fifth else 'sessions/assembly30.txt' if fourth else 'sessions/assembly29.txt' if third else 'sessions/assembly28.txt' if nextcut else 'sessions/assembly27.txt' if revised else 'sessions/assembly26.txt' if direct else 'sessions/assembly.txt').read_text().splitlines() if l.startswith('file')]
+    paths=[l[6:-1] for l in Path('sessions/assembly34.txt' if eighth else 'sessions/assembly33.txt' if seventh else 'sessions/assembly32.txt' if sixth else 'sessions/assembly31.txt' if fifth else 'sessions/assembly30.txt' if fourth else 'sessions/assembly29.txt' if third else 'sessions/assembly28.txt' if nextcut else 'sessions/assembly27.txt' if revised else 'sessions/assembly26.txt' if direct else 'sessions/assembly.txt').read_text().splitlines() if l.startswith('file')]
     rows={i['id']:i for i in source['assets']}
     base['segments']=[dict(s,source=p,sha256=rows['shot-'+str(s['id'])]['sha256']) for p,s in zip(paths,json.loads(Path(f'conform-{rev}.json').read_text())['shots'],strict=True)]
     extra=json.loads(Path(f'cuts{rev}/sources.json').read_text())
@@ -105,20 +106,20 @@ if review_fixes and not candidate.exists():
         entries.append(f"file '{src}'\nduration {shot['frames']/24:.9f}\n")
     if revised:
         # Budget all video containers and 20 MB for inline AAC and mux overhead.
-        if sixth:estimate=2*sum(cut_path(n).with_suffix(".mp4").stat().st_size for n in changed)
+        if sixth and not eighth:estimate=2*sum(cut_path(n).with_suffix(".mp4").stat().st_size for n in changed)
         free=shutil.disk_usage(out).free
         print('available, input containers, reserve',free,estimate,550_000_000,flush=True)
         assert free>estimate+550_000_000
     concat=here/(f'sessions/assembly{rev}.txt' if finish else 'sessions/assembly.txt')
     concat.write_text(''.join(entries))
     partial=out/'partial.mp4'
-    if sixth:
+    if sixth and not eighth:
         if seventh:from mux34 import assemble
         else:from mux33 import assemble
         assemble(previous/prior['master'],partial,base['segments'],changed)
     else:sp.run(['ffmpeg','-nostdin','-v','error','-n','-f','concat','-safe','0','-i',str(concat),
         '-i',str(mix/('mix.wav' if revised else 'mix.m4a')),'-i',str(out/'Ocean.en.srt'),'-map','0:v','-map','1:a','-map','2:s',
-        '-c:v','copy','-bsf:v','setts=pts=round(PTS/1000)*1000:dts=round(DTS/1000)*1000:duration=1000',
+        '-c:v','copy','-bsf:v','setts=pts=round(PTS/1000)*1000:dts=N*1000-2000:duration=1000' if eighth else 'setts=pts=round(PTS/1000)*1000:dts=round(DTS/1000)*1000:duration=1000',
         *(['-c:a','aac','-b:a','320k'] if revised else ['-c:a','copy']),'-c:s','mov_text','-metadata:s:s:0','language=eng','-disposition:s:0','default',
         '-metadata','title=What If the Ocean Turned Fresh Overnight?','-metadata','artist=Earnalism',
         '-video_track_timescale','24000','-movflags','+faststart',str(partial)],check=True)
@@ -130,11 +131,13 @@ elif not candidate.exists():
         '-map','0:v:0','-map','1:a:0','-map','0:s:0','-c','copy','-disposition:s:0','default',
         '-metadata:s:s:0','language=eng','-video_track_timescale','24000','-movflags','+faststart',str(partial)],check=True)
     partial.rename(candidate)
+count=12522 if eighth else 12762
+runtime=count/24
 streams=probe(candidate,'-show_streams','-show_format')
 v,a,s=streams['streams']
-assert (v['width'],v['height'],v['avg_frame_rate'],v['nb_frames'],v['time_base'])==(1920,1080,'24/1','12762','1/24000')
+assert (v['width'],v['height'],v['avg_frame_rate'],v['nb_frames'],v['time_base'])==(1920,1080,'24/1',str(count),'1/24000')
 assert (a['codec_name'],a['channels'],a['sample_rate'])==('aac',2,'48000')
-assert v['start_time']==a['start_time']=='0.000000' and v['duration']==a['duration']=='531.750000'
+assert v['start_time']==a['start_time']=='0.000000' and v['duration']==a['duration']==f'{runtime:.6f}'
 assert s['tags']['language']=='eng' and s['disposition']['default']==1
 video=digest(candidate,'v')
 if not review_fixes: assert video==digest(old,'v')
@@ -146,18 +149,18 @@ else:assert audio==digest(mix/'mix.m4a','a')
 subs=media(candidate,'-map','0:s:0','-f','srt').decode().strip()
 assert subs==(out/'Ocean.en.srt').read_text().strip() and subs.count('-->')==143
 packets=probe(candidate,'-select_streams','v','-show_entries','packet=pts,duration')['packets']
-assert sorted((p['pts'],p['duration']) for p in packets)==[(i*1000,1000) for i in range(12762)]
+assert sorted((p['pts'],p['duration']) for p in packets)==[(i*1000,1000) for i in range(count)]
 with candidate.open('rb') as f: assert f.read(48).index(b'moov')>0
 h=sha(candidate)
 (out/(candidate.name+'.sha256')).write_text(h+'  '+candidate.name+'\n')
 report=dict(master=candidate.name,sha256=h,bytes=candidate.stat().st_size,previous_master=base['sha256'],
-    frames=12762,duration_seconds=531.75,video_sha256=video,aac_sha256=audio,video_stream_copy=True,caption_cues=143,
+    frames=count,duration_seconds=runtime,video_sha256=video,aac_sha256=audio,video_stream_copy=True,caption_cues=143,
     audio_mix_sha256=gain['outputs']['mix.wav'],subtitle_source_sha256=sha(out/'Ocean.en.srt'),streams=streams,
     plan_sha256=base['plan_sha256'],contract_v2_sha256=base['contract_v2_sha256'],conform_sha256=base['conform_sha256'],
     changed_shots_only=[],reused_accepted_shots=80)
 if review_fixes:
     report.update(changed_shots_only=changed,reused_accepted_shots=80-len(changed),conform_sha256=sha(here/(conform+'.json')),video_stream_copy=False)
-    (out/'identity.txt').write_text(f'Ocean • independent browser viewing\n{candidate.name}\nSHA-256 {h}\n{candidate.stat().st_size} bytes\n531.75 seconds • 12,762 frames • 1920 × 1080 • 24 fps H.264\nStereo AAC • 48 kHz • English captions\n')
+    (out/'identity.txt').write_text(f'Ocean • independent browser viewing\n{candidate.name}\nSHA-256 {h}\n{candidate.stat().st_size} bytes\n{runtime} seconds • {count:,} frames • 1920 × 1080 • 24 fps H.264\nStereo AAC • 48 kHz • English captions\n')
 if finish:report['previous_master']=prior['sha256']
 write(out/'master-report.json',report)
 rights=json.loads((root/'rights/final-assets.json').read_text())
