@@ -1,0 +1,135 @@
+{
+  "scope": "Private R04 excerpt tests. No master renders or publication. No paid calls from this lane.",
+  "outputs": {
+    "greeting-HOLD": {
+      "sha256": "c931392a18cfb53e2d8314cf8cbc0b955d838e6404ccd368c817f809d9b54e22",
+      "frames": 709,
+      "LUFS": "-17.21",
+      "dBTP": "-1.73",
+      "status": "HOLD"
+    },
+    "open2-HOLD": {
+      "sha256": "5ff5525cbec4d4a3832f195fe42d1f28fa11976974e19213da57d80d0a8d9390",
+      "frames": 468,
+      "LUFS": "-16.32",
+      "dBTP": "-2.72",
+      "status": "HOLD"
+    },
+    "open3-HOLD": {
+      "sha256": "0f317e21687168482f28551bc036070589ece3a630db28438d8a75bec6df7676",
+      "frames": 430,
+      "LUFS": "-15.92",
+      "dBTP": "-2.36",
+      "status": "HOLD"
+    },
+    "recap4b-HOLD": {
+      "sha256": "a2a211c91aa28d2234e1f4f700dea2408a131f198ce3353320b949c052f8b233",
+      "frames": 486,
+      "LUFS": "-15.02",
+      "dBTP": "-2.85",
+      "status": "HOLD"
+    },
+    "reaction-aligned": {
+      "sha256": "95bbeaaa2e89cdd88e001be1e4d325340814a343e40b7ccbef0cc22c64fccc3b",
+      "frames": 586,
+      "LUFS": "-19.19",
+      "dBTP": "-1.31",
+      "status": "HOLD"
+    },
+    "objects-HOLD": {
+      "sha256": "c0d71f3bd21cec63be45befd4b36c706bd590f0f9014c40c6ab4767616a4721b",
+      "frames": 586,
+      "LUFS": "-19.19",
+      "dBTP": "-1.31",
+      "status": "HOLD"
+    },
+    "veil-aligned": {
+      "sha256": "6ae986597d2a6fe24f24d93b55b29031f00b9161cf4d71002e59d898a56c2bf8",
+      "frames": 974,
+      "LUFS": "-15.77",
+      "dBTP": "-2.84",
+      "status": "HOLD"
+    },
+    "greet2-HOLD": {
+      "sha256": "ab00bf855bfdb80f12029da45376364e8bbdafabffff637ed66c2b6fd939f212",
+      "frames": 709,
+      "LUFS": "-17.21",
+      "dBTP": "-1.73",
+      "status": "HOLD"
+    },
+    "boast3-HOLD": {
+      "sha256": "5bb75fd99b19aaab059b2e30a9a86ab66bcbd60ce42a5aca7657498f933e6af2",
+      "frames": 444,
+      "LUFS": "-15.76",
+      "dBTP": "-3.24",
+      "status": "HOLD"
+    },
+    "greet3-HOLD": {
+      "sha256": "eb0254cbc4ec0545d4b4570159bd1cadf348a59250c75942b3e3afeb5f462b44",
+      "frames": 709,
+      "LUFS": "-17.21",
+      "dBTP": "-1.73",
+      "status": "HOLD"
+    },
+    "boast4-HOLD": {
+      "sha256": "9b3ad5f43d34a737da9aa0e063c759ed303c25abd67002ecabc851f9f78d72d5",
+      "frames": 444,
+      "LUFS": "-15.76",
+      "dBTP": "-3.24",
+      "status": "HOLD"
+    },
+    "boast5-HOLD": {
+      "sha256": "12e85a4e2a09be29d0beb805a9765f1147bed73a53328a3f1c833c829064a5f8",
+      "frames": 444,
+      "LUFS": "-15.76",
+      "dBTP": "-3.24",
+      "status": "HOLD"
+    }
+  },
+  "working_caption_rows_and_sha256": {
+    "1": [
+      140,
+      "e431d229a02debafd25deb0b12925c0e87f2bc1b64229e760e922dbc69639915"
+    ],
+    "2": [
+      127,
+      "a0dff949625679728950c617e5ed347216b85dabd0b9fcc37a037d10d49ba0eb"
+    ],
+    "3": [
+      126,
+      "ba7f0b6d4de09d8e8f7ef55c336edf6ef3c10c826f8810b1b5255ccb1ab8a0c2"
+    ],
+    "4": [
+      130,
+      "88f6fbec8b28a35312a542d7e5d90789f8a51ba933c825d58cb99bb249980d84"
+    ],
+    "5": [
+      515,
+      "fcc1c73f416bca856731afb9e6d924bdc659986854c2e400214f57326a7f8932"
+    ]
+  },
+  "caption_note": "5 is the full story, deferred. Changed Part 3 recap only to source cues 254 through first word of 259. Main story still needs pronunciation resolution.",
+  "independent": "Sampled visuals and actual listening on changed excerpts only. No full-speed whole-film verdict. No Gemini result received for these files.",
+  "holds": [
+    "Original clean motion and licensed soundtrack coverage incomplete",
+    "Confirm voice adoption and qualification of historical alternate narration. No new synthesis.",
+    "Kusum rise and veil lift not depicted in available approved takes. Reaction edit still jumps.",
+    "Scene 28 elder identity and emotional progression not resolved. Rejected embrace not used.",
+    "No complete DS cut accepted. No release."
+  ],
+  "independent_deltas": [
+    "Greeting identity mismatch cleared on targeted retest.",
+    "Part 2 recap suitable. Part 3 alternate boast heard in full, no omissions. Part 4 revised recap suitable.",
+    "Independent cold listener heard the complete corrected negative in the alternate male reading. Preserved originals.",
+    "Veil subtitle boundaries and confession boundaries cleared on split listening. No lifting action available.",
+    "Greet3 cutaway and last word boundary clear. Boast5 combines the market phrase without altering picture or sound."
+  ],
+  "current": [
+    "greet3-HOLD",
+    "open2-HOLD",
+    "boast5-HOLD",
+    "recap4b-HOLD",
+    "veil-aligned",
+    "reaction-aligned"
+  ]
+}

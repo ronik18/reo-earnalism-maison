@@ -1,0 +1,244 @@
+{
+  "owner": "We want Ad Revenue, so plan the Thakurda video series accordingly.",
+  "authority": "DS, a1ca6c7c. Supersedes prior part breaks. Four weekly parts after all four pass. Complete story in week 5 only after separate acceptance. Owner handles uploads, mid-rolls and release.",
+  "source_srt": "48467e38dbb4d39aec7e0114fbde39bd9a0b34204169f489c7d33689f4294058",
+  "playlist": "রবীন্দ্রনাথ ঠাকুরের ঠাকুর্দ্দা | চার পর্ব ও সম্পূর্ণ গল্প",
+  "fps": 24,
+  "frame_ranges": "J clock, end exclusive. Proposed slots require final picture and sound confirmation. Recap audio over distinct existing imagery. No repeated scenes, generated material, speed changes or silence padding.",
+  "tail_seconds": {
+    "credits": 8,
+    "preview": 6,
+    "logo": 3,
+    "appeal": 8
+  },
+  "verdict": "DO NOT PUBLISH",
+  "parts": [
+    {
+      "week": 1,
+      "title": "ঠাকুর্দ্দা | পর্ব ১ | নয়নজোড়ের গৌরব | রবীন্দ্রনাথ ঠাকুর",
+      "source_frames": [
+        42,
+        10980
+      ],
+      "story_cues": [
+        1,
+        140
+      ],
+      "recap_cues": [],
+      "opening_frames": 0,
+      "planned_frames": 12498,
+      "seconds": 520.75,
+      "midroll_candidates": [
+        {
+          "after": 84,
+          "frame": 6613,
+          "clock": "04:36",
+          "gap_ms": 2841
+        }
+      ],
+      "word_card_40s": [
+        "বাবুয়ানা",
+        "শৌখিন, বিলাসী জীবনযাপনের ধরন।",
+        "নয়নজোড়ের বাবুদের আড়ম্বরের কথা মনে আছে?",
+        "সম্পদ চলে গেলেও কৈলাসবাবু বজায় রাখেন পরিপাট্য।",
+        "তাঁর কাছে কোন জিনিসগুলি সেই পুরোনো দিনের চিহ্ন?",
+        "https://bn.wiktionary.org/wiki/বাবুয়ানা"
+      ],
+      "end_screen": "গর্ব ও অভিমান",
+      "synthetic": true,
+      "made_for_kids": false,
+      "caption_sha256": "3845e6f34c631a9a3bc0a3b062863c35a40b2d2f7de51216fd2af9f901ae4541",
+      "caption_status": "proposed; both corrected takes and final conform unverified"
+    },
+    {
+      "week": 2,
+      "title": "ঠাকুর্দ্দা | পর্ব ২ | গর্ব ও অভিমান | রবীন্দ্রনাথ ঠাকুর",
+      "source_frames": [
+        10980,
+        20657
+      ],
+      "story_cues": [
+        141,
+        263
+      ],
+      "recap_cues": [
+        117,
+        125,
+        126,
+        127
+      ],
+      "opening_frames": 600,
+      "planned_frames": 11837,
+      "seconds": 493.2083333333333,
+      "midroll_candidates": [
+        {
+          "after": 221,
+          "frame": 6910,
+          "clock": "04:48",
+          "gap_ms": 2812
+        }
+      ],
+      "word_card_40s": [
+        "ভৃত্য",
+        "যিনি গৃহস্থের কাজে নিযুক্ত থাকেন।",
+        "গল্পে গণেশ কৈলাসবাবুর পুরোনো ভৃত্য।",
+        "গণেশকে দোষ দিলে বৃদ্ধের মুখরক্ষা হয়।",
+        "গণেশ কেন সেই দোষ মেনে নেন, ভেবে দেখুন।",
+        "https://banglatangla.com/dict_popup?word=ভৃত্যকে"
+      ],
+      "end_screen": "অপ্রত্যাশিত অতিথি",
+      "synthetic": true,
+      "made_for_kids": false,
+      "caption_sha256": "bd76b8b3f235824f65ac4a248d76f41d28b6e1a6f6823c0af8ba8a81e9795189",
+      "caption_status": "proposed; both corrected takes and final conform unverified"
+    },
+    {
+      "week": 3,
+      "title": "ঠাকুর্দ্দা | পর্ব ৩ | অপ্রত্যাশিত অতিথি | রবীন্দ্রনাথ ঠাকুর",
+      "source_frames": [
+        20657,
+        30579
+      ],
+      "story_cues": [
+        264,
+        392
+      ],
+      "recap_cues": [
+        248,
+        249,
+        250,
+        251,
+        252,
+        253
+      ],
+      "opening_frames": 600,
+      "planned_frames": 12082,
+      "seconds": 503.4166666666667,
+      "midroll_candidates": [
+        {
+          "after": 335,
+          "frame": 6054,
+          "clock": "04:12",
+          "gap_ms": 2876
+        }
+      ],
+      "word_card_40s": [
+        "পণ",
+        "এখানে বিয়ের শর্তে দেওয়া টাকার কথা বলা হয়েছে।",
+        "কথক নিজের বিয়ের প্রস্তাবের কথা বলছেন।",
+        "কত টাকার প্রস্তাব, তা দিয়ে কি মানুষের মূল্য বোঝা যায়?",
+        "গল্পে এই হিসাব পরে কীভাবে বদলায়, খেয়াল রাখুন।",
+        "https://accessibledictionary.gov.bd/inc/inc_bn_bn.php?alp=প&page=8"
+      ],
+      "end_screen": "কুসুমের কান্না",
+      "synthetic": true,
+      "made_for_kids": false,
+      "caption_sha256": "21b47a67a6e3ae86bfe49ee7369fdcd67f95da18b629e8b99ad8c55d4dc6f569",
+      "caption_status": "proposed; both corrected takes and final conform unverified"
+    },
+    {
+      "week": 4,
+      "title": "ঠাকুর্দ্দা | পর্ব ৪ | কুসুমের কান্না | রবীন্দ্রনাথ ঠাকুর",
+      "source_frames": [
+        30579,
+        40490
+      ],
+      "story_cues": [
+        393,
+        514
+      ],
+      "recap_cues": [
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392
+      ],
+      "opening_frames": 600,
+      "planned_frames": 12071,
+      "seconds": 502.9583333333333,
+      "midroll_candidates": [
+        {
+          "after": 467,
+          "frame": 7109,
+          "clock": "04:56",
+          "gap_ms": 2872
+        }
+      ],
+      "word_card_40s": [
+        "অন্তঃকরণ",
+        "মনের ভেতর, যেখানে সুখদুঃখ অনুভব করি।",
+        "কথক প্রথমে কুসুমকে কীভাবে দেখেছিলেন?",
+        "কুসুমের কান্না শুনে তাঁর চোখ খুলে যায়।",
+        "এবার তিনি কুসুমের নিজের ইচ্ছা আর দুঃখের কথা ভাবেন।",
+        "https://accessibledictionary.gov.bd/inc/inc_bn_bn.php?alp=অ&page=47"
+      ],
+      "end_screen": "The Selfish Giant preview. Playlist until full story is eligible, then link full story.",
+      "synthetic": true,
+      "made_for_kids": false,
+      "caption_sha256": "86b95782f0a04f93d9fb2dd1f11de021398b45bf31a963f55cb111385a320812",
+      "caption_status": "proposed; both corrected takes and final conform unverified"
+    },
+    {
+      "week": 5,
+      "title": "ঠাকুর্দ্দা — সম্পূর্ণ গল্প | রবীন্দ্রনাথ ঠাকুর",
+      "source_frames": [
+        42,
+        40490
+      ],
+      "story_cues": [
+        1,
+        514
+      ],
+      "recap_cues": [],
+      "opening_frames": 0,
+      "planned_frames": 41048,
+      "seconds": 1710.3333333333333,
+      "midroll_candidates": [
+        {
+          "after": 140,
+          "frame": 10940,
+          "clock": "07:36",
+          "gap_ms": 2844
+        },
+        {
+          "after": 263,
+          "frame": 20615,
+          "clock": "14:19",
+          "gap_ms": 996
+        },
+        {
+          "after": 392,
+          "frame": 30537,
+          "clock": "21:12",
+          "gap_ms": 2342
+        }
+      ],
+      "word_card_40s": null,
+      "end_screen": "রবীন্দ্রনাথ ঠাকুরের ঠাকুর্দ্দা | চার পর্ব ও সম্পূর্ণ গল্প",
+      "synthetic": true,
+      "made_for_kids": false,
+      "caption_sha256": "ab1467eb0448b57d1616e548f8b98bffeb48c3a441b0f19194dd1be6ea9397ee",
+      "caption_status": "proposed; both corrected takes and final conform unverified",
+      "chapters": [
+        "00:00 ভূমিকা",
+        "00:28 প্রথম পরিচ্ছেদ",
+        "07:36 পাড়ার ঠাকুর্দ্দা",
+        "13:11 দ্বিতীয় পরিচ্ছেদ",
+        "14:19 বিয়ের প্রস্তাব",
+        "21:12 ছদ্মবেশী অতিথি",
+        "22:13 কুসুমের প্রতিবাদ"
+      ],
+      "description": "রবীন্দ্রনাথ ঠাকুরের ঠাকুর্দ্দা একটানা শুনুন। কাহিনির মাঝে পর্বের পুনরালোচনা বা শব্দপরিচয় নেই।\n\n00:00 ভূমিকা\n00:28 প্রথম পরিচ্ছেদ\n07:36 পাড়ার ঠাকুর্দ্দা\n13:11 দ্বিতীয় পরিচ্ছেদ\n14:19 বিয়ের প্রস্তাব\n21:12 ছদ্মবেশী অতিথি\n22:13 কুসুমের প্রতিবাদ\n\nবাংলা উইকিসংকলন, গল্প-দশক/ঠাকুর্দ্দা, অবদানকারীগণ। https://bn.wikisource.org/w/index.php?oldid=1624860\nপ্রতিলিপি — CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ । পরিবর্তন — দৃশ্যরূপ, পাঠ ও উপশিরোনাম।"
+    }
+  ],
+  "quality": {
+    "scope": "Scene 23 sequence only. Both cuts held.",
+    "before": "6f10c715883d812ae3132a1dfe453c124cbe8e7277c5cb53dfd58d4b4e07cec4",
+    "after": "53fe72f57370580e28a4346053e5a547980092564f5f8cd795e42d72df9fef2e",
+    "fixed": "Independent visual retest confirmed frozen mouth no longer visible during the question at 26.40–29.29. Exact same audio packets and captions.",
+    "open": "Gaze, reverse-angle continuity, rise, premature cloth reveal, full-speed synchronized review, missing pickups. Gemini routed through Ocean only. Exclusive full renders alternate."
+  }
+}
