@@ -5,12 +5,16 @@ import tempfile
 from pathlib import Path
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
 
+from core.api import DomainError
 from library.models import Edition, Work
-from learning.models import Lesson, QuestionOption, Track
+from library.validation import validate_schema
+from learning import services
+from learning.models import InterviewQuestion, Lesson, QuestionOption, Track
 
 INTAKE = Path(settings.BASE_DIR) / "learning" / "intake" / "selfish-giant-companion.json"
 
@@ -62,6 +66,74 @@ class PublishLearningTrackTests(TestCase):
         self.assertEqual((data["edition_slug"], data["locale"], data["access"], len(data["lessons"])), ("bicharak", "bn", "free", 4))
         quiz = data["lessons"][-1]["quiz"]
         self.assertTrue(all(sum(o["correct"] for o in q["options"]) == 1 for q in quiz["questions"]))
+
+
+@override_settings(LOCAL=True)
+class PublishInterviewQuestionsTests(TestCase):
+    """Interview questions import once, stay hidden by default, and are checked before anything is written."""
+    SLUG = "interview-sample"
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory(); self.addCleanup(directory.cleanup)
+        self.dir = Path(directory.name)
+        self.user = get_user_model().objects.create_user("interview@example.test", "Local-Interview-Strong47", is_verified=True)
+        self.user.request_territory = "IN"
+
+    def item(self, key, **changes):
+        return {"key": key, "topic": "queues", "difficulty": "foundation", "prompt": f"Sample prompt {key}",
+                "model_answer": "Sample answer", "rubric": [{"criterion": "Invariant", "guidance": "State it."}], **changes}
+
+    def intake(self, items, **changes):
+        return {"schema": "earnalism.learning_track.v1", "slug": self.SLUG, "title": "Interview sample", "locale": "en",
+                "kind": "sde_interview", "access": "deny", "description": "Sample", "interview_questions": items, **changes}
+
+    def run_command(self, data, *args):
+        (self.dir / f"{self.SLUG}.json").write_text(json.dumps(data))
+        out = io.StringIO()
+        call_command("publish_learning_track", self.SLUG, "--intake-dir", str(self.dir), *args, stdout=out)
+        return json.loads(out.getvalue().split("MAISON_OUT ", 1)[1])
+
+    def test_imports_hidden_and_reruns_without_copies(self):
+        first = self.run_command(self.intake([self.item("A"), self.item("B")]))
+        self.assertEqual((first["published"], first["access"], first["lessons"], first["interview_questions"]), (False, "deny", 0, 2))
+        ids = set(InterviewQuestion.objects.values_list("id", flat=True))
+        # Reordered and reworded: the key, not the position, is the identity.
+        second = self.run_command(self.intake([self.item("B"), self.item("A", prompt="Reworded")]))
+        self.assertEqual((second["track_id"], second["interview_questions"]), (first["track_id"], 2))
+        self.assertEqual(set(InterviewQuestion.objects.values_list("id", flat=True)), ids)
+        self.assertTrue(InterviewQuestion.objects.filter(prompt="Reworded").exists())
+        self.assertEqual({i.version for i in ids}, {4})
+
+    def test_a_hidden_track_cannot_be_opened_and_a_published_one_can(self):
+        hidden = self.run_command(self.intake([self.item("A")], access="free"))
+        with self.assertRaises(DomainError):
+            services.interview_questions(self.user, hidden["track_id"])
+        shown = self.run_command(self.intake([self.item("A")], access="free", published=True))
+        self.assertTrue(shown["published"])
+        (row,) = services.interview_questions(self.user, shown["track_id"])
+        validate_schema(row, "InterviewQuestion")
+        self.assertFalse(self.run_command(self.intake([self.item("A")], access="free", published=True), "--unpublish")["published"])
+
+    def test_a_question_missing_from_the_file_stops_the_import(self):
+        self.run_command(self.intake([self.item("A"), self.item("B")]))
+        with self.assertRaises(CommandError):
+            self.run_command(self.intake([self.item("A", prompt="Reworded")]))
+        self.assertEqual(InterviewQuestion.objects.count(), 2)
+        self.assertFalse(InterviewQuestion.objects.filter(prompt="Reworded").exists())
+
+    def test_invalid_questions_write_nothing(self):
+        point = {"criterion": "Invariant", "guidance": "State it."}
+        bad = [[self.item("A"), self.item("A")], [self.item("")], [self.item("A", topic="x" * 81)],
+               [self.item("A", difficulty="hard")], [self.item("A", prompt=" ")], [self.item("A", model_answer="x" * 32001)],
+               [self.item("A", rubric=[])], [self.item("A", rubric=[point] * 21)], [self.item("A", rubric=[{**point, "score": 1}])]]
+        for items in bad:
+            with self.subTest(items=str(items)[:80]), self.assertRaises(CommandError):
+                self.run_command(self.intake(items))
+        with self.assertRaises(CommandError):
+            self.run_command(self.intake([self.item("A")], kind="learning"))
+        with self.assertRaises(CommandError):
+            self.run_command(self.intake([self.item("A")], published="false"))
+        self.assertEqual((Track.objects.count(), InterviewQuestion.objects.count()), (0, 0))
 
 
 class KshudhitaPashanCompanionTests(TestCase):
