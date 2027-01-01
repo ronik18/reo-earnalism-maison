@@ -205,6 +205,8 @@ a contract row still asks of a person. A gate is green on evidence or it is not 
   or **nobody**.
 - Any contract row not met, and why.
 
+The result of `ready_check.py` stands beside the verdict: only READY may be called ready or 9.5 ([ready bar](ready-bar.md)).
+
 Never write PUBLISH over an open high or medium finding, an unmet mandatory row, or a rights hold. An attribute marked
 **nobody** is said to the owner in plain words, not buried.
 

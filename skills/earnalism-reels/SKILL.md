@@ -29,6 +29,11 @@ The canonical text is in `AGENTS.md` and the `earnalism-audiovisual` references.
   up in the pauses, always behind the voice ([score.md](https://github.com/ronik18/reo-earnalism-maison/blob/main/skills/earnalism-audiovisual/references/score.md)).
 - **Disclosures:** only what law, the platform's policy or a licence requires. Licence credits,
   rights records and the platform's own synthetic-content declaration stay, answered truthfully.
+- **Ready means the ready bar** (1 January 2027): a reel is called ready, or 9.5, only when `ready_check.py` prints
+  READY for that exact file: claims with evidence, every question answered, three fresh reviews by reviewers who made
+  none of it, 95 or more, nothing unjudged
+  ([ready-bar.md](https://github.com/ronik18/reo-earnalism-maison/blob/main/skills/earnalism-audiovisual/references/ready-bar.md)).
+  The contact sheet of step 6 is a maker's look, not a review.
 - **No person in the review loop:** no one is asked to review, listen, watch or pick. Use validated
   model checks, measurements and an independent reviewer that did not make the work, and state what
   nobody judged. The owner alone publishes.
