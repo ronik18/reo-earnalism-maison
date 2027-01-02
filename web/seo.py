@@ -46,7 +46,7 @@ SAME_AS = (
     "https://www.youtube.com/@theearnalism", "https://x.com/theearnalism",
 )
 LOGO = "maison/icons/icon-512.png"
-# How to reach the business, as /en/contact/ prints it (web.legal.OPERATOR_ADDRESS). The site gives no telephone number.
+# How to reach the business, as /en/contact/ prints it (web.legal.OPERATOR_ADDRESS), with the state that Kolkata is in. The site gives no telephone number.
 EMAIL = "sales@reoenterprise.org"
 POSTAL_ADDRESS = {"@type": "PostalAddress", "streetAddress": "73, Nandan Nagar, Belghoria", "addressLocality": "Kolkata",
                   "addressRegion": "West Bengal", "postalCode": "700083", "addressCountry": "IN"}

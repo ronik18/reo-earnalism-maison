@@ -46,11 +46,16 @@ def _address(name, *args):
     return seo.absolute(reverse(f"web:{name}", args=["en", *args]))
 
 
+def _translation(mark):
+    """What the label on a translated edition says (templates/web/tt/includes/mark_text.html), or None."""
+    if mark.get("kind") != "translation":
+        return None
+    return text("translated_by").format(name=mark["credit"]) if mark["method"] == "ai_edited" and mark["credit"] else text("ai_translation")
+
+
 def _book(card):
-    mark = card.get("translation_mark") or {}
     return {"id": card["edition_id"], "title": card["title"], "authors": [str(name) for name in card["creators"] or []],
-            "language": card["locale"], "translation": mark.get("kind") == "translation",
-            "ai_translated": mark.get("kind") == "translation" and mark.get("method") == "ai",
+            "language": card["locale"], "translation": _translation(card.get("translation_mark") or {}),
             "formats": [FORMATS[name] for name in card["formats"] if name in FORMATS],
             "access": card["access_label"], "url": _address("title", card["edition_id"])}
 
@@ -116,8 +121,7 @@ def _object(properties, required=None, **more):
 
 
 _BOOK = {"id": {"type": "string", "format": "uuid"}, "title": _TEXT, "authors": {"type": "array", "items": _TEXT}, "language": _LANGUAGE,
-         "translation": {**_FLAG, "description": "True when this edition is a translation of another one here."},
-         "ai_translated": {**_FLAG, "description": "True when that translation was made by AI."},
+         "translation": {"type": ["string", "null"], "description": "How this edition was translated from another one here. null when it was not."},
          "formats": {"type": "array", "items": {"type": "string", "enum": list(FORMATS.values())}},
          "access": {"type": "string", "enum": ["free", "pass_required"],
                     "description": "free: at least one format is free. pass_required: every format needs an Earnalism Pass."},
@@ -147,9 +151,9 @@ TOOLS = (
 )
 SERVER = Server("com.theearnalism/library", "Earnalism library", "1.0.0",
                 "Read-only access to what Earnalism publishes: its Bengali and English books and its free learning series. "
-                "Send readers to the url of a book or series to open it. A book opens with a free preview; finishing it needs a free "
-                "account, or an Earnalism Pass where access says so. The tools do not return the text of a book, and nothing here can "
-                "sign in, buy or change anything.", TOOLS)
+                "Send readers to the url of a book or series to open it. A book usually opens with a free preview; finishing it "
+                "needs a free account, or an Earnalism Pass where access says so. A series may ask for a free account. "
+                "The tools do not return the text of a book, and nothing here can sign in, buy or change anything.", TOOLS)
 CARD_SUMMARY = "Search Earnalism's published Bengali and English books and its free learning series."
 
 
@@ -235,8 +239,7 @@ def _entry(name, url, *notes):
 
 def _book_entry(book, *more):
     by = "by " + ", ".join(book["authors"]) if book["authors"] else ""
-    translated = text("ai_translation") if book["ai_translated"] else "Translation" if book["translation"] else ""
-    return _entry(book["title"], book["url"], by, LANGUAGES.get(book["language"], book["language"]), translated, *more)
+    return _entry(book["title"], book["url"], by, LANGUAGES.get(book["language"], book["language"]), book["translation"], *more)
 
 
 def _series_entry(series):
@@ -274,7 +277,7 @@ def llms_txt(request):
     if shelf:
         lines += ["", "## Books", "", *map(_book_entry, shelf)]
     if series:
-        lines += ["", "## Learning series", "", *map(_series_entry, series)]
+        lines += ["", "## Learning series", "", "Free to read. A series may ask you to sign in to a free account first.", "", *map(_series_entry, series)]
     lines += ["", "## For agents", "",
               _entry("MCP server card", seo.absolute(reverse("web:mcp-card")), "A public, read-only Model Context Protocol server over the same books and series"),
               _entry("Sitemap", seo.absolute(reverse("web:sitemap"))),
@@ -285,7 +288,10 @@ def llms_txt(request):
 
 def wants_markdown(request):
     """True when the request names text/markdown and prefers it to HTML. A browser, or `*/*`, gets the page."""
-    return request.get_preferred_type(["text/html", "text/markdown"]) == "text/markdown"
+    try:
+        return request.get_preferred_type(["text/html", "text/markdown"]) == "text/markdown"
+    except ValueError:  # Django cannot read every malformed Accept header
+        return False
 
 
 def home_markdown(features, shelf, total, series):

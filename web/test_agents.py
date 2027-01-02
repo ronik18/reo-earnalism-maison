@@ -54,7 +54,7 @@ class HomePageTests(AgentCase):
     def test_the_form_follows_what_is_asked_for(self):
         browser = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
         for accept, kind in ((None, "text/html"), ("*/*", "text/html"), (browser, "text/html"), ("text/html", "text/html"), ("application/json", "text/html"),
-                             ("text/html, text/markdown;q=0.5", "text/html"), ("text/markdown;q=0", "text/html"),
+                             ("text/html;x*=bogus''y", "text/html"), ("text/html, text/markdown;q=0.5", "text/html"), ("text/markdown;q=0", "text/html"),
                              ("text/markdown", "text/markdown"), ("text/markdown, text/html;q=0.9, */*;q=0.1", "text/markdown"),
                              ("text/markdown, */*", "text/markdown")):
             with self.subTest(accept):
@@ -157,7 +157,12 @@ class TextFileTests(AgentCase):
         line = next(line for line in self.client.get("/llms.txt").content.decode().splitlines() if ENGLISH in line)
         self.assertIn("AI translation.", line)
         book = self.call("get_book", id=ENGLISH)["structuredContent"]
-        self.assertEqual((book["translation"], book["ai_translated"]), (True, True))
+        self.assertEqual(book["translation"], "AI translation")
+        Edition.objects.filter(pk=ENGLISH).update(translation_method="ai_edited", translation_credit="A. Editor")
+        said = "Translated with AI, edited by A. Editor"
+        self.assertIn(said + ".", self.client.get("/llms.txt").content.decode())
+        self.assertEqual(self.call("get_book", id=ENGLISH)["structuredContent"]["translation"], said)
+        self.assertIsNone(self.call("get_book", id=BENGALI)["structuredContent"]["translation"])
 
     def test_robots_keeps_its_rules_and_says_how_content_may_be_used(self):
         lines = self.client.get("/robots.txt").content.decode().splitlines()
