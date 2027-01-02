@@ -46,6 +46,10 @@ SAME_AS = (
     "https://www.youtube.com/@theearnalism", "https://x.com/theearnalism",
 )
 LOGO = "maison/icons/icon-512.png"
+# How to reach the business, as /en/contact/ prints it (web.legal.OPERATOR_ADDRESS). The site gives no telephone number.
+EMAIL = "sales@reoenterprise.org"
+POSTAL_ADDRESS = {"@type": "PostalAddress", "streetAddress": "73, Nandan Nagar, Belghoria", "addressLocality": "Kolkata",
+                  "addressRegion": "West Bengal", "postalCode": "700083", "addressCountry": "IN"}
 
 # url name -> (page title, description). Title pages, readers, series and collections are built from data below.
 PAGES = {
@@ -207,7 +211,32 @@ def _alternates(route, ctx, canonical, edition):
 
 def _organization():
     return {"@type": "Organization", "@id": absolute("/#organization"), "name": SITE_NAME,
-            "url": absolute("/en/"), "logo": absolute(static(LOGO)), "sameAs": list(SAME_AS)}
+            "url": absolute("/en/"), "logo": absolute(static(LOGO)), "sameAs": list(SAME_AS), "email": EMAIL, "address": POSTAL_ADDRESS,
+            "parentOrganization": {"@type": "Organization", "name": "Reo Enterprise"},
+            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL,
+                             "url": absolute(reverse("web:contact", args=["en"]))}}
+
+
+def _home_lists(ctx):
+    """The books and the learning series the home page shows, in its order, as lists. Each says only what its card says."""
+    from .i18n import text
+    books, courses = [], []
+    for card in ctx.get("home_shelf") or (ctx.get("cards") or [])[:8]:
+        url = absolute(reverse("web:title", args=["en", card["edition_id"]]))
+        book = {"@type": "Book", "@id": url + "#book", "name": card["title"], "url": url, "inLanguage": card["locale"]}
+        if card.get("creators"):
+            book["author"] = [{"@type": "Person", "name": str(name)} for name in card["creators"]]
+        if card.get("cover"):
+            book["image"] = absolute(card["cover"]["url"])
+        books.append(book)
+    for card in ctx.get("learn_cards") or []:
+        count = text("tt_lesson") if card["lesson_count"] == 1 else text("tt_lessons").format(n=card["lesson_count"])
+        courses.append({"@type": "Course", "name": card["title"], "url": absolute(card["url"]), "inLanguage": card["locale"],
+                        "description": f"A free Earnalism reading guide, {count}.", "isAccessibleForFree": True,
+                        "provider": {"@id": absolute("/#organization")}})
+    return [{"@type": "ItemList", "@id": absolute("/en/#" + anchor), "name": name, "numberOfItems": len(items), "itemListElement": [
+                {"@type": "ListItem", "position": position, "item": item} for position, item in enumerate(items, 1)]}
+            for anchor, name, items in (("tt-shelf", "Books on the shelf", books), ("tt-learn", "Learning series", courses)) if items]
 
 
 def _breadcrumbs(*crumbs):
@@ -217,7 +246,7 @@ def _breadcrumbs(*crumbs):
 
 
 def structured_data(route, ctx, canonical, title, description, edition=None, cover=None):
-    """schema.org entities for public pages: the site and its publisher on Home, a Book on each title page,
+    """schema.org entities for public pages: the site, its publisher, its shelf and its courses on Home, a Book on each title page,
     a Course on each learning track and breadcrumbs on the pages below a hub. Facts come only from data the
     page already shows."""
     home = ("Earnalism", absolute(reverse("web:home", args=["en"])))
@@ -227,7 +256,10 @@ def structured_data(route, ctx, canonical, title, description, edition=None, cov
             "@type": "WebSite", "@id": absolute("/#website"), "name": SITE_NAME, "url": home[1],
             "description": description, "inLanguage": ["en", "bn"], "publisher": {"@id": absolute("/#organization")},
             "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": search},
-                                "query-input": "required name=search_term_string"}}]
+                                "query-input": "required name=search_term_string"}}, {
+            "@type": "WebPage", "@id": home[1] + "#webpage", "url": home[1], "name": "Earnalism · Read, listen and learn",
+            "description": description, "inLanguage": "en", "isPartOf": {"@id": absolute("/#website")},
+            "about": {"@id": absolute("/#organization")}}, *_home_lists(ctx)]
     if route == "title" and edition:
         explore = ("Explore the library", absolute(reverse("web:explore", args=["en"])))
         book = {"@type": "Book", "@id": canonical + "#book", "name": edition["title"], "url": canonical,
@@ -346,6 +378,8 @@ def sitemap(request):
 def robots(request):
     lines = [
         "User-agent: *",
+        # The owner's choice, 2 January 2027: show this content in search, do not train AI models on it (contentsignals.org).
+        "Content-Signal: search=yes, ai-train=no",
         "Allow: /",
         # Share previews fetch covers from the content API, so only that part of /api/ stays open.
         "Allow: /api/v1/content/covers/",

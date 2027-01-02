@@ -11,7 +11,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect, HttpResponseRedirect, QueryDict
 from django.shortcuts import render
 from django.urls import reverse
-from django.views.decorators.http import require_GET, require_POST, require_http_methods
+from django.views.decorators.http import require_GET, require_POST, require_http_methods, require_safe
 
 from billing.founding import founding_plans_open, founding_prices
 from core.api import DomainError
@@ -168,9 +168,10 @@ def member_required(fn):
     return wrapped
 
 
-@require_GET
+@require_safe
 def root(request):
-    return HttpResponseRedirect("/en/")
+    from .agents import LINK
+    return HttpResponseRedirect("/en/", headers={"Link": LINK})
 
 
 CAROUSEL_TITLES = {"giant": "the selfish giant", "bicharak": "বিচারক"}
@@ -277,21 +278,25 @@ def _new_home_context(request, cards, featured, sample):
             "home_features": _home_features(free_listening), "home_devices": _home_devices(cards)}
 
 
-@require_GET
+@require_safe
 @domain_view
 def home(request, locale):
     from library.services import catalog_cards, translation_marks
+    from .agents import advertise, home_markdown, learning_series, wants_markdown
     from .legal import active_countries
     cards = catalog_cards(locale=request.GET.get("content_locale") or None, territory=trusted_territory(request))
     cards = translation_marks(cards, territory=trusted_territory(request))
     featured = cards[0] if cards else None
     sample = public_preview_data(request, featured) if featured else {}
     countries = active_countries()
-    new_design = _new_home_context(request, cards, featured, sample) if active_design(request) == "tt" else {}
-    return page(request, "en", "web/home.html", **new_design, cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
+    markdown = wants_markdown(request)
+    new_design = _new_home_context(request, cards, featured, sample) if markdown or active_design(request) == "tt" else {}
+    if markdown:
+        return advertise(home_markdown(new_design["home_features"], new_design["home_shelf"], len(cards), learning_series(trusted_territory(request))[:LEARN_CARD_LIMIT]))
+    return advertise(page(request, "en", "web/home.html", **new_design, cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
                 audio_sample=sample.get("audio") if django_settings.FEATURES.get("audio") else None, allow_index=not django_settings.LOCAL,
                 shelf=cards[:4], carousel=carousel_links(cards, "en", request.user.is_authenticated), learn_cards=_learn_cards(request, "en"),
-                open_countries=", ".join(countries[:-1]) + (" and " + countries[-1] if len(countries) > 1 else "".join(countries)))
+                open_countries=", ".join(countries[:-1]) + (" and " + countries[-1] if len(countries) > 1 else "".join(countries))))
 
 
 @require_GET

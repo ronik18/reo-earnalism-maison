@@ -143,6 +143,13 @@ def _public_read_limit(request,name,policy):
     return check_rate('api_'+name,identifier,policy['requests'],policy['window_seconds'])
 
 
+def limit_public_search(request):
+    """Count one catalogue search of another kind (an agent's tool call at /mcp) against the same per-network budget as
+    /api/v1/search, so that it is no way around it. Raises rate_limited when the budget is spent."""
+    policy=next(policy for expression,method,name,policy in _operations() if method=='GET' and name=='search' and expression.fullmatch('/api/v1/search'))
+    return _public_read_limit(request,'search',policy)
+
+
 class MemberRateLimitMiddleware:
     def __init__(self,get_response):self.get_response=get_response
     def __call__(self,request):

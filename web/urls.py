@@ -1,5 +1,5 @@
 from django.urls import path, re_path
-from . import views, legal, podcast, seo
+from . import agents, views, legal, podcast, seo
 from .legacy_redirects import legacy_page, legacy_title
 
 app_name = "web"
@@ -12,6 +12,11 @@ urlpatterns = [
     path("site.webmanifest", seo.webmanifest, name="webmanifest"),
     path("robots.txt", seo.robots, name="robots"),
     path("sitemap.xml", seo.sitemap, name="sitemap"),
+    path("llms.txt", agents.llms_txt, name="llms"),
+    path("webmcp.js", agents.webmcp_script, name="webmcp"),
+    path("mcp", agents.mcp, name="mcp"),
+    path("mcp/server-card", agents.server_card, name="mcp-card"),
+    path(".well-known/mcp/server-card.json", agents.well_known_server_card, name="mcp-card-well-known"),
     path("maison-sw.js",views.service_worker,name="service-worker"),
     path("<str:locale>/offline/",views.offline_shell,name="offline-shell"),
     path("podcast/<str:locale>.xml", podcast.feed, name="podcast-feed"),
