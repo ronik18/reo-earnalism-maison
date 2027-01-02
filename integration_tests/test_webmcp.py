@@ -6,6 +6,7 @@ Run: ``npm run build``, then ``python manage.py test integration_tests.test_webm
 from django.test import override_settings
 
 from integration_tests.production_like import ProductionLikeTestCase
+from learning.models import Lesson, Track
 
 STAND_IN = """({place, strict}) => {
     window.kept = [];
@@ -44,12 +45,14 @@ class WebMCPTests(ProductionLikeTestCase):
                     self.assertEqual(faults, [])
 
     def test_the_tools_answer_and_say_what_is_wrong(self):
+        guide = Track.objects.create(title="Reading slowly", locale="en", description="One idea a day.", access="free", published=True)
+        Lesson.objects.create(track=guide, title="One", ordinal=1)
         page, faults = self.page_with("document.modelContext")
         found = page.evaluate(RUN, ["search_books", {"language": "bn"}])["books"]
         self.assertTrue(found)
         book = page.evaluate(RUN, ["get_book", {"id": found[0]["id"]}])
         self.assertEqual((book["title"], book["url"]), (found[0]["title"], f"{self.live_server_url}/en/titles/{found[0]['id']}/"))
-        self.assertTrue(page.evaluate(RUN, ["list_learning_series", {}])["series"])
+        self.assertEqual([row["title"] for row in page.evaluate(RUN, ["list_learning_series", {}])["series"]], ["Reading slowly"])
         refused = page.evaluate(f"input => ({RUN})(input).then(() => null, error => error.message)", ["get_book", {"id": "99999999-9999-4999-8999-999999999999"}])
         self.assertIn("No published book", refused)
         self.assertEqual(faults, [])

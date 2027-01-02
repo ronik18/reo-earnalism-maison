@@ -1,12 +1,13 @@
 """What the site offers AI agents: /llms.txt, the home page as Markdown, and three read-only tools over the published
 library, served at /mcp (Model Context Protocol) and registered in the browser by /webmcp.js (WebMCP).
 
-Everything here is what a signed-out visitor in the same country already sees. Nothing reads the session, a member, a
-draft or a paid text, and nothing is written but the rate counter that catalogue search already uses. How to check it on
+Everything here is what a signed-out visitor in the same country already sees. Nothing tells of a member, a draft or a
+paid text, and nothing is written but the rate counter that catalogue search already uses. How to check it on
 the live site: docs/AGENT_READINESS.md.
 """
 import json
 import re
+import uuid
 from functools import cache
 from pathlib import Path
 
@@ -27,6 +28,7 @@ from .social import social_links
 
 MAX_BODY = 16384
 SEARCH_LIMIT = 50
+RELEASE_TEXT_SECONDS = 3600  # how long a browser may keep the script and the cards
 SHELF_LIMIT = 500  # catalog_cards_bounded takes no more
 FORMATS = {"reader": "read", "audio": "listen", "video": "watch"}
 LANGUAGES = {"bn": "Bengali", "en": "English"}
@@ -73,18 +75,24 @@ def learning_series(territory):
 # The tools.
 
 def _search_books(territory, query="", language=None, format="", limit=20):
+    if "\0" in query:
+        raise ToolError("The query holds a character that no text has.")
+    limit = int(limit)  # JSON Schema counts 20.0 as an integer
     try:
-        found = books(territory, query=query, language=language, format={said: name for name, said in FORMATS.items()}.get(format, ""), limit=limit)
+        found = books(territory, query=query, language=language, format={said: name for name, said in FORMATS.items()}.get(format, ""), limit=limit + 1)
     except DomainError as error:
         raise ToolError(error.message) from None
-    return {"books": found}
+    return {"books": found[:limit], "more": len(found) > limit}
 
 
 def _get_book(territory, id):
     from library.models import Edition
     from library.services import catalog_cards_for, translation_marks
     from .views import _with_reading_details
-    edition = Edition.objects.select_related("live_revision").filter(pk=id).first()
+    try:
+        edition = Edition.objects.select_related("live_revision").filter(pk=uuid.UUID(id)).first()
+    except ValueError:
+        edition = None
     card = catalog_cards_for([edition], territory=territory)[edition.pk] if edition else None
     if not card:
         raise ToolError("No published book has this id. Take an id from search_books.")
@@ -116,13 +124,15 @@ _BOOK = {"id": {"type": "string", "format": "uuid"}, "title": _TEXT, "authors": 
          "url": _LINK}
 TOOLS = (
     Tool("search_books", "Search the library",
-         "Search Earnalism's published Bengali and English books by title, author or topic, or list them all when no query is given. "
+         "Search Earnalism's published Bengali and English books by title, author or topic, or list them by title when no query is given. "
          "Returns each book's title, authors, language, formats, access and page address.",
-         _object({"query": {"type": "string", "maxLength": 120, "description": "Words from a title, an author or a topic. Leave it out to list every book."},
+         _object({"query": {"type": "string", "maxLength": 120, "description": "Words from a title, an author or a topic. Leave it out to list books by title."},
                   "language": _LANGUAGE,
                   "format": {"type": "string", "enum": list(FORMATS.values()), "description": "Only books that can be read, listened to or watched."},
-                  "limit": {"type": "integer", "minimum": 1, "maximum": SEARCH_LIMIT, "default": 20}}, required=[]),
-         _object({"books": {"type": "array", "items": _object(_BOOK)}}), _search_books),
+                  "limit": {"type": "integer", "minimum": 1, "maximum": SEARCH_LIMIT, "default": 20,
+                            "description": "How many books to return at most. The whole shelf is listed in /llms.txt."}}, required=[]),
+         _object({"books": {"type": "array", "items": _object(_BOOK)},
+                  "more": {**_FLAG, "description": "True when more books match than were returned."}}), _search_books),
     Tool("get_book", "Describe one book",
          "Get one published book's description, estimated reading time, publication date on Earnalism, formats and page address. "
          "It does not return the text of the book.",
@@ -137,13 +147,15 @@ TOOLS = (
 )
 SERVER = Server("com.theearnalism/library", "Earnalism library", "1.0.0",
                 "Read-only access to what Earnalism publishes: its Bengali and English books and its free learning series. "
-                "Send readers to the url of a book or series to open it; the tools do not return the text of a book, and nothing here can sign in, buy or change anything.", TOOLS)
+                "Send readers to the url of a book or series to open it. A book opens with a free preview; finishing it needs a free "
+                "account, or an Earnalism Pass where access says so. The tools do not return the text of a book, and nothing here can "
+                "sign in, buy or change anything.", TOOLS)
 CARD_SUMMARY = "Search Earnalism's published Bengali and English books and its free learning series."
 
 
 # /mcp, its card and /webmcp.js.
 
-@csrf_exempt  # it reads no session and changes nothing, so there is no request to forge
+@csrf_exempt  # it gets no cookie (CookielessBeaconMiddleware) and changes nothing, so there is no request to forge
 @require_POST
 @json_endpoint(methods=("POST",), auth=False)
 def mcp(request):
@@ -172,7 +184,15 @@ def _card():
 
 def _open_json(data, content_type):
     response = JsonResponse(data, content_type=content_type, json_dumps_params={"ensure_ascii": False, "indent": 2})
-    response["Access-Control-Allow-Origin"] = "*"  # public metadata: a client in any browser may read it
+    # Public metadata, which a client in any browser may read: the headers the server card extension asks for.
+    for name, value in (("Origin", "*"), ("Methods", "GET"), ("Headers", "Content-Type, If-None-Match")):
+        response[f"Access-Control-Allow-{name}"] = value
+    response["Access-Control-Expose-Headers"] = "ETag"
+    return _kept(response)
+
+
+def _kept(response):
+    response._maison_release_text_seconds = RELEASE_TEXT_SECONDS  # read by operations.middleware.cache_headers
     return response
 
 
@@ -198,7 +218,7 @@ def _webmcp_source():
 
 @require_safe
 def webmcp_script(request):
-    return HttpResponse(_webmcp_source(), content_type="text/javascript; charset=utf-8")
+    return _kept(HttpResponse(_webmcp_source(), content_type="text/javascript; charset=utf-8"))
 
 
 # Markdown.

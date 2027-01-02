@@ -147,7 +147,11 @@ def limit_public_search(request):
     """Count one catalogue search of another kind (an agent's tool call at /mcp) against the same per-network budget as
     /api/v1/search, so that it is no way around it. Raises rate_limited when the budget is spent."""
     policy=next(policy for expression,method,name,policy in _operations() if method=='GET' and name=='search' and expression.fullmatch('/api/v1/search'))
-    return _public_read_limit(request,'search',policy)
+    try:return _public_read_limit(request,'search',policy)
+    except DomainError as error:
+        metadata=getattr(error,'rate_limit',None)
+        if metadata:error.retry_after=metadata['reset']  # raised in a view, so the middleware cannot add it
+        raise
 
 
 class MemberRateLimitMiddleware:

@@ -90,6 +90,7 @@ def _not_finite(value):
 def _message(body):
     try:
         message = json.loads(body, parse_constant=_not_finite)
+        json.dumps(message, ensure_ascii=False).encode()  # half a surrogate pair is no text, and could not be sent back
     except (ValueError, RecursionError):
         raise _Refused(400, PARSE_ERROR, "The body is not valid JSON.") from None
     if not isinstance(message, dict) or message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str):
@@ -152,6 +153,9 @@ def _modern(server, method, params, headers, context, before_call):
 
 def _legacy(server, method, params, headers, context, before_call):
     version = headers.get("MCP-Protocol-Version")
+    declared = _meta(params).get(META + "protocolVersion")
+    if declared is not None and version not in (None, declared):
+        raise _Refused(400, HEADER_MISMATCH, "Header mismatch: MCP-Protocol-Version does not match the body.")
     # 2025-03-26 had no such header, and clients of every version leave it off `initialize`.
     if version is not None and version not in (*LEGACY, "2025-03-26") and method != "initialize":
         raise _unsupported(version)

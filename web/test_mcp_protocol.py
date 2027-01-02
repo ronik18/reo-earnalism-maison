@@ -48,7 +48,7 @@ class MessageTests(ProtocolCase):
     def test_what_is_not_one_request_is_refused(self):
         for body, code in ((b"{", -32700), (b"\xff", -32700), ('{"a": NaN}', -32700), ("[" * 100000, -32700), ([], -32600), ("null", -32600),
                            ({"id": 1, "method": "ping"}, -32600), ({"jsonrpc": "2.0", "id": 1, "result": {}}, -32600),
-                           ({"jsonrpc": "2.0", "id": None, "method": "ping"}, -32600), ({"jsonrpc": "2.0", "id": True, "method": "ping"}, -32600),
+                           ('{"jsonrpc": "2.0", "id": "\\ud800", "method": "ping"}', -32700), ({"jsonrpc": "2.0", "id": None, "method": "ping"}, -32600), ({"jsonrpc": "2.0", "id": True, "method": "ping"}, -32600),
                            ({"jsonrpc": "2.0", "id": 1, "method": "ping", "params": []}, -32602)):
             with self.subTest(str(body)[:60]):
                 status, reply = self.raw(body)
@@ -115,6 +115,8 @@ class LegacyTests(ProtocolCase):
         self.assertEqual(self.legacy("tools/call", {"name": "double", "arguments": {"number": 2}})[1]["result"]["structuredContent"], {"doubled": 4})
         self.assertEqual(self.legacy("resources/list")[1]["error"]["code"], -32601)
         self.assertEqual(self.legacy("tools/list", version="1900-01-01")[0], 400)
+        mixed = self.legacy("tools/list", {"_meta": {"io.modelcontextprotocol/protocolVersion": LEGACY[0]}}, version=MODERN)
+        self.assertEqual((mixed[0], mixed[1]["error"]["code"]), (400, -32020))
 
     def test_a_fault_in_a_call_is_told_to_the_model_and_an_unknown_tool_to_the_client(self):
         for arguments in ({}, {"number": "4"}, {"number": 4, "extra": 1}, [], "x", {"number": 100}):

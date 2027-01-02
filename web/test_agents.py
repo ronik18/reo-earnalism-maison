@@ -12,6 +12,7 @@ from accounts.models import RateLimitBucket
 from core.api import DomainError
 from learning.models import Lesson, Track
 from library.models import Edition, Revision, Work
+from library.search import refresh_revision_search
 from . import agents, legal, seo
 from .mcp_protocol import LEGACY, MODERN
 from .tt_testing import BENGALI, ENGLISH, TTPageCase, add_titles, sign_in
@@ -21,6 +22,11 @@ ORIGIN = "https://theearnalism.com"
 
 @override_settings(MAISON_DESIGN="tt", PUBLIC_BASE_URL=ORIGIN)
 class AgentCase(TTPageCase):
+    def setUp(self):
+        super().setUp()
+        self.guide = Track.objects.create(title="Reading [slowly]", locale="en", description="One idea a day.", access="free", published=True)
+        Lesson.objects.create(track=self.guide, title="One", ordinal=1)
+
     def rpc(self, method, params=None, **extra):
         meta = {"io.modelcontextprotocol/protocolVersion": MODERN, "io.modelcontextprotocol/clientCapabilities": {}}
         headers = {"HTTP_MCP_PROTOCOL_VERSION": MODERN, "HTTP_MCP_METHOD": method, **({"HTTP_MCP_NAME": params["name"]} if params and "name" in params else {})}
@@ -70,17 +76,18 @@ class HomePageTests(AgentCase):
 
     def test_the_markdown_says_what_the_page_says(self):
         add_titles(9)
-        Work.objects.filter(editions=ENGLISH).update(creators=["A [Writer](https://elsewhere.example)"])
+        first = self.client.get("/en/").context["home_shelf"][0]["edition_id"]
+        Work.objects.filter(editions=first).update(creators=["A [Writer](https://elsewhere.example)"])
         page = self.client.get("/en/")
+        self.assertEqual([card["title"] for card in page.context["learn_cards"]], ["Reading [slowly]"])
         markdown = self.client.get("/en/", HTTP_ACCEPT="text/markdown").content.decode()
         self.assertTrue(markdown.startswith("# Earnalism\n"))
         for card in page.context["home_shelf"]:
             self.assertIn(f"]({ORIGIN}/en/titles/{card['edition_id']}/)", markdown)
         self.assertEqual(markdown.count("/en/titles/"), 8)
         self.assertIn(f"See all {len(page.context['cards'])} editions", markdown)
-        for card in page.context["learn_cards"]:
-            self.assertIn(f"[{card['title']}]({ORIGIN}{card['url']})", markdown)
-        self.assertNotIn("](https://elsewhere.example)", markdown)
+        self.assertIn(rf"- [Reading \[slowly\]]({ORIGIN}/en/tracks/{self.guide.pk}/): English. 1 lesson. Free.", markdown)
+        self.assertIn(r"by A \[Writer\](https://elsewhere.example).", markdown)
         self.assertNotIn("<span", markdown)
 
     def test_a_member_is_told_nothing_of_their_own(self):
@@ -192,14 +199,17 @@ class ServerTests(AgentCase):
             Draft202012Validator.check_schema(tool["outputSchema"])
 
     def test_search(self):
-        add_titles(3, titles=["A lamp by the river"])
+        for edition in add_titles(3, titles=["A lamp by the river"]):
+            refresh_revision_search(edition.live_revision)
         everything = self.call("search_books", limit=50)["structuredContent"]["books"]
         self.assertEqual(len(everything), 5)
         self.assertEqual([book["title"] for book in self.call("search_books", query="lamp by the river")["structuredContent"]["books"]][:1], ["A lamp by the river"])
         self.assertEqual({book["language"] for book in self.call("search_books", language="bn")["structuredContent"]["books"]}, {"bn"})
         self.assertEqual(self.call("search_books", format="watch")["structuredContent"]["books"], [])
-        self.assertEqual(len(self.call("search_books", limit=2)["structuredContent"]["books"]), 2)
-        for wrong in ({"limit": 51}, {"limit": 0}, {"language": "fr"}, {"query": "x" * 121}, {"territory": "US"}):
+        for limit, count, more in ((2, 2, True), (2.0, 2, True), (5, 5, False)):
+            found = self.call("search_books", limit=limit)["structuredContent"]
+            self.assertEqual((len(found["books"]), found["more"]), (count, more), limit)
+        for wrong in ({"query": "a\0b"}, {"limit": 51}, {"limit": 0}, {"language": "fr"}, {"query": "x" * 121}, {"territory": "US"}):
             self.assertTrue(self.call("search_books", **wrong)["isError"], wrong)
 
     def test_a_book_is_described_but_its_text_is_not_given(self):
@@ -208,7 +218,7 @@ class ServerTests(AgentCase):
         self.assertEqual((book["title"], book["description"], book["url"]), (revision.title, revision.description, f"{ORIGIN}/en/titles/{ENGLISH}/"))
         self.assertNotIn(revision.units.first().paragraphs.first().text[:40], json.dumps(book, ensure_ascii=False))
         self.withdraw(ENGLISH)
-        for unknown in (ENGLISH, "99999999-9999-4999-8999-999999999999", "the-selfish-giant"):
+        for unknown in (ENGLISH, "99999999-9999-4999-8999-999999999999", "the-selfish-giant", BENGALI + "\n"):
             self.assertTrue(self.call("get_book", id=unknown)["isError"], unknown)
 
     def test_who_may_ask_and_how(self):
@@ -230,11 +240,31 @@ class ServerTests(AgentCase):
             response = self.rpc("tools/call", {"name": "search_books"})
         self.assertEqual(response.status_code, 429)
         self.assertIn("Retry-After", response)
+        error = DomainError("rate_limited", "Please wait before trying again.", 429)
+        error.rate_limit = {"limit": 30, "remaining": 0, "reset": 47}
+        with mock.patch("core.rate_limits._public_read_limit", side_effect=error):
+            self.assertEqual(self.rpc("tools/call", {"name": "search_books"})["Retry-After"], "47")
+
+    def test_a_signed_in_browser_is_answered_like_anyone(self):
+        sign_in(self.client, get_user_model().objects.create_user("reader@example.test", "Local-Agent-2027-xq", is_verified=True))
+        response = self.rpc("tools/call", {"name": "search_books"})
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.cookies)
+        self.assertEqual(self.client.get("/en/vault/").status_code, 200)  # and stays signed in
+
+    def test_what_changes_only_with_a_release_may_be_kept_by_a_browser(self):
+        for path in ("/webmcp.js", "/mcp/server-card", "/.well-known/mcp/server-card.json"):
+            with self.subTest(path):
+                response = self.client.get(path)
+                self.assertEqual((response["Cache-Control"], response["CDN-Cache-Control"], response["Vary"]), ("public, max-age=3600", "no-store", "Accept-Encoding"))
+                again = self.client.get(path, HTTP_IF_NONE_MATCH=response["ETag"])
+                self.assertEqual((again.status_code, again.content), (304, b""))
+        self.assertIn("no-store", self.client.get("/llms.txt")["Cache-Control"])
 
 
 class BrowserToolTests(AgentCase):
     def test_public_pages_carry_the_script_and_private_ones_do_not(self):
-        for path, carried in (("/en/", True), (f"/en/titles/{ENGLISH}/", True), ("/en/privacy/", True), ("/en/email-sign-in/", True), ("/en/welcome/", False)):
+        for path, carried in (("/en/", True), (f"/en/titles/{ENGLISH}/", True), ("/en/privacy/", True), ("/en/sign-in/", True), ("/en/welcome/", False), ("/en/offline/", False)):
             self.assertEqual('<script src="/webmcp.js" defer></script>' in self.client.get(path).content.decode(), carried, path)
 
     def test_the_script_holds_the_same_tools(self):

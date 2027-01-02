@@ -6,6 +6,7 @@ import time
 import uuid
 from django.conf import settings
 from django.http import HttpResponseNotModified, JsonResponse
+from django.utils.http import parse_etags
 
 
 def private_headers(response):
@@ -60,10 +61,27 @@ def public_asset_headers(request,response,edge):
     return response
 
 
+def release_text_headers(request,response,seconds):
+    """Text that is the same for everyone and changes only with a release (web.agents). A browser may keep it for a
+    while; the edge keeps nothing, so that no purge has to know of it."""
+    response['Cache-Control']=f'public, max-age={int(seconds)}'
+    response['CDN-Cache-Control']='no-store'
+    response['Cloudflare-CDN-Cache-Control']='no-store'
+    response['Vary']='Accept-Encoding'
+    response['ETag']='W/"'+hashlib.sha256(response.content).hexdigest()+'"'  # weak: the edge may compress it
+    if response['ETag'] not in parse_etags(request.headers.get('If-None-Match','')):return response
+    not_modified=HttpResponseNotModified()
+    for key,value in response.items():
+        if key.lower() not in {'content-type','content-length'}:not_modified[key]=value
+    return not_modified
+
+
 def cache_headers(request,response):
     vary={p.strip().lower() for p in response.get('Vary','').split(',') if p.strip()}
     if 'authorization' in vary or response.cookies or response.has_header('Set-Cookie'):
         return private_headers(response)
+    seconds=getattr(response,'_maison_release_text_seconds',None)
+    if seconds and response.status_code==200:return release_text_headers(request,response,seconds)
     edge=getattr(response,'_maison_public_asset_edge_ttl',None)
     if edge is not None:return public_asset_headers(request,response,edge)
     from .cache import finalize_public_response
@@ -134,13 +152,14 @@ def content_security_policy():
 
 class CookielessBeaconMiddleware:
     """The visit-counting beacon never sees a cookie, so it cannot read, change or clear a session (funnel spec 3).
+    Nor does the agents' address (web.agents.mcp), which answers everyone alike.
 
     Runs before the session middleware: with no Cookie header the request is anonymous and nothing sets a cookie.
     """
-    PATH='/api/v1/funnel/events'
+    PATHS=('/api/v1/funnel/events','/mcp')
     def __init__(self,get_response):self.get_response=get_response
     def __call__(self,request):
-        if request.path==self.PATH:request.META.pop('HTTP_COOKIE',None)
+        if request.path in self.PATHS:request.META.pop('HTTP_COOKIE',None)
         return self.get_response(request)
 
 
