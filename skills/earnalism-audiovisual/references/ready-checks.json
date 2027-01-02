@@ -1,0 +1,490 @@
+{
+ "schema": "eav.ready-checks/1",
+ "updated": "2027-01-01",
+ "about": "The yes-or-no questions of references/ready-bar.md, read by software/ready_check.py. `independent` ones are answered by someone who made no part of the video. `can_skip` ones may be answered `not applicable` with the reason. Add a question when a review finds a fault none of these would have caught; never remove one to pass.",
+ "checks": [
+  {
+   "id": "facts.every_place",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does each claim say the same thing wherever it appears (voice, screen, description, post texts, pinned comment)?",
+   "how": "Search all of them for every number, name and rule in the claim record.",
+   "independent": true
+  },
+  {
+   "id": "facts.own_numbers_named",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every number from our own test named as ours, with its range and what it ran on?",
+   "how": "Read each number on screen and in the texts beside the saved output.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "facts.no_borrowed_authority",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every check, person and organisation the video or its texts mention real, and did it do what is said?",
+   "how": "Read the script, the screen and the texts for words like checked, proven, official, expert.",
+   "independent": true
+  },
+  {
+   "id": "facts.code_runs",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Was every command, query and formula on screen, spoken or in the description run exactly as it appears, and the output saved?",
+   "how": "Copy each from the finished frame and the post text, not from the source file, and run it.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "facts.code_guards",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Does every change shown state the condition it relies on, so that it does nothing when that condition is no longer true?",
+   "how": "For each update, delete or send: put the record in every state it can be in, run the line, and see that only the intended state changes.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "facts.code_unhappy_paths",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Was each step also run late, twice, out of order and with a crash after it?",
+   "how": "Save one output for each of the four. A case that can't happen is written down with the reason.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "facts.simplifications_said",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Is each simplification and each version or setting in the claim record also said on screen or in the description?",
+   "how": "List them beside the claim record; find each in the finished video or the text.",
+   "independent": true
+  },
+  {
+   "id": "facts.next_question",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Do the two likeliest follow-up questions have a line on screen, not only in the description?",
+   "how": "A reviewer writes the two questions before reading the description; give the second each is answered.",
+   "independent": true
+  },
+  {
+   "id": "picture.every_face",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every face human and unbroken for its angle when opened at full size, every person in the background included?",
+   "how": "Crop every face at 100% or more, in every shot and both shapes. Melted, missing or repeated faces fail.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "picture.every_hand",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every hand free of extra, missing and fused fingers among those that can be seen, moving shots frame by frame?",
+   "how": "Step through each clip. Look longest at a hand near a face, a phone or another hand.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "picture.nothing_floats",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does everybody stand, sit or end on something, with no cut-out edge, tint or prop crossing the frame by mistake?",
+   "how": "Look at each figure's feet, outline and hands in the first, middle and last frame of the shot.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "picture.same_people",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is each character the same person in every shot, in the clothes the script gives that scene?",
+   "how": "Put one crop from every shot on one sheet.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "picture.clean_motion",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every clip free of smeared, half-drawn or jumping in-between frames?",
+   "how": "Frame-by-frame sheet of each moving shot. Skip or redo bad frames; never hide them by speed.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "picture.never_still",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does something that matters to the story move or change at least every 6 seconds?",
+   "how": "Freeze detection, then the frames around each long hold. A slow zoom over a still does not count.",
+   "independent": true
+  },
+  {
+   "id": "motion.poses_move",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does every change of pose seen on screen move from one to the other, with none swapped in a single frame?",
+   "how": "Every-frame strip across each change. A cut, a stamp or a passing prop may hide one; nothing else may.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "motion.contact",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does every tap, hit, stamp or drop land on the frame its effect starts, and stay for 4 frames or more?",
+   "how": "Every-frame strip of each.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "motion.clean_cuts",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every pose and piece of text settled for the 10 frames before and after each cut?",
+   "how": "Every-frame strip of 10 frames either side of each cut.",
+   "independent": true
+  },
+  {
+   "id": "motion.proves_the_words",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does the picture show each cause on the words that name it, in the order and at the distance in time the words say?",
+   "how": "List each cause in the script with the time of its word and the time of its picture. Together means in one frame.",
+   "independent": true
+  },
+  {
+   "id": "picture.one_finish",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Do people, props and places look made by one hand, with each act in its own light or place?",
+   "how": "One contact sheet of the whole film. Only labels and interface panels may be flat.",
+   "independent": true
+  },
+  {
+   "id": "screen.no_face_covered",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Do captions, labels and panels stay off every face, hand and other text in every frame, in each shape?",
+   "how": "Step through at 2 frames a second with captions on, upright and wide separately.",
+   "independent": true
+  },
+  {
+   "id": "screen.burned_captions",
+   "kinds": [
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Do captions drawn into the picture say what the voice says, in time with it?",
+   "how": "Read them off the finished frames against the .srt; the tool can only read the .srt.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "screen.safe_area",
+   "kinds": [
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every word and face in the upright version clear of the apps' buttons?",
+   "how": "Lay a mask over the frames: top 14%, bottom 30%, 6% at each side, and the right 12% of the lower half, where the buttons sit. Our own margins: the platforms publish none for ordinary posts.",
+   "independent": true
+  },
+  {
+   "id": "screen.one_idea",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is old text gone before new text that contradicts it or a second new idea arrives?",
+   "how": "Read only the screen, sound off, at every change of text.",
+   "independent": true
+  },
+  {
+   "id": "screen.phone_readable",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Can every word and symbol be read at 390 pixels wide, at normal speed?",
+   "how": "Play or step the 390-pixel copy. ₹, quotes, dashes and code symbols must be drawn, not blank.",
+   "independent": true
+  },
+  {
+   "id": "screen.emblem",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is the small emblem where bookends.md puts it, and never over text?",
+   "how": "Name the frames where text comes nearest to it. Look at the top-right corner of every shot.",
+   "independent": true
+  },
+  {
+   "id": "screen.upright_filled",
+   "kinds": [
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is the upright picture filled, with a face at least 110 pixels high on a 390-pixel copy in the first 4 seconds?",
+   "how": "Measure it. Small panels over an empty lower third fail.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "story.question_first",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Do the first 4 seconds show and ask the question, before any hello or title?",
+   "how": "Frames at 0, 1, 2 and 4 seconds with the spoken line beside them. Frame 0 is never blank.",
+   "independent": true
+  },
+  {
+   "id": "story.silent_sense",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "With the sound off, can a fresh viewer say what happened and why?",
+   "how": "Give a reviewer the frames only, before any script, and keep the answer word for word.",
+   "independent": true
+  },
+  {
+   "id": "story.payoff",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every question the video asks answered in it, and the opening picture settled by the end?",
+   "how": "List the questions; note the second each is answered.",
+   "independent": true
+  },
+  {
+   "id": "story.twist",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Does one condition change after the first answer, and does the first answer then visibly fail?",
+   "how": "Name the second it changes and the second it fails.",
+   "independent": true
+  },
+  {
+   "id": "story.think_time",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Is there a pause of at least 3 seconds to think before the answer to the viewer's own question?",
+   "how": "Measure from the last word of the question to the first word of the answer."
+  },
+  {
+   "id": "story.take_away",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Does the ending give at most three short rules, each one shown earlier?",
+   "how": "Match each rule to the second it was shown.",
+   "independent": true
+  },
+  {
+   "id": "voice.right_words",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Did something that can hear confirm the spoken words, names and technical terms, with no stage direction read aloud?",
+   "how": "A listening model that passed its controls, on the final mix. A transcript made from the script is not hearing.",
+   "independent": true
+  },
+  {
+   "id": "voice.series_voice",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every line in the voice the cast record gives it, with no join or jump in level heard?",
+   "how": "Compare the record of each take, then the joins on the final mix.",
+   "independent": true
+  },
+  {
+   "id": "voice.lips",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Do the presenter's lips match the words, and is nothing recut inside a sentence?",
+   "how": "Compare the clip's own sound with the mix; look at each first and last word.",
+   "independent": true,
+   "can_skip": true
+  },
+  {
+   "id": "release.both_shapes",
+   "kinds": [
+    "lesson"
+   ],
+   "ask": "Is the upright version its own layout, not a crop, with nothing cut off or squeezed?",
+   "how": "Both versions side by side, shot by shot.",
+   "independent": true
+  },
+  {
+   "id": "release.thumbnail",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does the thumbnail show what the video shows, readable at 168 pixels wide, with every face and hand passed by the picture checks?",
+   "how": "Open it at full size and at 168 pixels.",
+   "independent": true
+  },
+  {
+   "id": "release.texts_fit",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Do the title, description, tags and captions fit the platform's own limits and characters, tested as they will be pasted?",
+   "how": "Count them; search the description for < and >, which YouTube refuses; rerun code that had to be rewritten for it.",
+   "independent": true
+  },
+  {
+   "id": "release.file_names_itself",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Do the file's own title and data carry the current name of the series and the lesson?",
+   "how": "ffprobe -show_format on each file."
+  },
+  {
+   "id": "release.ai_declared",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Are the platform's AI questions answered in the upload notes, from the platform's own current page?",
+   "how": "Link and date of the page read.",
+   "independent": true
+  },
+  {
+   "id": "release.end_sequence",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Does it end as bookends.md says, or is the owner's own exception quoted?",
+   "how": "Frames of each step it names for this shape, or the quote with its date.",
+   "independent": true
+  },
+  {
+   "id": "release.rights",
+   "kinds": [
+    "film",
+    "lesson",
+    "short",
+    "reel"
+   ],
+   "ask": "Is every picture, voice, sound and font in the rights record as cleared for commercial use?",
+   "how": "The number of rows checked and release-gate's result, or each asset's licence page with the date read.",
+   "independent": true
+  }
+ ]
+}

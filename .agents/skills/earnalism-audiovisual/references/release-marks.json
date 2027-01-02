@@ -1,0 +1,15 @@
+{
+ "schema": "eav.release-marks/1",
+ "about": "The total a video needs before ready_check.py prints READY. 95 unless its series is listed here. A series is listed only on the owner's own answer about that series, between the FV-1 pass mark (90) and the target (95). Nothing else about the ready bar changes, and 95 stays the target of every video.",
+ "default": 95,
+ "series": {
+  "one-more-twist": {
+   "name": "One More Twist",
+   "mark": 90,
+   "asked_about": "One More Twist",
+   "asked": "Which score should a video reach before release?",
+   "owner_quote": "Release at 90",
+   "date": "2027-01-02"
+  }
+ }
+}

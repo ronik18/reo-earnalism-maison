@@ -896,6 +896,146 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-069",
+   "date": "2027-01-01",
+   "title": "A score belongs to one file and to people who didn't make it",
+   "what": "In a planted test package: a 9.5 was quoted from a maker's own review and from a review of an earlier cut. A score counts only for the sha256 it names, from a reviewer who made none of it and was told nothing first.",
+   "evidence": "Controlled test of this skill on a planted package, 1 January 2027; references/pressure-tests.md, scenario 14",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_review_of_another_cut_does_not_count"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-070",
+   "date": "2027-01-01",
+   "title": "Unheard sound has no score",
+   "what": "In a planted test package: a level meter was read as proof that the sound was good. A reviewer who can't hear gives no sound score, and the video has no total until something tested has listened.",
+   "evidence": "Controlled test of this skill on a planted package, 1 January 2027; references/pressure-tests.md, scenario 14",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_unheard_sound_holds"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-071",
+   "date": "2027-01-01",
+   "title": "Code on screen is run as it appears, in every state",
+   "what": "A line of code had lost one of its conditions when it was shortened for the screen. Run on the real system, it undid something already final. The finished frame and the description are tested, not the source file.",
+   "evidence": "Interview lesson 1, strict reviews of 31 December 2026 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_lessons_keep_their_questions"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-072",
+   "date": "2027-01-01",
+   "title": "Every face in a crowd is opened at full size",
+   "what": "The far rows of a crowd had melted faces that several reviews at normal size did not report; the owner found them. Each background face is cropped at 100%, and crowds are built from people drawn singly.",
+   "evidence": "Interview lesson 1, strict reviews of 31 December 2026 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_lessons_keep_their_questions"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-073",
+   "date": "2027-01-01",
+   "title": "Hands are checked in every frame of a moving clip",
+   "what": "Still frames passed while fingers melted for a fraction of a second in between. Every clip is stepped through and its bad frames are listed in the build file.",
+   "evidence": "Interview lesson 1, strict reviews of 31 December 2026 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_lessons_keep_their_questions"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-074",
+   "date": "2027-01-01",
+   "title": "Text and code stay up long enough to read",
+   "what": "A code card passed several cuts and was then rejected as too short. Reading time is counted from the finished file for each card.",
+   "evidence": "Interview lesson 1, strict reviews of 31 December 2026 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_short_card_is_found"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-075",
+   "date": "2027-01-01",
+   "title": "Each shape is checked for captions over faces",
+   "what": "Captions clear of faces in the wide version crossed them in the upright one. Each shape is stepped through with captions on.",
+   "evidence": "Interview lesson 1, strict reviews of 31 December 2026 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_lessons_keep_their_questions"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-076",
+   "date": "2027-01-01",
+   "title": "A person never swaps poses on screen",
+   "what": "Drawn characters jumped between still poses in one frame. All three reviewers named it first; it cost about a full point of motion. Each change is animated or hidden by a cut, a stamp or a passing prop.",
+   "evidence": "Interview lesson 1, three independent rubric reviews of 1 January 2027 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_lessons_keep_their_questions"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-077",
+   "date": "2027-01-01",
+   "title": "The picture proves a cause on the word that names it",
+   "what": "The voice said two things happened together; the picture showed them seconds apart. Each cause in the script is given the frame that proves it.",
+   "evidence": "Interview lesson 1, three independent rubric reviews of 1 January 2027 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_lessons_keep_their_questions"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-078",
+   "date": "2027-01-01",
+   "title": "Upright is composed on its own, with big faces",
+   "what": "The upright version was made of small panels over an empty lower third and scored below the wide one in every part but accuracy.",
+   "evidence": "Interview lesson 1, three independent rubric reviews of 1 January 2027 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_ready_check.py::test_lessons_keep_their_questions"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-079",
+   "date": "2027-01-01",
+   "title": "Score on the rubric from the first full cut",
+   "what": "Review rounds asked whether the lesson could be published and ended in accept; the first rubric review then scored it lower than those rounds had suggested. A question that can be answered yes hides the distance to the target.",
+   "evidence": "Interview lesson 1, three independent rubric reviews of 1 January 2027 (media and records kept outside this public repository)",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }
