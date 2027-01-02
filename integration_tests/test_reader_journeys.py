@@ -134,11 +134,12 @@ UNKNOWN = {
     "<str:locale>/series/<str:slug>/": (404, 404),
     "<str:locale>/<str:state>/": (404, 404),
 }
-POST_ONLY = {"sign-out", "badge-issue", "badge-withdraw"}
+POST_ONLY = {"sign-out", "badge-issue", "badge-withdraw", "mcp"}
 # The methods each route takes; a route not named here takes GET alone. The unnamed ones are old badge addresses.
 ALLOWED = {
     **{name: {"POST"} for name in POST_ONLY},
-    **{name: {"GET", "HEAD"} for name in ("favicon", "webmanifest", "robots", "sitemap")},
+    **{name: {"GET", "HEAD"} for name in ("favicon", "webmanifest", "robots", "sitemap", "root", "home",
+                                         "llms", "webmcp", "mcp-card", "mcp-card-well-known")},
     **{name: {"GET", "POST"} for name in ("email-link-landing", "email-link", "independent-account")},
     **{name: {"GET", "HEAD", "POST"} for name in ("sign-in", "sign-up", "password-reset", "password-reset-confirm",
                                                   "verify-email", "verify-landing", "reset-landing")},
