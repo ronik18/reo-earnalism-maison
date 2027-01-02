@@ -402,6 +402,9 @@ STRINGS["choose_another_offer"] = ("Return to available offers", "উপলব�
 
 # Account security failures must not fall back to edition-access messaging.
 STRINGS.update({
+    "invalid_recovery_code": ("Recovery code invalid or already used. Check the account and use an unused 16-character Earnalism recovery code.", "পুনরুদ্ধারের কোডটি ভুল বা আগেই ব্যবহৃত হয়েছে। অ্যাকাউন্ট যাচাই করে ১৬ অক্ষরের একটি অব্যবহৃত Earnalism পুনরুদ্ধারের কোড দিন।"),
+    "recovery_code_label": ("Recovery code (16 characters, 0–9 and a–f)", "পুনরুদ্ধারের কোড (১৬ অক্ষর, 0–9 ও a–f)"),
+    "verify_recovery_code": ("Verify recovery code", "পুনরুদ্ধারের কোড যাচাই করুন"),
     "invalid_mfa_code": ("The authenticator code is invalid or expired. Use a fresh six-digit code from the existing setup.", "অথেনটিকেটরের কোডটি ভুল বা মেয়াদোত্তীর্ণ। বর্তমান সেটআপ থেকে নতুন ছয় অঙ্কের কোড দিন।"),
     "mfa_already_configured": ("An authenticator is already configured. Use the existing authenticator or a recovery code.", "অথেনটিকেটর আগে থেকেই যুক্ত আছে। সেটি অথবা পুনরুদ্ধারের কোড ব্যবহার করুন।"),
 })

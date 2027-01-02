@@ -106,14 +106,14 @@ def verify(request,token):
 
 def recover(request,code):
     _staff(request);_fresh(request);check_rate('mfa_recovery',str(request.user.public_id),5,600)
-    if not isinstance(code,str) or len(code)>100:raise DomainError('invalid_mfa_code','Recovery code is invalid or already used.',403)
+    if not isinstance(code,str) or len(code)>100:raise DomainError('invalid_recovery_code','Recovery code is invalid or already used.',403)
     import django_otp
     from django_otp.plugins.otp_totp.models import TOTPDevice
     with transaction.atomic():
         _locked_staff(request)
         row=MFARecoveryCode.objects.select_for_update().filter(user=request.user,code_sha256=_digest('mfa-recovery:'+code.strip().lower()),used_at=None).first()
         device=TOTPDevice.objects.filter(user=request.user,confirmed=True).first()
-        if not row or not device:raise DomainError('invalid_mfa_code','Recovery code is invalid or already used.',403)
+        if not row or not device:raise DomainError('invalid_recovery_code','Recovery code is invalid or already used.',403)
         row.used_at=timezone.now();row.save(update_fields=['used_at']);audit(request.user,'staff.mfa_recovery_used',request.user)
         django_otp.login(request,device)
     return {'session_verified':True,'recovery_codes_remaining':MFARecoveryCode.objects.filter(user=request.user,used_at=None).count()}
