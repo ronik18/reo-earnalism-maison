@@ -5,8 +5,9 @@ names and prints READY, BELOW TARGET, HOLD or REVISE with every reason. Exit 0 o
     python3 software/ready_check.py <folder>/ready.json [--new KIND] [--json OUT]
 
 It opens what can be opened (hashes, shape, frame rate, sound level, captions against the script, reading times, the
-reviewers' independence, the arithmetic of the score). It cannot see or hear the film: the reviews do that, and a
-part nobody judged stays open. READY is not a rights clearance, a release decision or permission to publish."""
+reviewers' independence, the arithmetic of the score). A video needs 95, or the mark the owner gave its series in
+references/release-marks.json. It cannot see or hear the film: the reviews do that, and a part nobody judged stays
+open. READY is not a rights clearance, a release decision or permission to publish."""
 import argparse
 import hashlib
 import json
@@ -16,12 +17,14 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlsplit
 
 SCHEMA = "eav.ready/1"
 CHECKS = Path(__file__).resolve().parents[1] / "references" / "ready-checks.json"
+MARKS = CHECKS.with_name("release-marks.json")     # a series the owner gave its own release mark
 WEIGHTS = {"accuracy": 25, "visual": 20, "motion": 20, "storytelling": 15, "audio_captions": 10, "platform": 10}
 TARGET, PASS_MARK, FLOOR, REVIEWS = Decimal(95), Decimal(90), Decimal(8), 3
 SHAPES = {"wide": (1920, 1080), "upright": (1080, 1920)}
@@ -52,7 +55,10 @@ def named(v) -> str:
 
 def number(v):
     """A plain finite number, or None: a record's NaN, string or true is no measurement."""
-    return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
+    try:
+        return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
+    except OverflowError:                          # a whole number too long to be a measurement
+        return None
 
 
 def many(v) -> list:
@@ -126,7 +132,8 @@ def reading_seconds(card) -> float:
 
 class Report:
     def __init__(self):
-        self.fix, self.open, self.files = [], [], {}
+        self.fix, self.open, self.notes, self.files = [], [], [], {}
+        self.mark, self.series = TARGET, None      # the total this video needs, and the series that lowered it
 
     def totals(self) -> dict:
         return {name: sum(WEIGHTS[d] * m for d, m in parts.items()) / 10 for name, parts in self.files.items()
@@ -145,7 +152,41 @@ class Report:
             return "HOLD"
         if self.score < PASS_MARK or min(m for parts in self.files.values() for m in parts.values()) < FLOOR:
             return "REVISE"
-        return "READY" if self.score >= TARGET else "BELOW TARGET"
+        return "READY" if self.score >= self.mark else "BELOW TARGET"
+
+
+def owners_mark(row) -> bool:
+    """A usable row of release-marks.json: a mark from the FV-1 pass mark to the target, the owner's words and a real date."""
+    row, mark = part(row), number(part(row).get("mark"))
+    try:
+        date.fromisoformat(row.get("date"))
+    except (TypeError, ValueError):
+        return False
+    return mark is not None and PASS_MARK <= mark <= TARGET and text(row.get("owner_quote")) \
+        and text(row.get("name")) and row["name"].isprintable()
+
+
+def check_mark(doc, r):
+    """The total this video needs: 95, or its series' own mark where release-marks.json quotes the owner giving one."""
+    for key in ("mark", "release_mark", "target"):
+        if key in doc:
+            r.fix.append(f"{key}: a record can't set its own mark; only the owner's answers in {MARKS.name} do")
+    try:
+        rows = part(part(json.loads(MARKS.read_text(encoding="utf-8"))).get("series"))
+    except (OSError, ValueError, RecursionError):
+        rows = {}
+    rows, series, title = {k: v for k, v in rows.items() if owners_mark(v)}, doc.get("series"), doc.get("title")
+    known = ", ".join(f"{k} ({v['name']})" for k, v in rows.items()) or "none"
+    if series is None:
+        r.notes += [f"the title names {v['name']}: if the video belongs to that series, set series to {k!r}"
+                    for k, v in rows.items() if named(v["name"]) in named(title)]
+    elif not isinstance(series, str) or series not in rows:
+        r.fix.append(f"series {series!r}: not an id with the owner's own release mark in {MARKS.name}; the ids there: {known}. "
+                     f"A video of any other series leaves it null and needs {TARGET}")
+    elif not text(title):
+        r.fix.append(f"title: needed with a series, so that a reader can see the video belongs to {rows[series]['name']}")
+    else:
+        r.mark, r.series = Decimal(str(rows[series]["mark"])), rows[series]["name"]
 
 
 def check_files(doc, root, r) -> dict:
@@ -362,6 +403,8 @@ def check_reviews(doc, files, r):
             if got:
                 mid = len(got) // 2
                 r.files[name][d] = got[mid] if len(got) % 2 else (got[mid - 1] + got[mid]) / 2
+                if len(got) >= need and r.files[name][d] < FLOOR:
+                    r.fix.append(f"file {name}: {d} is {r.files[name][d]}; every part needs at least {FLOOR}")
 
 
 def check(doc, root, catalogue=None) -> Report:
@@ -373,6 +416,7 @@ def check(doc, root, catalogue=None) -> Report:
     makers = doc.get("makers")
     if not isinstance(makers, list) or not makers or not all(text(m) for m in makers):
         r.fix.append("makers: a list of names, everyone who made any part of the video")
+    check_mark(doc, r)
     try:
         files = check_files(doc, root, r)
         check_words(doc, root, files, r)
@@ -389,7 +433,7 @@ def blank(kind, catalogue=None) -> dict:
     catalogue = catalogue if catalogue is not None else json.loads(CHECKS.read_text(encoding="utf-8"))["checks"]
     extra = {"lesson": {"one_shape_owner_quote": None}, "reel": {"no_claims_because": None},
              "film": {"no_claims_because": None, "max_seconds": None, "length_owner_quote": None}}.get(kind, {})
-    return {"schema": SCHEMA, "kind": kind, "title": "", "makers": [], **extra,
+    return {"schema": SCHEMA, "kind": kind, "title": "", "series": None, "makers": [], **extra,
             "files": [{"path": f"{s}.mp4", "shape": s, "sha256": ""} for s in KINDS[kind]],
             "captions": "captions.srt", "narration": "spoken-words.txt", "cards": None,
             "facts": [{"id": 1, "says": "", "where": [], "basis": "", "evidence": [], "result": "", "checked_by": ""}],
@@ -405,6 +449,10 @@ def main(argv=None) -> int:
     ap.add_argument("--new", choices=sorted(KINDS), metavar="KIND", help=f"write a blank record first ({', '.join(KINDS)})")
     a = ap.parse_args(argv)
     path = Path(a.record)
+    if a.out and Path(a.out).resolve() == path.resolve():
+        ap.error("--json would write over the record")
+    if a.out:
+        Path(a.out).unlink(missing_ok=True)        # an old result never stands in for this one
     if a.new:
         if path.exists():
             ap.error(f"{path} exists; it is not written over")
@@ -415,7 +463,7 @@ def main(argv=None) -> int:
         return 1
     try:
         doc = json.loads(path.read_text(encoding="utf-8-sig"))
-    except ValueError as e:
+    except (ValueError, RecursionError) as e:
         doc, problem = None, f" ({e})"
     else:
         problem = ""
@@ -428,15 +476,21 @@ def main(argv=None) -> int:
     if r.score is None:
         print("score: none; something is unjudged, so no total may be quoted")
     else:
-        print(f"score: {shown(r.score)} of 100 (target {TARGET}, pass mark {PASS_MARK}, at least {FLOOR} in each part)")
+        print(f"score: {shown(r.score)} of 100 (release mark {r.mark}{f' for {r.series}' if r.series else ''}, target {TARGET}, "
+              f"pass mark {PASS_MARK}, at least {FLOOR} in each part)")
+        if verdict == "READY" and r.score < TARGET:
+            print(f"say   {doc['title']!r} is ready at {shown(r.score)}, by the owner's mark for {r.series}; "
+                  f"it is under the {TARGET} target, so it is not 9.5")
         for name, total in r.totals().items():
             print(f"  {name}: {shown(total)}; " + ", ".join(f"{d} {m}" for d, m in r.files[name].items()))
-    print("".join(f"fix   {x}\n" for x in r.fix) + "".join(f"open  {x}\n" for x in r.open), end="")
+    print("".join(f"note  {x}\n" for x in r.notes) + "".join(f"fix   {x}\n" for x in r.fix) + "".join(f"open  {x}\n" for x in r.open), end="")
     if a.out:
         Path(a.out).write_text(json.dumps({
             "schema": "eav.ready-result/1", "verdict": verdict, "score": shown(r.score) if r.score is not None else None,
+            "title": part(doc).get("title"), "series": part(doc).get("series"), "release_mark": str(r.mark),
+            "target_met": verdict == "READY" and r.score >= TARGET,
             "files": {n: {d: str(m) for d, m in p.items()} for n, p in r.files.items()} if r.score is not None else {},
-            "fix": r.fix, "open": r.open}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            "fix": r.fix, "open": r.open, "notes": r.notes}, indent=1) + "\n", encoding="utf-8")
     return 0 if verdict == "READY" else 1
 
 

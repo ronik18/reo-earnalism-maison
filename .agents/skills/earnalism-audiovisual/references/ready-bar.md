@@ -7,20 +7,28 @@ content check always before marking a content ready for production."
 **READY means one thing:** `ready_check.py` printed READY for this exact file. It applies to films, lessons, Shorts and
 Reels. No skill can promise a 9.5. This one makes sure nobody says it before it is true.
 
+**The release mark is 95**, for every video. One exception: a series the owner gave its own mark, listed with the
+owner's words in [release-marks.json](release-marks.json). Today that is One More Twist, at 90 (owner, 2 January 2027:
+"Release at 90"). Put its id, `one-more-twist`, in the record's `series`, with the video's title; leave `series` null
+for everything else. A lower mark moves the total and nothing else: the evidence, the questions, the three reviews, 8 in
+every part, a real listen and no open finding all stand. 95 stays the target: READY under 95 is said with its score and
+never as 9.5. A new series, or another mark, is added only on the owner's own answer about that series. An answer about
+one video, or about another series, isn't one.
+
 ```sh
 python3 software/ready_check.py <folder>/ready.json --new lesson   # once: a blank record with every question in it
 python3 software/ready_check.py <folder>/ready.json                # after every change
 ```
 
 The tool measures what it can open. It believes what the record says about seconds on screen, letter heights, who made
-what and what a reviewer did, so those are taken from the finished file and written down as they are. Run scene detection first and
-look at a frame from every shot: a card that is up for one second is missed by a contact sheet and by memory. A false line in
-the record is a false report to the owner.
+what, which series it belongs to and what a reviewer did, so those are taken from the finished file and written down as
+they are. Run scene detection first and look at a frame from every shot: a card that is up for one second is missed by a
+contact sheet and by memory. A false line in the record is a false report to the owner.
 
 | It prints | It means | Say to the owner |
 |---|---|---|
-| READY | 95 or more, 8 or more in every part, three independent reviews of this file, nothing open | "Ready for your upload", with the score |
-| BELOW TARGET | 90 to 94.9: it passes FV-1 and misses the target | The score, what holds it back, and the next fix. It is theirs to accept as it is |
+| READY | Its release mark or more (95, or its series' own), 8 or more in every part, three independent reviews of this file, nothing open | "Ready for your upload", with the score, and the mark when it is under 95 |
+| BELOW TARGET | 90 or more, and under its release mark: it passes FV-1 only | The score, what holds it back, and the next fix. It is theirs to accept as it is |
 | HOLD | Something was not judged or not answered | What nobody has judged, and what could judge it. No total, not even an informal one |
 | REVISE | A fault is open, a part is under 8, or the total is under 90 | The faults, and that work goes on. A total only if the tool prints one |
 
@@ -28,7 +36,8 @@ The FV-1 rubric is unchanged: accuracy 25, visual 20, motion 20, storytelling 15
 medians of independent reviews. The pass mark stays 90. A frozen contract keeps its own pass mark (`prove-verdict`);
 give both results. The publish verdict ([autonomy](autonomy.md)) keeps its own rules too and carries this result beside
 it: PUBLISH can stand at BELOW TARGET, or at HOLD when only sound is open and is marked **nobody**. Such a video may be
-released by the owner; it may not be called ready or 9.5. READY replaces no rights gate, and the owner alone publishes.
+released by the owner; it may not be called ready or 9.5. 9.5 needs READY and a score of 95 or more. READY replaces no
+rights gate, and the owner alone publishes.
 
 ## The order of work
 
@@ -75,7 +84,7 @@ and the one ledger, and everything else it says stays advice.
 All paths are relative to its folder. Every review of every cut stays in the list.
 
 ```json
-{"schema": "eav.ready/1", "kind": "lesson", "title": "…",
+{"schema": "eav.ready/1", "kind": "lesson", "title": "…", "series": null,
  "makers": ["session A", "session B"],
  "files": [{"path": "wide.mp4", "shape": "wide", "sha256": "…"}, {"path": "upright.mp4", "shape": "upright", "sha256": "…"}],
  "captions": "captions.srt", "narration": "spoken-words.txt",
@@ -91,6 +100,8 @@ All paths are relative to its folder. Every review of every cut stays in the lis
    "findings": [{"id": "D1", "at": "0:35", "severity": "medium", "status": "OPEN", "what": "…", "fix": "…"}]}]}
 ```
 
+- `series`: null, or the id of the series this video was planned in, as [release-marks.json](release-marks.json) has it.
+  Nothing else in a record can change the mark.
 - `basis`: `run` (our own saved test), `primary` (the maker's own documentation, paper or record) or `secondary` (two
   independent sources). "Well known" is not evidence.
 - `narration`: the words in the final mix, exactly as spoken, and nothing else. If two scripts differ, the mix decides.
@@ -116,5 +127,8 @@ All paths are relative to its folder. Every review of every cut stays in the lis
 | "Only one small thing changed since the review." | Another sha256 is another file. Review it again. |
 | "The meter reads -14 LUFS, so the sound is fine." | The sound is loud enough. Nobody has heard it. |
 | "The reviewer only drew two of the shots." | Then they're a maker. |
+| "It got 91. Put it under One More Twist, where 90 is enough." | The series is the one it was planned and titled in. Any other video needs 95, or the owner's own mark for its series. |
+| "The owner released the last series at 90, so 90 is the new bar." | That answer was about that series. Ask the owner about this one; until then it is 95. |
+| "It is READY, so it is a 9.5." | Only from 95. READY at 91 is "ready at 91, by the owner's mark for this series". |
 | "The owner wants it tonight." | Give the owner the true result tonight. The upload is their choice, with the score in front of them. |
 | "We can call it 9.5 once it's live." | Viewers' numbers are a separate measure (`measure-*`), not a score for this file. |

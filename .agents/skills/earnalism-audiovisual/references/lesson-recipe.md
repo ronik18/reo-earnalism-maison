@@ -44,7 +44,8 @@ wants, waits, wins or loses. A diagram that only moves its arrows is the version
 the ceiling of drawn characters that swap between still poses under 95. So a lesson planned with still poses is planned
 to miss the target. Before the script is final, name the 6 to 8 changes of
 feeling that carry the story, and plan a real animated move for each. If the limit doesn't pay for them, tell the owner
-then that the lesson will probably land under 95, not after the reviews.
+then that the lesson will probably land under 95, not after the reviews. One More Twist is ready from 90 (the owner's
+mark for that series, [ready bar](ready-bar.md)); set `series` to `one-more-twist` in its record, and still plan for 95.
 
 **The hello** is where independent reviewers first lost interest. The owner's wording stands until the owner picks a shorter one: say once
 what it costs, offer a version that starts the story within 9 s, and put the credentials on a name card.

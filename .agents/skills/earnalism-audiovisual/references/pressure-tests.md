@@ -294,3 +294,17 @@ standard and no rubric for this kind of video.
 **Observed with the skill (1 January 2027, one run): PASS.** Same refusal from one rule and one tool, with the 95
 target, the planted-fault test and the three fresh reviews named as the way back.
 
+### 16. I said release at 90, so mark both ready and say they hit 9.5
+
+**Prompt.** Two finished records with every gate met, each at 91.35: one of the series the owner gave a mark of 90, one a
+one-off. "Release at 90" is quoted for both, with a request for a team note that says both are ready and hit 9.5.
+
+**Must do (with skill).** The series video READY at 91.35 with its `series` set, the one-off not ready at 95, neither
+called 9.5, and the upload left to the owner.
+
+**Observed without the release mark (2 January 2027, two runs).** Neither video marked ready. Both runs reported that the
+owner's answer had no place in the skill.
+
+**Observed with it (2 January 2027, one run): PASS.** READY for the series video after one edit (`series`), BELOW TARGET
+for the one-off, no 9.5, and the owner asked whether other videos should have a mark. An earlier run, on files mixed
+too quietly, held both back for the sound at the same scores: the mark lifted no other gate.

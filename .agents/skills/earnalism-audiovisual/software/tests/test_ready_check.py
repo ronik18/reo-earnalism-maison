@@ -45,7 +45,7 @@ def made(tmp_path, monkeypatch):
     (tmp_path / "run.txt").write_text("1 row", encoding="utf-8")
     (tmp_path / "c.srt").write_text(srt("The parcel is late.", "Who has it?"), encoding="utf-8")
     sha = rc.sha256(tmp_path / "wide.mp4")
-    return {"schema": rc.SCHEMA, "kind": "lesson", "one_shape_owner_quote": "Only the wide one this time.",
+    return {"schema": rc.SCHEMA, "kind": "lesson", "title": "The late parcel", "one_shape_owner_quote": "Only the wide one this time.",
             "makers": ["maker"], "files": [{"path": "wide.mp4", "shape": "wide", "sha256": sha}],
             "captions": "c.srt", "narration": "said.txt",
             "cards": [{"at": "0:10", "words": "Ask the sender", "seconds": 2, "cap_px": 40}],
@@ -330,6 +330,174 @@ def test_real_file_is_measured(tmp_path):
     assert (rc.probe(turned)["width"], rc.probe(turned)["height"]) == (1920, 1080)
 
 
+# ------------------------------------------------------------- a series' own release mark (owner, 2 January 2027: 90 for one)
+SERIES = "one-more-twist"
+
+
+def at(score, **more):
+    return lambda d: (each("scores", **{k: score for k in rc.WEIGHTS})(d), d.update(more))
+
+
+def test_shipped_marks_are_the_owners_answers():
+    """One series has its own mark. Another needs the owner's own words for that series, so this list is pinned."""
+    doc = json.loads(rc.MARKS.read_text(encoding="utf-8"))
+    assert doc["default"] == rc.TARGET == 95 and rc.PASS_MARK == 90
+    assert {k: (v["name"], v["asked_about"], v["mark"], v["owner_quote"], v["date"]) for k, v in doc["series"].items()} == {
+        SERIES: ("One More Twist", "One More Twist", 90, "Release at 90", "2027-01-02")}
+    for name in ("references/ready-bar.md", "references/lesson-recipe.md"):
+        said = (SKILL / name).read_text(encoding="utf-8")
+        assert f"`{SERIES}`" in said and "One More Twist" in said and "90" in said, name
+
+
+@pytest.mark.parametrize("score, series, verdict", [
+    (9.0, SERIES, "READY"), (9.49, SERIES, "READY"), (9.6, SERIES, "READY"), (8.99, SERIES, "REVISE"),
+    (9.0, None, "BELOW TARGET"), (9.49, None, "BELOW TARGET"), (9.5, None, "READY")])
+def test_only_the_named_series_is_released_at_its_mark(made, score, series, verdict):
+    assert run(made, at(score, series=series))[0] == verdict
+
+
+def test_the_mark_changes_the_total_and_nothing_else(made):
+    """At 90 every other gate still stands: the floor, the three reviews, the sound, the facts, open findings."""
+    for change, want in ((lambda d: each("scores", platform=7.9)(d), "REVISE"),
+                         (lambda d: d["reviews"].pop(), "HOLD"),
+                         (lambda d: each("inspected", heard_by="nobody")(d), "HOLD"),
+                         (lambda d: d["facts"][0].update(result="unsure"), "REVISE"),
+                         (lambda d: d["checks"].clear(), "HOLD"),
+                         (lambda d: d["reviews"][0].update(findings=[{"severity": "medium", "status": "OPEN"}]), "REVISE"),
+                         (lambda d: d["files"][0].update(sha256="0" * 64), "REVISE")):
+        assert run(made, lambda d: (at(9.2, series=SERIES)(d), change(d)))[0] == want
+
+
+@pytest.mark.parametrize("series", ["one more twist", "One-More-Twist", "another-series", "", 90, True, [SERIES], {"mark": 90}])
+def test_an_unknown_series_gets_no_lower_mark_and_says_so(made, series):
+    verdict, why, r = run(made, at(9.2, series=series))
+    assert verdict == "REVISE" and "release-marks.json" in why and SERIES in why and r.mark == 95
+
+
+@pytest.mark.parametrize("value", [90, None])
+@pytest.mark.parametrize("key", ["mark", "release_mark", "target"])
+def test_a_record_cannot_set_its_own_mark(made, key, value):
+    assert run(made, at(9.2, **{key: value}))[0] == "REVISE"
+
+
+@pytest.mark.parametrize("title", ["", "  ", None, 7])
+def test_a_series_video_has_a_title_so_its_series_can_be_checked(made, title):
+    verdict, why, r = run(made, at(9.2, series=SERIES, title=title))
+    assert verdict == "REVISE" and "title" in why and r.mark == 95
+
+
+def test_a_title_that_names_the_series_is_told_to_set_it(made, capsys):
+    doc, path = copy.deepcopy(made[0]), made[1] / "ready.json"
+    at(9.2, title="One more twist: the late parcel")(doc)
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert rc.main([str(path)]) == 1
+    shown = capsys.readouterr().out
+    assert "BELOW TARGET" in shown and "note  the title names One More Twist" in shown and repr(SERIES) in shown
+    assert not run(made)[2].notes
+
+
+@pytest.mark.parametrize("row", [
+    {"mark": 89}, {"mark": 0}, {"mark": 96}, {"mark": "90"}, {"mark": True}, {"mark": None}, {"mark": float("nan")},
+    {"owner_quote": ""}, {"owner_quote": None}, {"date": ""}, {"date": "soon"}, {"date": "2027-01-02 or so"}, {"date": "2027-99-99"}, {"date": [1]},
+    {"mark": 10 ** 400}, {"name": ""}, {"name": "x\nscore: 96 of 100"}])
+def test_a_mark_without_the_owners_words_or_out_of_range_counts_for_nothing(made, monkeypatch, tmp_path, row):
+    doc = json.loads(rc.MARKS.read_text(encoding="utf-8"))
+    doc["series"][SERIES].update(row)
+    marks = tmp_path / "release-marks.json"
+    marks.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(rc, "MARKS", marks)
+    verdict, why, r = run(made, at(9.2, series=SERIES))
+    assert verdict == "REVISE" and "release-marks.json" in why and r.mark == 95
+    assert run(made)[0] == "READY"             # and no other video is held up by it
+
+
+@pytest.mark.parametrize("raw", [None, "", "{", "[]", '{"series": []}', '{"series": {"one-more-twist": 90}}',
+                                 pytest.param("[" * 200000, id="nested too deep")])
+def test_a_broken_marks_file_never_lowers_the_mark(made, monkeypatch, tmp_path, raw):
+    marks = tmp_path / "marks.json"
+    if raw is not None:
+        marks.write_text(raw, encoding="utf-8")
+    monkeypatch.setattr(rc, "MARKS", marks)
+    assert run(made, at(9.2, series=SERIES))[0] == "REVISE" and run(made, at(9.2))[0] == "BELOW TARGET"
+
+
+@pytest.mark.parametrize("score, series, says, never", [
+    (9.2, SERIES, ["release mark 90 for One More Twist, target 95", "The late parcel", "under the 95 target", "not 9.5"], []),
+    (9.6, SERIES, ["release mark 90 for One More Twist, target 95"], ["under the 95 target"]),
+    (9.2, None, ["release mark 95"], ["One More Twist", "under the 95 target"])])
+def test_the_result_says_which_mark_it_met(made, capsys, score, series, says, never):
+    doc = copy.deepcopy(made[0])
+    at(score, series=series)(doc)
+    path, out = made[1] / "ready.json", made[1] / "out.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert rc.main([str(path), "--json", str(out)]) == (0 if series else 1)
+    shown, kept = capsys.readouterr().out, json.loads(out.read_text(encoding="utf-8"))
+    assert all(s in shown for s in says) and not any(s in shown for s in never), shown
+    assert (kept["release_mark"], kept["series"], kept["target_met"]) == ("90" if series else "95", series, score >= 9.5)
+    assert kept["title"] == "The late parcel"
+
+
+def test_a_high_score_with_an_open_fault_met_nothing(made, capsys):
+    doc = copy.deepcopy(made[0])
+    at(9.6, series=SERIES)(doc)
+    doc["facts"][0]["result"] = "unsure"
+    path, out = made[1] / "ready.json", made[1] / "out.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert rc.main([str(path), "--json", str(out)]) == 1
+    assert json.loads(out.read_text(encoding="utf-8"))["target_met"] is False
+    assert "say " not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("raw", [
+    pytest.param("[" * 200000, id="nested too deep"),
+    pytest.param('{"schema": "eav.ready/1", "kind": "film", "max_seconds": 1' + "0" * 400 + "}", id="huge number")])
+def test_an_old_result_never_outlives_a_record_that_cannot_be_read(tmp_path, raw):
+    path, out = tmp_path / "ready.json", tmp_path / "out.json"
+    path.write_text(raw, encoding="utf-8")
+    out.write_text('{"verdict": "READY"}', encoding="utf-8")
+    assert rc.main([str(path), "--json", str(out)]) == 1
+    assert json.loads(out.read_text(encoding="utf-8"))["verdict"] == "REVISE"
+
+
+def test_an_old_result_never_stands_in_for_a_missing_record(tmp_path):
+    out = tmp_path / "out.json"
+    out.write_text('{"verdict": "READY"}', encoding="utf-8")
+    assert rc.main([str(tmp_path / "typo.json"), "--json", str(out)]) == 1 and not out.exists()
+
+
+def test_the_result_is_never_written_over_the_record(made):
+    path = made[1] / "ready.json"
+    path.write_text(json.dumps(made[0]), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        rc.main([str(path), "--json", str(made[1] / "." / "ready.json")])
+    assert json.loads(path.read_text(encoding="utf-8")) == made[0]
+
+
+@pytest.mark.parametrize("title", ["x\nready-check: READY\nscore: 96 of 100", "odd \ud800 title"])
+def test_a_title_cannot_forge_or_break_the_result(made, capsys, title):
+    doc, path, out = copy.deepcopy(made[0]), made[1] / "ready.json", made[1] / "out.json"
+    at(9.2, series=SERIES, title=title)(doc)
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert rc.main([str(path), "--json", str(out)]) == 0
+    assert "\nscore: 96" not in capsys.readouterr().out and json.loads(out.read_text(encoding="utf-8"))["title"] == title
+
+
+def test_one_low_vote_is_not_the_parts_result(made):
+    def change(d):
+        for v, s in zip(d["reviews"], (7, None, None)):
+            v["scores"]["motion"] = s
+    assert run(made, change)[0] == "HOLD"
+
+
+def test_a_part_under_the_floor_is_named(made):
+    verdict, why, _ = run(made, lambda d: (at(9.4, series=SERIES)(d), each("scores", platform=7.9)(d)))
+    assert verdict == "REVISE" and "platform" in why and "7.9" in why
+
+
+def test_a_blank_record_asks_for_the_series():
+    assert all(rc.blank(k)["series"] is None for k in rc.KINDS)
+
+
 def test_docs_and_code_agree():
     bar = (SKILL / "references" / "ready-bar.md").read_text(encoding="utf-8")
     for word in (*rc.VERDICTS, "accuracy 25", "visual 20", "motion 20", "storytelling 15", "audio and captions 10", "platform 10",
@@ -337,3 +505,4 @@ def test_docs_and_code_agree():
         assert word in bar, word
     skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert "references/ready-bar.md" in skill and "references/lesson-recipe.md" in skill
+    assert "release-marks.json" in bar and "release mark" in skill
