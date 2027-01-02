@@ -8,6 +8,7 @@ Tasks 2-13 keep them passing. Editing this file's literal or the frozen file is 
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -29,6 +30,7 @@ SCORED = HERE / "fixtures" / "p4" / "scored"
 FROZEN_SHA256 = "fcfca4da867ff5d65640bb2ec5efe5c43eb0deead0b7dae0ed4f833a8628ba0f"   # the sha256 of fixtures/p4/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(CASES)
 EXPORTS = ("the-selfish-giant", "thakurda")   # their quote sha256 does not depend on the temp dir (an adapter source's does)
+QUOTED_AT = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)   # a quote carries its month; the frozen sha256s are December's
 GIANT = "the-selfish-giant"
 ROOT_TAG, TMP_TAG = "<ROOT>", "<TMP>"
 JOB = "narration-elevenlabs-0000aaaa"
@@ -75,7 +77,7 @@ def quote_block(tmp: Path, slug: str) -> dict:
     h = Harness(tmp, slug, CASES[slug], source_kind=KINDS[slug])
     with network_blocked():
         h.drive(until_gate="G2")
-    q = makequote.quote(h.root, h.langs, h.rates, eleven_ledger=h.eleven_ledger)
+    q = makequote.quote(h.root, h.langs, h.rates, eleven_ledger=h.eleven_ledger, now=QUOTED_AT)
     return {"sha256": q["sha256"], "credits": q["eleven"]["credits"], "langs": q["langs"], "missing": q["missing"],
             "complete": q["complete"]}
 

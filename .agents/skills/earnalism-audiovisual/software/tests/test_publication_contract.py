@@ -13,7 +13,7 @@ fixture edits to repin file wrappers; it does not grant changed licence/source/
 payload approval. Use NOW for deterministic freshness and monitor deadlines.
 """
 from copy import deepcopy
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import hashlib
 import json
 import shutil
@@ -2058,10 +2058,19 @@ PANEL_GOOD = {'k2': 'yes', 'n9': 'yes', 'w1': 'yes', 'j1': 'no'}
 PANEL_RUBRIC = 'skills/earnalism-audiovisual/references/ai-review-rubric.json'
 
 
+class PanelClock(datetime):
+    """The panel's offline reviews run at NOW, the day the rest of this file decides on, so the shipped price read they
+    reserve on is always one still in date. That an expired price is refused is pinned here
+    (test_a_panel_review_after_the_price_read_expired_is_refused) and in test_provider_spend."""
+    @classmethod
+    def now(cls, tz=None):
+        return cls.fromtimestamp(NOW.timestamp(), tz or timezone.utc)
+
+
 def panel_review(s, role, name, *, asks=None, answers=None, findings=(), tone=440):
     """One offline gemini-review run (fake transport) of a 2 s synthetic file in gemini/<name>/."""
     import subprocess
-    from eav import gemini_review as gr
+    from eav import gemini_review as gr, provider_spend as ps
     r = s['reader']
     asks = PANEL_ASKS[role] if asks is None else asks
     answers = {q: PANEL_GOOD.get(q, 'yes') for q in asks} if answers is None else answers
@@ -2082,7 +2091,8 @@ def panel_review(s, role, name, *, asks=None, answers=None, findings=(), tone=44
                         'usageMetadata': {'promptTokenCount': 9, 'candidatesTokenCount': 9, 'totalTokenCount': 18,
                                           'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 9}]}}).encode()
     ledger = r.root / 'docs/media-studio/spend/provider-ledger.jsonl'
-    with patch.object(gr, 'TRANSPORT', lambda *a: (200, reply)):
+    with patch.object(gr, 'TRANSPORT', lambda *a: (200, reply)), patch.object(gr, 'datetime', PanelClock), \
+            patch.object(ps, 'datetime', PanelClock):
         code, doc, lines = gr.run(folder / 'packet.json', folder / 'result', model=PANEL_MODEL, ledger=ledger,
                                   policy_path=r.path('skills/earnalism-audiovisual/references/provider-spend-policy.json'),
                                   readiness=ledger.parent / 'gemini-readiness.json', capability_control=True)
@@ -2119,11 +2129,9 @@ def install_panel(s, video=None, audio=None):
     (ledger.parent / 'gemini-readiness.json').write_text(json.dumps({'provider': 'gemini', 'checks': [
         {'check': c, 'ok': True, 'http_status': 200, 'model': 'gemini-3.1-flash-lite', 'date': '2026-12-16T10:00Z'}
         for c in ('models.list', 'text_smoke')]}), encoding='utf-8')
-    today = datetime.now(timezone.utc)
-    for month in {today.strftime('%Y-%m'), (today + timedelta(days=2)).strftime('%Y-%m')}:
-        got = ps.record_month(ledger, ps.load_policy(r.path(policy_ref['path'])), provider='gemini', project='earnalism',
-                              month=month, baseline_usd='0', read_at='2026-12-16T10:00Z', source='SYNTHETIC')
-        assert got['ok'], got
+    got = ps.record_month(ledger, ps.load_policy(r.path(policy_ref['path'])), provider='gemini', project='earnalism',
+                          month=NOW.strftime('%Y-%m'), baseline_usd='0', read_at='2026-12-16T10:00Z', source='SYNTHETIC')
+    assert got['ok'], got
     r.put('docs/media-studio/OWNER_AMENDMENTS_20261223.md', ('## CC. SYNTHETIC copy\n' + pc.PANEL_SENTENCE + '\n').encode())
     checks, packets = [], []
     for role, extra in (('video', video), ('audio', audio)):
@@ -2152,6 +2160,15 @@ def install_panel(s, video=None, audio=None):
 class AIReviewPanelTests(unittest.TestCase):
     def state(self, **extra):
         return install_panel(build(), **extra)
+
+    def test_a_panel_review_after_the_price_read_expired_is_refused(self):
+        s = self.state()
+        path = s['reader'].path('skills/earnalism-audiovisual/references/provider-spend-policy.json')
+        policy = json.loads(path.read_text(encoding='utf-8'))
+        policy['providers']['gemini']['models'][PANEL_MODEL]['price_read']['valid_through'] = '2026-12-17'   # NOW is the 18th
+        path.write_text(json.dumps(policy), encoding='utf-8')
+        with self.assertRaisesRegex(AssertionError, 'the price read expired after 2026-12-17'):
+            panel_review(s, 'video', 'expired')
 
     def held(self, state, words, gate='prove.verdict'):
         got = result(state)['gates'][gate]
