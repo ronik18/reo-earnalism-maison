@@ -55,8 +55,17 @@ class StaffMFAAcceptanceTests(TestCase):
         session=self.client.session;session['reauthenticated_at']=(timezone.now()-timedelta(minutes=6)).isoformat();session.save()
         self.assertEqual(self.post('/api/v1/me/mfa/recovery',{'code':codes[0]}).status_code,403)
         self.assertEqual(self.post('/api/v1/me/reauthenticate',{'password':PASS,'password_purpose_consent':True,'password_purpose_version':'password-account-v1'}).status_code,200)
-        response=self.post('/api/v1/me/mfa/recovery',{'code':codes[0]});self.assertEqual(response.status_code,200,response.content);self.assertEqual(response.json()['recovery_codes_remaining'],9)
-        self.assertEqual(self.post('/api/v1/me/mfa/recovery',{'code':codes[0]}).status_code,403)
+        self.assertRegex(codes[0],r'^[0-9a-f]{16}$')
+        for bad in ('not-a-valid-code', 'x'*101):
+            rejected=self.post('/api/v1/me/mfa/recovery',{'code':bad})
+            self.assertEqual(rejected.status_code,403)
+            self.assertEqual(rejected.json()['code'],'invalid_recovery_code')
+        response=self.post('/api/v1/me/mfa/recovery',{'code':' '+codes[0].upper()+' '})
+        self.assertEqual(response.status_code,200,response.content)
+        self.assertEqual(response.json()['recovery_codes_remaining'],9)
+        replay=self.post('/api/v1/me/mfa/recovery',{'code':codes[0]})
+        self.assertEqual(replay.status_code,403)
+        self.assertEqual(replay.json()['code'],'invalid_recovery_code')
         self.assertEqual(MFARecoveryCode.objects.filter(user=self.staff,used_at__isnull=False).count(),1)
 
     def test_enrollment_cooldown_reports_retry_after_and_preserves_setup(self):

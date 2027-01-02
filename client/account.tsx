@@ -404,10 +404,10 @@ function Account({ staff, google_enabled, google_linked, fresh_until }: AccountB
                 }}
               >
                 <label>
-                  {t("recovery_code")}
-                  <input name="code" autoComplete="off" required />
+                  {t("recovery_code_label")}
+                  <input name="code" type="password" autoComplete="off" required />
                 </label>
-                <button disabled={busy || !fresh}>{t("verify")}</button>
+                <button disabled={busy || !fresh}>{t("verify_recovery_code")}</button>
               </form>
             </details>
           ) : null}
